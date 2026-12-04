@@ -1,7 +1,6 @@
 # SonarQube analysis of this repository.
 #
-# The analysis runs only when all three are set:
-#   - organisation variable SONARQUBE_ENABLED = 'true'
+# The analysis runs only when both secrets are set:
 #   - secret SONAR_HOST_URL
 #   - secret SONAR_TOKEN
 # Otherwise the job stays green and says, in a notice, that nothing was
@@ -42,7 +41,6 @@ jobs:
     # Job-level env, because the `secrets` context is not allowed in a
     # step's `if:`.
     env:
-      SONARQUBE_ENABLED: ${{ vars.SONARQUBE_ENABLED }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
     permissions:
@@ -52,7 +50,7 @@ jobs:
       - name: Decide whether to analyse
         id: gate
         run: |
-          if [ "$SONARQUBE_ENABLED" = 'true' ] && [ -n "$SONAR_TOKEN" ] && [ -n "$SONAR_HOST_URL" ]; then
+          if [ -n "$SONAR_TOKEN" ] && [ -n "$SONAR_HOST_URL" ]; then
             echo "analyse=true" >> "$GITHUB_OUTPUT"
           else
             echo "analyse=false" >> "$GITHUB_OUTPUT"
@@ -61,7 +59,7 @@ jobs:
       - name: Explain why the analysis was skipped
         if: steps.gate.outputs.analyse != 'true'
         run: |
-          echo "::notice::SonarQube skipped: SONARQUBE_ENABLED is not 'true', or SONAR_HOST_URL/SONAR_TOKEN is empty."
+          echo "::notice::SonarQube skipped: SONAR_HOST_URL/SONAR_TOKEN are empty."
           echo "::notice::Green here means 'not analysed', not 'analysed without findings'."
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
