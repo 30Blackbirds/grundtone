@@ -104,7 +104,7 @@ css: {
 When you fork Grundtone for your own organization, change the prefix to match your brand:
 
 ```ts
-// @klanghaus/core (your fork)
+// @your-org/core (your fork)
 import { defineGrundtoneConfig } from '@grundtone/core';
 
 defineGrundtoneConfig({ prefix: 'KH' });
