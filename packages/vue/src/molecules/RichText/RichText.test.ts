@@ -159,7 +159,7 @@ describe('RichText', () => {
 
       await popover
         .find(`.${BASE}__popover-input`)
-        .setValue('https://klanghaus.dk');
+        .setValue('https://example.com');
       await popover
         .findAll(`.${BASE}__popover-btn`)
         .find(b => b.text().includes('Tilføj link'))!
@@ -167,7 +167,7 @@ describe('RichText', () => {
       await flushPromises();
 
       expect(wrapper.find(`.${BASE}__popover`).exists()).toBe(false);
-      expect(ed.getHTML()).toContain('href="https://klanghaus.dk"');
+      expect(ed.getHTML()).toContain('href="https://example.com"');
     });
 
     it('blocks javascript: URLs with an inline error — no link applied', async () => {
@@ -195,7 +195,7 @@ describe('RichText', () => {
       const popover = wrapper.find(`.${BASE}__popover`);
       await popover
         .find(`.${BASE}__popover-input`)
-        .setValue('https://klanghaus.dk');
+        .setValue('https://example.com');
       await popover.find('input[type="checkbox"]').setValue(true);
       await popover
         .findAll(`.${BASE}__popover-btn`)
