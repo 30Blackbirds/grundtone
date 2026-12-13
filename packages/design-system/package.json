@@ -77,8 +77,8 @@
     "@grundtone/core": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "sass": "^1.108.2",
+    "@types/node": "^26.6.12",
+    "sass": "^1.109.0",
     "tsx": "^4.23.15",
     "tsup": "^8.0.2"
   }
