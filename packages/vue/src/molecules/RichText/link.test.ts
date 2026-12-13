@@ -3,7 +3,7 @@ import { isSafeLinkUrl } from './link';
 
 describe('isSafeLinkUrl', () => {
   it('accepts https, http, mailto, relative paths and anchors', () => {
-    expect(isSafeLinkUrl('https://klanghaus.dk/blog')).toBe(true);
+    expect(isSafeLinkUrl('https://example.com/blog')).toBe(true);
     expect(isSafeLinkUrl('http://localhost:3000/x')).toBe(true);
     expect(isSafeLinkUrl('mailto:hello@grundtone.com')).toBe(true);
     expect(isSafeLinkUrl('/docs/install')).toBe(true);
@@ -25,7 +25,7 @@ describe('isSafeLinkUrl', () => {
     expect(isSafeLinkUrl('file:///etc/passwd')).toBe(false);
     expect(isSafeLinkUrl('ftp://x.dk/f')).toBe(false);
     expect(isSafeLinkUrl('//protocol-relative.dk')).toBe(false);
-    expect(isSafeLinkUrl('klanghaus.dk')).toBe(false); // bare domain — no scheme
+    expect(isSafeLinkUrl('example.com')).toBe(false); // bare domain — no scheme
     expect(isSafeLinkUrl('')).toBe(false);
     expect(isSafeLinkUrl('   ')).toBe(false);
     expect(isSafeLinkUrl('https:// space.dk')).toBe(false);

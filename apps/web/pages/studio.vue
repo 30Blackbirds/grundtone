@@ -7,8 +7,7 @@
   // Early access-CTA er en mailto indtil en waitlist-endpoint findes.
   // hello@grundtone.com er nu fuldt live (MX på Proton, SPF/DKIM/DMARC grønt,
   // domænet verificeret — bekræftet af [infra] 2026-07-28). Vi bruger
-  // brand-domænets adresse frem for @klanghaus.dk, så en grundtone-flade ikke
-  // eksponerer det interne org-navn.
+  // brand-domænets adresse.
   useHead({
     title: 'grundtone Studio — dit brand, overalt, uden at røre koden',
     // Sitets globale lang er "en" (nuxt.config), men denne side består på
