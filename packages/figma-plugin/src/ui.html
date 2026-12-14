@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font:
+          12px/1.5 Inter,
+          system-ui,
+          sans-serif;
+        margin: 16px;
+        color: #1e1e1e;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+        color: #555;
+      }
+      button {
+        font: inherit;
+        padding: 6px 12px;
+        border: 0;
+        border-radius: 6px;
+        background: #0059b3;
+        color: #fff;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      pre {
+        margin-top: 12px;
+        white-space: pre-wrap;
+        background: #f3f4f6;
+        padding: 8px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Grundtone tokens</h1>
+    <p>
+      Creates or updates Grundtone variables and styles in this file. Safe to
+      run again.
+    </p>
+    <button id="sync">Sync tokens</button>
+    <pre id="out" aria-live="polite"></pre>
+    <script>
+      const out = document.getElementById('out');
+      const btn = document.getElementById('sync');
+      btn.onclick = () => {
+        btn.disabled = true;
+        out.textContent = 'Working…';
+        parent.postMessage({ pluginMessage: { type: 'sync' } }, '*');
+      };
+      onmessage = e => {
+        const m = e.data.pluginMessage;
+        if (!m) return;
+        btn.disabled = false;
+        out.textContent = m.type === 'done' ? m.summary : 'Error: ' + m.message;
+      };
+    </script>
+  </body>
+</html>
