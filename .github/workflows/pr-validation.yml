@@ -1,0 +1,42 @@
+name: PR validation
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+  contents: read
+
+concurrency:
+  # Et push til en aaben PR overfloediggoer den forrige koersel — den skal doe,
+  # ikke koere faerdig. Maalt: 0 af 5 workflows havde concurrency, og infra havde
+  # >100 koersler paa et doegn (Allans direktiv om GH Actions-minutter).
+  #
+  # cancel-in-progress er BEVIDST kun sandt for pull_request: en koersel paa main
+  # kan baere release/deploy-trin, og at afbryde den midtvejs er dyrere end at
+  # lade den koere faerdig.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The job keeps its old name because the check context may still be listed
+  # as required on main. It no longer asks for an issue link (Allan,
+  # 2026-12-14): only the branch type prefix is checked.
+  validate:
+    name: Closes-link + branch-name
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check branch naming
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const branch = context.payload.pull_request.head.ref
+            const types = '(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert|deps)'
+            const pattern = new RegExp(`^${types}\\/[a-z0-9][a-z0-9.-]*$`)
+            const isDependabot = branch.startsWith('dependabot/')
+            const isReleasePlease = branch.startsWith('release-please/')
+            if (!pattern.test(branch) && !isDependabot && !isReleasePlease) {
+              core.setFailed(`Branch "${branch}" does not match <type>/<slug>.`)
+            }
