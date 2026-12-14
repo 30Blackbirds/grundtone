@@ -31,6 +31,7 @@ export default {
         'nuxt',         // @grundtone/nuxt package
         'email',        // @grundtone/email package
         'mcp',          // @grundtone/mcp package
+        'figma',        // @grundtone/figma-plugin package
         'web',          // apps/web — grundtone.com landing site
         'deps',         // Dependencies
         'deps-dev',     // Dev-dependencies (dependabot's devDependencies prefix)
