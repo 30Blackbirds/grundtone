@@ -3,7 +3,8 @@
 // Two rules for every workflow in .github/workflows:
 //   1. every job sets `timeout-minutes`, so a hung step cannot hold a runner
 //      for GitHub's default of six hours;
-//   2. no trigger lists the `main` branch; `develop` is the default branch.
+//   2. no trigger lists the `develop` branch; it was renamed to `main`, the
+//      default branch, in 2026-12, so a `develop` trigger never fires.
 //
 // The file is read as text, not parsed as YAML, so the check needs no extra
 // dependency. The negative-control cells below feed the helpers a workflow
@@ -44,11 +45,11 @@ export function jobsWithoutTimeout(text) {
   return missing;
 }
 
-/** Lines whose `branches:` list names `main`. */
-export function mainBranchTriggers(text) {
+/** Lines whose `branches:` list names `develop`. */
+export function developBranchTriggers(text) {
   return text
     .split('\n')
-    .filter(line => /^\s*branches:\s*\[[^\]]*\bmain\b[^\]]*\]/.test(line));
+    .filter(line => /^\s*branches:\s*\[[^\]]*\bdevelop\b[^\]]*\]/.test(line));
 }
 
 const workflows = readdirSync(workflowsDir)
@@ -64,9 +65,12 @@ describe('workflow hygiene', () => {
     expect(jobsWithoutTimeout(text)).toEqual([]);
   });
 
-  it.each(workflows)('$name: no trigger names the main branch', ({ text }) => {
-    expect(mainBranchTriggers(text)).toEqual([]);
-  });
+  it.each(workflows)(
+    '$name: no trigger names the develop branch',
+    ({ text }) => {
+      expect(developBranchTriggers(text)).toEqual([]);
+    },
+  );
 });
 
 describe('workflow hygiene helpers (negative controls)', () => {
@@ -91,11 +95,13 @@ describe('workflow hygiene helpers (negative controls)', () => {
     expect(jobsWithoutTimeout(bad)).toEqual(['without-timeout']);
   });
 
-  it('reports a trigger on main', () => {
-    expect(mainBranchTriggers(bad)).toEqual(['    branches: [main, develop]']);
+  it('reports a trigger on develop', () => {
+    expect(developBranchTriggers(bad)).toEqual([
+      '    branches: [main, develop]',
+    ]);
   });
 
-  it('accepts develop-only triggers', () => {
-    expect(mainBranchTriggers('    branches: [develop]')).toEqual([]);
+  it('accepts main-only triggers', () => {
+    expect(developBranchTriggers('    branches: [main]')).toEqual([]);
   });
 });

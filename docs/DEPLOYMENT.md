@@ -33,7 +33,7 @@ The changeset prompt will ask you to:
 
 ```bash
 git commit -m "feat(ui): add new Button component variant"
-git push origin develop
+git push origin main
 ```
 
 3. **Changesets analyzes version bumps**:
@@ -44,7 +44,7 @@ git push origin develop
 
 4. **GitHub Actions workflow** (`.github/workflows/release.yml`) automatically:
 
-   - Detects changesets on push to `develop` branch (the default/release branch)
+   - Detects changesets on push to `main` branch (the default/release branch)
    - Creates/updates a "Version Packages" PR
    - Generates CHANGELOGs with GitHub integration:
      - Links to commits and pull requests
@@ -445,9 +445,9 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
-    branches: [main, develop]
+    branches: [main]
 
 env:
   NODE_VERSION: '20'
@@ -533,7 +533,7 @@ authorises the `release.yml` workflow directly via GitHub OIDC.
 ### Release workflow jobs
 
 `release.yml` grants nothing at workflow level (`permissions: {}`); each job gets only what it uses,
-and each runs in a GitHub environment whose deployment branch policy allows `develop` only:
+and each runs in a GitHub environment whose deployment branch policy allows `main` only:
 
 | Job         | Environment     | Permissions                                                  | Secrets                     |
 | ----------- | --------------- | ------------------------------------------------------------ | --------------------------- |
@@ -561,10 +561,10 @@ complains about. The downgrade gate measures the tree `changeset version` produc
 being published) and throws when npm cannot be reached. A missing `osv-scanner` binary stops the
 chain before anything is published.
 
-The workflow only installs the scanner (checksum-verified); pull requests and pushes to `develop`
-keep their own vuln-scan reader in `osv-scanner.yml`. `scripts/lib/release-workflow.test.mjs` checks
-the wiring: the publish input is exactly `pnpm release`, gates come before `changeset publish`,
-every link is `&&`, and nothing in the job continues on error. It also reads `changesets/action`'s
+The workflow only installs the scanner (checksum-verified); pull requests and pushes to `main` keep
+their own vuln-scan reader in `osv-scanner.yml`. `scripts/lib/release-workflow.test.mjs` checks the
+wiring: the publish input is exactly `pnpm release`, gates come before `changeset publish`, every
+link is `&&`, and nothing in the job continues on error. It also reads `changesets/action`'s
 contract for the pinned SHA: every `with:` key must be an input and every
 `steps.changesets.outputs.*` an output of that commit's `action.yml`. The runner only warns about an
 undeclared input, and v2 renamed both inputs and outputs, so a pin bump that keeps the v1 names
@@ -622,7 +622,7 @@ tracking scripts.
 
 ### Release Strategy
 
-1. **Feature branches** → **develop** → **main**
+1. **Feature branches** → **main**
 2. **Semantic versioning** with conventional commits
 3. **Automated testing** before releases
 4. **Staged rollouts** for major changes

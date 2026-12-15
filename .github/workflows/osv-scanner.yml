@@ -11,9 +11,9 @@ name: OSV-Scanner
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [main]
   push:
-    branches: [develop]
+    branches: [main]
   schedule:
     - cron: '17 4 * * 1'
 

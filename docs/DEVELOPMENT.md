@@ -168,11 +168,10 @@ pnpm test --filter=@grundtone/vue
 
 ### Git Workflow
 
-1. Create feature branch from `develop`
+1. Create feature branch from `main`
 2. Make changes and commit with conventional commits
-3. Push and create PR to `develop`
-4. After review, merge to `develop`
-5. Periodically merge `develop` to `main` for releases
+3. Push and create PR to `main`
+4. After review, merge to `main`
 
 ### Commit Convention
 

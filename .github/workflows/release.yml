@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     branches:
-      - develop
+      - main
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
@@ -17,14 +17,14 @@ jobs:
   # Publishes the built docs site (grundtone.com architecture decision:
   # docs.grundtone.com = Bunny Edge Storage + Pull Zone, replacing Vercel
   # — see infra/docs/BUNNY-SETUP.md + infra/docs/MASTER-PLAN.md #3).
-  # Runs on every push to develop, independent of whether any package was
+  # Runs on every push to main, independent of whether any package was
   # released (a docs-only content change should still deploy), and skips cleanly
   # (exit 0) if the Bunny secrets are absent.
   docs:
     name: Deploy docs
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Branch policy `develop` on this environment is what keeps the docs storage
+    # Branch policy `main` on this environment is what keeps the docs storage
     # key away from any other ref.
     environment: docs-deploy
     permissions:
@@ -146,7 +146,7 @@ jobs:
       # `release:gates` in package.json:
       # - osv-scanner + assert-osv-ignores-expire.py (OSV_EXPECTED below). Measured
       #   2026-08-24: no vuln scan ran on any release path. PRs and pushes to
-      #   develop keep their own reader in osv-scanner.yml.
+      #   main keep their own reader in osv-scanner.yml.
       # - assert-release-invariants.mjs executes the BUILT modules (2026-08-23:
       #   a release PR merged before the nuxt fix it depended on).
       # - assert-no-downgrade-publish.mjs: no package below its npm `latest`. It
@@ -224,7 +224,7 @@ jobs:
       contains(fromJSON(needs.release.outputs.publishedPackages).*.name, '@grundtone/email')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Branch policy `develop` on this environment keeps the email storage key
+    # Branch policy `main` on this environment keeps the email storage key
     # away from any other ref, and from the npm publish job.
     environment: email-deploy
     permissions:

@@ -5,7 +5,7 @@
 **Open source design tokens for multi-brand theming — update once, apply everywhere.**\
 A self-hosted design system for Vue 3, Nuxt and React Native.
 
-[![CI](https://github.com/30Blackbirds/grundtone/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/30Blackbirds/grundtone/actions/workflows/ci.yml)
+[![CI](https://github.com/30Blackbirds/grundtone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/30Blackbirds/grundtone/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@grundtone/vue?label=%40grundtone%2Fvue)](https://www.npmjs.com/package/@grundtone/vue)
 [![npm downloads](https://img.shields.io/npm/dm/@grundtone/vue)](https://www.npmjs.com/package/@grundtone/vue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)

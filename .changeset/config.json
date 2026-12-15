@@ -19,7 +19,7 @@
     ]
   ],
   "access": "public",
-  "baseBranch": "develop",
+  "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": ["@grundtone/docs", "@grundtone/web"],
   "___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {

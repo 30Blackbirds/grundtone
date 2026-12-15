@@ -57,7 +57,7 @@ Location: `.changeset/config.json`
   - `@grundtone/vue`
   - `@grundtone/design-system`
   - `@grundtone/nuxt`
-- **Base Branch**: `develop` - changesets compare against this branch
+- **Base Branch**: `main` - changesets compare against this branch
 - **Access**: `public` - all packages publish publicly to npm
 - **Changelog**: GitHub integration shows commit links and PR references
 - **Ignored Packages**: `@grundtone/playground` never publishes
@@ -93,7 +93,7 @@ Linked packages maintain synchronized versions across the monorepo. When you:
    pnpm changeset:add
    ```
 
-2. **Create PR and merge to develop:**
+2. **Create PR and merge to main:**
 
    - CI automatically checks for changesets
    - Merge when approved
@@ -104,7 +104,7 @@ Linked packages maintain synchronized versions across the monorepo. When you:
    - This PR updates versions and CHANGELOGs
    - A person approves its workflow runs on the final head (see
      [the manual step](#manual-step-approve-the-release-prs-workflow-runs))
-   - Review and merge to develop when the required checks are green
+   - Review and merge to main when the required checks are green
 
 4. **Publish (automated via CI):**
    - After merging version PR, packages auto-publish to npm
@@ -230,7 +230,7 @@ git push --follow-tags
 #### Prerelease Best Practices
 
 - Use a separate branch (e.g., `next`, `beta`) for prereleases
-- Don't run prereleases from `develop` or `main`
+- Don't run prereleases from `main`
 - Users install with: `npm install @grundtone/vue@next`
 - Document prerelease channels in README
 
@@ -276,7 +276,7 @@ documented.
 
 ```yaml
 - name: Check for changesets
-  run: pnpm changeset:status --since=origin/develop
+  run: pnpm changeset:status --since=origin/main
 ```
 
 **If you need to skip:** Create an empty changeset for non-release changes:
@@ -289,7 +289,7 @@ pnpm changeset:empty
 
 **Release workflow (.github/workflows/release.yml):**
 
-1. **Triggers:** Push to `develop` branch
+1. **Triggers:** Push to `main` branch
 2. **Creates PR:** "Version Packages" with updated versions/changelogs
 3. **Auto-publishes:** When version PR merges, packages publish to npm
 4. **Creates tags:** Git tags for each released version
@@ -309,7 +309,7 @@ required checks never report.
 A person approves those runs on the PR's final head, then merges when the required checks are green.
 No extra credential or GitHub App is used for this; that is a deliberate choice.
 
-Every merge to `develop` force-pushes the release branch to a new head, and the new runs need a new
+Every merge to `main` force-pushes the release branch to a new head, and the new runs need a new
 approval. Finish other merges first.
 
 ### GitHub Changeset Bot
@@ -422,9 +422,7 @@ git checkout -b hotfix/critical-bug main
 # 3. Add changeset (patch)
 pnpm changeset:add
 
-# 4. Create PR to main (skipping develop)
-
-# 5. After merge, create a backport PR to develop
+# 4. Create PR to main
 ```
 
 ### Troubleshooting
