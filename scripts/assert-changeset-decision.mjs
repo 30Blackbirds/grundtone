@@ -30,7 +30,7 @@ import {
 } from './lib/workspace-packages.mjs';
 
 const root = process.cwd();
-const base = process.argv[2] ?? 'origin/develop';
+const base = process.argv[2] ?? 'origin/main';
 
 // The one place this gate starts a process: every git read goes through here,
 // so the PATH lookup is a single site to review rather than one per call.

@@ -66,7 +66,7 @@ Changesets are stored as markdown files in `.changeset/` and should be committed
 
 **Automated via GitHub Actions:**
 
-1. Merge changes with changesets to the `develop` branch
+1. Merge changes with changesets to the `main` branch
 2. GitHub Actions creates/updates a "Version Packages" PR
 3. Review the PR to see version bumps and generated changelogs
 4. A person approves the PR's workflow runs on its final head (see

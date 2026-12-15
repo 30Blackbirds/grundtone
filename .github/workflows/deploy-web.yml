@@ -21,7 +21,7 @@ name: Deploy grundtone.com
 
 on:
   push:
-    branches: [develop]
+    branches: [main]
     paths:
       - 'apps/web/**'
       - 'packages/**'

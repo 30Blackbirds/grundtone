@@ -183,7 +183,7 @@ Every component must include:
 
 ### Branch Management
 
-- **Main branch**: `develop` (all PRs target this branch)
+- **Main branch**: `main` (all PRs target this branch)
 - **Feature branches**: `feat/component-name` or `feat/feature-description`
 - **Bug fix branches**: `fix/issue-description`
 - **Release branches**: `release/v1.2.3`
@@ -224,7 +224,7 @@ Every component must include:
 ### Deployment
 
 - **Preview deployments**: For all PRs via Vercel/Netlify
-- **Production deployment**: Only from `develop` branch after all checks pass
+- **Production deployment**: Only from `main` branch after all checks pass
 - **Package publishing**: Automated to NPM registry with proper versioning
 
 ## Enforcement

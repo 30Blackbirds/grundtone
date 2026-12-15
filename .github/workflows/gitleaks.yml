@@ -1,6 +1,6 @@
 name: Gitleaks
 
-# Kun pull_request — IKKE push på main/develop.
+# Only pull_request, not push on main.
 # Begrundelse: pre-merge gitleaks-scan på PR fanger secrets før de når main.
 # Push på main efter merge ville scanne det allerede-merged commit = duplicate work
 # + fakturerer minutter dobbelt på samme indhold ([review] systemic fund 06-18).
@@ -8,7 +8,7 @@ name: Gitleaks
 # rapport — ikke per-commit.
 on:
   pull_request:
-    branches: [develop]
+    branches: [main]
 
 permissions:
   contents: read
