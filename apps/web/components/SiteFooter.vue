@@ -18,7 +18,7 @@
         <NuxtLink to="/">grundtone open source →</NuxtLink>
       </p>
 
-      <!-- Full lockup incl. "-a part of klanghaus" — the endorsed-brand relation
+      <!-- Full lockup incl. "-a part of 30blackbirds" — the endorsed-brand relation
            belongs in the footer, once, as the identity itself says it. -->
       <picture class="site-footer__lockup">
         <source
@@ -27,9 +27,9 @@
         />
         <img
           src="/lockup-full.svg"
-          alt="grundtone — a part of klanghaus"
+          alt="grundtone — a part of 30blackbirds"
           width="220"
-          height="84"
+          height="82"
         />
       </picture>
       <div class="site-footer__meta">

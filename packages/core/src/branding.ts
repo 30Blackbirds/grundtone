@@ -46,7 +46,7 @@ export interface LogoVariants {
   wordmarkWhiteSvg?: string;
   /** Wordmark, monochrome black */
   wordmarkBlackSvg?: string;
-  /** Full lockup incl. "-a part of klanghaus" — footer / endorsed-brand use */
+  /** Full lockup incl. "-a part of 30blackbirds" — footer / endorsed-brand use */
   lockupFullSvg?: string;
   /** Full lockup for dark backgrounds */
   lockupFullWhiteSvg?: string;
@@ -80,20 +80,20 @@ export const LOGO_VARIANT_SIZES: Record<
   wordmarkSvg: { width: 1256.45, height: 268.2 },
   wordmarkWhiteSvg: { width: 1256.45, height: 268.2 },
   wordmarkBlackSvg: { width: 1256.45, height: 268.2 },
-  lockupFullSvg: { width: 1280, height: 488.63 },
-  lockupFullWhiteSvg: { width: 1280, height: 488.63 },
-  lockupFullBlackSvg: { width: 1280, height: 488.63 },
+  lockupFullSvg: { width: 1280, height: 474.87 },
+  lockupFullWhiteSvg: { width: 1280, height: 474.87 },
+  lockupFullBlackSvg: { width: 1280, height: 474.87 },
 } as const;
 
 /**
- * Default branding — the OFFICIAL grundtone identity (source: KlangHaus/public,
- * "Grundtone logo/"): gold "g" mark on navy #1b1a2e, navy/coral #e94560 blocks,
+ * Default branding — the OFFICIAL grundtone identity (sources: `brand/` in
+ * this repo): gold "g" mark on navy #1b1a2e, navy/coral #e94560 blocks,
  * gold #c4a359. grundtone is an endorsed brand — the full lockup carries
- * "-a part of klanghaus". Paths are relative to `@grundtone/core/assets/`.
+ * "-a part of 30blackbirds". Paths are relative to `@grundtone/core/assets/`.
  */
 export const defaultBranding: BrandingConfig = {
   name: 'Grundtone',
-  tagline: 'A cross-platform design system — a part of klanghaus',
+  tagline: 'A cross-platform design system — a part of 30blackbirds',
   logos: {
     primary: '@grundtone/core/assets/logo.png',
     favicon32: '@grundtone/core/assets/logo-32x32.png',

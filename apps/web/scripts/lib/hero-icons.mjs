@@ -8,11 +8,13 @@
  * Flyt logik HERIND, aldrig den anden vej.
  */
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 
 export const SIZE = 720;
 export const QUALITY = 90;
-export const REPO = 'KlangHaus/public';
-export const SRC_DIR = 'Grundtone logo/Iconic Mark/1x PNG';
+// Source PNGs live in this repo (copied from the original logo delivery), so
+// the check needs no network and no other repository.
+export const SRC_DIR = 'brand/iconic-mark';
 
 // De SYV ikke-inverterede varianter. De inverterede er samme farvepar med
 // figur/grund byttet — de ville fordoble loopet uden at tilføje information
@@ -55,16 +57,11 @@ export function planFor(names, { encoded, existing }) {
 
 /** Manifestets tekst — ren funktion, så formatet kan asserteres. */
 export function renderManifest(rows, opts = {}) {
-  const {
-    repo = REPO,
-    srcDir = SRC_DIR,
-    size = SIZE,
-    quality = QUALITY,
-  } = opts;
+  const { srcDir = SRC_DIR, size = SIZE, quality = QUALITY } = opts;
   return [
     '# Vendorede hero-ikoner — kilde og sha',
     '',
-    `Kilde: \`${repo}\` → \`${srcDir}/Icon-<variant>.png\` (1281x1281).`,
+    `Kilde: \`${srcDir}/Icon-<variant>.png\` (1281x1281).`,
     `Nedskaleret til ${size}x${size} WebP q${quality} (2x for tile'ns 360 CSS-px)`,
     'af `apps/web/scripts/vendor-hero-icons.mjs` — se scriptets header for',
     'målingen der valgte formatet (en naiv PNG-nedskalering blev STØRRE end',
@@ -83,20 +80,10 @@ export function renderManifest(rows, opts = {}) {
   ].join('\n');
 }
 
-export async function fetchSource(name, fetchImpl = fetch) {
-  const path = encodeURI(`${SRC_DIR}/Icon-${name}.png`);
-  const api = `https://api.github.com/repos/${REPO}/contents/${path}`;
-  const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
-  const res = await fetchImpl(api, {
-    headers: {
-      Accept: 'application/vnd.github.raw',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-  });
-  if (!res.ok) {
-    throw new Error(
-      `${name}: ${res.status} ${res.statusText} — er repoet privat? sæt GITHUB_TOKEN`,
-    );
-  }
-  return Buffer.from(await res.arrayBuffer());
+export async function fetchSource(name, readImpl = readFile) {
+  const url = new URL(
+    `../../../../${SRC_DIR}/Icon-${name}.png`,
+    import.meta.url,
+  );
+  return Buffer.from(await readImpl(url));
 }
