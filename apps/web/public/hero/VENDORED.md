@@ -1,9 +1,8 @@
 # Vendorede hero-ikoner — kilde og sha
 
-Kilde: `KlangHaus/public` → `Grundtone logo/Iconic Mark/1x PNG/Icon-<variant>.png` (1281x1281).
-Nedskaleret til 720x720 WebP q90 (2x for tile'ns 360 CSS-px) af
-`apps/web/scripts/vendor-hero-icons.mjs` — se scriptets header for målingen der valgte formatet (en
-naiv PNG-nedskalering blev STØRRE end kilden).
+Kilde: `brand/iconic-mark/Icon-<variant>.png` (1281x1281). Nedskaleret til 720x720 WebP q90 (2x for
+tile'ns 360 CSS-px) af `apps/web/scripts/vendor-hero-icons.mjs` — se scriptets header for målingen
+der valgte formatet (en naiv PNG-nedskalering blev STØRRE end kilden).
 
 🔴 Vendoring fryser filer. Kør scriptet UDEN `--write` for at verificere at de stadig svarer til
 kilden; med `--write` for at opdatere dem og dette manifest. Ret aldrig filerne i hånden.

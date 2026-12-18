@@ -11,7 +11,7 @@
 <template>
   <header class="site-header">
     <nav class="site-header__inner" aria-label="Main navigation">
-      <!-- Official wordmark (KlangHaus/public "Grundtone logo/Wordmark") — light/dark
+      <!-- Official wordmark (packages/core/assets/wordmark*.svg) — light/dark
            variant via <picture> so the mark reads on both themes without JS. -->
       <NuxtLink to="/" class="site-header__brand" aria-label="grundtone — home">
         <picture>

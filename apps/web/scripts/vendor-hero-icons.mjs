@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Vendorer hero-ikon-cyklussens billeder fra KlangHaus/public til
+ * Vendorer hero-ikon-cyklussens billeder fra brand/iconic-mark/ til
  * apps/web/public/hero/ — nedskaleret og med sha-manifest.
  *
  * Hvorfor et script og ikke en håndkopi: vendoring FRYSER filer (studio#225 —

@@ -201,8 +201,6 @@ jobs:
       # optraadte ingen steder i CI. Verify-tilstanden exiter 1 ved drift.
       - name: Hero-ikoner svarer til kilden
         run: node apps/web/scripts/vendor-hero-icons.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # 🔴 Changeset-ceremonien koerer SIDST med vilje. Den stod foerst indtil
       # 2026-08-19, hvor en falsk roed fra frozen-2.x-guarden faeldede jobbet
