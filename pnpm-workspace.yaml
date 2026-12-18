@@ -138,7 +138,9 @@ overrides:
   'undici@>=7.0.0 <7.30.1': '^7.30.1'
   'undici@>=8.0.0 <8.12.2': '^8.12.2'
   # Raised from '>=6.4.3' for GHSA-587h-7wmj-h5pm; the lockfile holds one vite (8.x).
-  vite: '>=8.3.3 <9'
+  # Raised from '>=8.3.3' for GHSA-p4f5-76q4-ffq7 (critical: dev server exposed
+  # on the network permits remote code execution; patched 8.3.7).
+  vite: '>=8.3.7 <9'
   svgo: '^4.1.0'
   markdown-it: '>=14.2.0'
   'js-yaml@>=4.0.0 <4.3.0': '>=4.3.0'
