@@ -139,8 +139,14 @@ overrides:
   'undici@>=8.0.0 <8.12.2': '^8.12.2'
   # Raised from '>=6.4.3' for GHSA-587h-7wmj-h5pm; the lockfile holds one vite (8.x).
   # Raised from '>=8.3.3' for GHSA-p4f5-76q4-ffq7 (critical: dev server exposed
-  # on the network permits remote code execution; patched 8.3.7).
-  vite: '>=8.3.7 <9'
+  # on the network permits remote code execution; patched 8.3.7). Capped below
+  # 8.4: vite 8.4 brings rolldown 1.5, with which the Nuxt server build fails
+  # ("This import resolves to a non-external module", unctx). Measured
+  # 2026-12-18 on 8.4.4; lift the cap when Nuxt builds on it.
+  vite: '>=8.3.7 <8.4'
+  # GHSA-rfgr-cjwv-66j6 — moderate: ReDoS in semver range parsing. Patched
+  # 7.8.6; one floor for the 7.x line only, as with undici above.
+  'semver@>=7.0.0 <7.8.6': '^7.8.6'
   svgo: '^4.1.0'
   markdown-it: '>=14.2.0'
   'js-yaml@>=4.0.0 <4.3.0': '>=4.3.0'
