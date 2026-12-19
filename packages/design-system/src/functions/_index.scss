@@ -49,9 +49,16 @@
   @return var(--radius-#{$size});
 }
 
+// ─── Border width ────────────────────────────────────────────────────────────
+
+/// @param {String} $size ['thin'] - thin | medium | thick
+@function border-width($size: 'thin') {
+  @return var(--border-width-#{$size});
+}
+
 // ─── Shadows ─────────────────────────────────────────────────────────────────
 
-/// @param {String} $level ['md'] - none | xs | sm | md | lg | xl | 2xl | inner
+/// @param {String} $level ['md'] - none | xs | sm | md | lg | xl | 2xl | inner | hard
 @function shadow($level: 'md') {
   @return var(--shadow-#{$level});
 }
