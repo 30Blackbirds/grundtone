@@ -22,6 +22,10 @@ export default defineNuxtConfig({
 });
 ```
 
+The module applies the configured theme in the browser: it picks `light` or `dark` from the system
+colour scheme and follows changes. Server-rendered HTML carries the static design-system defaults
+until hydration.
+
 ### Vue (standalone)
 
 ```vue

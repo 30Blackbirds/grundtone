@@ -5,6 +5,7 @@ import {
   defineNuxtModule,
   addComponent,
   addImports,
+  addPlugin,
   createResolver,
 } from '@nuxt/kit';
 import type { NuxtModule } from '@nuxt/schema';
@@ -184,6 +185,22 @@ export default defineNuxtModule<ModuleOptions>({
       composables: options.composables ?? true,
       prefix: options.prefix ?? 'GT',
     };
+
+    // Apply the configured theme at runtime (system light/dark mode, followed
+    // live). Without this registration runtime/plugin.ts never runs and the
+    // `theme` option has no effect.
+    //
+    // CLIENT-ONLY on purpose: applyThemeToDOM and getSystemThemeMode need
+    // document / matchMedia and do nothing on the server, and there is no
+    // server-side variable renderer in @grundtone/vue to reuse. The static
+    // design-system CSS (nuxt.options.css above) still renders on the server,
+    // so the theme overrides land on hydration.
+    if (options.theme) {
+      addPlugin({
+        src: resolver.resolve('./runtime/plugin'),
+        mode: 'client',
+      });
+    }
 
     // Dev warning if theme not configured
     if (!options.theme && nuxt.options.devtools) {
