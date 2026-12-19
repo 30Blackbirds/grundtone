@@ -20,7 +20,12 @@
  * <ThemeProvider :theme="defaultTheme" />
  */
 
-import type { ShadowLayer, Theme, ThemeShadows } from './theme';
+import type {
+  ShadowLayer,
+  Theme,
+  ThemeBorderWidth,
+  ThemeShadows,
+} from './theme';
 
 export type ColorPreset = Theme['colors'];
 
@@ -272,6 +277,19 @@ export const defaultShadowDefinitions: Record<string, ShadowLayer[]> = {
       inset: true,
     },
   ],
+  // Hard offset shadow: no blur, no spread, drawn in a colour token so it
+  // follows light/dark and colour overrides. Used by the card window variant.
+  hard: [
+    {
+      x: 4,
+      y: 4,
+      blur: 0,
+      spread: 0,
+      color: '#000000',
+      opacity: 1,
+      colorToken: 'borderStrong',
+    },
+  ],
 };
 
 /** Parse a hex color string (#RGB or #RRGGBB) to { r, g, b }. */
@@ -285,28 +303,47 @@ export function hexToRgb(hex: string): { r: number; g: number; b: number } {
   };
 }
 
+/** CSS colour for one shadow layer: a colour token var, or rgba() from hex. */
+function shadowLayerColor(l: ShadowLayer): string {
+  if (l.colorToken) {
+    const token = `var(--color-${l.colorToken.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`)})`;
+    if (l.opacity >= 1) return token;
+    return `color-mix(in srgb, ${token} ${Math.round(l.opacity * 100)}%, transparent)`;
+  }
+  const { r, g, b } = hexToRgb(l.color);
+  return `rgba(${r}, ${g}, ${b}, ${l.opacity})`;
+}
+
 /** Convert structured shadow layers to a CSS box-shadow string. */
 export function shadowLayersToCSS(layers: ShadowLayer[]): string {
   return layers
     .map(l => {
       const inset = l.inset ? 'inset ' : '';
       const px = (n: number) => (n === 0 ? '0' : `${n}px`);
-      const { r, g, b } = hexToRgb(l.color);
-      return `${inset}${px(l.x)} ${px(l.y)} ${px(l.blur)} ${px(l.spread)} rgba(${r}, ${g}, ${b}, ${l.opacity})`;
+      return `${inset}${px(l.x)} ${px(l.y)} ${px(l.blur)} ${px(l.spread)} ${shadowLayerColor(l)}`;
     })
     .join(', ');
 }
 
+/** CSS shadow strings for a set of structured definitions. */
+function shadowsFromDefinitions(
+  definitions: Record<string, ShadowLayer[]>,
+): ThemeShadows {
+  return {
+    ...(Object.fromEntries(
+      Object.entries(definitions).map(([k, layers]) => [
+        k,
+        shadowLayersToCSS(layers),
+      ]),
+    ) as Omit<ThemeShadows, 'none'>),
+    none: 'none',
+  };
+}
+
 /** CSS shadow strings derived from structured definitions. */
-export const defaultShadows: ThemeShadows = {
-  ...(Object.fromEntries(
-    Object.entries(defaultShadowDefinitions).map(([k, layers]) => [
-      k,
-      shadowLayersToCSS(layers),
-    ]),
-  ) as Omit<ThemeShadows, 'none'>),
-  none: 'none',
-};
+export const defaultShadows: ThemeShadows = shadowsFromDefinitions(
+  defaultShadowDefinitions,
+);
 
 export const defaultRadius = {
   none: '0',
@@ -319,6 +356,16 @@ export const defaultRadius = {
   '3xl': '1.5rem',
   full: '9999px',
 } as const;
+
+/**
+ * Border width scale. Web: `--border-width-{thin|medium|thick}`.
+ * React Native: `parseFloat()` the value to get the point width.
+ */
+export const defaultBorderWidth: ThemeBorderWidth = {
+  thin: '1px',
+  medium: '2px',
+  thick: '4px',
+};
 
 export const defaultTransitions = {
   duration: { fast: '150ms', base: '300ms', slow: '500ms' },
@@ -363,6 +410,14 @@ export interface CreateThemeOverrides {
   transitions?: DeepPartial<Theme['transitions']>;
   /** Spacing scale */
   spacing?: Partial<Theme['spacing']>;
+  /** Border width scale */
+  borderWidth?: Partial<ThemeBorderWidth>;
+  /**
+   * Structured shadows, merged per key with the defaults: a key you set
+   * replaces that shadow's layers, every other shadow stays. `theme.shadows`
+   * (the CSS strings) is derived from the result.
+   */
+  shadowDefinitions?: Record<string, ShadowLayer[]>;
 }
 
 const OVERRIDE_KEYS = [
@@ -371,6 +426,8 @@ const OVERRIDE_KEYS = [
   'radius',
   'transitions',
   'spacing',
+  'borderWidth',
+  'shadowDefinitions',
 ] as const;
 
 /**
@@ -421,14 +478,19 @@ function buildTheme(
   colorDefaults: ColorPreset,
   overrides: CreateThemeOverrides,
 ): Theme {
+  const shadowDefinitions = {
+    ...defaultShadowDefinitions,
+    ...overrides.shadowDefinitions,
+  };
   return {
     mode,
     colors: { ...colorDefaults, ...overrides.colors } as Theme['colors'],
     spacing: { ...defaultSpacing, ...overrides.spacing },
     typography: mergeTypography(defaultTypography, overrides.typography),
-    shadows: { ...defaultShadows },
-    shadowDefinitions: { ...defaultShadowDefinitions },
+    shadows: shadowsFromDefinitions(shadowDefinitions),
+    shadowDefinitions,
     radius: { ...defaultRadius, ...overrides.radius },
+    borderWidth: { ...defaultBorderWidth, ...overrides.borderWidth },
     transitions: mergeTransitions(defaultTransitions, overrides.transitions),
     zIndex: { ...defaultZIndex },
   };
@@ -437,12 +499,14 @@ function buildTheme(
 /**
  * Create a theme with your brand. Each mode takes either a bare colour preset
  * (`{ light: { primary } }`) or an override object
- * (`{ light: { colors, typography, radius, spacing, transitions } }`).
+ * (`{ light: { colors, typography, radius, spacing, transitions, borderWidth,
+ * shadowDefinitions } }`).
  * Override only what you need – the rest uses standard defaults.
  *
- * An object with any of `colors`, `typography`, `radius`, `spacing` or
- * `transitions` as a key (even undefined) is read entirely as the override
- * form, and colour keys at its top level are ignored without an error, as in
+ * An object with any of `colors`, `typography`, `radius`, `spacing`,
+ * `transitions`, `borderWidth` or `shadowDefinitions` as a key (even
+ * undefined) is read entirely as the override form, and colour keys at its
+ * top level are ignored without an error, as in
  * 2.22.0: `{ light: { primary, radius } }` drops `primary`. Write
  * `{ light: { colors: { primary }, radius } }` instead.
  */
