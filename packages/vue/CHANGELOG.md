@@ -1,5 +1,59 @@
 # @grundtone/vue
 
+## 3.5.0 - 2026-12-19
+
+### Minor Changes
+
+- [#396](https://github.com/30Blackbirds/grundtone/pull/396)
+  [`851f2a7`](https://github.com/30Blackbirds/grundtone/commit/851f2a7d086f25ac4bbcbd511e42f94bc3cdb91e)
+  Thanks [@allanasp](https://github.com/allanasp)! - New components and additions for admin-style
+  apps:
+
+  - `GTAvatar`: photo or initials, `xs`–`xl`, circle or square, falls back to initials when the
+    photo fails, `decorative` for use next to a visible name.
+  - `GTNavLink` and `GTNavList`: side-navigation item with icon, `current` (`aria-current="page"`),
+    unread `dot` with screen-reader text, router support through `as` + `to`, and nested sub-items
+    that expand and collapse with an accessible toggle.
+  - `GTCountdown`: m:ss countdown from `seconds` or to `until`, emits `done`, a polite live region
+    that announces at the start, at intervals and at zero (not every second), slot wording, SSR
+    safe.
+  - `GTCheckList`: can / cannot list with check and cross icons and overridable screen-reader
+    prefixes (`Kan` / `Kan ikke`).
+  - `GTDivider`: horizontal rule with an optional readable centred label and spacing sizes.
+  - `GTButton`: new `link` variant that looks like a text link and stays a button, or an anchor
+    through `as`.
+  - `GTOverflowMenu` items take optional `description`, `avatar`, `current` and `dot`, so the menu
+    can be used as a switcher. Existing items render as before.
+  - Design system: plain CSS for `.avatar`, `.divider`, `.check-list`, `.nav-list` / `.nav-link` and
+    the richer overflow-menu items.
+  - Nuxt: the new components are auto-imported.
+  - MCP: republished so the catalog includes the new components; tests guard the catalog.
+
+### Patch Changes
+
+- [#351](https://github.com/30Blackbirds/grundtone/pull/351)
+  [`6fe38d5`](https://github.com/30Blackbirds/grundtone/commit/6fe38d5363164102ba61e91ca46aba290c02f29f)
+  Thanks [@allanasp](https://github.com/allanasp)! - Update the documentation links in the package
+  READMEs to the new site URL.
+
+- [#354](https://github.com/30Blackbirds/grundtone/pull/354)
+  [`82b8601`](https://github.com/30Blackbirds/grundtone/commit/82b860153b6ab6f8b2e08fe589d0f8df9eb942c5)
+  Thanks [@allanasp](https://github.com/allanasp)! - Point the repository URLs and the licence
+  copyright line at the new project name.
+
+- [#345](https://github.com/30Blackbirds/grundtone/pull/345)
+  [`34f540a`](https://github.com/30Blackbirds/grundtone/commit/34f540aca999165d40cab76d5db786a1ed072c67)
+  Thanks [@dependabot](https://github.com/apps/dependabot)! - Update runtime dependencies.
+- Updated dependencies
+  [[`851f2a7`](https://github.com/30Blackbirds/grundtone/commit/851f2a7d086f25ac4bbcbd511e42f94bc3cdb91e),
+  [`a94d29e`](https://github.com/30Blackbirds/grundtone/commit/a94d29ed36b8ae4e1ccc87055ea9bf40d0f19583),
+  [`6fe38d5`](https://github.com/30Blackbirds/grundtone/commit/6fe38d5363164102ba61e91ca46aba290c02f29f),
+  [`82b8601`](https://github.com/30Blackbirds/grundtone/commit/82b860153b6ab6f8b2e08fe589d0f8df9eb942c5)]:
+  - @grundtone/design-system@3.5.0
+  - @grundtone/core@3.5.0
+  - @grundtone/utils@3.5.0
+  - @grundtone/icons@3.5.0
+
 ## 3.4.0 - 2026-11-12
 
 ### Minor Changes
