@@ -1,5 +1,23 @@
 # @grundtone/nuxt
 
+## 3.6.0 - 2026-12-19
+
+### Patch Changes
+
+- [#398](https://github.com/30Blackbirds/grundtone/pull/398)
+  [`0d1bc55`](https://github.com/30Blackbirds/grundtone/commit/0d1bc55ebe1abe641f8f71ab8d0ebf0c650cd66c)
+  Thanks [@allanasp](https://github.com/allanasp)! - Register the runtime theme plugin. The module
+  never called `addPlugin`, so the `grundtone.theme` option in `nuxt.config` had no effect. The
+  plugin now runs client-only when a theme is configured, applies the light or dark theme for the
+  system mode, and follows system mode changes. The server render keeps the static design-system
+  defaults until hydration.
+- Updated dependencies
+  [[`9f15bc6`](https://github.com/30Blackbirds/grundtone/commit/9f15bc622b9ff3cf602804bdf51ce15fb09e6157)]:
+  - @grundtone/core@3.6.0
+  - @grundtone/design-system@3.6.0
+  - @grundtone/vue@3.6.0
+  - @grundtone/utils@3.6.0
+
 ## 3.5.0 - 2026-12-19
 
 ### Minor Changes
