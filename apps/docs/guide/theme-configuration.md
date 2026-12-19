@@ -18,6 +18,7 @@ interface Theme {
   shadows: ThemeShadows;           // CSS box-shadow strings (web)
   shadowDefinitions: Record<string, ShadowLayer[]>; // structured (cross-platform)
   radius: ThemeRadius;
+  borderWidth?: ThemeBorderWidth;  // thin | medium | thick (always set by createTheme)
   transitions: ThemeTransitions;
   zIndex: ThemeZIndex;
 }
@@ -31,6 +32,7 @@ interface Theme {
 | `shadows`            | `--shadow-*`                     | Use `shadowDefinitions` instead                      | [Web](/web/shadow)                                                                          |
 | `shadowDefinitions`  | —                                | `shadowToRN(theme.shadowDefinitions.md)`             | [RN](/react-native/shadows)                                                                 |
 | `radius`             | `--radius-*`                     | `theme.radius.*` (rem → px)                          | [Web](/web/border) · [RN](/react-native/radius)                                            |
+| `borderWidth`        | `--border-width-*`               | `borderWidthsToRN(theme.borderWidth)` (px → number)  | [Web](/web/border) · [RN](/react-native/shadows#border-widths)                             |
 | `transitions`        | `--duration-*`, `--ease-*`       | `theme.transitions.*` (parse for Animated)           | [Web](/web/transitions) · [RN](/react-native/transitions)                                  |
 | `zIndex`             | `--z-*`                          | `theme.zIndex.*`                                     | [Web](/web/z-index) · [RN](/react-native/z-index)                                          |
 
@@ -87,11 +89,44 @@ const { light, dark } = createTheme({
 The returned `light` and `dark` objects are complete `Theme` instances with all token groups
 populated.
 
+### Override object form
+
+Instead of a bare colour preset, each mode also takes an override object. Every group is optional
+and merges with the defaults:
+
+```ts
+const { light, dark } = createTheme({
+  light: {
+    colors: { borderStrong: '#111111', surfaceAlt: '#ffe8a3' },
+    radius: { lg: '0' },
+    borderWidth: { medium: '3px' },
+    // Replaces only the `hard` shadow; every other shadow keeps its default
+    shadowDefinitions: {
+      hard: [{ x: 6, y: 6, blur: 0, spread: 0, color: '#000000', opacity: 1, colorToken: 'text' }],
+    },
+  },
+  dark: { borderWidth: { medium: '3px' } },
+});
+```
+
+| Key                 | Merges with              |
+| ------------------- | ------------------------ |
+| `colors`            | the mode's colour preset |
+| `typography`        | `defaultTypography`      |
+| `radius`            | `defaultRadius`          |
+| `spacing`           | `defaultSpacing`         |
+| `transitions`       | `defaultTransitions`     |
+| `borderWidth`       | `defaultBorderWidth`     |
+| `shadowDefinitions` | `defaultShadowDefinitions` (per shadow key; `theme.shadows` is derived from the result) |
+
+Any of these keys makes the whole object the override form: colour keys at its top level are then
+ignored. Put colours under `colors`.
+
 ---
 
 ## Shadows: Structured Definitions
 
-Shadows use a **structured, cross-platform** representation. Each shadow level (xs–2xl, inner) is
+Shadows use a **structured, cross-platform** representation. Each shadow level (xs–2xl, inner, hard) is
 defined as an array of `ShadowLayer` objects:
 
 ```ts
@@ -103,8 +138,16 @@ interface ShadowLayer {
   color: string;   // hex, e.g. '#000000'
   opacity: number; // 0–1
   inset?: boolean;
+  colorToken?: keyof ThemeColors; // draw in a colour token instead of `color`
 }
 ```
+
+`colorToken` draws the layer in a semantic colour: web emits `var(--color-{token})` (mixed with
+`transparent` when `opacity` is below 1), so the shadow follows light/dark and colour overrides.
+React Native resolves it with `shadowToRN(layers, theme.colors)`. `color` stays the fallback.
+
+The `hard` shadow is an offset shadow with no blur — `4px 4px 0 0` in the `borderStrong` colour
+token. The card [window variant](/vue/card#window) uses it.
 
 The `theme.shadows` object contains pre-built CSS `box-shadow` strings derived from these
 definitions — web consumers use it as before. The `theme.shadowDefinitions` object contains the
@@ -129,8 +172,9 @@ corresponding export in `packages/core/src/theme-preset.ts` and rebuild:
 | ----------------------------- | ------------------------------------- |
 | `defaultSpacing`              | 8px-grid spacing scale (xs–4xl)       |
 | `defaultTypography`           | Font families, sizes, weights, line heights |
-| `defaultShadowDefinitions`    | Structured shadow layers (xs–2xl, inner)    |
+| `defaultShadowDefinitions`    | Structured shadow layers (xs–2xl, inner, hard) |
 | `defaultRadius`               | Border radius scale (none–full)       |
+| `defaultBorderWidth`          | Border width scale (thin, medium, thick) |
 | `defaultTransitions`          | Duration and timing functions         |
 | `defaultZIndex`               | Z-index layer stack                   |
 

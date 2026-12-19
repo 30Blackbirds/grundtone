@@ -38,8 +38,8 @@ export { createTheme } from '@grundtone/core';
 export type { Theme } from '@grundtone/core';
 
 // Shadows
-export { shadowToRN } from './shadows';
-export type { RNShadowStyle } from './shadows';
+export { shadowToRN, borderWidthsToRN } from './shadows';
+export type { RNShadowStyle, RNBorderWidths } from './shadows';
 
 // Hooks
 export { useDawaAutocomplete } from './hooks/useDawaAutocomplete';

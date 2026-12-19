@@ -35,8 +35,11 @@ tokens.space('md')               // xs | sm | md | lg | xl | 2xl | 3xl | 4xl
 // Border radius
 tokens.radius('md')              // none | xs | sm | md | lg | xl | 2xl | 3xl | full
 
+// Border width
+tokens.border-width('medium')     // thin | medium | thick
+
 // Shadows
-tokens.shadow('md')              // none | xs | sm | md | lg | xl | 2xl | inner
+tokens.shadow('md')              // none | xs | sm | md | lg | xl | 2xl | inner | hard
 
 // Z-index
 tokens.z-index('modal')          // dropdown | sticky | fixed | modal-backdrop | modal | popover | tooltip | toast
@@ -56,7 +59,7 @@ prefix in Vue.
 | Accordion  | `.accordion`  | `--bordered`, `--card`                                                     |
 | Alert      | `.alert`      | `--info`, `--success`, `--warning`, `--error`                              |
 | Badge      | `.badge`      | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--sm`, `--md` |
-| Card       | `.card`       | `--bordered`, `--flat`, `--nav`, `--horizontal`                            |
+| Card       | `.card`       | `--bordered`, `--flat`, `--window`, `--nav`, `--horizontal`, `__titlebar`  |
 | Date Input | `.date-input` | `__field`, `__label`, `__input--day`, `__input--month`, `__input--year`    |
 | Details    | `.details`    | `--default`, `--subtle`, `--card`                                          |
 | Input      | `.input`      | `--sm`, `--md`, `--lg`, `--error`, `--disabled`, `--readonly`              |

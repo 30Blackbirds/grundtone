@@ -24,7 +24,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTAutocomplete` | `string`               | `suggestions`, `size`, `label`, `helpText`, `errorText`, `loading`, `minChars`                                                                 |
 | `GTAvatar`       | —                      | `name`, `initials`, `src`, `alt`, `size` (xs/sm/md/lg/xl), `shape` (circle/square), `decorative`. Falls back to initials if the photo fails    |
 | `GTBadge`        | —                      | `variant` (info/success/warning/error/neutral), `size` (sm/md), `dot`, `icon`                                                                  |
-| `GTButton`       | —                      | `variant` (primary/secondary/outlined/negative/unstyled/link), `size` (sm/md/lg), `rounded`, `loading`, `block`, `as`                          |
+| `GTButton`       | —                      | `variant` (primary/secondary/outlined/negative/unstyled/link), `size` (sm/md/lg), `rounded`, `loading`, `block`, `as` (tag or component)       |
 | `GTCheckList`    | —                      | `items` (`{ text, ok }[]`, required), `okLabel` (default `'Kan'`), `notOkLabel` (default `'Kan ikke'`), `size` (sm/md)                         |
 | `GTCountdown`    | —                      | `seconds` or `until`, `paused`, `announceInterval`, `announceAt`. Emits `done`, `tick`. Slots: default `{ time, remaining }`, `done`           |
 | `GTDateInput`    | `{ day, month, year }` | `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `dayLabel`, `monthLabel`, `yearLabel`, `autocomplete`                        |
@@ -45,7 +45,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTAlert`                         | —          | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                                                          |
 | `GTAnchorLinks`                   | —          | `items` (required), `heading`, `activeHighlight`                                                                                            |
 | `GTBreadcrumb`                    | —          | `items` (required), `separator`                                                                                                             |
-| `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat), `nav`, `href`, `horizontal`, `image`                                                  |
+| `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat/window), `nav`, `href`, `horizontal`, `image`, slot `titlebar`                          |
 | `GTCookieMessage`                 | —          | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                      |
 | `GTNavLink` + `GTNavList`         | `expanded` | `label`, `href`, `to` + `as`, `icon`, `current`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slot `children` for sub-items                |
 | `GTOverflowMenu`                  | —          | `items` (`label`, `value`, `href`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`), `label`, `align`, `dotLabel` |

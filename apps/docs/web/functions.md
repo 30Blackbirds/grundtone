@@ -138,6 +138,22 @@ Returns `var(--radius-{$size})`. Default: `'md'`.
 
 ---
 
+## `border-width($size)`
+
+Returns `var(--border-width-{$size})`. Default: `'thin'`.
+
+| Key      | Value |
+| -------- | ----- |
+| `thin`   | 1px   |
+| `medium` | 2px   |
+| `thick`  | 4px   |
+
+```scss
+.panel { border: gt.border-width('medium') solid gt.color('border-strong'); }
+```
+
+---
+
 ## `shadow($level)`
 
 Returns `var(--shadow-{$level})`. Default: `'md'`.
@@ -152,6 +168,7 @@ Returns `var(--shadow-{$level})`. Default: `'md'`.
 | `xl`    | High elevation               |
 | `2xl`   | Maximum elevation            |
 | `inner` | Inset shadow                 |
+| `hard`  | Offset, no blur              |
 
 ```scss
 .card { box-shadow: gt.shadow('sm'); }

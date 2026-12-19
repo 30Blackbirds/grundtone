@@ -128,11 +128,24 @@ Expands to fill the parent container width.
 
 ## Polymorphic rendering
 
-Render as any HTML element using the `as` prop. Useful for links that look like buttons.
+Render as any HTML element or component using the `as` prop. Useful for links that look like
+buttons. A component, such as a router link, needs no cast:
 
 ```vue
-<GTButton as="a" href="/next-step">Continue</GTButton>
+<script setup lang="ts">
+  import { RouterLink } from 'vue-router';
+</script>
+
+<template>
+  <GTButton as="a" href="/next-step">Continue</GTButton>
+  <GTButton :as="RouterLink" to="/settings">Settings</GTButton>
+</template>
 ```
+
+Only a native `<button>` gets the `disabled` attribute. Anything else never renders `disabled`;
+when `disabled` is set it renders `aria-disabled="true"`, drops `href` and `to`, takes
+`tabindex="-1"`, and blocks click, Enter and Space. A disabled component renders as a plain `<a>`
+without a destination, because most link components require `to`.
 
 ## Design System Tokens Used
 
@@ -166,7 +179,7 @@ css: {
 | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary' \| 'outlined' \| 'negative' \| 'unstyled' \| 'link'` | `'primary'` | Visual style |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
-| `as` | `string` | `'button'` | HTML element to render |
+| `as` | `string \| Component` | `'button'` | Element or component to render |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Loading state with spinner |
 | `block` | `boolean` | `false` | Full-width display |
@@ -186,7 +199,8 @@ css: {
 ## Accessibility
 
 - Native `<button>` element by default — keyboard and screen reader accessible out of the box
-- `aria-disabled` set when disabled or loading
+- `aria-disabled` set when disabled or loading; the `disabled` attribute only on a native `<button>`
+- A disabled link (`as="a"` or a component) loses `href`/`to`, leaves the tab order and ignores click, Enter and Space
 - `aria-busy` set during loading state
 - `focus-visible` outline uses the design system `focus` mixin
 - Click events suppressed when disabled or loading (no `pointer-events: none` hack)

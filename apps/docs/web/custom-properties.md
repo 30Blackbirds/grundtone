@@ -110,6 +110,16 @@ var(--color-background)
 
 ---
 
+## Border Widths
+
+| Custom property         | Value |
+| ----------------------- | ----- |
+| `--border-width-thin`   | 1px   |
+| `--border-width-medium` | 2px   |
+| `--border-width-thick`  | 4px   |
+
+---
+
 ## Shadows
 
 | Custom property  | Description        |
@@ -121,6 +131,7 @@ var(--color-background)
 | `--shadow-xl`    | High elevation     |
 | `--shadow-2xl`   | Maximum elevation  |
 | `--shadow-inner` | Inset shadow       |
+| `--shadow-hard`  | Offset, no blur, in `--color-border-strong` |
 | `--shadow-none`  | No shadow          |
 
 ```css

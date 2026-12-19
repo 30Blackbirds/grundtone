@@ -37,7 +37,7 @@ describe('Card', () => {
   });
 
   it('applies variant class', () => {
-    for (const variant of ['raised', 'bordered', 'flat'] as const) {
+    for (const variant of ['raised', 'bordered', 'flat', 'window'] as const) {
       const wrapper = mount(Card, {
         props: { title: 'Test', variant },
       });
@@ -152,5 +152,95 @@ describe('Card', () => {
       props: { title: 'Test' },
     });
     expect(wrapper.find(`.${BASE}__footer`).exists()).toBe(false);
+  });
+
+  describe('window variant', () => {
+    const mountWindow = (opts: Record<string, unknown> = {}) =>
+      mount(Card, {
+        props: { title: 'Settings', variant: 'window' as const },
+        ...opts,
+      });
+
+    it('renders a title bar before the content', () => {
+      const wrapper = mountWindow({ slots: { default: '<p>Body</p>' } });
+      const children = Array.from(wrapper.element.children);
+      expect(children[0]!.classList).toContain(`${BASE}__titlebar`);
+      expect(children[1]!.classList).toContain(`${BASE}__content`);
+    });
+
+    it('labels the title bar with the title as the only heading', () => {
+      const wrapper = mountWindow();
+      const headings = wrapper.findAll('h1, h2, h3, h4, h5, h6');
+      expect(headings).toHaveLength(1);
+      expect(headings[0]!.element.tagName).toBe('H3');
+      expect(headings[0]!.text()).toBe('Settings');
+      expect(
+        wrapper.find(`.${BASE}__titlebar`).find(`.${BASE}__title`).exists(),
+      ).toBe(true);
+      expect(wrapper.find(`.${BASE}__content .${BASE}__title`).exists()).toBe(
+        false,
+      );
+    });
+
+    it('renders titlebar slot controls next to the title', () => {
+      const wrapper = mountWindow({
+        slots: { titlebar: '<button type="button">Close</button>' },
+      });
+      const actions = wrapper.find(`.${BASE}__titlebar-actions`);
+      expect(actions.exists()).toBe(true);
+      const button = actions.find('button');
+      expect(button.text()).toBe('Close');
+      expect(button.attributes('type')).toBe('button');
+    });
+
+    it('renders no actions wrapper without the titlebar slot', () => {
+      const wrapper = mountWindow();
+      expect(wrapper.find(`.${BASE}__titlebar-actions`).exists()).toBe(false);
+    });
+
+    it('keeps titlebar controls out of a nav card, which is one link', () => {
+      const wrapper = mountWindow({
+        props: { title: 'Open', variant: 'window', nav: true, href: '/x' },
+        slots: { titlebar: '<button type="button">Close</button>' },
+        ...iconProvide,
+      });
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.find('button').exists()).toBe(false);
+      expect(wrapper.find(`.${BASE}__titlebar .${BASE}__title`).text()).toBe(
+        'Open',
+      );
+    });
+
+    it('stays an article with the same accessible name as other variants', () => {
+      const wrapper = mountWindow({
+        props: { title: 'Settings', variant: 'window', ariaLabel: 'Prefs' },
+      });
+      expect(wrapper.element.tagName).toBe('ARTICLE');
+      expect(wrapper.attributes('aria-label')).toBe('Prefs');
+      expect(wrapper.attributes('role')).toBeUndefined();
+      expect(wrapper.attributes('tabindex')).toBeUndefined();
+    });
+
+    it('keeps subheading, body and footer in the content area', () => {
+      const wrapper = mountWindow({
+        props: { title: 'T', variant: 'window', subheading: 'Sub' },
+        slots: { default: '<p>Body</p>', footer: '<a href="#">More</a>' },
+      });
+      const content = wrapper.find(`.${BASE}__content`);
+      expect(content.find(`.${BASE}__subheading`).text()).toBe('Sub');
+      expect(content.find(`.${BASE}__body`).text()).toBe('Body');
+      expect(content.find(`.${BASE}__footer`).text()).toBe('More');
+    });
+
+    it('renders no title bar for the other variants', () => {
+      for (const variant of ['raised', 'bordered', 'flat'] as const) {
+        const wrapper = mount(Card, {
+          props: { title: 'T', variant },
+          slots: { titlebar: '<button>x</button>' },
+        });
+        expect(wrapper.find(`.${BASE}__titlebar`).exists()).toBe(false);
+        expect(wrapper.find('button').exists()).toBe(false);
+      }
+    });
   });
 });
