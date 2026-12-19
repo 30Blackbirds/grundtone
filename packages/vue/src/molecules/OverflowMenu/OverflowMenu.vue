@@ -1,12 +1,14 @@
 <script setup lang="ts">
   import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { GTAvatar } from '../../atoms/Avatar';
   import type { OverflowMenuProps, OverflowMenuItem } from './types';
 
   const props = withDefaults(defineProps<OverflowMenuProps>(), {
     label: undefined,
     align: 'right',
     ariaLabel: 'Flere muligheder',
+    dotLabel: 'ny aktivitet',
   });
 
   const emit = defineEmits<{
@@ -21,6 +23,13 @@
   const triggerRef = ref<HTMLElement | null>(null);
   const panelRef = ref<HTMLElement | null>(null);
   const panelPosition = ref<Record<string, string>>({});
+
+  /** Items with a sub-line, avatar, dot or current mark use the richer layout. */
+  function isRich(item: OverflowMenuItem) {
+    return !!(item.description || item.avatar || item.dot || item.current);
+  }
+
+  const descId = (i: number) => `${menuId}-desc-${i}`;
 
   function toggle() {
     if (isOpen.value) close();
@@ -64,9 +73,12 @@
     document.addEventListener('click', onOutsideClick);
     nextTick(() => {
       computePosition();
-      const first = panelRef.value?.querySelector<HTMLElement>(
-        '[role="menuitem"]:not([aria-disabled="true"])',
-      );
+      // Start on the current choice when there is one (e.g. a switcher).
+      const enabled = '[role="menuitem"]:not([aria-disabled="true"])';
+      const first =
+        panelRef.value?.querySelector<HTMLElement>(
+          `${enabled}[aria-current="true"]`,
+        ) ?? panelRef.value?.querySelector<HTMLElement>(enabled);
       first?.focus();
     });
   }
@@ -173,14 +185,58 @@
                 [`${base}__link--active`]: item.active,
                 [`${base}__link--danger`]: item.danger,
                 [`${base}__link--disabled`]: item.disabled,
+                [`${base}__link--rich`]: isRich(item),
+                [`${base}__link--current`]: item.current,
               },
             ]"
             role="menuitem"
             :tabindex="item.disabled ? -1 : 0"
             :aria-disabled="item.disabled || undefined"
+            :aria-current="item.current ? 'true' : undefined"
+            :aria-describedby="item.description ? descId(i) : undefined"
             @click.prevent="onSelect(item)"
           >
-            {{ item.label }}
+            <template v-if="isRich(item)">
+              <GTAvatar
+                v-if="item.avatar"
+                v-bind="item.avatar"
+                size="sm"
+                decorative
+                :class="`${base}__avatar`"
+              />
+              <span :class="`${base}__text`">
+                <span :class="`${base}__label`">{{ item.label }}</span>
+                <!-- Read once, as the description, not again in the name. -->
+                <span
+                  v-if="item.description"
+                  :id="descId(i)"
+                  :class="`${base}__description`"
+                  aria-hidden="true"
+                  >{{ item.description }}</span
+                >
+              </span>
+              <template v-if="item.dot">
+                <span :class="`${base}__dot`" aria-hidden="true" />
+                <span class="sr-only">, {{ dotLabel }}</span>
+              </template>
+              <svg
+                v-if="item.current"
+                :class="`${base}__check`"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M3 8.5l3.2 3.2L13 4.8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </template>
+            <template v-else>{{ item.label }}</template>
           </component>
         </li>
       </ul>
@@ -271,6 +327,45 @@
       }
     }
 
+    &__avatar {
+      flex-shrink: 0;
+    }
+
+    &__text {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    &__label {
+      white-space: nowrap;
+    }
+
+    // Text colour, not text-secondary: text-secondary on the surface panel is
+    // under 4.5:1 in light mode. Size and weight carry the hierarchy.
+    &__description {
+      color: tokens.color('text');
+      font-size: tokens.font-size('xs');
+      font-weight: tokens.font-weight('normal');
+      white-space: nowrap;
+    }
+
+    &__dot {
+      flex-shrink: 0;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: tokens.radius('full');
+      background: tokens.color('primary');
+    }
+
+    &__check {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      color: tokens.color('primary');
+    }
+
     &__divider {
       height: 0;
       margin: 0.5rem 0;
@@ -324,6 +419,15 @@
         &:hover {
           background: color-mix(in srgb, tokens.color('error') 8%, transparent);
         }
+      }
+
+      &--rich {
+        padding: tokens.space('sm') 1rem;
+        white-space: normal;
+      }
+
+      &--current {
+        font-weight: tokens.font-weight('semibold');
       }
 
       &--disabled {

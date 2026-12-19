@@ -147,4 +147,47 @@
       pointer-events: none;
     }
   }
+
+  // Richer items (switchers): avatar, label with a sub-line, dot, check mark.
+  // The current item carries aria-current="true".
+  &__link--rich {
+    padding: var(--space-sm) 1rem;
+    white-space: normal;
+  }
+
+  &__link[aria-current='true'] {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__avatar,
+  &__dot,
+  &__check {
+    flex-shrink: 0;
+  }
+
+  &__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__description {
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-normal);
+  }
+
+  &__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+  }
+
+  &__check {
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-primary);
+  }
 }

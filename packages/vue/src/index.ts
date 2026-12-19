@@ -20,6 +20,8 @@ export type {
 } from './atoms/Autocomplete';
 export { GTFileUpload } from './atoms/FileUpload';
 export type { FileUploadProps } from './atoms/FileUpload';
+export { GTAvatar } from './atoms/Avatar';
+export type { AvatarProps, AvatarSize, AvatarShape } from './atoms/Avatar';
 export { GTBadge } from './atoms/Badge';
 export type { BadgeProps, BadgeVariant, BadgeSize } from './atoms/Badge';
 export { GTButton } from './atoms/Button';
@@ -35,6 +37,12 @@ export { GTIcon } from './atoms/Icon';
 export type { IconProps, IconSize } from './atoms/Icon';
 export { GT_ICON_REGISTRY_KEY } from './atoms/Icon';
 export type { IconDefinition, IconRegistry } from '@grundtone/core';
+export { GTCheckList } from './atoms/CheckList';
+export type { CheckListProps, CheckListItem } from './atoms/CheckList';
+export { GTCountdown } from './atoms/Countdown';
+export type { CountdownProps, CountdownSlotProps } from './atoms/Countdown';
+export { GTDivider } from './atoms/Divider';
+export type { DividerProps, DividerSpacing } from './atoms/Divider';
 export { GTCheckbox } from './atoms/Checkbox';
 export type { CheckboxProps } from './atoms/Checkbox';
 export { GTDateInput } from './atoms/DateInput';
@@ -200,10 +208,13 @@ export type {
 } from './molecules/CheckboxGroup';
 export { GTModal } from './molecules/Modal';
 export type { ModalProps, ModalTransition } from './molecules/Modal';
+export { GTNavLink, GTNavList } from './molecules/NavLink';
+export type { NavLinkProps, NavLinkItem } from './molecules/NavLink';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
 export type {
   OverflowMenuProps,
   OverflowMenuItem,
+  OverflowMenuItemAvatar,
 } from './molecules/OverflowMenu';
 export { GTSearchField } from './molecules/SearchField';
 export type {

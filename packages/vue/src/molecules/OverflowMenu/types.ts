@@ -11,6 +11,25 @@ export interface OverflowMenuItem {
   disabled?: boolean;
   /** Active/checked state (for sort menus) */
   active?: boolean;
+  /** Second line under the label, e.g. a role or a location */
+  description?: string;
+  /** Avatar shown before the label (rendered with GTAvatar, decorative) */
+  avatar?: OverflowMenuItemAvatar;
+  /** The item is the current choice, e.g. the selected workspace: check mark + aria-current */
+  current?: boolean;
+  /** Show an unread / new-activity dot */
+  dot?: boolean;
+}
+
+export interface OverflowMenuItemAvatar {
+  /** Name the initials are derived from */
+  name?: string;
+  /** Explicit initials */
+  initials?: string;
+  /** Photo URL (falls back to initials) */
+  src?: string;
+  /** `square` for organisation or place logos */
+  shape?: 'circle' | 'square';
 }
 
 export interface OverflowMenuProps {
@@ -22,4 +41,6 @@ export interface OverflowMenuProps {
   align?: 'left' | 'right';
   /** Accessible label for the trigger */
   ariaLabel?: string;
+  /** Screen-reader text for an item's unread dot */
+  dotLabel?: string;
 }

@@ -22,10 +22,14 @@ npm install @grundtone/vue @grundtone/design-system
 | Component        | v-model                | Key Props                                                                                                                                      |
 | ---------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GTAutocomplete` | `string`               | `suggestions`, `size`, `label`, `helpText`, `errorText`, `loading`, `minChars`                                                                 |
+| `GTAvatar`       | —                      | `name`, `initials`, `src`, `alt`, `size` (xs/sm/md/lg/xl), `shape` (circle/square), `decorative`. Falls back to initials if the photo fails    |
 | `GTBadge`        | —                      | `variant` (info/success/warning/error/neutral), `size` (sm/md), `dot`, `icon`                                                                  |
-| `GTButton`       | —                      | `variant` (primary/secondary/outlined/negative/unstyled), `size` (sm/md/lg), `rounded`, `loading`, `block`, `as`                               |
+| `GTButton`       | —                      | `variant` (primary/secondary/outlined/negative/unstyled/link), `size` (sm/md/lg), `rounded`, `loading`, `block`, `as`                          |
+| `GTCheckList`    | —                      | `items` (`{ text, ok }[]`, required), `okLabel` (default `'Kan'`), `notOkLabel` (default `'Kan ikke'`), `size` (sm/md)                         |
+| `GTCountdown`    | —                      | `seconds` or `until`, `paused`, `announceInterval`, `announceAt`. Emits `done`, `tick`. Slots: default `{ time, remaining }`, `done`           |
 | `GTDateInput`    | `{ day, month, year }` | `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `dayLabel`, `monthLabel`, `yearLabel`, `autocomplete`                        |
 | `GTDetails`      | —                      | `summary` (required), `variant` (default/subtle/card), `open`                                                                                  |
+| `GTDivider`      | —                      | `label` (or default slot), `spacing` (none/xs/sm/md/lg/xl/2xl/3xl)                                                                             |
 | `GTIcon`         | —                      | `name`, `size` (xs/sm/md/lg/xl/2xl), `label`, `color`                                                                                          |
 | `GTInput`        | `string`               | `type`, `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `readonly`, `prefix`, `suffix`, `width`, `charWidth`, `autocomplete` |
 | `GTSelect`       | `string`               | `options` (required), `size`, `label`, `helpText`, `errorText`, `placeholder`                                                                  |
@@ -34,16 +38,18 @@ npm install @grundtone/vue @grundtone/design-system
 
 ### Molecules
 
-| Component                         | v-model  | Key Props                                                                                            |
-| --------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `GTAccordion` + `GTAccordionItem` | —        | `variant` (default/bordered/card), `transition`, `showToggleAll`; item: `heading` (required), `open` |
-| `GTAddressInput`                  | `string` | `type` (adresse/vejnavn/postnummer), `size`, `label`, `helpText`, `errorText`                        |
-| `GTAlert`                         | —        | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                   |
-| `GTAnchorLinks`                   | —        | `items` (required), `heading`, `activeHighlight`                                                     |
-| `GTBreadcrumb`                    | —        | `items` (required), `separator`                                                                      |
-| `GTCard`                          | —        | `title` (required), `variant` (raised/bordered/flat), `nav`, `href`, `horizontal`, `image`           |
-| `GTCookieMessage`                 | —        | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                               |
-| `GTTabs` + `GTTabPanel`           | `string` | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                        |
+| Component                         | v-model    | Key Props                                                                                                                                   |
+| --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GTAccordion` + `GTAccordionItem` | —          | `variant` (default/bordered/card), `transition`, `showToggleAll`; item: `heading` (required), `open`                                        |
+| `GTAddressInput`                  | `string`   | `type` (adresse/vejnavn/postnummer), `size`, `label`, `helpText`, `errorText`                                                               |
+| `GTAlert`                         | —          | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                                                          |
+| `GTAnchorLinks`                   | —          | `items` (required), `heading`, `activeHighlight`                                                                                            |
+| `GTBreadcrumb`                    | —          | `items` (required), `separator`                                                                                                             |
+| `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat), `nav`, `href`, `horizontal`, `image`                                                  |
+| `GTCookieMessage`                 | —          | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                      |
+| `GTNavLink` + `GTNavList`         | `expanded` | `label`, `href`, `to` + `as`, `icon`, `current`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slot `children` for sub-items                |
+| `GTOverflowMenu`                  | —          | `items` (`label`, `value`, `href`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`), `label`, `align`, `dotLabel` |
+| `GTTabs` + `GTTabPanel`           | `string`   | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                               |
 
 ## Composables
 

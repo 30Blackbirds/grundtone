@@ -11,6 +11,29 @@
     { label: 'Navn (A-Å)', value: 'name-asc' },
     { label: 'Navn (Å-A)', value: 'name-desc' },
   ];
+
+  const currentPlace = ref('north');
+  const places = [
+    {
+      label: 'North Studio',
+      value: 'north',
+      description: 'Studio 1 · Tenant',
+      avatar: { name: 'North Studio', shape: 'square' as const },
+    },
+    {
+      label: 'Harbour Hall',
+      value: 'harbour',
+      description: 'Owner',
+      avatar: { name: 'Harbour Hall', shape: 'square' as const },
+      dot: true,
+    },
+    {
+      label: 'Old Mill',
+      value: 'mill',
+      description: 'Rehearsal room · Member',
+      avatar: { name: 'Old Mill', shape: 'square' as const },
+    },
+  ];
 </script>
 
 <template>
@@ -62,6 +85,21 @@
       <p class="body-text-sm text-secondary mt-2">
         Aktiv sortering: {{ currentSort }}
       </p>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Switcher (avatar, sub-line, current, unread dot)</h3>
+      <GTOverflowMenu
+        :label="places.find(p => p.value === currentPlace)?.label"
+        align="left"
+        :items="
+          places.map(place => ({
+            ...place,
+            current: place.value === currentPlace,
+          }))
+        "
+        @select="currentPlace = $event.value ?? currentPlace"
+      />
     </section>
 
     <section class="gt-demo__section">

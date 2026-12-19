@@ -1,0 +1,41 @@
+// Component: .check-list
+// Things that are or are not allowed or included. Each item starts with a
+// screen-reader prefix: <li class="check-list__item check-list__item--ok">
+//   <svg class="check-list__icon" aria-hidden="true">…</svg>
+//   <span class="sr-only">Kan: </span>See bookings</li>
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+}
+
+.check-list--sm {
+  font-size: var(--font-size-sm);
+}
+
+.check-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  line-height: var(--line-height-normal);
+}
+
+.check-list__icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.25em;
+}
+
+.check-list__item--ok .check-list__icon {
+  color: var(--color-success);
+}
+
+.check-list__item--not-ok .check-list__icon {
+  color: var(--color-error);
+}

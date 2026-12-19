@@ -23,6 +23,7 @@ describe('Button', () => {
     'outlined',
     'negative',
     'unstyled',
+    'link',
   ] as const)('renders %s variant', variant => {
     const wrapper = mount(Button, { props: { variant } });
     expect(wrapper.classes()).toContain(`${BASE}--${variant}`);
@@ -105,6 +106,47 @@ describe('Button', () => {
     });
     expect(wrapper.element.tagName).toBe('A');
     expect(wrapper.attributes('href')).toBe('/test');
+  });
+
+  // Link variant: looks like a link, keeps its element and semantics
+  describe('link variant', () => {
+    it('stays a real button by default', () => {
+      const wrapper = mount(Button, {
+        props: { variant: 'link' },
+        attrs: { type: 'button' },
+        slots: { default: 'Send igen' },
+      });
+      expect(wrapper.element.tagName).toBe('BUTTON');
+      expect(wrapper.attributes('type')).toBe('button');
+      expect(wrapper.classes()).toContain(`${BASE}--link`);
+    });
+
+    it('renders as an anchor through `as`', () => {
+      const wrapper = mount(Button, {
+        props: { variant: 'link', as: 'a' },
+        attrs: { href: '/help' },
+      });
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.attributes('href')).toBe('/help');
+      expect(wrapper.classes()).toContain(`${BASE}--link`);
+    });
+
+    it('combines with block', () => {
+      const wrapper = mount(Button, {
+        props: { variant: 'link', block: true },
+      });
+      expect(wrapper.classes()).toEqual(
+        expect.arrayContaining([`${BASE}--link`, `${BASE}--block`]),
+      );
+    });
+
+    it('keeps disabled semantics', () => {
+      const wrapper = mount(Button, {
+        props: { variant: 'link', disabled: true },
+      });
+      expect(wrapper.attributes('disabled')).toBeDefined();
+      expect(wrapper.attributes('aria-disabled')).toBe('true');
+    });
   });
 
   // Slots

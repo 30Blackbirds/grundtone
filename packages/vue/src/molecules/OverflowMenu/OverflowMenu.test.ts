@@ -143,4 +143,107 @@ describe('OverflowMenu', () => {
       .trigger('keydown', { key: 'Escape' });
     expect(wrapper.find('.gt-overflow-menu__panel').exists()).toBe(false);
   });
+
+  describe('switcher items (description, avatar, current, dot)', () => {
+    const places = [
+      {
+        label: 'North Studio',
+        value: 'north',
+        description: 'Studio 1 · Tenant',
+        avatar: { name: 'North Studio', shape: 'square' as const },
+        current: true,
+      },
+      {
+        label: 'Harbour Hall',
+        value: 'harbour',
+        description: 'Owner',
+        avatar: { name: 'Harbour Hall', src: '/logo.png' },
+        dot: true,
+      },
+    ];
+
+    async function openSwitcher(props = {}) {
+      const wrapper = mount(OverflowMenu, {
+        props: { items: places, label: 'North Studio', ...props },
+        attachTo: document.body,
+      });
+      await wrapper.find('.gt-overflow-menu__trigger').trigger('click');
+      await new Promise(r => setTimeout(r));
+      return wrapper;
+    }
+
+    it('keeps plain items rendering only their label', async () => {
+      const wrapper = mountMenu();
+      await wrapper.find('.gt-overflow-menu__trigger').trigger('click');
+      const link = wrapper.find('.gt-overflow-menu__link');
+      expect(link.classes()).not.toContain('gt-overflow-menu__link--rich');
+      expect(link.find('.gt-overflow-menu__text').exists()).toBe(false);
+      expect(link.attributes('aria-current')).toBeUndefined();
+      expect(link.attributes('aria-describedby')).toBeUndefined();
+    });
+
+    it('renders the description as the item description, not its name', async () => {
+      const wrapper = await openSwitcher();
+      const link = wrapper.findAll('.gt-overflow-menu__link')[0];
+      const desc = link.find('.gt-overflow-menu__description');
+      expect(desc.text()).toBe('Studio 1 · Tenant');
+      expect(desc.attributes('aria-hidden')).toBe('true');
+      expect(link.attributes('aria-describedby')).toBe(desc.attributes('id'));
+      wrapper.unmount();
+    });
+
+    it('renders a decorative avatar', async () => {
+      const wrapper = await openSwitcher();
+      const avatars = wrapper.findAll('.gt-avatar');
+      expect(avatars).toHaveLength(2);
+      expect(avatars[0].classes()).toContain('gt-avatar--square');
+      expect(avatars[0].attributes('aria-hidden')).toBe('true');
+      expect(avatars[1].find('img').attributes('alt')).toBe('');
+      wrapper.unmount();
+    });
+
+    it('marks the current item with aria-current and a hidden check', async () => {
+      const wrapper = await openSwitcher();
+      const [current, other] = wrapper.findAll('.gt-overflow-menu__link');
+      expect(current.attributes('aria-current')).toBe('true');
+      expect(current.attributes('role')).toBe('menuitem');
+      expect(
+        current.find('.gt-overflow-menu__check').attributes('aria-hidden'),
+      ).toBe('true');
+      expect(other.attributes('aria-current')).toBeUndefined();
+      expect(other.find('.gt-overflow-menu__check').exists()).toBe(false);
+      wrapper.unmount();
+    });
+
+    it('focuses the current item when the menu opens', async () => {
+      const items = [places[1], places[0]];
+      const wrapper = await openSwitcher({ items });
+      expect(document.activeElement?.textContent).toContain('North Studio');
+      wrapper.unmount();
+    });
+
+    it('renders the dot hidden with Danish screen-reader text', async () => {
+      const wrapper = await openSwitcher();
+      const link = wrapper.findAll('.gt-overflow-menu__link')[1];
+      expect(
+        link.find('.gt-overflow-menu__dot').attributes('aria-hidden'),
+      ).toBe('true');
+      expect(link.find('.sr-only').text()).toBe(', ny aktivitet');
+      wrapper.unmount();
+    });
+
+    it('lets the dot text be overridden', async () => {
+      const wrapper = await openSwitcher({ dotLabel: 'unread' });
+      const link = wrapper.findAll('.gt-overflow-menu__link')[1];
+      expect(link.find('.sr-only').text()).toBe(', unread');
+      wrapper.unmount();
+    });
+
+    it('still emits the selected item', async () => {
+      const wrapper = await openSwitcher();
+      await wrapper.findAll('.gt-overflow-menu__link')[1].trigger('click');
+      expect(wrapper.emitted('select')![0][0]).toEqual(places[1]);
+      wrapper.unmount();
+    });
+  });
 });

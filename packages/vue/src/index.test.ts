@@ -29,4 +29,15 @@ describe('package entry', () => {
   it('exports the RichText component beside it', () => {
     expect(pkg.GTRichText).toBeDefined();
   });
+
+  it.each([
+    'GTAvatar',
+    'GTCheckList',
+    'GTCountdown',
+    'GTDivider',
+    'GTNavLink',
+    'GTNavList',
+  ] as const)('exports %s', name => {
+    expect(pkg[name]).toBeDefined();
+  });
 });
