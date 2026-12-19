@@ -9,6 +9,7 @@ import {
   createResolver,
 } from '@nuxt/kit';
 import type { NuxtModule } from '@nuxt/schema';
+import type { Theme } from '@grundtone/core';
 
 import { composeAdditionalData } from './scss-options';
 import {
@@ -27,8 +28,8 @@ export interface ModuleOptions {
    * theme: createTheme({ light: { colors: { primary: '#your-brand' } } })
    */
   theme?: {
-    light?: Record<string, unknown>;
-    dark?: Record<string, unknown>;
+    light?: Theme;
+    dark?: Theme;
   };
 
   /**
