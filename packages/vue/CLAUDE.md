@@ -45,7 +45,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTAlert`                         | —          | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                                                          |
 | `GTAnchorLinks`                   | —          | `items` (required), `heading`, `activeHighlight`                                                                                            |
 | `GTBreadcrumb`                    | —          | `items` (required), `separator`                                                                                                             |
-| `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat), `nav`, `href`, `horizontal`, `image`                                                  |
+| `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat/window), `nav`, `href`, `horizontal`, `image`, slot `titlebar`                          |
 | `GTCookieMessage`                 | —          | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                      |
 | `GTNavLink` + `GTNavList`         | `expanded` | `label`, `href`, `to` + `as`, `icon`, `current`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slot `children` for sub-items                |
 | `GTOverflowMenu`                  | —          | `items` (`label`, `value`, `href`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`), `label`, `align`, `dotLabel` |

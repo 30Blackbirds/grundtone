@@ -37,7 +37,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTBadge`                         | Status labels with dot/icon                                 |
 | `GTBreadcrumb`                    | Navigation trail                                            |
 | `GTButton`                        | Primary, secondary, outlined, negative, link                |
-| `GTCard`                          | Content container with media, nav, horizontal               |
+| `GTCard`                          | Content container with media, nav, horizontal, window       |
 | `GTCheckList`                     | Can / cannot list with check and cross                      |
 | `GTCookieMessage`                 | GDPR cookie consent                                         |
 | `GTCountdown`                     | m:ss countdown with polite screen-reader updates            |
