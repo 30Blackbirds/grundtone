@@ -13,6 +13,31 @@ function mountRadio(props = {}) {
 }
 
 describe('RadioGroup', () => {
+  it('never puts aria-required on the fieldset (not allowed there)', () => {
+    for (const required of [true, false]) {
+      const wrapper = mountRadio({ required });
+      expect(wrapper.find('fieldset').attributes('aria-required')).toBe(
+        undefined,
+      );
+    }
+  });
+
+  it('expresses required with the required attribute on the radio inputs', () => {
+    const wrapper = mountRadio({ required: true });
+    const inputs = wrapper.findAll('input[type="radio"]');
+    expect(inputs).toHaveLength(3);
+    for (const input of inputs) {
+      expect(input.attributes('required')).toBeDefined();
+    }
+  });
+
+  it('leaves the radio inputs optional by default', () => {
+    const wrapper = mountRadio();
+    for (const input of wrapper.findAll('input[type="radio"]')) {
+      expect(input.attributes('required')).toBeUndefined();
+    }
+  });
+
   it('renders all options', () => {
     const wrapper = mountRadio();
     expect(wrapper.findAll('.gt-choice--radio')).toHaveLength(3);
