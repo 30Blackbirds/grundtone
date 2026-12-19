@@ -73,6 +73,43 @@ Do not use for primary navigation or essential functions users must not miss.
 />
 ```
 
+### Switcher (avatar, sub-line, current, unread dot)
+
+Items can carry an avatar, a second line, a current mark and an unread dot. This makes the menu
+work as a switcher between workspaces, organisations or places. Items without these fields render
+exactly as before.
+
+```vue
+<GTOverflowMenu
+  :label="current.label"
+  align="left"
+  :items="[
+    {
+      label: 'North Studio',
+      value: 'north',
+      description: 'Studio 1 · Tenant',
+      avatar: { name: 'North Studio', shape: 'square' },
+      current: true,
+    },
+    {
+      label: 'Harbour Hall',
+      value: 'harbour',
+      description: 'Owner',
+      avatar: { name: 'Harbour Hall', src: '/logos/harbour.png' },
+      dot: true,
+    },
+  ]"
+  @select="switchTo($event.value)"
+/>
+```
+
+- `current` sets `aria-current="true"` on the menu item and shows a check mark. The menu opens
+  with focus on the current item.
+- `description` is the item's accessible description (`aria-describedby`), so it is read once,
+  after the label.
+- `avatar` renders a decorative `GTAvatar` (size `sm`); the label already names the item.
+- `dot` shows a dot with screen-reader text from the `dotLabel` prop (default `'ny aktivitet'`).
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -81,6 +118,7 @@ Do not use for primary navigation or essential functions users must not miss.
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
 | `align` | `'left' \| 'right'` | `'right'` | Panel alignment |
 | `ariaLabel` | `string` | `'Flere muligheder'` | Screen reader label for trigger |
+| `dotLabel` | `string` | `'ny aktivitet'` | Screen reader text for an item's dot |
 
 ### OverflowMenuItem
 
@@ -92,6 +130,10 @@ Do not use for primary navigation or essential functions users must not miss.
 | `danger` | `boolean` | Destructive styling |
 | `disabled` | `boolean` | Disabled state |
 | `active` | `boolean` | Checkmark (sort menus) |
+| `description` | `string` | Second line under the label |
+| `avatar` | `{ name?, initials?, src?, shape? }` | Avatar before the label (GTAvatar, decorative) |
+| `current` | `boolean` | Current choice: check mark and `aria-current="true"` |
+| `dot` | `boolean` | Unread / new-activity dot with screen-reader text |
 
 ## Events
 

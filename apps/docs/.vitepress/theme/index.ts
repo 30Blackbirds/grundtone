@@ -54,6 +54,11 @@ import ConfirmDialogDemo from '../../../../packages/vue/src/molecules/ConfirmDia
 import DrawerDemo from '../../../../packages/vue/src/molecules/Drawer/demo.vue';
 import CodeBlockDemo from '../../../../packages/vue/src/atoms/CodeBlock/demo.vue';
 import MeterDemo from '../../../../packages/vue/src/atoms/Meter/demo.vue';
+import AvatarDemo from '../../../../packages/vue/src/atoms/Avatar/demo.vue';
+import CheckListDemo from '../../../../packages/vue/src/atoms/CheckList/demo.vue';
+import CountdownDemo from '../../../../packages/vue/src/atoms/Countdown/demo.vue';
+import DividerDemo from '../../../../packages/vue/src/atoms/Divider/demo.vue';
+import NavLinkDemo from '../../../../packages/vue/src/molecules/NavLink/demo.vue';
 import RichTextDemo from '../../../../packages/vue/src/molecules/RichText/demo.vue';
 import HeroDemo from '../../../../packages/vue/src/molecules/Hero/demo.vue';
 import IconGallery from './components/IconGallery.vue';
@@ -125,6 +130,11 @@ export default {
     app.component('DrawerDemo', DrawerDemo);
     app.component('CodeBlockDemo', CodeBlockDemo);
     app.component('MeterDemo', MeterDemo);
+    app.component('AvatarDemo', AvatarDemo);
+    app.component('CheckListDemo', CheckListDemo);
+    app.component('CountdownDemo', CountdownDemo);
+    app.component('DividerDemo', DividerDemo);
+    app.component('NavLinkDemo', NavLinkDemo);
     app.component('RichTextDemo', RichTextDemo);
     app.component('HeroDemo', HeroDemo);
     app.component('IconGallery', IconGallery);

@@ -68,6 +68,22 @@ Inherits parent styles. Useful as a base for custom buttons.
 <GTButton variant="unstyled">Custom</GTButton>
 ```
 
+### Link
+
+Looks like a text link but stays a real `<button>`, or an `<a>` through `as`. It has no padding
+box, takes the font of the text around it, and keeps the visible focus ring. Use it for an action
+inside running text; use `as="a"` with `href` when it navigates. It works with `block` too.
+
+```vue
+<p>
+  Did not get the code?
+  <GTButton variant="link" type="button" @click="resend">Send it again</GTButton>
+</p>
+<GTButton variant="link" as="a" href="/help">Help</GTButton>
+```
+
+`size` has no effect on the link variant; it follows the surrounding text.
+
 ## Sizes
 
 Three size presets using `space()` and `font-size()` tokens from the design system.
@@ -148,7 +164,7 @@ css: {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'primary' \| 'secondary' \| 'outlined' \| 'negative' \| 'unstyled'` | `'primary'` | Visual style |
+| `variant` | `'primary' \| 'secondary' \| 'outlined' \| 'negative' \| 'unstyled' \| 'link'` | `'primary'` | Visual style |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `as` | `string` | `'button'` | HTML element to render |
 | `disabled` | `boolean` | `false` | Disabled state |

@@ -1,0 +1,95 @@
+# Nav Link
+
+Side-navigation item: a link with an optional icon, a current-page marker, an unread dot and
+nested sub-items that expand and collapse. `GTNavList` is the list that holds them.
+
+---
+
+## Demo
+
+<NavLinkDemo />
+
+---
+
+## Usage
+
+```vue
+<template>
+  <nav aria-label="Main">
+    <GTNavList>
+      <GTNavLink label="Overview" href="/" icon="home" current />
+      <GTNavLink label="Calendar" href="/calendar" icon="calendar" dot />
+      <GTNavLink
+        label="Settings"
+        href="/settings"
+        icon="settings"
+        :children="[
+          { label: 'General', href: '/settings' },
+          { label: 'People', href: '/settings/people' },
+        ]"
+      />
+    </GTNavList>
+  </nav>
+</template>
+```
+
+### With a router
+
+Pass the router's link component through `as`, and `to` instead of `href`:
+
+```vue
+<script setup>
+  import { RouterLink } from 'vue-router';
+</script>
+
+<template>
+  <GTNavLink :as="RouterLink" to="/calendar" label="Calendar" />
+</template>
+```
+
+In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless they set their own.
+
+### Sub-items through a slot
+
+```vue
+<GTNavLink v-model:expanded="open" label="Reports" href="/reports">
+  <template #children>
+    <GTNavLink label="Monthly" href="/reports/monthly" />
+  </template>
+</GTNavLink>
+```
+
+## GTNavLink props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Visible label (the default slot wins over it) |
+| `href` | `string` | — | Link href |
+| `to` | `string \| object` | — | Router location (with `as`) |
+| `as` | `string \| Component` | `'a'` | Element or component to render the link as |
+| `icon` | `string` | — | Icon name from the registry |
+| `current` | `boolean` | `false` | Current page: `aria-current="page"` and marker |
+| `dot` | `boolean` | `false` | Unread / new-activity dot |
+| `dotLabel` | `string` | `'ny aktivitet'` | Screen-reader text for the dot |
+| `children` | `NavLinkItem[]` | — | Nested items |
+| `expanded` | `boolean` | open if a sub-item is current | Sub-items open (`v-model:expanded`) |
+| `toggleLabel` | `string` | `'Undermenu'` | Screen-reader text of the expand button, read before the label |
+
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | Label content |
+| `children` | Nested `GTNavLink` elements |
+
+## Accessibility
+
+- `GTNavLink` renders an `<li>`; `GTNavList` renders `<ul role="list">` so list semantics survive
+  `list-style: none`. Wrap the list in your own `<nav aria-label="…">`.
+- The current page gets `aria-current="page"`; the visual marker is tint, weight and an inset bar,
+  not colour alone.
+- The dot is hidden and replaced by screen-reader text (", ny aktivitet").
+- Sub-items are toggled by a separate `<button>` with `aria-expanded` and `aria-controls`; its name
+  is the `toggleLabel` followed by the link label ("Undermenu Settings"). The link itself keeps
+  navigating.
+- Ids come from `useId()`, so server and client render the same ones.
