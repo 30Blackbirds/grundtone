@@ -89,6 +89,13 @@
   border: var(--border-width-medium) solid var(--color-border-strong);
   box-shadow: var(--shadow-hard);
 
+  // A window holds forms and content, so its body is normal body text, not
+  // the small muted description the other variants use.
+  .card__body {
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+  }
+
   .card__titlebar {
     display: flex;
     align-items: center;

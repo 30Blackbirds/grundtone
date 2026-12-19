@@ -133,6 +133,24 @@ describe('border widths, hard shadow and the window card', () => {
     expect(block).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|\d+px/i);
   });
 
+  it('gives the window body normal body text and keeps the description style elsewhere', () => {
+    const rule = (selector: string) => {
+      const escaped = selector.replace(/[.]/g, '\\.');
+      return (
+        css.match(
+          new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`),
+        )?.[1] ?? ''
+      );
+    };
+    const windowBody = rule('.card--window .card__body');
+    expect(windowBody).toContain('font-size: var(--font-size-base)');
+    expect(windowBody).toContain('color: var(--color-text)');
+    expect(windowBody).not.toContain('--color-text-secondary');
+    const baseBody = rule('.card__body');
+    expect(baseBody).toContain('font-size: var(--font-size-sm)');
+    expect(baseBody).toContain('color: var(--color-text-secondary)');
+  });
+
   it('emits a shadow-hard utility', () => {
     expect(css).toMatch(/\.shadow-hard\s*\{/);
   });
