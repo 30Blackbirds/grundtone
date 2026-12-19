@@ -54,6 +54,38 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Window</h3>
+      <div class="max-w-sm">
+        <GTCard variant="window" title="System settings">
+          <p>
+            A title bar, a solid border and a hard offset shadow. Every part
+            comes from theme tokens.
+          </p>
+          <template #titlebar>
+            <GTButton size="sm" variant="outlined" aria-label="Close settings">
+              Close
+            </GTButton>
+          </template>
+          <template #footer>
+            <GTButton size="sm" variant="primary">Save</GTButton>
+          </template>
+        </GTCard>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Window, themed through tokens</h3>
+      <div class="max-w-sm gt-card-demo-window-theme">
+        <GTCard variant="window" title="Restyled window" subheading="Tokens">
+          <p>
+            Thick border, larger offset, square corners and other title bar
+            colours, set only through custom properties a theme writes.
+          </p>
+        </GTCard>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Horizontal</h3>
       <div class="max-w-xl">
         <GTCard
@@ -156,3 +188,14 @@
     </section>
   </div>
 </template>
+
+<style>
+  /* Simulates what createTheme() + applyThemeToDOM() write on :root */
+  .gt-card-demo-window-theme {
+    --border-width-medium: 3px;
+    --radius-lg: 0;
+    --color-border-strong: var(--color-text);
+    --color-surface-alt: var(--color-warning-light);
+    --shadow-hard: 6px 6px 0 0 var(--color-text);
+  }
+</style>

@@ -11,6 +11,7 @@
 @use 'core/color-defaults' as c-def;
 @use 'core/spacing-defaults' as sp;
 @use 'core/radius-defaults' as rad;
+@use 'core/border-width-defaults' as bw;
 @use 'core/shadow-defaults' as shd;
 @use 'core/z-index-defaults' as zi;
 @use 'core/transition-defaults' as tr;
@@ -97,6 +98,11 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
   // Border Radius
   @each $key, $val in rad.$radii {
     --radius-#{$key}: #{$val};
+  }
+
+  // Border widths
+  @each $key, $val in bw.$border-widths {
+    --border-width-#{$key}: #{$val};
   }
 
   // Shadows

@@ -4,7 +4,7 @@
   import { GTIcon } from '../../atoms/Icon';
   import type { CardProps } from './types';
 
-  withDefaults(defineProps<CardProps>(), {
+  const props = withDefaults(defineProps<CardProps>(), {
     variant: 'raised',
     nav: false,
     href: undefined,
@@ -19,6 +19,7 @@
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-card`);
+  const isWindow = computed(() => props.variant === 'window');
 </script>
 
 <template>
@@ -35,6 +36,14 @@
     ]"
     :aria-label="ariaLabel"
   >
+    <div v-if="isWindow" :class="`${base}__titlebar`">
+      <h3 :class="`${base}__title`">{{ title }}</h3>
+      <!-- No controls inside a nav card: it is one link already -->
+      <div v-if="$slots.titlebar && !nav" :class="`${base}__titlebar-actions`">
+        <slot name="titlebar" />
+      </div>
+    </div>
+
     <div v-if="$slots.media || image" :class="`${base}__media`">
       <slot name="media">
         <img
@@ -49,7 +58,7 @@
       <span v-if="subheading" :class="`${base}__subheading`">
         {{ subheading }}
       </span>
-      <h3 :class="`${base}__title`">{{ title }}</h3>
+      <h3 v-if="!isWindow" :class="`${base}__title`">{{ title }}</h3>
       <div v-if="$slots.default" :class="`${base}__body`">
         <slot />
       </div>
@@ -142,6 +151,40 @@
       border: none;
     }
 
+    // Window: title bar, solid border, hard offset shadow — tokens only, so a
+    // theme restyles it without CSS overrides.
+    &--window {
+      background: tokens.color('surface-raised');
+      border: tokens.border-width('medium') solid tokens.color('border-strong');
+      box-shadow: tokens.shadow('hard');
+    }
+
+    &__titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: tokens.space('sm');
+      min-height: 2.5rem;
+      padding: tokens.space('xs') tokens.space('md');
+      background: tokens.color('surface-alt');
+      color: tokens.color('text');
+      border-bottom: tokens.border-width('medium') solid
+        tokens.color('border-strong');
+
+      .#{$prefix}-card__title {
+        font-size: tokens.font-size('base');
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    &__titlebar-actions {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: tokens.space('xs');
+    }
+
     // Navigation card
     &--nav {
       text-decoration: none;
@@ -180,6 +223,35 @@
 
       .#{$prefix}-card__title {
         text-decoration: underline;
+      }
+    }
+
+    // Window keeps its hard shadow on hover and focus
+    &--window.#{$prefix}-card--nav:hover,
+    &--window.#{$prefix}-card--nav:focus-visible {
+      box-shadow: tokens.shadow('hard');
+    }
+
+    // Horizontal window: the title bar spans the full width above the row
+    &--window.#{$prefix}-card--horizontal {
+      flex-wrap: wrap;
+
+      > .#{$prefix}-card__titlebar {
+        flex-basis: 100%;
+      }
+
+      > .#{$prefix}-card__content {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      @media (max-width: 30rem) {
+        flex-wrap: nowrap;
+
+        > .#{$prefix}-card__titlebar,
+        > .#{$prefix}-card__content {
+          flex: 0 0 auto;
+        }
       }
     }
 

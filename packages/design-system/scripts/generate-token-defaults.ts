@@ -10,6 +10,7 @@ import {
   defaultColorPresetDark,
   defaultSpacing,
   defaultRadius,
+  defaultBorderWidth,
   defaultShadows,
   defaultZIndex,
   defaultTransitions,
@@ -87,6 +88,15 @@ writeFile(
 {
   const map = buildMap('radii', defaultRadius);
   writeFile('_radius-defaults.scss', [HEADER, map, ''].join('\n'));
+}
+
+// ─── Border widths ────────────────────────────────────────────────────────────
+{
+  const map = buildMap(
+    'border-widths',
+    defaultBorderWidth as unknown as Record<string, string>,
+  );
+  writeFile('_border-width-defaults.scss', [HEADER, map, ''].join('\n'));
 }
 
 // ─── Shadows ──────────────────────────────────────────────────────────────────

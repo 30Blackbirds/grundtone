@@ -30,6 +30,13 @@ describe('mcp catalog', () => {
     for (const prop of props) expect(names, `${name}.${prop}`).toContain(prop);
   });
 
+  it('describes the GTCard window variant', () => {
+    const variant = byName.get('GTCard')!.props.find(p => p.name === 'variant');
+    expect(variant?.type).toBe('CardVariant');
+    expect(variant?.description).toMatch(/\bwindow\b/);
+    expect(variant?.description).toMatch(/titlebar/);
+  });
+
   it('shows the dot label on GTOverflowMenu', () => {
     const names = byName.get('GTOverflowMenu')!.props.map(p => p.name);
     expect(names).toContain('dotLabel');

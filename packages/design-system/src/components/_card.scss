@@ -78,6 +78,72 @@
 }
 
 // --------------------------------------------------------------------------
+// Window — title bar, solid border, hard offset shadow. Tokens only, so a
+// theme restyles it without CSS: --border-width-medium, --color-border-strong,
+// --shadow-hard, --radius-lg, --color-surface-raised, --color-surface-alt,
+// --color-text.
+// --------------------------------------------------------------------------
+
+.card--window {
+  background: var(--color-surface-raised);
+  border: var(--border-width-medium) solid var(--color-border-strong);
+  box-shadow: var(--shadow-hard);
+
+  .card__titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    min-height: 2.5rem;
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+    border-bottom: var(--border-width-medium) solid var(--color-border-strong);
+  }
+
+  .card__titlebar .card__title {
+    font-size: var(--font-size-base);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .card__titlebar-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  &.card--nav:hover,
+  &.card--nav:focus-visible {
+    box-shadow: var(--shadow-hard);
+  }
+
+  // Horizontal: the title bar spans the full width above media and content
+  &.card--horizontal {
+    flex-wrap: wrap;
+
+    > .card__titlebar {
+      flex-basis: 100%;
+    }
+
+    > .card__content {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    @media (max-width: 30rem) {
+      flex-wrap: nowrap;
+
+      > .card__titlebar,
+      > .card__content {
+        flex: 0 0 auto;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
 // Navigation card — entire card is a single <a>
 // --------------------------------------------------------------------------
 

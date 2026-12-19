@@ -394,6 +394,20 @@ export const componentExamples: Record<string, string> = {
   </div>
 </article>`,
 
+  'c-card-window': `<article class="card card--window max-w-sm">
+  <div class="card__titlebar">
+    <h3 class="card__title">System settings</h3>
+    <div class="card__titlebar-actions">
+      <button type="button" class="btn btn--sm btn--outlined" aria-label="Close settings">Close</button>
+    </div>
+  </div>
+  <div class="card__content">
+    <div class="card__body">
+      <p>Title bar, solid border and hard offset shadow — all theme tokens.</p>
+    </div>
+  </div>
+</article>`,
+
   'c-card-flat': `<article class="card card--flat max-w-sm">
   <div class="card__content">
     <h3 class="card__title">Flat Card</h3>

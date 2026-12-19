@@ -2,7 +2,7 @@
 // Uses shadow tokens from @grundtone/core.
 @use '../core/breakpoints' as *;
 
-$_shadow-keys: ('xs', 'sm', 'md', 'lg', 'xl', '2xl', 'inner');
+$_shadow-keys: ('xs', 'sm', 'md', 'lg', 'xl', '2xl', 'inner', 'hard');
 
 @include responsive-variants using ($p) {
   @each $key in $_shadow-keys {

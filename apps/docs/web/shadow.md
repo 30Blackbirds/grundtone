@@ -16,7 +16,19 @@ set by the theme, so shadows adapt to your design tokens.
 | `shadow-xl` | `box-shadow: var(--shadow-xl)` |
 | `shadow-2xl` | `box-shadow: var(--shadow-2xl)` |
 | `shadow-inner` | `box-shadow: var(--shadow-inner)` |
+| `shadow-hard` | `box-shadow: var(--shadow-hard)` |
 | `shadow-none` | `box-shadow: none` |
+
+### Hard shadow
+
+`--shadow-hard` is an offset shadow with no blur (`4px 4px 0 0`), drawn in the `--color-border-strong`
+token so it follows light and dark mode. Change its offset or colour per mode with
+`createTheme({ light: { shadowDefinitions: { hard: [...] } } })` — see
+[Theme Configuration](/guide/theme-configuration#shadows-structured-definitions).
+
+```html
+<div class="shadow-hard border rounded-lg p-md">Hard offset shadow</div>
+```
 
 ### Shadow Scale
 

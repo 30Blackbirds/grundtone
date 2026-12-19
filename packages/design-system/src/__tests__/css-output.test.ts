@@ -106,3 +106,34 @@ describe('avatar, divider, check list and nav link', () => {
     expect(css).toMatch(/\.divider--labelled::after/);
   });
 });
+
+describe('border widths, hard shadow and the window card', () => {
+  it.each([
+    ['--border-width-thin', '1px'],
+    ['--border-width-medium', '2px'],
+    ['--border-width-thick', '4px'],
+    ['--shadow-hard', '4px 4px 0 0 var(--color-border-strong)'],
+  ])('defines %s', (name, value) => {
+    expect(css).toContain(`${name}: ${value};`);
+  });
+
+  it.each(['.card--window', '.card__titlebar', '.card__titlebar-actions'])(
+    'emits %s',
+    selector => {
+      expect(css).toContain(selector);
+    },
+  );
+
+  it('styles the window only through tokens', () => {
+    const block = css.match(/\.card--window\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(block).toContain(
+      'border: var(--border-width-medium) solid var(--color-border-strong)',
+    );
+    expect(block).toContain('box-shadow: var(--shadow-hard)');
+    expect(block).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|\d+px/i);
+  });
+
+  it('emits a shadow-hard utility', () => {
+    expect(css).toMatch(/\.shadow-hard\s*\{/);
+  });
+});

@@ -115,6 +115,12 @@ export interface ThemeShadows {
   '2xl': string;
   inner: string;
   none: string;
+  /**
+   * Hard offset shadow (no blur). Optional so that hand-built `Theme`
+   * literals from before it existed still type-check; `createTheme()`
+   * always sets it.
+   */
+  hard?: string;
 }
 
 /**
@@ -130,6 +136,13 @@ export interface ShadowLayer {
   color: string;
   opacity: number;
   inset?: boolean;
+  /**
+   * Semantic colour token to draw the layer in, instead of `color`. Web emits
+   * `var(--color-{token})`, so the shadow follows light/dark and any colour
+   * override. React Native resolves it from `theme.colors` when the colours
+   * are passed to `shadowToRN()`. `color` stays the fallback.
+   */
+  colorToken?: keyof ThemeColors;
 }
 
 export interface ThemeRadius {
@@ -142,6 +155,15 @@ export interface ThemeRadius {
   '2xl': string;
   '3xl': string;
   full: string;
+}
+
+/**
+ * Border width scale. Maps to CSS var `--border-width-{key}`.
+ */
+export interface ThemeBorderWidth {
+  thin: string;
+  medium: string;
+  thick: string;
 }
 
 export interface ThemeTransitions {
@@ -178,6 +200,12 @@ export interface Theme {
   shadows: ThemeShadows;
   shadowDefinitions: Record<string, ShadowLayer[]>;
   radius: ThemeRadius;
+  /**
+   * Border width scale. Optional so that hand-built `Theme` literals from
+   * before it existed still type-check; `createTheme()` always sets it, and
+   * consumers fall back to `defaultBorderWidth` when it is missing.
+   */
+  borderWidth?: ThemeBorderWidth;
   transitions: ThemeTransitions;
   zIndex: ThemeZIndex;
 }

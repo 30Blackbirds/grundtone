@@ -44,6 +44,19 @@ Apply to any element that already has a border:
 
 ---
 
+## Border Widths
+
+Border widths are theme tokens. Use them through the custom properties or the SCSS
+`border-width()` function; override them per mode with `createTheme({ light: { borderWidth } })`.
+
+| Custom property         | SCSS                    | Value |
+| ----------------------- | ----------------------- | ----- |
+| `--border-width-thin`   | `gt.border-width('thin')`   | 1px   |
+| `--border-width-medium` | `gt.border-width('medium')` | 2px   |
+| `--border-width-thick`  | `gt.border-width('thick')`  | 4px   |
+
+---
+
 ## Border Radius
 
 | Class          | CSS variable        | Value    |
@@ -86,7 +99,7 @@ All border and radius classes support breakpoint prefixes: `sm:`, `md:`, `lg:`, 
 @use '@grundtone/design-system/scss/lib' as gt;
 
 .card {
-  border: 1px solid gt.color('border-light');
+  border: gt.border-width('thin') solid gt.color('border-light');
   border-radius: gt.radius('md');
 }
 ```

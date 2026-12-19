@@ -1,7 +1,15 @@
-export type CardVariant = 'raised' | 'bordered' | 'flat';
+/**
+ * Visual style. `window` adds a title bar (the `title` as a heading, plus the
+ * `titlebar` slot), a solid border and a hard offset shadow, all from theme
+ * tokens.
+ */
+export type CardVariant = 'raised' | 'bordered' | 'flat' | 'window';
 
 export interface CardProps {
-  /** Visual style variant */
+  /**
+   * Visual style variant: raised | bordered | flat | window. `window` adds a
+   * title bar (title + `titlebar` slot), solid border and hard offset shadow.
+   */
   variant?: CardVariant;
   /** Render as navigation card (entire card is clickable) */
   nav?: boolean;
@@ -13,7 +21,7 @@ export interface CardProps {
   horizontal?: boolean;
   /** Subheading text above the title */
   subheading?: string;
-  /** Card title (required) */
+  /** Card title (required). In the `window` variant it labels the title bar. */
   title: string;
   /** Image URL */
   image?: string;

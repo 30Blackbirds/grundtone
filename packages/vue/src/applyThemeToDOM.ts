@@ -6,7 +6,7 @@
  */
 
 import type { Theme, ThemeColors } from '@grundtone/core';
-import { shadowLayersToCSS } from '@grundtone/core';
+import { defaultBorderWidth, shadowLayersToCSS } from '@grundtone/core';
 import { camelToKebab } from '@grundtone/utils';
 
 /**
@@ -59,6 +59,13 @@ export function applyThemeToDOM(theme: Theme, el?: HTMLElement): void {
   // Border radius
   for (const [key, value] of Object.entries(theme.radius)) {
     root.style.setProperty(`--radius-${key}`, value);
+  }
+
+  // Border widths — older hand-built themes may lack the group
+  for (const [key, value] of Object.entries(
+    theme.borderWidth ?? defaultBorderWidth,
+  )) {
+    root.style.setProperty(`--border-width-${key}`, value);
   }
 
   // Shadows — convert structured definitions to CSS strings

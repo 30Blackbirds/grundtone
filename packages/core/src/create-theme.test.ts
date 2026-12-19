@@ -1,9 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import {
   createTheme,
+  defaultBorderWidth,
   defaultRadius,
+  defaultShadowDefinitions,
+  defaultShadows,
   defaultSpacing,
   defaultTypography,
+  shadowLayersToCSS,
 } from './theme-preset';
 
 // createTheme accepts two forms per mode (riff qw9kcvy4x7whhmzcur84km4s):
@@ -109,5 +113,91 @@ describe('createTheme — bare colour preset form (unchanged)', () => {
   it('accepts an empty call', () => {
     const { light, dark } = createTheme({});
     expect([light.mode, dark.mode]).toEqual(['light', 'dark']);
+  });
+});
+
+describe('border width scale', () => {
+  it('defaults to thin, medium and thick', () => {
+    expect(defaultBorderWidth).toEqual({
+      thin: '1px',
+      medium: '2px',
+      thick: '4px',
+    });
+    const { light, dark } = createTheme({});
+    expect([light.borderWidth, dark.borderWidth]).toEqual([
+      defaultBorderWidth,
+      defaultBorderWidth,
+    ]);
+  });
+
+  it('merges a partial override per mode', () => {
+    const { light, dark } = createTheme({
+      light: { borderWidth: { medium: '3px' } },
+    });
+    expect(light.borderWidth).toEqual({ ...defaultBorderWidth, medium: '3px' });
+    expect(dark.borderWidth).toEqual(defaultBorderWidth);
+  });
+});
+
+describe('hard shadow', () => {
+  it('is an offset shadow with no blur and no spread', () => {
+    const [layer] = defaultShadowDefinitions.hard!;
+    expect(defaultShadowDefinitions.hard).toHaveLength(1);
+    expect(layer).toMatchObject({ x: 4, y: 4, blur: 0, spread: 0 });
+  });
+
+  it('is drawn in a colour token, so it follows light and dark', () => {
+    expect(defaultShadows.hard).toBe('4px 4px 0 0 var(--color-border-strong)');
+  });
+
+  it('mixes a token colour with transparency when opacity is below 1', () => {
+    expect(
+      shadowLayersToCSS([
+        {
+          x: 2,
+          y: 2,
+          blur: 0,
+          spread: 0,
+          color: '#000000',
+          opacity: 0.5,
+          colorToken: 'text',
+        },
+      ]),
+    ).toBe(
+      '2px 2px 0 0 color-mix(in srgb, var(--color-text) 50%, transparent)',
+    );
+  });
+
+  it('keeps rgba() for layers without a colour token', () => {
+    expect(defaultShadows.xs).toBe('0 1px 2px 0 rgba(0, 0, 0, 0.05)');
+  });
+});
+
+describe('shadow overrides', () => {
+  const hard = [
+    { x: 6, y: 6, blur: 0, spread: 0, color: '#ff00ff', opacity: 1 },
+  ];
+
+  it('replaces one shadow and keeps the rest', () => {
+    const { light } = createTheme({ light: { shadowDefinitions: { hard } } });
+    expect(light.shadowDefinitions.hard).toEqual(hard);
+    expect(light.shadowDefinitions.md).toEqual(defaultShadowDefinitions.md);
+  });
+
+  it('derives the CSS shadow strings from the merged definitions', () => {
+    const { light, dark } = createTheme({
+      light: { shadowDefinitions: { hard } },
+    });
+    expect(light.shadows.hard).toBe('6px 6px 0 0 rgba(255, 0, 255, 1)');
+    expect(light.shadows.md).toBe(defaultShadows.md);
+    expect(dark.shadows.hard).toBe(defaultShadows.hard);
+  });
+
+  it('never spreads borderWidth or shadowDefinitions into the colour map', () => {
+    const { light } = createTheme({
+      light: { borderWidth: { thin: '2px' }, shadowDefinitions: { hard } },
+    });
+    expect(Object.keys(light.colors)).not.toContain('borderWidth');
+    expect(Object.keys(light.colors)).not.toContain('shadowDefinitions');
   });
 });
