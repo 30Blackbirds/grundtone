@@ -65,6 +65,19 @@
         >
       </div>
     </section>
+
+    <section class="gt-demo__section">
+      <h3>Link variant</h3>
+      <p>
+        Did not get the code?
+        <GTButton variant="link">Send it again</GTButton>
+        or
+        <GTButton variant="link" as="a" href="#polymorphic"
+          >use another address</GTButton
+        >.
+      </p>
+      <GTButton variant="link" block>Block link button</GTButton>
+    </section>
   </div>
 </template>
 

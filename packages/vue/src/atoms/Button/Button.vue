@@ -151,6 +151,32 @@
       cursor: pointer;
     }
 
+    // Looks like a text link, stays a real <button> (or <a> through `as`).
+    // No padding box, so it sits inline in running text; `block` still works.
+    &--link {
+      display: inline;
+      padding: 0;
+      border: 0;
+      border-radius: tokens.radius('xs');
+      background: none;
+      color: tokens.color('primary');
+      font: inherit;
+      text-align: inherit;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+      vertical-align: baseline;
+
+      &:hover:not(:disabled) {
+        color: tokens.color('primary-dark');
+        text-decoration-thickness: 2px;
+      }
+
+      .#{$prefix}-btn__content {
+        display: inline;
+      }
+    }
+
     // States
     &:focus-visible {
       @include tokens.focus;
@@ -217,6 +243,16 @@
 
   a.#{$prefix}-btn--negative {
     color: tokens.color('on-primary');
+  }
+
+  // Beats the `a.gt-btn[class]` reset above: the link variant keeps its line.
+  a.#{$prefix}-btn--link[class] {
+    color: tokens.color('primary');
+    text-decoration: underline;
+
+    &:hover {
+      color: tokens.color('primary-dark');
+    }
   }
 
   @keyframes #{$prefix}-btn-spin {
