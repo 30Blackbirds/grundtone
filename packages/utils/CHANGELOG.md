@@ -1,5 +1,13 @@
 # @grundtone/utils
 
+## 3.6.0 - 2026-12-19
+
+### Patch Changes
+
+- Updated dependencies
+  [[`9f15bc6`](https://github.com/30Blackbirds/grundtone/commit/9f15bc622b9ff3cf602804bdf51ce15fb09e6157)]:
+  - @grundtone/core@3.6.0
+
 ## 3.5.0 - 2026-12-19
 
 ### Patch Changes
