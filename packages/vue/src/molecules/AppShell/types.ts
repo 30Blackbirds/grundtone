@@ -13,6 +13,8 @@ export interface AppShellProps {
   breakpoint?: string;
   /** Accessible name for the sidebar `<nav>` landmark (and the mobile drawer). */
   navLabel?: string;
+  /** Text of the skip link that jumps to the main region. */
+  skipLinkLabel?: string;
   /** id of the `<main>` content region — the skip-link target. */
   mainId?: string;
   /** Render a shared ToastContainer inside the shell. */

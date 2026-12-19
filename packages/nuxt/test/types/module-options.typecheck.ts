@@ -1,0 +1,14 @@
+import { createTheme } from '@grundtone/core';
+import type { ModuleOptions } from '../../src/module';
+
+// Checked by `pnpm typecheck` (tsconfig.typecheck.json), never run.
+// `theme` takes what createTheme() returns, with no cast.
+export const fromCreateTheme: ModuleOptions = {
+  theme: createTheme({ light: { colors: { primary: '#123456' } } }),
+};
+
+// And it is a real Theme, not an open record.
+export const notATheme: ModuleOptions = {
+  // @ts-expect-error `light` must be a Theme
+  theme: { light: { nope: 1 } },
+};

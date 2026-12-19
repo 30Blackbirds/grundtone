@@ -36,12 +36,7 @@
 </script>
 
 <template>
-  <fieldset
-    :class="group"
-    :aria-describedby="descId"
-    :aria-required="required"
-    :disabled="disabled"
-  >
+  <fieldset :class="group" :aria-describedby="descId" :disabled="disabled">
     <legend v-if="label" :class="`${group}__legend`">{{ label }}</legend>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${group}__hint`">
@@ -73,6 +68,7 @@
           :name="groupName"
           :value="option.value"
           :checked="modelValue === option.value"
+          :required="required"
           :disabled="disabled || option.disabled"
           @change="handleChange(option.value)"
         />

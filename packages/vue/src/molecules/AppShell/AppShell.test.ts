@@ -57,6 +57,20 @@ describe('AppShell', () => {
       expect(wrapper.html()).toContain('#main');
     });
 
+    it('gives the skip link text so it has an accessible name', async () => {
+      stubMatchMedia(false);
+      const wrapper = await mountShell();
+      const link = wrapper.find('a.skip-link');
+      expect(link.attributes('href')).toBe('#main');
+      expect(link.text()).toBe('Spring til indhold');
+    });
+
+    it('lets the skip link text be overridden', async () => {
+      stubMatchMedia(false);
+      const wrapper = await mountShell({ skipLinkLabel: 'Skip to content' });
+      expect(wrapper.find('a.skip-link').text()).toBe('Skip to content');
+    });
+
     it('shows no hamburger on desktop', async () => {
       stubMatchMedia(false);
       const wrapper = await mountShell();

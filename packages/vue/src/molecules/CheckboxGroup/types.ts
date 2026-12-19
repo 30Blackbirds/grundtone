@@ -26,6 +26,8 @@ export interface CheckboxGroupProps {
   errorText?: string;
   /** Required field (at least one must be selected) */
   required?: boolean;
+  /** Screen-reader text added to the legend when `required` is set. */
+  requiredLabel?: string;
   /** Disable all options */
   disabled?: boolean;
   /** HTML id prefix */
