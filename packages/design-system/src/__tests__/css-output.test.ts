@@ -84,3 +84,25 @@ describe('hover utilities', () => {
     );
   });
 });
+
+describe('avatar, divider, check list and nav link', () => {
+  it.each([
+    '.avatar',
+    '.avatar--square',
+    '.avatar--xl',
+    '.divider--labelled',
+    '.divider--space-2xl',
+    '.check-list__item--not-ok',
+    '.nav-list',
+    '.nav-link__toggle',
+    '.overflow-menu__description',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,]`));
+  });
+
+  it('draws the labelled divider lines as pseudo-elements, never read', () => {
+    expect(css).toMatch(/\.divider--labelled::before/);
+    expect(css).toMatch(/\.divider--labelled::after/);
+  });
+});
