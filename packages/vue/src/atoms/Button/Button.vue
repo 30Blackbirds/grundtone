@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed } from 'vue';
+  import { computed, useAttrs } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { ButtonProps } from './types';
 
@@ -17,18 +17,63 @@
     click: [event: MouseEvent];
   }>();
 
+  // Attributes are bound by hand so a disabled link can drop href/to.
+  defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
+
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-btn`);
 
+  const isNativeButton = computed(() => props.as === 'button');
+  const inert = computed(() => props.disabled || props.loading);
+
+  // A disabled component (e.g. a router link) renders as a plain <a> without
+  // a destination: most link components require `to` and cannot drop it.
+  const tag = computed(() =>
+    props.disabled && typeof props.as !== 'string' ? 'a' : props.as,
+  );
+
+  const boundAttrs = computed(() => {
+    if (isNativeButton.value) {
+      return {
+        ...attrs,
+        disabled: inert.value,
+        'aria-disabled': inert.value,
+      };
+    }
+    const rest = { ...attrs };
+    if (props.disabled) {
+      delete rest.href;
+      delete rest.to;
+      rest.tabindex = -1;
+    }
+    return { ...rest, 'aria-disabled': inert.value ? 'true' : undefined };
+  });
+
   function handleClick(event: MouseEvent) {
-    if (props.disabled || props.loading) return;
+    if (inert.value) {
+      if (!isNativeButton.value) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      return;
+    }
     emit('click', event);
+  }
+
+  function handleKeydown(event: KeyboardEvent) {
+    if (isNativeButton.value || !inert.value) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
   }
 </script>
 
 <template>
   <component
-    :is="as"
+    :is="tag"
+    v-bind="boundAttrs"
     :class="[
       base,
       `${base}--${variant}`,
@@ -40,10 +85,9 @@
       },
     ]"
     :style="rounded ? { borderRadius: `var(--radius-${rounded})` } : undefined"
-    :disabled="disabled || loading"
-    :aria-disabled="disabled || loading"
     :aria-busy="loading"
     @click="handleClick"
+    @keydown="handleKeydown"
   >
     <span v-if="loading" :class="`${base}__spinner`" aria-hidden="true" />
     <span
@@ -98,12 +142,12 @@
       color: tokens.color('on-primary');
       border-color: tokens.color('primary');
 
-      &:hover:not(:disabled) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
         background-color: tokens.color('primary-dark');
         border-color: tokens.color('primary-dark');
       }
 
-      &:active:not(:disabled) {
+      &:active:not(:disabled, [aria-disabled='true']) {
         background-color: tokens.color('primary-dark');
       }
     }
@@ -113,7 +157,7 @@
       color: tokens.color('text');
       border-color: tokens.color('secondary');
 
-      &:hover:not(:disabled) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
         background-color: tokens.color('secondary-dark');
         border-color: tokens.color('secondary-dark');
       }
@@ -124,7 +168,7 @@
       color: tokens.color('primary');
       border-color: tokens.color('border-medium');
 
-      &:hover:not(:disabled) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
         background-color: tokens.color('primary');
         color: tokens.color('on-primary');
         border-color: tokens.color('primary');
@@ -136,7 +180,7 @@
       color: tokens.color('on-primary');
       border-color: tokens.color('error');
 
-      &:hover:not(:disabled) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
         background-color: tokens.color('error-dark');
         border-color: tokens.color('error-dark');
       }
@@ -167,7 +211,7 @@
       text-underline-offset: 0.15em;
       vertical-align: baseline;
 
-      &:hover:not(:disabled) {
+      &:hover:not(:disabled, [aria-disabled='true']) {
         color: tokens.color('primary-dark');
         text-decoration-thickness: 2px;
       }

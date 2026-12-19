@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { defineComponent, h } from 'vue';
 import { mount } from '@vue/test-utils';
 import Button from './Button.vue';
 
@@ -199,6 +200,137 @@ describe('Button', () => {
       });
 
       expect(wrapper.find('a').attributes('href')).toBe('#x');
+    });
+  });
+
+  describe('rendered as something other than a native button', () => {
+    const RouterLinkStub = defineComponent({
+      name: 'RouterLinkStub',
+      props: { to: { type: String, required: true } },
+      setup(props, { slots }) {
+        return () => h('a', { href: props.to }, slots.default?.());
+      },
+    });
+
+    it('keeps the real disabled attribute on a native button', () => {
+      const enabled = mount(Button);
+      expect(enabled.attributes('disabled')).toBeUndefined();
+      const disabled = mount(Button, { props: { disabled: true } });
+      expect(disabled.element.tagName).toBe('BUTTON');
+      expect(disabled.attributes('disabled')).toBeDefined();
+      expect(disabled.attributes('tabindex')).toBeUndefined();
+    });
+
+    it('renders an enabled anchor with no disabled or aria-disabled attribute', () => {
+      const wrapper = mount(Button, {
+        props: { as: 'a' },
+        attrs: { href: '/next' },
+      });
+      expect(wrapper.attributes('href')).toBe('/next');
+      expect(wrapper.attributes('disabled')).toBeUndefined();
+      expect(wrapper.attributes('aria-disabled')).toBeUndefined();
+      expect(wrapper.attributes('tabindex')).toBeUndefined();
+    });
+
+    it('emits click from an enabled anchor', async () => {
+      const wrapper = mount(Button, {
+        props: { as: 'a' },
+        attrs: { href: '#x' },
+      });
+      await wrapper.trigger('click');
+      expect(wrapper.emitted('click')).toHaveLength(1);
+    });
+
+    it('marks a disabled anchor with aria-disabled and drops href', () => {
+      const wrapper = mount(Button, {
+        props: { as: 'a', disabled: true },
+        attrs: { href: '/next' },
+      });
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.attributes('disabled')).toBeUndefined();
+      expect(wrapper.attributes('aria-disabled')).toBe('true');
+      expect(wrapper.attributes('href')).toBeUndefined();
+      expect(wrapper.attributes('tabindex')).toBe('-1');
+      expect(wrapper.classes()).toContain(`${BASE}--disabled`);
+    });
+
+    it('blocks click and keyboard activation on a disabled anchor', async () => {
+      const wrapper = mount(Button, {
+        props: { as: 'a', disabled: true },
+        attrs: { href: '/next' },
+      });
+      const click = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+      });
+      wrapper.element.dispatchEvent(click);
+      expect(click.defaultPrevented).toBe(true);
+      expect(wrapper.emitted('click')).toBeUndefined();
+
+      for (const key of ['Enter', ' ']) {
+        const keydown = new KeyboardEvent('keydown', {
+          key,
+          bubbles: true,
+          cancelable: true,
+        });
+        wrapper.element.dispatchEvent(keydown);
+        expect(keydown.defaultPrevented, key).toBe(true);
+      }
+    });
+
+    it('leaves other keys alone on a disabled anchor', () => {
+      const wrapper = mount(Button, { props: { as: 'a', disabled: true } });
+      const tab = new KeyboardEvent('keydown', {
+        key: 'Tab',
+        bubbles: true,
+        cancelable: true,
+      });
+      wrapper.element.dispatchEvent(tab);
+      expect(tab.defaultPrevented).toBe(false);
+    });
+
+    it('renders an enabled component with its destination and no disabled attribute', async () => {
+      const wrapper = mount(Button, {
+        props: { as: RouterLinkStub },
+        attrs: { to: '/route' },
+        slots: { default: 'Go' },
+      });
+      expect(wrapper.findComponent(RouterLinkStub).exists()).toBe(true);
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.attributes('href')).toBe('/route');
+      expect(wrapper.attributes('disabled')).toBeUndefined();
+      expect(wrapper.attributes('aria-disabled')).toBeUndefined();
+      await wrapper.trigger('click');
+      expect(wrapper.emitted('click')).toHaveLength(1);
+    });
+
+    it('renders a disabled component as an inert anchor without to or href', async () => {
+      const wrapper = mount(Button, {
+        props: { as: RouterLinkStub, disabled: true },
+        attrs: { to: '/route' },
+        slots: { default: 'Go' },
+      });
+      expect(wrapper.findComponent(RouterLinkStub).exists()).toBe(false);
+      expect(wrapper.element.tagName).toBe('A');
+      expect(wrapper.attributes('to')).toBeUndefined();
+      expect(wrapper.attributes('href')).toBeUndefined();
+      expect(wrapper.attributes('disabled')).toBeUndefined();
+      expect(wrapper.attributes('aria-disabled')).toBe('true');
+      expect(wrapper.attributes('tabindex')).toBe('-1');
+      await wrapper.trigger('click');
+      expect(wrapper.emitted('click')).toBeUndefined();
+    });
+
+    it('marks a loading anchor aria-disabled and blocks click', async () => {
+      const wrapper = mount(Button, {
+        props: { as: 'a', loading: true },
+        attrs: { href: '/next' },
+      });
+      expect(wrapper.attributes('disabled')).toBeUndefined();
+      expect(wrapper.attributes('aria-disabled')).toBe('true');
+      expect(wrapper.attributes('aria-busy')).toBe('true');
+      await wrapper.trigger('click');
+      expect(wrapper.emitted('click')).toBeUndefined();
     });
   });
 });
