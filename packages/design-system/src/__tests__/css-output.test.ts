@@ -135,7 +135,7 @@ describe('border widths, hard shadow and the window card', () => {
 
   it('gives the window body normal body text and keeps the description style elsewhere', () => {
     const rule = (selector: string) => {
-      const escaped = selector.replace(/[.]/g, '\\.');
+      const escaped = selector.replace(/[\\.]/g, m => `\\${m}`);
       return (
         css.match(
           new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`),

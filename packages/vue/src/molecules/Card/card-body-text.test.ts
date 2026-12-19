@@ -14,7 +14,9 @@ const CSS = readFileSync(
 );
 
 const declarations = (selector: string): string => {
-  const escaped = selector.replace(/[.]/g, '\\.').replace(/\s+/g, '\\s*');
+  const escaped = selector
+    .replace(/[\\.]/g, m => `\\${m}`)
+    .replace(/\s+/g, '\\s*');
   const match = CSS.match(
     new RegExp(`(?:^|[}\\s])${escaped}\\s*\\{([^}]*)\\}`),
   );
