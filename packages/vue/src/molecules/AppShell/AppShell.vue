@@ -12,6 +12,7 @@
     collapsed: false,
     breakpoint: '48rem',
     navLabel: 'Hovednavigation',
+    skipLinkLabel: 'Spring til indhold',
     mainId: 'main',
     toasts: true,
   });
@@ -80,7 +81,7 @@
     ]"
     :style="{ [`--${p}-app-shell-sidebar`]: sidebarInlineSize }"
   >
-    <GTSkipLink :href="`#${mainId}`" />
+    <GTSkipLink :href="`#${mainId}`">{{ skipLinkLabel }}</GTSkipLink>
 
     <!-- Persistent sidebar (≥ breakpoint). Same slot content the drawer uses. -->
     <aside v-if="!isMobile" :class="`${base}__sidebar`">

@@ -159,6 +159,13 @@
       box-shadow: tokens.shadow('hard');
     }
 
+    // A window holds forms and content, so its body is normal body text, not
+    // the small muted description the other variants use.
+    &--window &__body {
+      font-size: tokens.font-size('base');
+      color: tokens.color('text');
+    }
+
     &__titlebar {
       display: flex;
       align-items: center;

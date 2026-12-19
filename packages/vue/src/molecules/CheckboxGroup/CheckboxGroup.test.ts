@@ -13,6 +13,45 @@ function mountCbGroup(props = {}) {
 }
 
 describe('CheckboxGroup', () => {
+  it('never puts aria-required on the fieldset (not allowed there)', () => {
+    for (const required of [true, false]) {
+      const wrapper = mountCbGroup({ label: 'Nationalitet', required });
+      expect(wrapper.find('fieldset').attributes('aria-required')).toBe(
+        undefined,
+      );
+    }
+  });
+
+  it('does not put required on each checkbox (at least one is enough)', () => {
+    const wrapper = mountCbGroup({ label: 'Nationalitet', required: true });
+    for (const input of wrapper.findAll('input[type="checkbox"]')) {
+      expect(input.attributes('required')).toBeUndefined();
+    }
+  });
+
+  it('says in the legend that a choice is required', () => {
+    const wrapper = mountCbGroup({ label: 'Nationalitet', required: true });
+    const legend = wrapper.find('legend');
+    expect(legend.find('[aria-hidden="true"]').text()).toBe('*');
+    expect(legend.find('.sr-only').text()).toContain('mindst én skal vælges');
+  });
+
+  it('lets the required text be overridden', () => {
+    const wrapper = mountCbGroup({
+      label: 'Nationality',
+      required: true,
+      requiredLabel: 'choose at least one',
+    });
+    expect(wrapper.find('legend .sr-only').text()).toContain(
+      'choose at least one',
+    );
+  });
+
+  it('adds no required marker when not required', () => {
+    const wrapper = mountCbGroup({ label: 'Nationalitet' });
+    expect(wrapper.find('legend').text()).toBe('Nationalitet');
+  });
+
   it('renders all options', () => {
     const wrapper = mountCbGroup();
     expect(wrapper.findAll('.gt-choice--checkbox')).toHaveLength(3);
