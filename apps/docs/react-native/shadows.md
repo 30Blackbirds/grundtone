@@ -19,6 +19,7 @@ The `shadowToRN()` helper converts structured layers to platform-native styles:
 | `xl`    | 25   | 0.1     | 13                  |
 | `2xl`   | 50   | 0.25    | 25                  |
 | `inner` | 4    | 0.06    | 2                   |
+| `hard`  | 0    | 1       | 0                   |
 
 ---
 
@@ -113,6 +114,35 @@ function PressableCard({ children }) {
     </Pressable>
   );
 }
+```
+
+---
+
+## Hard shadow
+
+`hard` is an offset shadow with no blur, drawn in the `borderStrong` colour token. Pass the theme
+colours so the token resolves per mode:
+
+```tsx
+const { theme } = useGrundtoneTheme();
+const style = shadowToRN(theme.shadowDefinitions.hard, theme.colors);
+// { shadowColor: theme.colors.borderStrong, shadowOffset: { width: 4, height: 4 },
+//   shadowOpacity: 1, shadowRadius: 0, elevation: 0 }
+```
+
+iOS draws it as a hard offset. Android has no offset shadow without blur, so `elevation` is 0 and no
+shadow is drawn there.
+
+---
+
+## Border widths
+
+`borderWidthsToRN()` converts the theme border width scale to numbers:
+
+```tsx
+import { borderWidthsToRN } from '@grundtone/react-native';
+
+const widths = borderWidthsToRN(theme.borderWidth); // { thin: 1, medium: 2, thick: 4 }
 ```
 
 ---

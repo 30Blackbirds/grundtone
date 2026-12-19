@@ -42,6 +42,9 @@ Cards must always have a **title** and **body text**. They can also contain:
 | `.card` | Base flex container with surface background and border-radius |
 | `.card--bordered` | Bordered variant — border instead of raised surface |
 | `.card--flat` | Flat variant — no background, no border |
+| `.card--window` | Window variant — title bar, solid border, hard offset shadow |
+| `.card__titlebar` | Window title bar holding the title heading and controls |
+| `.card__titlebar-actions` | Controls in the window title bar (e.g. a close button) |
 | `.card--nav` | Navigation card — entire card is clickable with hover elevation |
 | `.card--horizontal` | Horizontal layout — image left, content right |
 | `.card__media` | Image wrapper with 16:9 aspect ratio |
@@ -77,6 +80,24 @@ Navigation cards can be used with or without an image.
 ### Flat
 
 <CodePreview name="c-card-flat" />
+
+### Window
+
+A panel with a title bar, a solid border and a hard offset shadow (no blur). The title moves into
+the title bar and stays the card's heading; extra controls such as a close button go in
+`.card__titlebar-actions`. It is styled only through tokens, so a theme restyles it without CSS:
+
+| Part | Token |
+| --- | --- |
+| Border | `--border-width-medium` solid `--color-border-strong` |
+| Shadow | `--shadow-hard` |
+| Corners | `--radius-lg` |
+| Body | `--color-surface-raised` |
+| Title bar | `--color-surface-alt` background, `--color-text` text, `--border-width-medium` separator |
+
+<CodePreview name="c-card-window" />
+
+Do not put controls in the title bar of a navigation card: the whole card is already one link.
 
 ### Card with buttons
 
@@ -154,6 +175,7 @@ Never set a fixed width on the card itself. Cards in a grid automatically stretc
 - Standard cards use `<article>` for semantic grouping
 - Navigation cards use `<a>` — the entire card is one interactive element
 - Do not nest interactive elements (buttons, links) inside navigation cards
+- Window cards keep the title as a heading inside the title bar; give icon-only title bar controls an accessible name
 - Navigation cards include a `focus-visible` ring (3px solid, 2px offset)
 - `prefers-reduced-motion` disables the hover translateY animation
 - Always provide `alt` text for meaningful images; use `alt=""` for decorative images
