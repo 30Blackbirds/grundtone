@@ -88,7 +88,45 @@ const empty = emptyChangesetNames(
 // "never published" and "registry unreadable" both fail a release and need
 // different responses ([sikkerhed], riff KH-1101).
 const packages = publishablePackages();
-const unpublishedEntries = await unpublishedVersions({ packages });
+let unpublishedEntries = await unpublishedVersions({ packages });
+
+// 🔴 "ABSENT" RIGHT AFTER A PUBLISH IS OFTEN LAG, NOT ABSENCE. The registry
+// shows a new version one to three minutes after `changeset publish` returns,
+// and this step starts about a second after it. When no publish was claimed
+// and no release PR exists, the only thing left to conclude is `silent` — so
+// before concluding it, look again with backoff. A version that really was
+// never published still ends red, after the bound; one that was published
+// turns the outcome into "already on the registry". The claimed-publish
+// branch below has its own, longer read-back.
+const mayBeSilent =
+  process.env.PUBLISHED !== 'true' &&
+  !process.env.PULL_REQUEST_NUMBER &&
+  empty.length === 0 &&
+  unpublishedEntries.length > 0;
+if (mayBeSilent) {
+  let timeoutMs;
+  try {
+    timeoutMs = readbackMs(
+      process.env.ABSENT_RETRY_TIMEOUT_MS,
+      5 * 60_000,
+      'ABSENT_RETRY_TIMEOUT_MS',
+    );
+  } catch (err) {
+    console.error(`::error::registry re-check not run: ${err.message}`);
+    process.exit(1);
+  }
+  unpublishedEntries = await awaitOnRegistry({
+    packages: unpublishedEntries.map(({ name, version }) => ({
+      name,
+      version,
+    })),
+    timeoutMs,
+    intervalMs: 10_000,
+    backoff: 1.5,
+    maxIntervalMs: 60_000,
+    log: line => console.log(line),
+  });
+}
 const unpublished = describeUnpublished(unpublishedEntries);
 
 // 🔴 A CLAIMED PUBLISH IS READ BACK, PACKAGE BY PACKAGE (task 1amk32fku63).

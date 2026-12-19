@@ -278,3 +278,76 @@ describe('readbackMs — the bound must be a real bound ([sikkerhed], #284)', ()
     },
   );
 });
+
+describe('awaitOnRegistry — backoff between reads', () => {
+  const vue = { name: '@grundtone/vue', version: '3.6.0' };
+
+  /** Appears on the registry after `after` reads; the clock moves only on sleep. */
+  function appearingAfter(after) {
+    let reads = 0;
+    let t = 0;
+    const sleeps = [];
+    return {
+      sleeps,
+      fetchImpl: async () => {
+        reads += 1;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            versions: reads > after ? { [vue.version]: {} } : {},
+          }),
+        };
+      },
+      now: () => t,
+      sleep: ms => {
+        sleeps.push(ms);
+        t += ms;
+        return Promise.resolve();
+      },
+    };
+  }
+
+  const run = (reg, extra = {}) =>
+    awaitOnRegistry({
+      packages: [vue],
+      timeoutMs: 300_000,
+      intervalMs: 10_000,
+      fetchImpl: reg.fetchImpl,
+      now: reg.now,
+      sleep: reg.sleep,
+      ...extra,
+    });
+
+  it('keeps the interval fixed when no backoff is given', async () => {
+    const reg = appearingAfter(3);
+    expect(await run(reg)).toEqual([]);
+    expect(reg.sleeps).toEqual([10_000, 10_000, 10_000]);
+  });
+
+  it('grows the interval by the factor and stops at the ceiling', async () => {
+    const reg = appearingAfter(5);
+    expect(await run(reg, { backoff: 2, maxIntervalMs: 30_000 })).toEqual([]);
+    expect(reg.sleeps).toEqual([10_000, 20_000, 30_000, 30_000, 30_000]);
+  });
+
+  it('finds a version that appears minutes late, within the bound', async () => {
+    // ~2 minutes of lag: reads at 0, 10, 25, 47.5, 81, 131 s ... then present.
+    const reg = appearingAfter(5);
+    const out = await run(reg, { backoff: 1.5, maxIntervalMs: 60_000 });
+    expect(out).toEqual([]);
+    expect(reg.now()).toBeLessThan(300_000);
+  });
+
+  it('still reports a version that never appears, once the bound passes', async () => {
+    const reg = appearingAfter(Infinity);
+    const out = await run(reg, {
+      timeoutMs: 120_000,
+      backoff: 1.5,
+      maxIntervalMs: 60_000,
+    });
+    expect(out).toHaveLength(1);
+    expect(out[0].cause).toBe(CAUSE.MISSING);
+    expect(reg.now()).toBeGreaterThanOrEqual(120_000);
+  });
+});
