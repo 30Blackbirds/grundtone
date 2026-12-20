@@ -12,7 +12,7 @@ import { isValidCPR, isValidEmail, isValidDate } from '@grundtone/utils';
 | Function                           | Args                            | Returns                                    |
 | ---------------------------------- | ------------------------------- | ------------------------------------------ |
 | `isValidCPR(cpr)`                  | string (with or without hyphen) | boolean — Danish CPR with modulus 11 check |
-| `isValidEmail(email)`              | string                          | boolean                                    |
+| `isValidEmail(email)`              | string                          | boolean — loose client-side check          |
 | `isValidPhoneNumber(phone)`        | string                          | boolean — Danish 8-digit                   |
 | `isValidCVR(cvr)`                  | string                          | boolean — Danish CVR with modulus 11       |
 | `isValidURL(url)`                  | string                          | boolean — HTTP(S) only                     |
@@ -70,8 +70,14 @@ getSystemThemeMode(); // → 'light' | 'dark' (from prefers-color-scheme)
 ## Formatting
 
 ```typescript
-import { formatCPR, formatPhoneNumber } from '@grundtone/utils';
+import { formatDate, toIsoDate, formatPhoneNumber } from '@grundtone/utils';
 
-formatCPR('0101901234'); // → '010190-1234'
+formatDate('2027-06-30'); // → '30. juni 2027' (calendar day, no time-zone shift)
+formatDate(new Date('2027-03-01T23:30:00Z')); // → '2. marts 2027' (Europe/Copenhagen)
+formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // → '1. marts 2027'
+toIsoDate({ day: '5', month: '3', year: '1990' }); // → '1990-03-05' (null if invalid)
 formatPhoneNumber('12345678'); // → '12 34 56 78'
 ```
+
+`formatDate` reads `Date` instances and full ISO timestamps in `options.timeZone` (default
+`'Europe/Copenhagen'`). A bare `'YYYY-MM-DD'` string is a calendar day and ignores it.

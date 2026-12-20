@@ -11,10 +11,10 @@ npm install @grundtone/utils
 ## Usage
 
 ```typescript
-import { formatCurrency, formatDanishDate, isValidCPR } from '@grundtone/utils';
+import { formatCurrency, formatDate, isValidCPR } from '@grundtone/utils';
 
 formatCurrency(1234.56); // '1.234,56 kr.'
-formatDanishDate(new Date()); // 'DD/MM/YYYY'
+formatDate('2027-06-30'); // '30. juni 2027'
 isValidCPR('123456-7890'); // true
 ```
 
@@ -23,13 +23,18 @@ isValidCPR('123456-7890'); // true
 ### Formatting
 
 - `formatCurrency(amount, currency?)` - Format as Danish currency
-- `formatDanishDate(date)` - Format date in Danish locale
+- `formatDate(date, options?)` - Format a date in Danish long format (`30. juni 2027`). A bare
+  `YYYY-MM-DD` string is a calendar day and is never time-zone shifted. `Date` instances and full
+  ISO timestamps are read in `options.timeZone` (default `Europe/Copenhagen`)
+- `toIsoDate({ day, month, year })` - Convert date parts to `YYYY-MM-DD`, or `null` if not a valid
+  date
 - `formatPhoneNumber(phone)` - Format Danish phone number
 
 ### Validation
 
 - `isValidCPR(cpr)` - Validate Danish CPR number
-- `isValidEmail(email)` - Validate email address
+- `isValidEmail(email)` - Loose client-side email check (one `@`, dotted domain, Unicode domains
+  allowed); the server decides
 - `isValidPhoneNumber(phone)` - Validate Danish phone number
 - `isValidCVR(cvr)` - Validate Danish CVR number (modulus 11)
 - `isValidURL(url)` - Validate HTTP(S) URL

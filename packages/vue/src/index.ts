@@ -110,7 +110,8 @@ export type { ToggleProps, ToggleSize } from './atoms/Toggle';
 
 // Theme
 export { default as GrundtoneThemeProvider } from './ThemeProvider.vue';
-export { applyThemeToDOM } from './applyThemeToDOM';
+export { applyThemeToDOM, applyThemeTokens } from './applyThemeToDOM';
+export type { PartialThemeTokens } from './applyThemeToDOM';
 export { getSystemThemeMode } from '@grundtone/utils';
 
 // Composables
