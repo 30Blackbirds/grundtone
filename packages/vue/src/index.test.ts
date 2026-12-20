@@ -40,4 +40,20 @@ describe('package entry', () => {
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });
+
+  it.each([
+    'GTFocusPoint',
+    'GTFolderList',
+    'GTMediaGrid',
+    'GTMediaTile',
+  ] as const)('exports %s', name => {
+    expect(pkg[name]).toBeDefined();
+  });
+
+  it('exports the media drag MIME type and helpers', () => {
+    expect(pkg.MEDIA_DRAG_MIME).toBe('application/x-grundtone-media');
+    expect(typeof pkg.readMediaDragPayload).toBe('function');
+    expect(typeof pkg.hasMediaDragPayload).toBe('function');
+    expect(typeof pkg.writeMediaDragPayload).toBe('function');
+  });
 });

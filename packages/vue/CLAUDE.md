@@ -30,6 +30,8 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTDateInput`    | `{ day, month, year }` | `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `dayLabel`, `monthLabel`, `yearLabel`, `autocomplete`                        |
 | `GTDetails`      | —                      | `summary` (required), `variant` (default/subtle/card), `open`                                                                                  |
 | `GTDivider`      | —                      | `label` (or default slot), `spacing` (none/xs/sm/md/lg/xl/2xl/3xl)                                                                             |
+| `GTFileUpload`   | —                      | `label`, `accept`, `maxSize`, `multiple`, `uploads` (`{ id, name, progress, error }[]`). Emits `change`, `error`, `retry` (id)                 |
+| `GTFocusPoint`   | `{ x, y } \| null`     | `src`, `alt`, `label`, `hint`, `disabled`, `valueText`. Arrows 0.01, Shift 0.1, Delete clears                                                  |
 | `GTIcon`         | —                      | `name`, `size` (xs/sm/md/lg/xl/2xl), `label`, `color`                                                                                          |
 | `GTInput`        | `string`               | `type`, `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `readonly`, `prefix`, `suffix`, `width`, `charWidth`, `autocomplete` |
 | `GTSelect`       | `string`               | `options` (required), `size`, `label`, `helpText`, `errorText`, `placeholder`                                                                  |
@@ -47,7 +49,9 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTBreadcrumb`                    | —          | `items` (required), `separator`                                                                                                             |
 | `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat/window), `nav`, `href`, `horizontal`, `image`, slot `titlebar`                          |
 | `GTCookieMessage`                 | —          | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                      |
-| `GTNavLink` + `GTNavList`         | `expanded` | `label`, `href`, `to` + `as`, `icon`, `current`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slot `children` for sub-items                |
+| `GTFolderList`                    | —          | `items` (`{ id, name, count }[]`), `current` (null = All), `allLabel`, `allCount`. Emits `select`, `drop`. Slot `actions`                   |
+| `GTMediaGrid` + `GTMediaTile`     | `selected` | `items`, `multiple`, `columns`, `loading`, `skeletonCount`, `draggable`, `label`. Emits `dragstart`. Slots `icon`, `badge`                  |
+| `GTNavLink` + `GTNavList`         | `expanded` | `label`, `href`, `to` + `as`, `icon`, `current`, `currentType`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slots `children`, `actions`   |
 | `GTOverflowMenu`                  | —          | `items` (`label`, `value`, `href`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`), `label`, `align`, `dotLabel` |
 | `GTTabs` + `GTTabPanel`           | `string`   | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                               |
 

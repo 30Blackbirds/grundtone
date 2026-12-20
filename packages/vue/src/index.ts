@@ -19,7 +19,9 @@ export type {
   AutocompleteSize,
 } from './atoms/Autocomplete';
 export { GTFileUpload } from './atoms/FileUpload';
-export type { FileUploadProps } from './atoms/FileUpload';
+export type { FileUploadProgress, FileUploadProps } from './atoms/FileUpload';
+export { GTFocusPoint } from './atoms/FocusPoint';
+export type { FocusPointProps, FocusPointValue } from './atoms/FocusPoint';
 export { GTAvatar } from './atoms/Avatar';
 export type { AvatarProps, AvatarSize, AvatarShape } from './atoms/Avatar';
 export { GTBadge } from './atoms/Badge';
@@ -206,6 +208,28 @@ export type {
   CheckboxGroupProps,
   CheckboxOption,
 } from './molecules/CheckboxGroup';
+export { GTFolderList } from './molecules/FolderList';
+export type {
+  FolderDropDetail,
+  FolderItem,
+  FolderListProps,
+} from './molecules/FolderList';
+export {
+  GTMediaGrid,
+  GTMediaTile,
+  MEDIA_DRAG_MIME,
+  hasMediaDragPayload,
+  readMediaDragPayload,
+  writeMediaDragPayload,
+} from './molecules/MediaGrid';
+export type {
+  MediaDragPayload,
+  MediaDragStartDetail,
+  MediaGridProps,
+  MediaId,
+  MediaItem,
+  MediaTileProps,
+} from './molecules/MediaGrid';
 export { GTModal } from './molecules/Modal';
 export type { ModalProps, ModalTransition } from './molecules/Modal';
 export { GTNavLink, GTNavList } from './molecules/NavLink';
