@@ -52,6 +52,20 @@ export type {
   DateInputSize,
 } from './atoms/DateInput';
 export { GTInput } from './atoms/Input';
+export {
+  GTKbd,
+  describeKey,
+  isApplePlatform,
+  matchesKeys,
+  parseKeys,
+} from './atoms/Kbd';
+export type {
+  KbdProps,
+  KbdSize,
+  KbdKeys,
+  KbdKeyNames,
+  KbdPlatform,
+} from './atoms/Kbd';
 export { GTOtpInput } from './atoms/OtpInput';
 export type { OtpInputProps } from './atoms/OtpInput';
 export { GTPasswordInput } from './atoms/PasswordInput';
@@ -207,7 +221,22 @@ export type {
   CheckboxOption,
 } from './molecules/CheckboxGroup';
 export { GTModal } from './molecules/Modal';
-export type { ModalProps, ModalTransition } from './molecules/Modal';
+export type {
+  ModalProps,
+  ModalSize,
+  ModalTransition,
+  ModalVariant,
+} from './molecules/Modal';
+export {
+  GTCommandPalette,
+  useCommandPaletteShortcut,
+} from './molecules/CommandPalette';
+export type {
+  CommandPaletteGroup,
+  CommandPaletteItem,
+  CommandPaletteItemSlotProps,
+  CommandPaletteProps,
+} from './molecules/CommandPalette';
 export { GTNavLink, GTNavList } from './molecules/NavLink';
 export type { NavLinkProps, NavLinkItem } from './molecules/NavLink';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
@@ -215,6 +244,8 @@ export type {
   OverflowMenuProps,
   OverflowMenuItem,
   OverflowMenuItemAvatar,
+  OverflowMenuGroup,
+  OverflowMenuTriggerSlotProps,
 } from './molecules/OverflowMenu';
 export { GTSearchField } from './molecules/SearchField';
 export type {

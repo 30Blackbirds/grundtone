@@ -2,9 +2,17 @@
   import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTAvatar } from '../../atoms/Avatar';
-  import type { OverflowMenuProps, OverflowMenuItem } from './types';
+  import { GTIcon } from '../../atoms/Icon';
+  import type {
+    OverflowMenuGroup,
+    OverflowMenuItem,
+    OverflowMenuProps,
+    OverflowMenuTriggerSlotProps,
+  } from './types';
 
   const props = withDefaults(defineProps<OverflowMenuProps>(), {
+    items: () => [],
+    groups: undefined,
     label: undefined,
     align: 'right',
     ariaLabel: 'Flere muligheder',
@@ -15,10 +23,18 @@
     select: [item: OverflowMenuItem];
   }>();
 
+  defineSlots<{
+    /** Replaces the default trigger content; the trigger stays the button */
+    trigger?: (props: OverflowMenuTriggerSlotProps) => unknown;
+    /** Non-interactive content under the items, outside the menu */
+    footer?: () => unknown;
+  }>();
+
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-overflow-menu`);
 
   const menuId = `overflow-${useId()}`;
+  const triggerId = `${menuId}-trigger`;
   const isOpen = ref(false);
   const triggerRef = ref<HTMLElement | null>(null);
   const panelRef = ref<HTMLElement | null>(null);
@@ -29,7 +45,30 @@
     return !!(item.description || item.avatar || item.dot || item.current);
   }
 
-  const descId = (i: number) => `${menuId}-desc-${i}`;
+  // `groups` wins when it has entries; otherwise `items` is one unlabelled
+  // section, which renders exactly as before.
+  const grouped = computed(() => !!props.groups?.length);
+  const sections = computed<OverflowMenuGroup[]>(() =>
+    grouped.value ? props.groups! : [{ items: props.items }],
+  );
+
+  const descId = (g: number, i: number) => `${menuId}-desc-${g}-${i}`;
+  const hintId = (g: number, i: number) => `${menuId}-hint-${g}-${i}`;
+  const groupLabelId = (g: number) => `${menuId}-group-${g}`;
+
+  /** Description and hint are read after the name, not as part of it. */
+  function describedBy(item: OverflowMenuItem, g: number, i: number) {
+    const ids = [
+      item.description ? descId(g, i) : '',
+      item.hint || item.hintLabel ? hintId(g, i) : '',
+    ].filter(Boolean);
+    return ids.length ? ids.join(' ') : undefined;
+  }
+
+  function relFor(item: OverflowMenuItem) {
+    if (item.rel) return item.rel;
+    return item.target === '_blank' ? 'noopener noreferrer' : undefined;
+  }
 
   function toggle() {
     if (isOpen.value) close();
@@ -96,8 +135,14 @@
     close();
   }
 
-  function onSelect(item: OverflowMenuItem) {
-    if (item.disabled) return;
+  // Links navigate: only items without href (buttons) and disabled items have
+  // their default prevented.
+  function onItemClick(e: Event, item: OverflowMenuItem) {
+    if (item.disabled) {
+      e.preventDefault();
+      return;
+    }
+    if (!item.href) e.preventDefault();
     emit('select', item);
     close();
   }
@@ -114,9 +159,22 @@
 
     switch (ke.key) {
       case 'Escape':
+        if (!isOpen.value) return;
+        // The open menu is the topmost layer: a modal or drawer around it
+        // must not close on the same press.
         e.preventDefault();
+        e.stopPropagation();
         close();
         break;
+      case ' ': {
+        // Space activates a menu item; links do not do that natively.
+        const el = document.activeElement as HTMLElement | null;
+        if (el?.tagName === 'A' && items.includes(el)) {
+          e.preventDefault();
+          el.click();
+        }
+        break;
+      }
       case 'ArrowDown':
         e.preventDefault();
         items[(idx + 1) % items.length]?.focus();
@@ -153,93 +211,151 @@
     @keydown="onKeydown"
   >
     <button
+      :id="triggerId"
       ref="triggerRef"
       :class="`${base}__trigger`"
       type="button"
       :aria-expanded="isOpen"
       aria-haspopup="menu"
       :aria-controls="menuId"
-      :aria-label="label ? undefined : ariaLabel"
+      :aria-label="label || $slots.trigger ? undefined : ariaLabel"
       @click.stop="toggle"
     >
-      <span v-if="label">{{ label }}</span>
-      <span v-else aria-hidden="true">&#x22EF;</span>
+      <slot name="trigger" :open="isOpen">
+        <span v-if="label">{{ label }}</span>
+        <span v-else aria-hidden="true">&#x22EF;</span>
+      </slot>
     </button>
 
+    <!-- With a footer the panel holds the menu and the footer side by side in
+         the tree, so the footer is not inside role="menu". -->
     <div
       v-if="isOpen"
-      :id="menuId"
+      :id="$slots.footer ? undefined : menuId"
       ref="panelRef"
       :class="`${base}__panel`"
-      role="menu"
+      :role="$slots.footer ? undefined : 'menu'"
+      :aria-labelledby="$slots.footer ? undefined : triggerId"
       :style="panelPosition"
     >
-      <ul :class="`${base}__list`">
-        <li v-for="(item, i) in items" :key="i" :class="`${base}__item`">
-          <component
-            :is="item.href ? 'a' : 'button'"
-            :href="item.href"
-            :class="[
-              `${base}__link`,
-              {
-                [`${base}__link--active`]: item.active,
-                [`${base}__link--danger`]: item.danger,
-                [`${base}__link--disabled`]: item.disabled,
-                [`${base}__link--rich`]: isRich(item),
-                [`${base}__link--current`]: item.current,
-              },
-            ]"
-            role="menuitem"
-            :tabindex="item.disabled ? -1 : 0"
-            :aria-disabled="item.disabled || undefined"
-            :aria-current="item.current ? 'true' : undefined"
-            :aria-describedby="item.description ? descId(i) : undefined"
-            @click.prevent="onSelect(item)"
+      <div
+        :id="$slots.footer ? menuId : undefined"
+        :class="`${base}__menu`"
+        :role="$slots.footer ? 'menu' : 'none'"
+        :aria-labelledby="$slots.footer ? triggerId : undefined"
+      >
+        <template v-for="(section, g) in sections" :key="g">
+          <div v-if="g > 0" role="separator" :class="`${base}__separator`" />
+          <div
+            v-if="section.label"
+            :id="groupLabelId(g)"
+            role="presentation"
+            :class="`${base}__group-label`"
           >
-            <template v-if="isRich(item)">
-              <GTAvatar
-                v-if="item.avatar"
-                v-bind="item.avatar"
-                size="sm"
-                decorative
-                :class="`${base}__avatar`"
-              />
-              <span :class="`${base}__text`">
-                <span :class="`${base}__label`">{{ item.label }}</span>
-                <!-- Read once, as the description, not again in the name. -->
-                <span
-                  v-if="item.description"
-                  :id="descId(i)"
-                  :class="`${base}__description`"
-                  aria-hidden="true"
-                  >{{ item.description }}</span
-                >
-              </span>
-              <template v-if="item.dot">
-                <span :class="`${base}__dot`" aria-hidden="true" />
-                <span class="sr-only">, {{ dotLabel }}</span>
-              </template>
-              <svg
-                v-if="item.current"
-                :class="`${base}__check`"
-                viewBox="0 0 16 16"
-                aria-hidden="true"
-                focusable="false"
+            {{ section.label }}
+          </div>
+          <ul
+            :class="`${base}__list`"
+            :role="grouped ? 'group' : 'none'"
+            :aria-labelledby="section.label ? groupLabelId(g) : undefined"
+          >
+            <li
+              v-for="(item, i) in section.items"
+              :key="i"
+              :class="`${base}__item`"
+              role="none"
+            >
+              <component
+                :is="item.href ? 'a' : 'button'"
+                :href="item.href && !item.disabled ? item.href : undefined"
+                :target="item.href ? item.target : undefined"
+                :rel="item.href ? relFor(item) : undefined"
+                :type="item.href ? undefined : 'button'"
+                :class="[
+                  `${base}__link`,
+                  {
+                    [`${base}__link--active`]: item.active,
+                    [`${base}__link--danger`]: item.danger,
+                    [`${base}__link--disabled`]: item.disabled,
+                    [`${base}__link--rich`]: isRich(item),
+                    [`${base}__link--current`]: item.current,
+                  },
+                ]"
+                role="menuitem"
+                :tabindex="item.disabled ? -1 : 0"
+                :aria-disabled="item.disabled || undefined"
+                :aria-current="item.current ? 'true' : undefined"
+                :aria-describedby="describedBy(item, g, i)"
+                @click="onItemClick($event, item)"
               >
-                <path
-                  d="M3 8.5l3.2 3.2L13 4.8"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <GTIcon
+                  v-if="item.icon"
+                  :name="item.icon"
+                  size="sm"
+                  :class="`${base}__icon`"
                 />
-              </svg>
-            </template>
-            <template v-else>{{ item.label }}</template>
-          </component>
-        </li>
-      </ul>
+                <template v-if="isRich(item)">
+                  <GTAvatar
+                    v-if="item.avatar"
+                    v-bind="item.avatar"
+                    size="sm"
+                    decorative
+                    :class="`${base}__avatar`"
+                  />
+                  <span :class="`${base}__text`">
+                    <span :class="`${base}__label`">{{ item.label }}</span>
+                    <!-- Read once, as the description, not again in the name. -->
+                    <span
+                      v-if="item.description"
+                      :id="descId(g, i)"
+                      :class="`${base}__description`"
+                      aria-hidden="true"
+                      >{{ item.description }}</span
+                    >
+                  </span>
+                </template>
+                <template v-else>{{ item.label }}</template>
+                <!-- The hint is read as the description, not in the name. -->
+                <span
+                  v-if="item.hint"
+                  :id="item.hintLabel ? undefined : hintId(g, i)"
+                  :class="`${base}__hint`"
+                  aria-hidden="true"
+                  >{{ item.hint }}</span
+                >
+                <span v-if="item.hintLabel" :id="hintId(g, i)" hidden>{{
+                  item.hintLabel
+                }}</span>
+                <template v-if="isRich(item)">
+                  <template v-if="item.dot">
+                    <span :class="`${base}__dot`" aria-hidden="true" />
+                    <span class="sr-only">, {{ dotLabel }}</span>
+                  </template>
+                  <svg
+                    v-if="item.current"
+                    :class="`${base}__check`"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M3 8.5l3.2 3.2L13 4.8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </template>
+              </component>
+            </li>
+          </ul>
+        </template>
+      </div>
+      <div v-if="$slots.footer" :class="`${base}__footer`">
+        <slot name="footer" />
+      </div>
     </div>
   </div>
 </template>
@@ -371,6 +487,48 @@
       margin: 0.5rem 0;
       border: 0;
       border-top: 1px solid tokens.color('border-medium');
+    }
+
+    &__separator {
+      height: 0;
+      margin: 0;
+      border-top: tokens.border-width('thin') solid
+        tokens.color('border-medium');
+    }
+
+    // Text colour like the description: text-secondary on the panel surface is
+    // under 4.5:1 in light mode. Size and weight carry the hierarchy.
+    &__group-label {
+      padding: tokens.space('sm') 1rem 0;
+      color: tokens.color('text');
+      font-size: tokens.font-size('xs');
+      font-weight: tokens.font-weight('semibold');
+      line-height: tokens.line-height('normal');
+    }
+
+    &__icon {
+      flex-shrink: 0;
+    }
+
+    &__hint {
+      flex-shrink: 0;
+      margin-left: auto;
+      padding-left: tokens.space('md');
+      color: tokens.color('text');
+      font-size: tokens.font-size('xs');
+      font-variant-numeric: tabular-nums;
+    }
+
+    // Not part of the menu: plain text a user can select and copy.
+    &__footer {
+      padding: tokens.space('sm') 1rem;
+      border-top: tokens.border-width('thin') solid
+        tokens.color('border-medium');
+      color: tokens.color('text');
+      font-size: tokens.font-size('xs');
+      line-height: tokens.line-height('normal');
+      user-select: text;
+      cursor: auto;
     }
 
     &__link {

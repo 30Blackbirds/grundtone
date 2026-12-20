@@ -154,9 +154,7 @@
     // Window: title bar, solid border, hard offset shadow — tokens only, so a
     // theme restyles it without CSS overrides.
     &--window {
-      background: tokens.color('surface-raised');
-      border: tokens.border-width('medium') solid tokens.color('border-strong');
-      box-shadow: tokens.shadow('hard');
+      @include tokens.window-frame;
     }
 
     // A window holds forms and content, so its body is normal body text, not
@@ -167,21 +165,10 @@
     }
 
     &__titlebar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: tokens.space('sm');
-      min-height: 2.5rem;
-      padding: tokens.space('xs') tokens.space('md');
-      background: tokens.color('surface-alt');
-      color: tokens.color('text');
-      border-bottom: tokens.border-width('medium') solid
-        tokens.color('border-strong');
+      @include tokens.window-titlebar;
 
       .#{$prefix}-card__title {
-        font-size: tokens.font-size('base');
-        min-width: 0;
-        overflow-wrap: anywhere;
+        @include tokens.window-title;
       }
     }
 
