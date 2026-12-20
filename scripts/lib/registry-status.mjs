@@ -113,6 +113,8 @@ export function describeUnpublished(entries) {
  * @param {{name: string, version: string}[]} input.packages
  * @param {number} input.timeoutMs
  * @param {number} input.intervalMs
+ * @param {number} [input.backoff]        factor applied to the interval after each round (default 1 = fixed)
+ * @param {number} [input.maxIntervalMs]  ceiling for the grown interval (default: no ceiling)
  * @param {typeof fetch} [input.fetchImpl]
  * @param {string} [input.registryBase]
  * @param {(ms: number) => Promise<void>} [input.sleep]
@@ -123,6 +125,8 @@ export async function awaitOnRegistry({
   packages,
   timeoutMs,
   intervalMs,
+  backoff = 1,
+  maxIntervalMs = Infinity,
   fetchImpl = fetch,
   registryBase,
   sleep = ms => new Promise(r => setTimeout(r, ms)),
@@ -136,6 +140,7 @@ export async function awaitOnRegistry({
   // everything else would return [] and the name that was never queried
   // would vanish — a green release about a package nobody checked.
   const refused = [];
+  let waitMs = intervalMs;
   for (let attempt = 1; ; attempt += 1) {
     const missing = await unpublishedVersions({
       packages: pending,
@@ -150,10 +155,11 @@ export async function awaitOnRegistry({
       );
     log(
       `read-back attempt ${attempt}: ${missing.length} of ${packages.length} not yet on the registry ` +
-        `(${describeUnpublished(missing).join(', ')}); retrying in ${Math.round(intervalMs / 1000)}s`,
+        `(${describeUnpublished(missing).join(', ')}); retrying in ${Math.round(waitMs / 1000)}s`,
     );
     pending = retryable.map(({ name, version }) => ({ name, version }));
-    await sleep(intervalMs);
+    await sleep(waitMs);
+    waitMs = Math.min(waitMs * backoff, maxIntervalMs);
   }
 }
 

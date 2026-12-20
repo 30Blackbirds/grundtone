@@ -184,6 +184,16 @@ jobs:
           # local-dev safety net, not a CI one.
           HUSKY: '0'
 
+      # Pushes the git tags `changeset publish` created on the runner.
+      # changesets/action only pushes a tag after it reads a `New tag:` line
+      # in the publish output, and @changesets/cli 3 prints `Created git tags.`
+      # instead, so since the upgrade no release tag has reached GitHub. The
+      # checkout fetched every remote tag, so this sends only the new ones
+      # (and nothing when no package was published). The job already holds
+      # contents: write.
+      - name: Push release tags
+        run: git push origin --tags
+
       # 🔴 UNCONDITIONAL, and that is the whole point (riff f9xld6w1). The only
       # trace of "green but published nothing" was the summary step below
       # showing as `skipped`, because it is gated on the same flag — and
