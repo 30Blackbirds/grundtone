@@ -57,21 +57,43 @@ export const isValidCPR = (cpr: string): boolean => {
   return true;
 };
 
+const EMAIL_MAX_LENGTH = 254;
+const DOMAIN_LABEL =
+  /^[\p{L}\p{M}\p{N}](?:[\p{L}\p{M}\p{N}-]*[\p{L}\p{M}\p{N}])?$/u;
+const DOMAIN_TLD = /^(?:[\p{L}\p{M}]{2,}|xn--[a-z0-9-]{2,})$/iu;
+
 /**
- * Validerer en email adresse
- * Uses a simpler regex to avoid ReDoS vulnerability
+ * Deliberately loose, client-side email check. The server is the authority.
+ *
+ * Accepts: exactly one `@`, a non-empty local part without whitespace
+ * (so `+` tags and apostrophes are fine), and a domain made of at least two
+ * non-empty dot-separated labels. Labels may contain Unicode letters, marks
+ * and digits (internationalised domains such as `blåbær.dk`) and hyphens in
+ * the middle. The last label (TLD) must be at least two letters or a
+ * punycode `xn--` label.
+ *
+ * Rejects whitespace, multiple `@`, empty labels (leading, trailing or
+ * double dots in the domain), domains without a dot and a one-letter TLD.
+ * Runs in linear time (no nested quantifiers).
+ *
+ * @param email The address to check
+ * @returns true if the address looks plausible
  */
 export const isValidEmail = (email: string): boolean => {
-  // Simple validation: one @ symbol, domain with at least one dot
-  const parts = email.split('@');
-  if (parts.length !== 2) return false;
+  if (typeof email !== 'string' || email.length > EMAIL_MAX_LENGTH) {
+    return false;
+  }
+  if (/\s/u.test(email)) return false;
 
-  const [local, domain] = parts;
-  if (!local || !domain) return false;
-  if (domain.indexOf('.') === -1) return false;
+  const at = email.indexOf('@');
+  if (at < 1 || at !== email.lastIndexOf('@')) return false;
 
-  // Basic character validation without complex regex
-  return /^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+  const domain = email.slice(at + 1);
+  const labels = domain.split('.');
+  if (labels.length < 2) return false;
+  if (!labels.every(label => DOMAIN_LABEL.test(label))) return false;
+
+  return DOMAIN_TLD.test(labels[labels.length - 1]);
 };
 
 /**
