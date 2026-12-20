@@ -180,6 +180,28 @@ corresponding export in `packages/core/src/theme-preset.ts` and rebuild:
 
 ---
 
+## Applying only some tokens
+
+`applyThemeToDOM(theme)` writes every token of a full theme inline on the root element. If your app
+maps some tokens itself (for example in its own stylesheet), use `applyThemeTokens()` from
+`@grundtone/vue`. It writes only the variables you pass and never fills in defaults:
+
+```ts
+import { applyThemeTokens } from '@grundtone/vue';
+
+// Sets --color-primary and --radius-md; nothing else is touched.
+applyThemeTokens({
+  colors: { primary: '#0a7d5a' },
+  radius: { md: '6px' },
+});
+
+// Optional second argument: a target element instead of <html>.
+applyThemeTokens({ mode: 'dark' }, el); // also sets color-scheme
+```
+
+`color-scheme` is only written when `mode` is given, and `--shadow-none` is only written by
+`applyThemeToDOM`. Without a `document` (SSR) the call does nothing.
+
 ## Changing the Default Colors (Self-Hosting)
 
 If you fork or self-host Grundtone, you can change the **system-wide defaults** so every app that

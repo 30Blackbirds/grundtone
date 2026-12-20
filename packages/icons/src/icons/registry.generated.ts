@@ -28,6 +28,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  copy: {
+    body: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/> <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   'eye-off': {
     body: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/> <line x1="1" y1="1" x2="23" y2="23"/>',
     viewBox: '0 0 24 24',
@@ -43,8 +48,48 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  image: {
+    body: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/> <circle cx="8.5" cy="8.5" r="1.5"/> <polyline points="21 15 16 10 5 21"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  keyboard: {
+    body: '<path d="M10 8h.01"/> <path d="M12 12h.01"/> <path d="M14 8h.01"/> <path d="M16 12h.01"/> <path d="M18 8h.01"/> <path d="M6 8h.01"/> <path d="M7 16h10"/> <path d="M8 12h.01"/> <rect width="20" height="16" x="2" y="4" rx="2"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  'log-out': {
+    body: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/> <polyline points="16 17 21 12 16 7"/> <line x1="21" y1="12" x2="9" y2="12"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  mail: {
+    body: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/> <polyline points="22,6 12,13 2,6"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  'message-square': {
+    body: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  plus: {
+    body: '<line x1="12" y1="5" x2="12" y2="19"/> <line x1="5" y1="12" x2="19" y2="12"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   search: {
     body: '<circle cx="11" cy="11" r="8"/> <path d="M21 21l-4.35-4.35"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  'sliders-horizontal': {
+    body: '<path d="M10 5H3"/> <path d="M12 19H3"/> <path d="M14 3v4"/> <path d="M16 17v4"/> <path d="M21 12h-9"/> <path d="M21 19h-5"/> <path d="M21 5h-7"/> <path d="M8 10v4"/> <path d="M8 12H3"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  tag: {
+    body: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/> <line x1="7" y1="7" x2="7.01" y2="7"/>',
     viewBox: '0 0 24 24',
     category: 'action',
   },
@@ -53,6 +98,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  'app-window': {
+    body: '<rect x="2" y="4" width="20" height="16" rx="2"/> <path d="M14 4v4"/> <path d="M18 4v4"/> <path d="M2 8h20"/>',
+    viewBox: '0 0 24 24',
+    category: 'navigation',
+  },
   'arrow-left': {
     body: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
     viewBox: '0 0 24 24',
@@ -60,6 +110,16 @@ export const iconRegistry = {
   },
   'arrow-right': {
     body: '<path d="M5 12h14M12 5l7 7-7 7"/>',
+    viewBox: '0 0 24 24',
+    category: 'navigation',
+  },
+  'book-open': {
+    body: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/> <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    viewBox: '0 0 24 24',
+    category: 'navigation',
+  },
+  'chevron-down': {
+    body: '<polyline points="6 9 12 15 18 9"/>',
     viewBox: '0 0 24 24',
     category: 'navigation',
   },
@@ -103,6 +163,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'navigation',
   },
+  'layout-grid': {
+    body: '<rect width="7" height="7" x="3" y="3" rx="1"/> <rect width="7" height="7" x="14" y="3" rx="1"/> <rect width="7" height="7" x="14" y="14" rx="1"/> <rect width="7" height="7" x="3" y="14" rx="1"/>',
+    viewBox: '0 0 24 24',
+    category: 'navigation',
+  },
   list: {
     body: '<line x1="8" y1="6" x2="21" y2="6"/> <line x1="8" y1="12" x2="21" y2="12"/> <line x1="8" y1="18" x2="21" y2="18"/> <line x1="3" y1="6" x2="3.01" y2="6"/> <line x1="3" y1="12" x2="3.01" y2="12"/> <line x1="3" y1="18" x2="3.01" y2="18"/>',
     viewBox: '0 0 24 24',
@@ -123,6 +188,36 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'navigation',
   },
+  box: {
+    body: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/> <polyline points="3.27 6.96 12 12.01 20.73 6.96"/> <line x1="12" y1="22.08" x2="12" y2="12"/>',
+    viewBox: '0 0 24 24',
+    category: 'object',
+  },
+  braces: {
+    body: '<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
+    viewBox: '0 0 24 24',
+    category: 'object',
+  },
+  'building-2': {
+    body: '<path d="M10 12h4"/> <path d="M10 8h4"/> <path d="M14 21v-3a2 2 0 0 0-4 0v3"/> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
+    viewBox: '0 0 24 24',
+    category: 'object',
+  },
+  rocket: {
+    body: '<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>',
+    viewBox: '0 0 24 24',
+    category: 'object',
+  },
+  user: {
+    body: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/>',
+    viewBox: '0 0 24 24',
+    category: 'object',
+  },
+  activity: {
+    body: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+    viewBox: '0 0 24 24',
+    category: 'status',
+  },
   'alert-circle': {
     body: '<circle cx="12" cy="12" r="10"/> <path d="M12 8v4M12 16h.01"/>',
     viewBox: '0 0 24 24',
@@ -138,6 +233,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'status',
   },
+  'help-circle': {
+    body: '<circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <line x1="12" y1="17" x2="12.01" y2="17"/>',
+    viewBox: '0 0 24 24',
+    category: 'status',
+  },
   'info-circle': {
     body: '<circle cx="12" cy="12" r="10"/> <path d="M12 16v-4M12 8h.01"/>',
     viewBox: '0 0 24 24',
@@ -147,6 +247,11 @@ export const iconRegistry = {
 
 export type IconName = keyof typeof iconRegistry;
 
-export const iconCategories = ['action', 'navigation', 'status'] as const;
+export const iconCategories = [
+  'action',
+  'navigation',
+  'object',
+  'status',
+] as const;
 
 export type IconCategory = (typeof iconCategories)[number];
