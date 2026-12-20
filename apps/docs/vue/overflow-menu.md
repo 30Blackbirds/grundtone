@@ -110,11 +110,86 @@ exactly as before.
 - `avatar` renders a decorative `GTAvatar` (size `sm`); the label already names the item.
 - `dot` shows a dot with screen-reader text from the `dotLabel` prop (default `'ny aktivitet'`).
 
+### Custom trigger
+
+The `#trigger` slot replaces the "⋯" content. The trigger stays the real `<button>` with
+`aria-haspopup="menu"` and `aria-expanded`. Like `label`, the slot content names the button, so
+`ariaLabel` is not applied; for an icon-only trigger give the icon a label.
+
+```vue
+<GTOverflowMenu :items="items">
+  <template #trigger="{ open }">
+    <GTAvatar name="Ada Lovelace" size="xs" decorative />
+    <span>Ada Lovelace</span>
+  </template>
+</GTOverflowMenu>
+
+<GTOverflowMenu :items="items">
+  <template #trigger>
+    <GTIcon name="settings" label="Indstillinger" />
+  </template>
+</GTOverflowMenu>
+```
+
+### Groups, icons and hints
+
+`groups` takes `{ label?, items }[]`. Each group is a `role="group"` named by its visible label
+(`aria-labelledby`); groups are separated by `role="separator"`. Arrow keys, Home and End move over
+the items only. When `groups` has entries, `items` is ignored; `items` alone works as before.
+
+Items take a leading `icon` (a GTIcon name, decorative) and a trailing `hint` (a count or a
+shortcut). The hint is hidden from the item's name and read as its description; `hintLabel` gives
+screen readers better words than the visible hint.
+
+```vue
+<GTOverflowMenu
+  :groups="[
+    {
+      label: 'Konto',
+      items: [
+        { label: 'Profil', value: 'profile', icon: 'users' },
+        { label: 'Indbakke', value: 'inbox', hint: '3', hintLabel: '3 ulæste' },
+      ],
+    },
+    { items: [{ label: 'Log ud', value: 'logout', danger: true }] },
+  ]"
+/>
+```
+
+### Footer
+
+The `#footer` slot renders under the items, outside `role="menu"` (the panel holds the menu and the
+footer side by side), so it is not in the arrow-key order and its text can be selected and copied.
+Clicking it does not close the menu.
+
+```vue
+<GTOverflowMenu :groups="groups">
+  <template #footer>ada@example.com · version 1.4.2</template>
+</GTOverflowMenu>
+```
+
+### Links that navigate
+
+Items with `href` are real links: they navigate (including `target`, `rel` and `mailto:`) and still
+emit `select`. Only items without `href` have the click default prevented. With
+`target="_blank"` and no `rel`, `rel="noopener noreferrer"` is set. Space activates a link item, as
+Enter does.
+
+```vue
+<GTOverflowMenu
+  :items="[
+    { label: 'Hjælp', href: 'https://example.com/help', target: '_blank' },
+    { label: 'Skriv til support', href: 'mailto:support@example.com' },
+  ]"
+/>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `items` | `OverflowMenuItem[]` | — | Menu items (required) |
+| `items` | `OverflowMenuItem[]` | `[]` | Menu items (ignored when `groups` has entries) |
+| `groups` | `OverflowMenuGroup[]` | — | Grouped items `{ label?, items }[]` |
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
 | `align` | `'left' \| 'right'` | `'right'` | Panel alignment |
 | `ariaLabel` | `string` | `'Flere muligheder'` | Screen reader label for trigger |
@@ -134,6 +209,18 @@ exactly as before.
 | `avatar` | `{ name?, initials?, src?, shape? }` | Avatar before the label (GTAvatar, decorative) |
 | `current` | `boolean` | Current choice: check mark and `aria-current="true"` |
 | `dot` | `boolean` | Unread / new-activity dot with screen-reader text |
+| `icon` | `string` | Leading GTIcon name (decorative) |
+| `hint` | `string` | Trailing text (count, shortcut), read as the description |
+| `hintLabel` | `string` | Screen-reader text for the hint |
+| `target` | `string` | Link target (href items) |
+| `rel` | `string` | Link rel; `noopener noreferrer` by default with `_blank` |
+
+## Slots
+
+| Slot | Props | Description |
+|------|-------|-------------|
+| `trigger` | `{ open }` | Trigger content (the trigger stays the button) |
+| `footer` | — | Non-interactive content under the items, outside the menu |
 
 ## Events
 
@@ -146,12 +233,15 @@ exactly as before.
 - **Enter/Space**: Open menu, select item
 - **Arrow Down/Up**: Navigate items
 - **Home/End**: First/last item
-- **Escape**: Close menu, return focus to trigger
+- **Escape**: Close menu, return focus to trigger. An open menu keeps Escape to itself, so a modal
+  around it stays open
 
 ## Accessibility
 
 - `aria-haspopup="menu"` and `aria-expanded` on trigger
-- `role="menu"` on panel, `role="menuitem"` on items
+- `role="menu"` on panel (on the inner menu when there is a footer), labelled by the trigger;
+  `role="menuitem"` on items, list markup has `role="none"`
+- Groups: `role="group"` + `aria-labelledby` to the visible label; `role="separator"` between
 - Focus trapped in menu, restored on close
 
 See [Overflow Menu (Design System)](/web/c-overflow-menu) for full CSS reference.

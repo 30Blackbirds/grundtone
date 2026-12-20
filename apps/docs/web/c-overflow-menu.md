@@ -92,6 +92,11 @@ Do not use for primary navigation. Do not use with fewer than 3 or more than 10 
 | `.overflow-menu__link--disabled` | Disabled item |
 | `.overflow-menu--open` | Panel visible |
 | `.overflow-menu--left` | Left-aligned panel |
+| `.overflow-menu__group-label` | Visible group label (`role="presentation"`, labels a `role="group"` list) |
+| `.overflow-menu__separator` | `role="separator"` between groups |
+| `.overflow-menu__icon` | Leading icon (decorative) |
+| `.overflow-menu__hint` | Trailing count or shortcut (`aria-hidden`, referenced by `aria-describedby`) |
+| `.overflow-menu__footer` | Non-interactive text under the items, outside `role="menu"` |
 
 ---
 
@@ -100,6 +105,9 @@ Do not use for primary navigation. Do not use with fewer than 3 or more than 10 
 - `aria-haspopup="menu"` and `aria-expanded` on trigger
 - `role="menu"` on panel, `role="menuitem"` on items
 - Arrow keys for navigation, Escape to close
+- Groups: `<ul role="group" aria-labelledby="…">` with `<li role="none">`; separators are
+  `role="separator"` and are skipped by the arrow keys
+- A footer sits next to the `role="menu"` element inside the panel, not in it
 - Focus moves to first item on open, returns to trigger on close
 
 ---

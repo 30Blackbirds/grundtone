@@ -109,6 +109,26 @@ Set `data-transition` on `.modal`: `scale` (default), `fade`, `slide-up`, `slide
 
 ---
 
+## Window variant and sizes
+
+Add `.modal__dialog--window` for the window look (same frame and title bar as `.card--window`,
+shared mixins). Sizes: `.modal__dialog--sm` (24rem), default (32rem), `.modal__dialog--lg` (48rem),
+`.modal__dialog--full` (fills the backdrop, whose padding is the margin). Extra title-bar content
+goes in `.modal__titlebar-actions` between the title and the close button.
+
+```html
+<div class="modal__dialog modal__dialog--window modal__dialog--lg" role="dialog" aria-modal="true" aria-labelledby="w-title">
+  <div class="modal__header">
+    <h2 class="modal__title" id="w-title">Indstillinger</h2>
+    <div class="modal__titlebar-actions"><kbd class="kbd kbd--sm">…</kbd></div>
+    <button class="modal__close" aria-label="Luk">&times;</button>
+  </div>
+  <div class="modal__body">…</div>
+</div>
+```
+
+---
+
 ## Accessibility
 
 - `role="dialog"` and `aria-modal="true"` on the dialog
