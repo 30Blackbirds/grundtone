@@ -1,0 +1,123 @@
+// Component: Command palette
+// Search field (role="combobox") with a grouped listbox, inside .modal.
+// The active option is shown with a tint and an inset bar, not colour alone.
+// Group headings and the status line use the text colour: size and weight
+// carry the hierarchy and the contrast stays at 4.5:1.
+
+.command-palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 0;
+
+  &__input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    font: inherit;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-width-thin) solid var(--color-border-medium);
+    border-radius: var(--radius-md);
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+  }
+
+  &__listbox {
+    max-height: 22rem;
+    overflow-y: auto;
+  }
+
+  &__group + &__group {
+    margin-top: var(--space-sm);
+  }
+
+  &__group-label {
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    cursor: pointer;
+
+    &--active,
+    &[aria-selected='true'] {
+      background: var(--color-surface-alt);
+      box-shadow: inset var(--border-width-thick) 0 0 var(--color-primary);
+    }
+
+    &--disabled,
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__detail {
+    font-size: var(--font-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  &__trailing {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  &__status {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+
+    &--error {
+      color: var(--color-error);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: var(--border-width-thin) solid var(--color-border-light);
+    font-size: var(--font-size-xs);
+    color: var(--color-text);
+  }
+
+  &__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+}
