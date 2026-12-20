@@ -3,7 +3,12 @@
   import { getClassPrefix } from '@grundtone/core';
   import { generateId } from '@grundtone/utils';
   import { GTIcon } from '../Icon';
-  import type { FileUploadProps, SelectedFile } from './types';
+  import { GTMeter } from '../Meter';
+  import type {
+    FileUploadProgress,
+    FileUploadProps,
+    SelectedFile,
+  } from './types';
 
   const props = withDefaults(defineProps<FileUploadProps>(), {
     removeFileLabel: (fileName: string) => `Fjern ${fileName}`,
@@ -16,12 +21,28 @@
     disabled: false,
     required: false,
     id: undefined,
+    uploads: () => [],
+    uploadProgressLabel: (fileName: string) => `Upload af ${fileName}`,
+    uploadDoneLabel: 'Færdig',
+    retryLabel: 'Prøv igen',
   });
 
   const emit = defineEmits<{
     change: [files: File[]];
     error: [message: string];
+    retry: [id: string | number];
   }>();
+
+  /** Progress as a whole percent, clamped to 0..100. */
+  function percent(u: FileUploadProgress): number {
+    const v = Number.isFinite(u.progress) ? u.progress : 0;
+    return Math.round(Math.min(1, Math.max(0, v)) * 100);
+  }
+
+  function uploadTone(u: FileUploadProgress) {
+    if (u.error) return 'error' as const;
+    return percent(u) >= 100 ? ('success' as const) : ('primary' as const);
+  }
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-file-upload`);
@@ -167,6 +188,46 @@
         </button>
       </li>
     </ul>
+
+    <ul v-if="uploads.length > 0" :class="`${base}__uploads`" role="list">
+      <li
+        v-for="u in uploads"
+        :key="u.id"
+        :class="[`${base}__upload`, { [`${base}__upload--error`]: !!u.error }]"
+      >
+        <div :class="`${base}__upload-head`">
+          <span :class="`${base}__filename`">{{ u.name }}</span>
+          <span
+            v-if="!u.error && percent(u) >= 100"
+            :class="`${base}__upload-status`"
+          >
+            {{ uploadDoneLabel }}
+          </span>
+          <span
+            v-else-if="!u.error"
+            :class="`${base}__upload-status`"
+            aria-hidden="true"
+          >
+            {{ percent(u) }} %
+          </span>
+        </div>
+        <GTMeter
+          :value="percent(u)"
+          :tone="uploadTone(u)"
+          :label="uploadProgressLabel(u.name)"
+        />
+        <div v-if="u.error" :class="`${base}__upload-error-row`">
+          <p :class="`${base}__upload-error`" role="alert">{{ u.error }}</p>
+          <button
+            type="button"
+            :class="`${base}__retry`"
+            @click="emit('retry', u.id)"
+          >
+            {{ retryLabel }}<span class="sr-only">: {{ u.name }}</span>
+          </button>
+        </div>
+      </li>
+    </ul>
   </div>
 </template>
 
@@ -300,6 +361,79 @@
       color: tokens.color('text-secondary');
       font-size: tokens.font-size('xs');
       white-space: nowrap;
+    }
+
+    &__uploads {
+      display: flex;
+      flex-direction: column;
+      gap: tokens.space('xs');
+      margin: tokens.space('sm') 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__upload {
+      display: flex;
+      flex-direction: column;
+      gap: tokens.space('xs');
+      margin: 0;
+      padding: tokens.space('sm') tokens.space('md');
+      background: tokens.color('surface');
+      border: 1px solid tokens.color('border-medium');
+      border-radius: tokens.radius('md');
+      font-size: tokens.font-size('sm');
+      list-style: none;
+
+      &::before,
+      &::marker {
+        content: none;
+      }
+
+      &--error {
+        border-color: tokens.color('error');
+      }
+    }
+
+    &__upload-head,
+    &__upload-error-row {
+      display: flex;
+      align-items: center;
+      gap: tokens.space('sm');
+    }
+
+    &__upload-status {
+      color: tokens.color('text-secondary');
+      font-size: tokens.font-size('xs');
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    &__upload-error {
+      flex: 1;
+      margin: 0;
+      color: tokens.color('error');
+      font-size: tokens.font-size('xs');
+    }
+
+    &__retry {
+      flex-shrink: 0;
+      padding: tokens.space('xs') tokens.space('sm');
+      border: 1px solid tokens.color('border-medium');
+      border-radius: tokens.radius('sm');
+      background: tokens.color('surface');
+      color: tokens.color('text');
+      font: inherit;
+      font-size: tokens.font-size('xs');
+      cursor: pointer;
+
+      &:hover {
+        border-color: tokens.color('primary');
+      }
+
+      &:focus-visible {
+        outline: 2px solid tokens.color('focus-ring');
+        outline-offset: 2px;
+      }
     }
 
     &__remove {
