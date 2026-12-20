@@ -1,0 +1,76 @@
+// Component: .focus-point
+// An image with a focal marker. The image sits beside the control, not inside
+// it: a slider's children are presentational and the alt text must be read.
+// Markup: <div class="focus-point"><span class="input-label" id="l">Focal point</span>
+//   <div class="focus-point__frame"><img class="focus-point__image" src="…" alt="…">
+//     <div class="focus-point__control" role="slider" tabindex="0" aria-labelledby="l"
+//       aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"
+//       aria-valuetext="40 % from the left, 60 % from the top">
+//       <span class="focus-point__marker" style="left: 40%; top: 60%" aria-hidden="true">
+//       </span></div></div></div>
+// Placing and moving the point needs the Vue component or own JS.
+
+.focus-point {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.focus-point__frame {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  line-height: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-alt);
+}
+
+.focus-point__image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.focus-point__control {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  cursor: crosshair;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+
+  &[aria-readonly='true'] {
+    cursor: default;
+  }
+}
+
+// A ring in two colours, so it shows on light and dark photos alike.
+.focus-point__marker {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-on-primary);
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 0 0 2px var(--color-primary),
+    inset 0 0 0 2px var(--color-primary);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    transform: translate(-50%, -50%);
+  }
+}
