@@ -29,16 +29,47 @@ describe('isValidCPR', () => {
 });
 
 describe('isValidEmail', () => {
-  it('accepts valid email', () => {
-    expect(isValidEmail('test@example.com')).toBe(true);
+  it.each([
+    'test@example.com',
+    'kim@example.org',
+    'Kim.Hansen@Example.ORG',
+    'kim+band@example.org',
+    "o'neil@example.org",
+    'first_last-name%tag@sub.example.co.uk',
+    'kim@blåbær.dk',
+    'kim@bücher.example',
+    'kim@xn--blbr-yoa6c.dk',
+    'user@example.xn--p1ai',
+    'user@a-b.example.org',
+    'ø@example.dk',
+  ])('accepts %s', address => {
+    expect(isValidEmail(address)).toBe(true);
   });
 
-  it('rejects email without @', () => {
-    expect(isValidEmail('testexample.com')).toBe(false);
-  });
-
-  it('rejects email without domain dot', () => {
-    expect(isValidEmail('test@example')).toBe(false);
+  it.each([
+    ['empty string', ''],
+    ['no @', 'testexample.com'],
+    ['no domain dot', 'test@example'],
+    ['empty local part', '@example.org'],
+    ['empty domain', 'kim@'],
+    ['multiple @', 'kim@band@example.org'],
+    ['double @', 'kim@@example.org'],
+    ['space in local part', 'kim hansen@example.org'],
+    ['space in domain', 'kim@exa mple.org'],
+    ['leading space', ' kim@example.org'],
+    ['trailing space', 'kim@example.org '],
+    ['newline', 'kim@example.org\n'],
+    ['leading dot in domain', 'kim@.example.org'],
+    ['trailing dot in domain', 'kim@example.org.'],
+    ['double dot in domain', 'kim@example..org'],
+    ['one-letter TLD', 'kim@example.o'],
+    ['numeric TLD', 'kim@example.123'],
+    ['label starting with hyphen', 'kim@-example.org'],
+    ['label ending with hyphen', 'kim@example-.org'],
+    ['underscore in domain', 'kim@exa_mple.org'],
+    ['too long', `${'a'.repeat(250)}@example.org`],
+  ])('rejects %s', (_name, address) => {
+    expect(isValidEmail(address)).toBe(false);
   });
 });
 
