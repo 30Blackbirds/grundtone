@@ -83,6 +83,7 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 | `removeFileLabel` | `(fileName) => string` | `'Fjern …'` | Accessible name of a file's remove button |
 | `dropText` | `string` | `'Træk filer hertil eller'` | Drop zone text before the browse action |
 | `browseText` | `string` | `'klik for at vælge'` | Emphasised browse action text after `dropText` |
+| `locale` | `string` | `'da-DK'` | Locale for the formatted file sizes |
 | `maxSizeLabel` | `(size) => string` | `'Maks …'` | Size limit line; receives the formatted size |
 | `tooLargeMessage` | `(fileName, size) => string` | `'… er for stor (maks …)'` | Message of the `error` event for a file over `maxSize` |
 | `uploads` | `{ id, name, progress, error? }[]` | `[]` | Uploads in progress; `progress` is `0..1` |
