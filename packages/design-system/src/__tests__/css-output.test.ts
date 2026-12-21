@@ -156,6 +156,34 @@ describe('border widths, hard shadow and the window card', () => {
   });
 });
 
+describe('media grid, focus point, folder list and upload progress', () => {
+  it.each([
+    '.media-grid',
+    '.media-tile',
+    '.media-tile__image',
+    '.media-tile__check',
+    '.media-grid__skeleton',
+    '.focus-point__control',
+    '.focus-point__marker',
+    '.folder-list__count',
+    '.folder-list__item--drop-target',
+    '.file-upload__upload',
+    '.file-upload__retry',
+    '.drop-zone--dragging',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,:{]`));
+  });
+
+  it('shows selection by aria-selected, not by a class only', () => {
+    expect(css).toMatch(/\.media-tile\[aria-selected=['"]?true['"]?\]/);
+  });
+
+  it('styles a folder that is current in place (aria-current="true")', () => {
+    expect(css).toMatch(/\.nav-link__link\[aria-current=['"]?true['"]?\]/);
+  });
+});
+
 describe('shell building blocks', () => {
   it.each([
     '.kbd',

@@ -48,4 +48,9 @@ export interface NavLinkProps {
   expanded?: boolean;
   /** Screen-reader text for the expand/collapse button, read before the label */
   toggleLabel?: string;
+  /**
+   * aria-current value when `current`. Default `'page'`; use `'true'` when the
+   * item filters the page in place (e.g. a folder) instead of navigating.
+   */
+  currentType?: 'page' | 'location' | 'true';
 }

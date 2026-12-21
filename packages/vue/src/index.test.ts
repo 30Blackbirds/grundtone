@@ -43,4 +43,28 @@ describe('package entry', () => {
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });
+
+  it.each([
+    'GTDropZone',
+    'GTFocusPoint',
+    'GTFolderList',
+    'GTMediaGrid',
+    'GTMediaTile',
+  ] as const)('exports %s', name => {
+    expect(pkg[name]).toBeDefined();
+  });
+
+  it('exports the media drag MIME type and helpers', () => {
+    expect(pkg.MEDIA_DRAG_MIME).toBe('application/x-grundtone-media');
+    expect(typeof pkg.readMediaDragPayload).toBe('function');
+    expect(typeof pkg.hasMediaDragPayload).toBe('function');
+    expect(typeof pkg.writeMediaDragPayload).toBe('function');
+  });
+
+  it('exports the drop and focus point helpers', () => {
+    expect(typeof pkg.useFileDrop).toBe('function');
+    expect(typeof pkg.isFileDrag).toBe('function');
+    expect(pkg.focusToObjectPosition({ x: 0.5, y: 0.3 })).toBe('50% 30%');
+    expect(typeof pkg.pointFromEvent).toBe('function');
+  });
 });
