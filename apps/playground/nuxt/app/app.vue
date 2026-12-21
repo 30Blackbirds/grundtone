@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { ref } from 'vue';
   import { iconRegistry } from '@grundtone/icons';
+  import { people } from '../../../../fixtures/rockfaker';
 
   const showDismissible = ref(true);
   const showCookie = ref(true);
@@ -335,7 +336,7 @@
         <GTInput
           v-model="inputValue"
           label="Full name"
-          placeholder="John Doe"
+          :placeholder="people[0].fullName"
           help-text="Enter your full legal name"
           required
         />
@@ -343,7 +344,7 @@
           v-model="emailValue"
           type="email"
           label="Email"
-          placeholder="john@example.com"
+          :placeholder="people[0].email"
           autocomplete="email"
         />
       </div>
@@ -390,7 +391,7 @@
     <section class="mb-6">
       <h2>Optional fields</h2>
       <div class="flex flex-col gap-2">
-        <GTInput label="Name" placeholder="John Doe" required />
+        <GTInput label="Name" :placeholder="people[0].fullName" required />
         <GTInput
           label="Phone"
           optional-label="(valgfrit)"
@@ -599,16 +600,16 @@
       <h2>Summary List</h2>
       <GTSummaryList>
         <GTSummaryItem label="Navn" action="Redigér" action-label="navn">
-          Alice Jensen
+          {{ people[0].fullName }}
         </GTSummaryItem>
         <GTSummaryItem label="Email" action="Redigér" action-label="email">
-          alice@example.com
+          {{ people[0].email }}
         </GTSummaryItem>
       </GTSummaryList>
 
       <h3 style="margin-top: 1rem">Card</h3>
       <GTSummaryList variant="card" title="Profil">
-        <GTSummaryItem label="Navn">Alice Jensen</GTSummaryItem>
+        <GTSummaryItem label="Navn">{{ people[0].fullName }}</GTSummaryItem>
         <GTSummaryItem label="Rolle">Designer</GTSummaryItem>
       </GTSummaryList>
     </section>
@@ -622,9 +623,9 @@
           { key: 'salary', label: 'Løn', numeric: true, sortable: true },
         ]"
         :rows="[
-          { name: 'Alice', role: 'Designer', salary: 42000 },
-          { name: 'Bob', role: 'Developer', salary: 48000 },
-          { name: 'Carol', role: 'Manager', salary: 55000 },
+          { name: people[0].firstName, role: 'Designer', salary: 42000 },
+          { name: people[1].firstName, role: 'Developer', salary: 48000 },
+          { name: people[2].firstName, role: 'Manager', salary: 55000 },
         ]"
         striped
         caption="Medarbejdere"

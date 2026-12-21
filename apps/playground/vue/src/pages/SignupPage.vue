@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { ref } from 'vue';
+  import { people } from '../../../../../fixtures/rockfaker';
   import {
     GTAlert,
     GTButton,
@@ -79,7 +80,7 @@
               :error-text="nameField.errorText.value"
               v-on="nameField.handlers"
               label="Fulde navn"
-              placeholder="Anders Andersen"
+              :placeholder="people[0].fullName"
               required
             />
             <GTInput
@@ -88,7 +89,7 @@
               v-on="emailField.handlers"
               label="Email"
               type="email"
-              placeholder="anders@example.dk"
+              :placeholder="people[0].email"
               autocomplete="email"
               required
             />
@@ -110,7 +111,7 @@
             <GTInput label="CVR-nummer" placeholder="12345678" />
             <GTInput
               label="Kontaktperson"
-              placeholder="Anders Andersen"
+              :placeholder="people[0].fullName"
               required
             />
             <GTInput

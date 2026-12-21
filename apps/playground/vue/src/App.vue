@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { ref, computed, onMounted, onUnmounted } from 'vue';
+  import { people } from '../../../../fixtures/rockfaker';
   import BlogPage from './pages/BlogPage.vue';
   import BlogPostPage from './pages/BlogPostPage.vue';
   import ShopPage from './pages/ShopPage.vue';
@@ -91,9 +92,9 @@
     { key: 'salary', label: 'Løn', numeric: true, sortable: true },
   ];
   const tableRows = [
-    { name: 'Alice Jensen', role: 'Designer', salary: 42000 },
-    { name: 'Bob Nielsen', role: 'Developer', salary: 48000 },
-    { name: 'Carol Sørensen', role: 'Manager', salary: 55000 },
+    { name: people[0].fullName, role: 'Designer', salary: 42000 },
+    { name: people[1].fullName, role: 'Developer', salary: 48000 },
+    { name: people[2].fullName, role: 'Manager', salary: 55000 },
   ];
 
   // Validation demo
@@ -685,7 +686,7 @@
             <GTInput
               v-model="inputValue"
               label="Full name"
-              placeholder="John Doe"
+              :placeholder="people[0].fullName"
               help-text="Enter your full legal name"
               required
             />
@@ -693,7 +694,7 @@
               v-model="emailValue"
               type="email"
               label="Email"
-              placeholder="john@example.com"
+              :placeholder="people[0].email"
               autocomplete="email"
             />
           </div>
@@ -740,7 +741,7 @@
         <section class="mb-6">
           <h3>Optional fields</h3>
           <div class="flex flex-col gap-2">
-            <GTInput label="Name" placeholder="John Doe" required />
+            <GTInput label="Name" :placeholder="people[0].fullName" required />
             <GTInput
               label="Phone"
               optional-label="(valgfrit)"
@@ -1031,10 +1032,10 @@
           <h3>Default with actions</h3>
           <GTSummaryList>
             <GTSummaryItem label="Navn" action="Redigér" action-label="navn">
-              Alice Jensen
+              {{ people[0].fullName }}
             </GTSummaryItem>
             <GTSummaryItem label="Email" action="Redigér" action-label="email">
-              alice@example.com
+              {{ people[0].email }}
             </GTSummaryItem>
             <GTSummaryItem
               label="Adresse"
@@ -1048,7 +1049,7 @@
           <h3>Card variant</h3>
           <GTSummaryList variant="card" title="Kontaktoplysninger">
             <GTSummaryItem label="Navn" action="Redigér" action-label="navn">
-              Alice Jensen
+              {{ people[0].fullName }}
             </GTSummaryItem>
             <GTSummaryItem
               label="Telefon"
