@@ -1,7 +1,8 @@
-export type StatusLampState = 'ok' | 'warning' | 'error' | 'idle' | 'busy';
+export type StatusLampState =
+  'ok' | 'warning' | 'error' | 'idle' | 'busy' | 'scheduled';
 export type StatusLampSize = 'sm' | 'md';
 
-/** Small status dot with a label: ok, warning, error, idle or busy. */
+/** Small status dot with a label: ok, warning, error, idle, busy or scheduled. */
 export interface StatusLampProps {
   /** What the lamp shows. Default `idle` */
   state?: StatusLampState;

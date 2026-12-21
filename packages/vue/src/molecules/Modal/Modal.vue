@@ -21,6 +21,7 @@
     ariaLabel: undefined,
     variant: undefined,
     closePosition: undefined,
+    closeIcon: undefined,
     titleAlign: undefined,
     size: 'md',
     initialFocus: undefined,
@@ -43,6 +44,9 @@
     () =>
       isWindow.value &&
       (props.closePosition ?? defaults.closePosition) === 'start',
+  );
+  const closeBox = computed(
+    () => isWindow.value && (props.closeIcon ?? defaults.closeIcon) === 'box',
   );
   const titleCentered = computed(
     () =>
@@ -173,12 +177,15 @@
               </div>
               <button
                 v-else-if="part === 'close' && !persistent"
-                :class="`${base}__close`"
+                :class="[
+                  `${base}__close`,
+                  { [`${base}__close--box`]: closeBox },
+                ]"
                 type="button"
                 :aria-label="closeLabel"
                 @click="handleClose"
               >
-                &times;
+                <template v-if="!closeBox">&times;</template>
               </button>
             </template>
           </div>
@@ -265,6 +272,8 @@
     }
 
     &__close {
+      min-width: 24px;
+      min-height: 24px;
       background: none;
       border: none;
       cursor: pointer;
@@ -322,6 +331,10 @@
       .#{$prefix}-modal__close {
         font-size: tokens.font-size('lg');
         color: tokens.color('text');
+      }
+
+      .#{$prefix}-modal__close--box {
+        @include tokens.window-close-box;
       }
     }
 

@@ -9,6 +9,7 @@
     error: 'Fejl',
     idle: 'Inaktiv',
     busy: 'Arbejder',
+    scheduled: 'Planlagt',
   };
 
   const props = withDefaults(defineProps<StatusLampProps>(), {
@@ -107,13 +108,33 @@
       --gt-status-lamp-color: #{tokens.color('error')};
     }
 
-    &--busy {
+    &--busy,
+    &--scheduled {
       --gt-status-lamp-color: #{tokens.color('info')};
     }
 
     // Off is hollow: a difference in shape, not only in colour.
-    &--idle &__dot {
+    &--idle &__dot,
+    &--scheduled &__dot {
       background: transparent;
+    }
+
+    // Scheduled: hollow with a dot in the middle. The dot is all border, as
+    // forced colours keep borders and drop backgrounds.
+    &--scheduled &__dot {
+      display: grid;
+      place-content: center;
+
+      &::after {
+        content: '';
+        border: 0.125rem solid;
+        border-color: inherit;
+        border-radius: tokens.radius('full');
+      }
+    }
+
+    &--sm#{&}--scheduled &__dot::after {
+      border-width: 0.0625rem;
     }
 
     // Same pulse as the loading placeholders, off for reduced motion.

@@ -5,6 +5,7 @@ export {
 } from './dialogDefaults';
 export type { DialogDefaults } from './dialogDefaults';
 export type {
+  ModalCloseIcon,
   ModalClosePosition,
   ModalProps,
   ModalSize,

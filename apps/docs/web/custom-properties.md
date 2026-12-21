@@ -199,6 +199,7 @@ element or an ancestor.
 | `--titlebar-gap-width`     | `var(--border-width-thin)` | `.window-striped`                         |
 | `--titlebar-stripe-offset` | `0px`                      | `.window-striped`                         |
 | `--titlebar-height`        | `2.5rem`                   | Window cards and modals                   |
+| `--titlebar-close-size`    | `0.75rem`                  | Box in the close button of window modals  |
 | `--rise-distance`          | `var(--space-sm)`          | `.animate-rise`, GTModal rise transition  |
 | `--rise-duration`          | `var(--duration-base)`     | `.animate-rise`, GTModal rise transition  |
 

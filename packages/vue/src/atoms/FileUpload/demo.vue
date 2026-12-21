@@ -15,6 +15,13 @@
       progress: 0.2,
       error: 'Forbindelsen blev afbrudt',
     },
+    {
+      id: 4,
+      name: 'concert.mov',
+      progress: 0,
+      error: 'Filen er for stor (maks 100 MB)',
+      retryable: false,
+    },
   ]);
 
   function onRetry(id: string | number) {

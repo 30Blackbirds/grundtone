@@ -65,6 +65,22 @@ describe('GTModal window variant', () => {
     );
   });
 
+  it.each(['.gt-modal', '.modal'])(
+    '%s: the close button is 24px or more, however small the box is',
+    base => {
+      const button = declarations(`${base}__close`);
+      expect(button).toMatch(/min-width:\s*24px/);
+      expect(button).toMatch(/min-height:\s*24px/);
+      const box = declarations(
+        `${base}__dialog--window ${base}__close--box:before`,
+      );
+      expect(box).toMatch(/width:\s*var\(--titlebar-close-size,\s*\.75rem\)/);
+      expect(box).toMatch(
+        /border:\s*var\(--border-width-medium\) solid var\(--color-text\)/,
+      );
+    },
+  );
+
   it('keeps the default dialog unchanged', () => {
     const dialog = declarations('.gt-modal__dialog');
     expect(dialog).toMatch(/max-width:\s*32rem/);

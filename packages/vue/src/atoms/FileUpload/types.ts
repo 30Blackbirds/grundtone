@@ -11,8 +11,10 @@ export interface FileUploadProgress {
   name: string;
   /** Progress from 0 to 1 */
   progress: number;
-  /** Error message; shows the retry button */
+  /** Error message; shows the retry button unless `retryable` is `false` */
   error?: string;
+  /** Whether a retry can help. `false` leaves the retry button out, e.g. for a file over the size limit. Default `true` */
+  retryable?: boolean;
 }
 
 export interface FileUploadProps {

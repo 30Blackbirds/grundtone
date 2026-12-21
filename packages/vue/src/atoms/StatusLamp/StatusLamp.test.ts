@@ -12,6 +12,7 @@ describe('StatusLamp', () => {
     ['error', 'Fejl'],
     ['idle', 'Inaktiv'],
     ['busy', 'Arbejder'],
+    ['scheduled', 'Planlagt'],
   ])('shows %s as a class and in words', (state, word) => {
     const wrapper = mount(StatusLamp, { props: { state, label: 'Backup' } });
     expect(wrapper.classes()).toContain(`${BASE}--${state}`);

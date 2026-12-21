@@ -69,6 +69,28 @@
   background: var(--window-title-background, transparent);
 }
 
+/// Close button drawn as an empty square box. --titlebar-close-size sets the
+/// side of the box (default 0.75rem); the button around it keeps its own size.
+/// The box is filled, so title bar stripes do not show through it, and its line
+/// has the colour of the cross it replaces.
+@mixin window-close-box {
+  display: inline-grid;
+  place-content: center;
+
+  &::before {
+    content: '';
+    box-sizing: border-box;
+    width: var(--titlebar-close-size, 0.75rem);
+    height: var(--titlebar-close-size, 0.75rem);
+    background: func.color('surface-alt');
+    border: func.border-width('medium') solid func.color('text');
+  }
+
+  &:hover::before {
+    background: func.color('text');
+  }
+}
+
 /// Centres the title in the whole bar, not just in the space left over. What
 /// comes before the title in the markup sits at the start of the bar and what
 /// comes after it at the end, so allow one element on each side.

@@ -95,6 +95,9 @@ These apply to `variant="window"` only.
 - `close-position="start"` puts the close button before the title, also in the tab order.
 - `title-align="center"` centres the title in the whole bar. The `#titlebar` slot then sits on the
   side opposite the close button.
+- `close-icon="box"` draws the close button as an empty square box instead of a cross.
+  `--titlebar-close-size` (default `0.75rem`) sets the side of the box. The button keeps its
+  `closeLabel`, its focus ring and a target of at least 24 by 24 px.
 - `--titlebar-height` (default `2.5rem`) sets the minimum height of the bar. Window cards use it too.
 
 For striped title bars, see [Colors](/web/colors#desk-and-window-title-bar).
@@ -104,7 +107,8 @@ Modals render in `<body>`, outside your app's root. Put `.window-striped`, `--ti
 
 ### Defaults for every dialog {#dialog-defaults}
 
-Set the look once, and every `GTModal` and `GTConfirmDialog` uses it. A prop on a dialog still wins.
+Set the look once, and every `GTModal`, `GTConfirmDialog` and `GTCommandPalette` uses it. A prop on a
+dialog still wins.
 
 ```ts
 // main.ts: the whole app
@@ -188,12 +192,13 @@ the dialog, e.g. a search field:
 | `closeLabel` | `string` | `'Luk'` | Accessible label of the close button |
 | `variant` | `'default' \| 'window'` | `'default'` | `window`: title bar, strong border, hard shadow |
 | `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
+| `closeIcon` | `'cross' \| 'box'` | `'cross'` | Cross or empty square box in the close button (window variant) |
 | `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | Dialog width |
 | `initialFocus` | `string` | — | Selector of the element to focus on open |
 
-The defaults of `variant`, `transition`, `closePosition` and `titleAlign` can be changed for
-[every dialog](#dialog-defaults).
+The defaults of `variant`, `transition`, `closePosition`, `closeIcon` and `titleAlign` can be changed
+for [every dialog](#dialog-defaults).
 
 ### ModalTransition
 
@@ -243,6 +248,7 @@ The defaults of `variant`, `transition`, `closePosition` and `titleAlign` can be
 | `gt-modal__header` | Title + close button |
 | `gt-modal__title` | Heading text |
 | `gt-modal__close` | Close button |
+| `gt-modal__close--box` | Empty square box (window variant) |
 | `gt-modal__body` | Content area |
 | `gt-modal__footer` | Action buttons |
 | `gt-modal__dialog--sm` / `--md` / `--lg` / `--full` | Sizes |

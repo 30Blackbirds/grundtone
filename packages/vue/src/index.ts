@@ -289,6 +289,7 @@ export {
 } from './molecules/Modal';
 export type {
   DialogDefaults,
+  ModalCloseIcon,
   ModalClosePosition,
   ModalProps,
   ModalSize,

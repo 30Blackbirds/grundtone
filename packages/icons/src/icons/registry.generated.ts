@@ -33,6 +33,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  download: {
+    body: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <polyline points="7 10 12 15 17 10"/> <line x1="12" y1="15" x2="12" y2="3"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   'eye-off': {
     body: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/> <line x1="1" y1="1" x2="23" y2="23"/>',
     viewBox: '0 0 24 24',
@@ -63,6 +68,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  link: {
+    body: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   'log-out': {
     body: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/> <polyline points="16 17 21 12 16 7"/> <line x1="21" y1="12" x2="9" y2="12"/>',
     viewBox: '0 0 24 24',
@@ -73,13 +83,43 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  maximize: {
+    body: '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   'message-square': {
     body: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  minimize: {
+    body: '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  pencil: {
+    body: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/> <path d="m15 5 4 4"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  play: {
+    body: '<polygon points="5 3 19 12 5 21 5 3"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   plus: {
     body: '<line x1="12" y1="5" x2="12" y2="19"/> <line x1="5" y1="12" x2="19" y2="12"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  refresh: {
+    body: '<polyline points="23 4 23 10 17 10"/> <polyline points="1 20 1 14 7 14"/> <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  'remove-formatting': {
+    body: '<path d="M4 7V4h16v3"/> <path d="M5 20h6"/> <path d="M13 4 8 20"/> <path d="m15 15 5 5"/> <path d="m20 15-5 5"/>',
     viewBox: '0 0 24 24',
     category: 'action',
   },
@@ -100,6 +140,11 @@ export const iconRegistry = {
   },
   tag: {
     body: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/> <line x1="7" y1="7" x2="7.01" y2="7"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  trash: {
+    body: '<polyline points="3 6 5 6 21 6"/> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
     viewBox: '0 0 24 24',
     category: 'action',
   },
@@ -215,6 +260,11 @@ export const iconRegistry = {
   },
   'building-2': {
     body: '<path d="M10 12h4"/> <path d="M10 8h4"/> <path d="M14 21v-3a2 2 0 0 0-4 0v3"/> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
+    viewBox: '0 0 24 24',
+    category: 'object',
+  },
+  'graduation-cap': {
+    body: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
     viewBox: '0 0 24 24',
     category: 'object',
   },

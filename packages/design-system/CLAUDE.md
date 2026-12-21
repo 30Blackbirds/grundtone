@@ -51,7 +51,8 @@ tokens.ease('ease-out')          // ease | ease-in | ease-out | ease-in-out | li
 
 Optional CSS tokens (set them on `:root` or any element; each has a default where it is used):
 `--desk-dot-gap`, `--desk-dot-size`, `--titlebar-stripe-width`, `--titlebar-gap-width`,
-`--titlebar-stripe-offset`, `--titlebar-height`, `--rise-distance`, `--rise-duration`.
+`--titlebar-stripe-offset`, `--titlebar-height`, `--titlebar-close-size`, `--rise-distance`,
+`--rise-duration`.
 
 Dark mode follows the system. `data-theme="dark"` or `"light"` on `<html>` picks one mode for every
 colour token.
@@ -73,7 +74,7 @@ prefix in Vue.
 | Menu Bar    | `.menu-bar`    | `__start`, `__menus`, `__end` (holds `.overflow-menu`)                        |
 | Select      | `.select`      | `--sm`, `--md`, `--lg`, `--error`                                             |
 | Skip Link   | `.skip-link`   | (visible on `:focus` only)                                                    |
-| Status Lamp | `.status-lamp` | `--ok`, `--warning`, `--error`, `--idle`, `--busy`, `--pulse`, `--sm`, `--md` |
+| Status Lamp | `.status-lamp` | `--ok/warning/error/idle/busy/scheduled`, `--pulse` with busy, `--sm`, `--md` |
 | Tabs        | `.tabs`        | `--underline`, `--segment`, `--pill`                                          |
 | Toggle      | `.toggle`      | `--sm`, `--md`, `--lg`, `--checked`                                           |
 

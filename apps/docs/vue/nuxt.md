@@ -49,8 +49,8 @@ Components are auto-imported with the configured prefix — no import statements
 
 ### Dialog defaults {#dialog-defaults}
 
-Give every `GTModal` and `GTConfirmDialog` the same look. A prop on a dialog still wins. The
-defaults also apply on the server.
+Give every `GTModal`, `GTConfirmDialog` and `GTCommandPalette` the same look. A prop on a dialog
+still wins. The defaults also apply on the server.
 
 ```ts
 // nuxt.config.ts

@@ -8,6 +8,7 @@
     { state: 'error', label: 'Ingen forbindelse' },
     { state: 'idle', label: 'Slukket' },
     { state: 'busy', label: 'Synkroniserer' },
+    { state: 'scheduled', label: 'Udgives i morgen' },
   ];
 </script>
 
