@@ -21,6 +21,19 @@ is no room. For toolbars, tag lists and groups of buttons.
 </GTCluster>
 ```
 
+## As a list
+
+With `as="ul"` or `as="ol"` the markers, the indent and the base margin between items are removed, so
+only `gap` spaces the items. Safari drops the list semantics of a list without markers, so
+`role="list"` is added. With the plain `.cluster` class, add the role yourself.
+
+```vue
+<GTCluster as="ul" gap="sm">
+  <li>Rock</li>
+  <li>Jazz</li>
+</GTCluster>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

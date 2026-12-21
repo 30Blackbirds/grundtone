@@ -1,0 +1,10 @@
+// List Utilities
+// A list without markers, indent and the base margin between items.
+@use '../core/breakpoints' as *;
+@use '../mixins/list' as mx;
+
+@include responsive-variants using ($p) {
+  .#{$p}list-none {
+    @include mx.unstyled-list($reset-items: true);
+  }
+}
