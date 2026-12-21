@@ -3,6 +3,10 @@ import { compileTemplate, renderTemplate } from '../template';
 import { templates, BUILTIN_LOCALES } from './index';
 import { invoice } from './invoice';
 import { viesVerificationFailed } from './vies-verification-failed';
+import { people, places } from '../../../../fixtures/rockfaker';
+
+const person = people[0];
+const org = places[0].slug;
 
 describe('built-in templates', () => {
   // This is the publish gate: every template must compile cleanly under strict
@@ -24,7 +28,7 @@ describe('built-in templates', () => {
     const c = await compileTemplate(invoice, 'da');
     const r = renderTemplate(c, {
       invoiceNumber: '2026-001',
-      name: 'Allan',
+      name: person.firstName,
       total: '1.250 kr',
       payUrl: 'https://pay/x',
       items: [
@@ -43,10 +47,10 @@ describe('built-in templates', () => {
   it('vies-verification-failed renders vars and the billing deep link intact', async () => {
     const c = await compileTemplate(viesVerificationFailed, 'da');
     const r = renderTemplate(c, {
-      fornavn: 'Allan',
+      fornavn: person.firstName,
       momsnummer: 'DK12345678',
       plan_navn: 'Studio',
-      org_slug: 'klanghaus',
+      org_slug: org,
     });
     expect(r.html).not.toContain('{{');
     // Ruling-critical content (ToS §5.5): the 14-day window and the calm
@@ -55,8 +59,8 @@ describe('built-in templates', () => {
     expect(r.html).toContain('14 dage');
     expect(r.html).toContain('uændret aktivt');
     // The deep link must not be HTML-escape-mangled (the #41 class of bug).
-    expect(r.html).toContain('https://studio.grundtone.com/orgs/klanghaus/billing');
-    expect(r.text).toContain('https://studio.grundtone.com/orgs/klanghaus/billing');
+    expect(r.html).toContain(`https://studio.grundtone.com/orgs/${org}/billing`);
+    expect(r.text).toContain(`https://studio.grundtone.com/orgs/${org}/billing`);
     expect(r.subject).toBe('Vi kunne ikke bekræfte dit momsnummer');
   });
 });
