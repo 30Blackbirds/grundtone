@@ -10,6 +10,7 @@ import {
 } from '@nuxt/kit';
 import type { NuxtModule } from '@nuxt/schema';
 import type { Theme } from '@grundtone/core';
+import type { DialogDefaults } from '@grundtone/vue';
 
 import { composeAdditionalData } from './scss-options';
 import {
@@ -49,6 +50,14 @@ export interface ModuleOptions {
    * @default 'GT'
    */
   prefix?: string;
+
+  /**
+   * Default look of every GTModal and GTConfirmDialog. Props on a dialog win.
+   *
+   * @example
+   * dialogDefaults: { variant: 'window', closePosition: 'start' }
+   */
+  dialogDefaults?: DialogDefaults;
 }
 
 export default defineNuxtModule<ModuleOptions>({
@@ -185,7 +194,12 @@ export default defineNuxtModule<ModuleOptions>({
       components: options.components ?? true,
       composables: options.composables ?? true,
       prefix: options.prefix ?? 'GT',
+      dialogDefaults: options.dialogDefaults,
     };
+
+    if (options.dialogDefaults) {
+      addPlugin(resolver.resolve('./runtime/dialog-defaults'));
+    }
 
     // Apply the configured theme at runtime (system light/dark mode, followed
     // live). Without this registration runtime/plugin.ts never runs and the

@@ -35,11 +35,12 @@ Components and composables are available globally without imports:
 
 ## Options
 
-| Option        | Type      | Default       | Description             |
-| ------------- | --------- | ------------- | ----------------------- |
-| `components`  | `boolean` | `true`        | Auto-import components  |
-| `composables` | `boolean` | `true`        | Auto-import composables |
-| `prefix`      | `string`  | `'Grundtone'` | Component name prefix   |
+| Option           | Type             | Default       | Description                  |
+| ---------------- | ---------------- | ------------- | ---------------------------- |
+| `components`     | `boolean`        | `true`        | Auto-import components       |
+| `composables`    | `boolean`        | `true`        | Auto-import composables      |
+| `prefix`         | `string`         | `'Grundtone'` | Component name prefix        |
+| `dialogDefaults` | `DialogDefaults` | —             | Default look of every dialog |
 
 ## Documentation
 
