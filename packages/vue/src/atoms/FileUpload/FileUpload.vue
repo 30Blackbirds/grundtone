@@ -287,9 +287,14 @@
       font-weight: tokens.font-weight('medium');
       color: tokens.color('text');
 
+      // The drop zone sits on surface-alt, where a theme's primary may fall
+      // below 4.5:1 although it passes on surface. The link text keeps the
+      // text colour; the underline carries the primary colour.
       span {
-        color: tokens.color('primary');
         text-decoration: underline;
+        text-decoration-color: tokens.color('primary');
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
       }
     }
 

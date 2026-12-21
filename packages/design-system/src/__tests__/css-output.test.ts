@@ -190,6 +190,45 @@ describe('media grid, focus point, folder list and upload progress', () => {
   });
 });
 
+describe('selected tile, upload link and disabled pagination', () => {
+  const block = (selector: string) => {
+    const escaped = selector.replace(/[.[\]=:-]/g, m => `\\${m}`);
+    const m = css.match(new RegExp(`${escaped} \\{([^}]*)\\}`));
+    expect(m, selector).not.toBeNull();
+    return m![1]!;
+  };
+
+  it('draws the selected ring as an overlay above the preview', () => {
+    const ring = block('.media-tile[aria-selected=true]::after');
+    expect(ring).toContain('position: absolute');
+    expect(ring).toContain('inset: 0');
+    expect(ring).toContain('pointer-events: none');
+    expect(ring).toContain('inset 0 0 0 2px var(--color-primary)');
+    expect(ring).toContain('inset 0 0 0 4px var(--color-surface)');
+    expect(block('.media-tile[aria-selected=true]')).not.toContain(
+      'box-shadow',
+    );
+  });
+
+  it('gives the check mark a surface ring', () => {
+    expect(block('.media-tile__check')).toContain(
+      'box-shadow: 0 0 0 2px var(--color-surface)',
+    );
+  });
+
+  it('keeps the browse link in the text colour with a primary underline', () => {
+    const link = block('.file-upload__text span');
+    expect(link).not.toMatch(/(?:^|\n)\s*color:/);
+    expect(link).toContain('text-decoration-color: var(--color-primary)');
+  });
+
+  it('dims a disabled pagination button instead of recolouring it', () => {
+    const disabled = block('.pagination__button:disabled');
+    expect(disabled).toContain('opacity: 0.5');
+    expect(disabled).not.toContain('color:');
+  });
+});
+
 describe('shell building blocks', () => {
   it.each([
     '.kbd',

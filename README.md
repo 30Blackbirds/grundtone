@@ -205,7 +205,7 @@ All packages are published to npm under the `@grundtone` scope.
 
 | Package                                                | Description                                                    |
 | ------------------------------------------------------ | -------------------------------------------------------------- |
-| [`@grundtone/core`](./packages/core)                   | Theme system, config, types, branding, icon registry           |
+| [`@grundtone/core`](./packages/core)                   | Theme system, config, types (incl. icon types), branding       |
 | [`@grundtone/design-system`](./packages/design-system) | SCSS tokens, utilities, components, CSS + vanilla JS behaviors |
 | [`@grundtone/utils`](./packages/utils)                 | Validation, formatting, ID generation                          |
 | [`@grundtone/icons`](./packages/icons)                 | SVG icon registry (auto-generated)                             |
