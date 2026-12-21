@@ -15,6 +15,10 @@ import {
   url,
   composeValidators,
 } from './validators';
+import { people } from '../../../../fixtures/rockfaker';
+
+// Local parts from a fixture person: "first.last" in lower-case ASCII.
+const [first, last] = people[0].email.split('@')[0].split('.');
 
 describe('required', () => {
   const v = required();
@@ -53,12 +57,12 @@ describe('email', () => {
 
   it('stays consistent with isValidEmail', () => {
     for (const address of [
-      'kim+band@example.org',
-      "o'neil@example.org",
-      'kim@blåbær.dk',
-      'kim@band@example.org',
-      'kim@example..org',
-      'kim hansen@example.org',
+      `${first}+band@example.org`,
+      `${first}'${last}@example.org`,
+      `${first}@blåbær.dk`,
+      `${first}@band@example.org`,
+      `${first}@example..org`,
+      `${first} ${last}@example.org`,
     ]) {
       expect(v(address).isValid).toBe(isValidEmail(address));
     }

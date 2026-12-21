@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { ref } from 'vue';
+  import { people } from '../../../../../fixtures/rockfaker';
   import {
     GTButton,
     GTInput,
@@ -46,7 +47,7 @@
           v-on="emailField.handlers"
           label="Email"
           type="email"
-          placeholder="anders@example.dk"
+          :placeholder="people[0].email"
           autocomplete="email"
           required
         />
