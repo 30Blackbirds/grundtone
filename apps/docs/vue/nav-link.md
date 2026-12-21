@@ -74,6 +74,9 @@ In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless 
 | `children` | `NavLinkItem[]` | — | Nested items |
 | `expanded` | `boolean` | open if a sub-item is current | Sub-items open (`v-model:expanded`) |
 | `toggleLabel` | `string` | `'Undermenu'` | Screen-reader text of the expand button, read before the label |
+| `currentType` | `'page' \| 'location' \| 'true'` | `'page'` | `aria-current` value when `current`; `'true'` for items that filter in place |
+
+Rendered with `as="button"`, the link gets `type="button"`, so it never submits a surrounding form.
 
 ## Slots
 
@@ -81,6 +84,7 @@ In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless 
 | --- | --- |
 | `default` | Label content |
 | `children` | Nested `GTNavLink` elements |
+| `actions` | Controls beside the link in the same row (e.g. a `GTOverflowMenu`); outside the link, so each is its own Tab stop |
 
 ## Accessibility
 

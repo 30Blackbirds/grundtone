@@ -3,6 +3,18 @@ export interface SelectedFile {
   id: string;
 }
 
+/** One upload in progress, shown as a row with a progress bar. */
+export interface FileUploadProgress {
+  /** Stable id; emitted by `retry` */
+  id: string | number;
+  /** File name */
+  name: string;
+  /** Progress from 0 to 1 */
+  progress: number;
+  /** Error message; shows the retry button */
+  error?: string;
+}
+
 export interface FileUploadProps {
   /** Visible label */
   label?: string;
@@ -24,4 +36,12 @@ export interface FileUploadProps {
   id?: string;
   /** Accessible label for a file's remove button; receives the file name */
   removeFileLabel?: (fileName: string) => string;
+  /** Uploads in progress (or failed), one row each with a progress bar */
+  uploads?: FileUploadProgress[];
+  /** Accessible name of an upload's progress bar; receives the file name */
+  uploadProgressLabel?: (fileName: string) => string;
+  /** Text shown when an upload reaches 100 % */
+  uploadDoneLabel?: string;
+  /** Text of the retry button on a failed upload (the file name is added for screen readers) */
+  retryLabel?: string;
 }

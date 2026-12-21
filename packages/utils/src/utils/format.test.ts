@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { formatDate, toIsoDate } from './format';
+import { formatBytes, formatDate, toIsoDate } from './format';
 
 const originalTZ = process.env.TZ;
 
@@ -94,5 +94,42 @@ describe('toIsoDate', () => {
 
   it('returns null for years that do not fit four digits', () => {
     expect(toIsoDate({ day: '1', month: '1', year: '12345' })).toBeNull();
+  });
+});
+
+describe('formatBytes', () => {
+  it('keeps bytes whole', () => {
+    expect(formatBytes(0)).toBe('0 B');
+    expect(formatBytes(512)).toBe('512 B');
+    expect(formatBytes(1023)).toBe('1023 B');
+  });
+
+  it('uses 1024-based units with one decimal below 10 (Danish comma)', () => {
+    expect(formatBytes(1024)).toBe('1,0 KB');
+    expect(formatBytes(1536)).toBe('1,5 KB');
+    expect(formatBytes(5 * 1024 * 1024)).toBe('5,0 MB');
+    expect(formatBytes(3.25 * 1024 ** 3)).toBe('3,3 GB');
+  });
+
+  it('rounds to whole numbers from 10 up', () => {
+    expect(formatBytes(10 * 1024)).toBe('10 KB');
+    expect(formatBytes(42.6 * 1024 * 1024)).toBe('43 MB');
+  });
+
+  it('moves to the next unit instead of showing 1024', () => {
+    expect(formatBytes(1023.7 * 1024)).toBe('1,0 MB');
+  });
+
+  it('stays in GB for very large values', () => {
+    expect(formatBytes(2048 * 1024 ** 3)).toBe('2048 GB');
+  });
+
+  it('treats negative and non-finite input as zero', () => {
+    expect(formatBytes(-5)).toBe('0 B');
+    expect(formatBytes(Number.NaN)).toBe('0 B');
+  });
+
+  it('takes another locale', () => {
+    expect(formatBytes(1536, 'en-GB')).toBe('1.5 KB');
   });
 });

@@ -1,5 +1,6 @@
 // Utils
 export * from './utils/format';
+export * from './utils/files';
 export * from './utils/id';
 export * from './utils/validation';
 

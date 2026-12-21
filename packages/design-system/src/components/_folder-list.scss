@@ -1,0 +1,44 @@
+// Component: .folder-list
+// Folders as a .nav-list of buttons; "All" first, the current one with
+// aria-current="true", a count and an optional actions control per row.
+// Markup: <ul class="nav-list folder-list" role="list" aria-label="Folders">
+//   <li class="nav-link folder-list__item"><div class="nav-link__row">
+//     <button type="button" class="nav-link__link" aria-current="true">
+//       <span class="nav-link__label"><span class="folder-list__name">Photos</span>
+//       <span class="folder-list__count" aria-hidden="true">12</span>
+//       <span class="sr-only">, 12 files</span></span></button>
+//     <span class="folder-list__actions">…</span></div></li></ul>
+// Add .folder-list__item--drop-target while a media drag is over the row.
+
+.folder-list .nav-link__label {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.folder-list__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.folder-list__count {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.folder-list__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+// Drop target: a dashed primary outline and a tint, not colour alone.
+.folder-list__item--drop-target > .nav-link__row > .nav-link__link {
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -2px;
+}
