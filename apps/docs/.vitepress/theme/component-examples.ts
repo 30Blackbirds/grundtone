@@ -803,6 +803,31 @@ export const componentExamples: Record<string, string> = {
   </tbody>
 </table>`,
 
+  'c-table-loading': `<table class="table" aria-busy="true">
+  <thead>
+    <tr><th>Navn</th><th>Rolle</th><th class="table__num">Løn</th></tr>
+  </thead>
+  <tbody>
+    <tr class="table__row--skeleton" aria-hidden="true"><td><span class="table__skeleton"></span></td><td><span class="table__skeleton"></span></td><td class="table__num"><span class="table__skeleton"></span></td></tr>
+    <tr class="table__row--skeleton" aria-hidden="true"><td><span class="table__skeleton"></span></td><td><span class="table__skeleton"></span></td><td class="table__num"><span class="table__skeleton"></span></td></tr>
+    <tr class="table__row--skeleton" aria-hidden="true"><td><span class="table__skeleton"></span></td><td><span class="table__skeleton"></span></td><td class="table__num"><span class="table__skeleton"></span></td></tr>
+  </tbody>
+</table>`,
+
+  'c-table-empty': `<table class="table">
+  <thead>
+    <tr><th>Navn</th><th>Rolle</th><th class="table__num">Løn</th></tr>
+  </thead>
+  <tbody>
+    <tr class="table__row--empty"><td class="table__empty" colspan="3">
+      <div class="empty-state">
+        <h3 class="empty-state__title">Ingen medarbejdere endnu</h3>
+        <p class="empty-state__text">Inviter den første, så vises de her.</p>
+      </div>
+    </td></tr>
+  </tbody>
+</table>`,
+
   'c-table-responsive': `<div class="table-wrapper table-wrapper--responsive">
   <table class="table">
     <thead>

@@ -30,6 +30,17 @@ describe('mcp catalog', () => {
     ],
     ['GTModal', 'molecule', ['variant', 'size', 'initialFocus']],
     ['GTOverflowMenu', 'molecule', ['items', 'groups']],
+    [
+      'GTEmptyState',
+      'molecule',
+      ['title', 'text', 'icon', 'headingLevel', 'live'],
+    ],
+    [
+      'GTTable',
+      'molecule',
+      ['loading', 'skeletonRows', 'loadingLabel', 'emptyText', 'editLabel'],
+    ],
+    ['GTSearchField', 'molecule', ['size', 'debounce']],
     ['GTPagination', 'molecule', ['page', 'pageSize', 'total', 'showPages']],
     ['GTPageHeader', 'molecule', ['title', 'description', 'level']],
     ['GTStack', 'atom', ['gap', 'as']],

@@ -18,6 +18,48 @@ export interface TableColumn {
   sortable?: boolean;
   /** Fixed width (CSS value) */
   width?: string;
+  /**
+   * Cells in this column can be edited in place (click, Enter or F2). Saving
+   * emits `edit`; a text input is used unless an `#edit-{key}` slot is given.
+   */
+  editable?: boolean;
+}
+
+/** Payload of GTTable's `edit` event. */
+export interface TableEditEvent {
+  /** The row object, as passed in `rows` */
+  row: Record<string, unknown>;
+  /** Index of the row in `rows` (not its sorted position) */
+  rowIndex: number;
+  /** The edited column */
+  column: TableColumn;
+  /** The new value (a string from the default text input) */
+  value: unknown;
+  /** The value before the edit */
+  previousValue: unknown;
+  /**
+   * Reject the edit. The cell reopens with the rejected value and `message`
+   * as its error. Can be called at once or later, e.g. after a failed save.
+   */
+  fail: (message: string) => void;
+}
+
+/** Scope of the `#edit-{key}` slot (a custom editor). */
+export interface TableEditSlotProps {
+  row: Record<string, unknown>;
+  column: TableColumn;
+  /** Current draft value */
+  value: unknown;
+  /** Set the draft value */
+  update: (value: unknown) => void;
+  /** Save the draft (same as Enter) */
+  save: () => void;
+  /** Discard the draft (same as Escape) */
+  cancel: () => void;
+  /** Error message from a rejected save, if any */
+  error: string | undefined;
+  /** Bind on the editor control: id, aria-label, aria-invalid, aria-describedby */
+  attrs: Record<string, string | undefined>;
 }
 
 export interface TableProps {
@@ -54,4 +96,25 @@ export interface TableProps {
   selectAllLabel?: string;
   /** Accessible label for a row checkbox; receives the 1-based row number */
   selectRowLabel?: (row: number) => string;
+  /**
+   * Show placeholder rows instead of `rows` and set `aria-busy` on the table.
+   * Headers stay.
+   */
+  loading?: boolean;
+  /** Number of placeholder rows while `loading` */
+  skeletonRows?: number;
+  /** Screen-reader text announced (politely) when loading starts */
+  loadingLabel?: string;
+  /**
+   * Text shown in one full-width row when `rows` is empty and not loading.
+   * Leave unset (and no `#empty` slot) to render an empty body, as before.
+   */
+  emptyText?: string;
+  /** Screen-reader hint on editable cells */
+  editHint?: string;
+  /**
+   * Accessible label for the cell editor; receives the column label and the
+   * 1-based row number
+   */
+  editLabel?: (column: string, row: number) => string;
 }

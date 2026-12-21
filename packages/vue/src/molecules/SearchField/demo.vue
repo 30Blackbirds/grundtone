@@ -36,6 +36,13 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Small</h3>
+      <div class="gt-demo__stack">
+        <GTSearchField v-model="query" size="sm" placeholder="Filtrer..." />
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Large</h3>
       <div class="gt-demo__stack">
         <GTSearchField
