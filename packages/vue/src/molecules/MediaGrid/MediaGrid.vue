@@ -318,17 +318,9 @@
       }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      &__skeleton-preview,
-      &__skeleton-line {
-        animation: gt-media-grid-pulse 1.5s tokens.ease('ease-in-out') infinite;
-      }
-    }
-  }
-
-  @keyframes gt-media-grid-pulse {
-    50% {
-      opacity: 0.5;
+    &__skeleton-preview,
+    &__skeleton-line {
+      @include tokens.skeleton-pulse;
     }
   }
 </style>

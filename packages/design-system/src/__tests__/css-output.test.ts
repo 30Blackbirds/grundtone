@@ -311,6 +311,36 @@ describe('empty state, table loading and editing, small search field', () => {
   });
 });
 
+describe('shared skeleton placeholder', () => {
+  it('defines the pulse keyframes once and drops the per-component ones', () => {
+    expect(css.match(/@keyframes gt-skeleton-pulse/g)).toHaveLength(1);
+    expect(css).not.toContain('table-skeleton-pulse');
+    expect(css).not.toContain('media-grid-pulse');
+  });
+
+  it.each(['.table__skeleton', '.media-grid__skeleton-preview', '.skeleton'])(
+    'animates %s with the shared keyframes',
+    selector => {
+      expect(css).toMatch(
+        new RegExp(
+          `${selector.replace(/[.-]/g, m => `\\${m}`)}[^{]*\\{[^}]*animation: gt-skeleton-pulse 1\\.5s ease-in-out infinite`,
+        ),
+      );
+    },
+  );
+
+  it.each(['.table__skeleton', '.media-grid__skeleton-line', '.skeleton'])(
+    'turns the pulse off for reduced motion on %s',
+    selector => {
+      expect(css).toMatch(
+        new RegExp(
+          `prefers-reduced-motion: reduce\\)\\s*\\{[^}]*${selector.replace(/[.-]/g, m => `\\${m}`)}[^{]*\\{\\s*animation: none`,
+        ),
+      );
+    },
+  );
+});
+
 describe('layout primitives and pagination', () => {
   it.each([
     '.stack',
