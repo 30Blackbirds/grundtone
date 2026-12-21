@@ -27,7 +27,7 @@ import * as Sentry from '@sentry/nuxt';
 // downloads. Reusing the secret would publish a value that is currently
 // treated as confidential, and would mix visitor errors with CI publish
 // failures in one project. Which project the browser reports to is a decision
-// for [sikkerhed]/Allan, not something to settle by reaching for the nearest
+// for the security owners, not something to settle by reaching for the nearest
 // existing value.
 
 const config = useRuntimeConfig();

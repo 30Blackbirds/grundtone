@@ -16,9 +16,9 @@ export const QUALITY = 90;
 // the check needs no network and no other repository.
 export const SRC_DIR = 'brand/iconic-mark';
 
-// De SYV ikke-inverterede varianter. De inverterede er samme farvepar med
-// figur/grund byttet — de ville fordoble loopet uden at tilføje information
-// ([designer]s forlæg hero-icon-cycle.html).
+// The SEVEN non-inverted variants. The inverted ones are the same color pairs
+// with figure and ground swapped; they would double the loop without adding
+// information.
 export const VARIANTS = [
   'BlueGold',
   'BluePink',
