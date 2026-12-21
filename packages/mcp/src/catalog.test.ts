@@ -105,6 +105,13 @@ describe('mcp catalog', () => {
       expect(groups.get('border-width')!.tokens.thin).toBe('1px');
     });
 
+    it('lists the desk and title bar stripe colours with their light values', () => {
+      const colors = groups.get('colors')!.tokens;
+      expect(colors.desk).toBe('#e9ecef');
+      expect(colors['desk-dot']).toBe('#ced4da');
+      expect(colors['titlebar-stripe']).toBe('#dee2e6');
+    });
+
     it('keeps multi-line values on one line', () => {
       const shadow = groups.get('shadow')!.tokens;
       expect(shadow.none).toBe('none');
