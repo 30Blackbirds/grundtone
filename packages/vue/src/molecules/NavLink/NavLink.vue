@@ -16,6 +16,7 @@
     children: undefined,
     expanded: undefined,
     toggleLabel: 'Undermenu',
+    currentType: 'page',
   });
 
   const emit = defineEmits<{
@@ -57,6 +58,8 @@
 
   const linkAttrs = computed(() => {
     const attrs: Record<string, unknown> = {};
+    // A button that does something in place must not submit a form around it.
+    if (tag.value === 'button') attrs.type = 'button';
     if (props.href) attrs.href = props.href;
     if (props.to !== undefined) {
       // A plain <a> cannot route; a string `to` still works as its href.
@@ -80,6 +83,7 @@
       dot: child.dot,
       dotLabel: props.dotLabel,
       toggleLabel: props.toggleLabel,
+      currentType: props.currentType,
       children: child.children,
     };
   }
@@ -102,7 +106,7 @@
         :id="linkId"
         v-bind="linkAttrs"
         :class="`${base}__link`"
-        :aria-current="current ? 'page' : undefined"
+        :aria-current="current ? currentType : undefined"
       >
         <GTIcon v-if="icon" :name="icon" size="sm" :class="`${base}__icon`" />
         <span :class="`${base}__label`">
@@ -139,6 +143,7 @@
           />
         </svg>
       </button>
+      <slot name="actions" />
     </div>
     <ul
       v-if="hasChildren"
@@ -286,5 +291,15 @@
   // Router components render an <a> of their own; keep the link colour.
   a.#{$prefix}-nav-link__link {
     color: tokens.color('text');
+  }
+
+  // Rendered `as="button"` (an item that acts in place): drop the UA styles.
+  button.#{$prefix}-nav-link__link {
+    width: 100%;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
   }
 </style>

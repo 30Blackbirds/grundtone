@@ -45,9 +45,14 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTDateInput`                     | Day/month/year date entry (3 separate fields)                   |
 | `GTDetails`                       | Collapsible content (native `<details>`)                        |
 | `GTDivider`                       | Horizontal rule with optional centred label                     |
+| `GTDropZone`                      | Makes any region a drop target for files (an extra to a button) |
 | `GTEmptyState`                    | "Nothing here yet" with title, text, icon and action            |
+| `GTFileUpload`                    | Drop zone and file list, optional per-file upload progress      |
+| `GTFocusPoint`                    | Image with a focal point set by click or arrow keys             |
+| `GTFolderList`                    | Folders with "All", counts, actions and media drop targets      |
 | `GTIcon`                          | SVG icon renderer                                               |
 | `GTInput`                         | Text input with label, help, error, prefix/suffix               |
+| `GTMediaGrid` / `GTMediaTile`     | Selectable, draggable grid of file tiles (listbox)              |
 | `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)         |
 | `GTModal`                         | Dialog; default or window variant, sizes, stacks on Escape      |
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |

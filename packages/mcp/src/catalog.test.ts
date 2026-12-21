@@ -60,4 +60,25 @@ describe('mcp catalog', () => {
     const names = byName.get('GTOverflowMenu')!.props.map(p => p.name);
     expect(names).toContain('dotLabel');
   });
+
+  it.each([
+    ['GTDropZone', 'atom', ['accept', 'disabled', 'as']],
+    ['GTFocusPoint', 'atom', ['modelValue', 'src', 'alt', 'label', 'hint']],
+    ['GTFolderList', 'molecule', ['items', 'current', 'allLabel', 'droppable']],
+    ['GTMediaGrid', 'molecule', ['items', 'selected', 'multiple', 'loading']],
+    ['GTMediaTile', 'molecule', ['name', 'src', 'selected']],
+  ])('lists the media component %s as a %s', (name, kind, props) => {
+    const doc = byName.get(name);
+    expect(doc, name).toBeDefined();
+    expect(doc!.kind).toBe(kind);
+    const names = doc!.props.map(p => p.name);
+    for (const prop of props) expect(names, `${name}.${prop}`).toContain(prop);
+  });
+
+  it('shows the upload progress props on GTFileUpload', () => {
+    const names = byName.get('GTFileUpload')!.props.map(p => p.name);
+    expect(names).toEqual(
+      expect.arrayContaining(['uploads', 'retryLabel', 'uploadDoneLabel']),
+    );
+  });
 });

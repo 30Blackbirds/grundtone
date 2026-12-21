@@ -191,3 +191,28 @@ describe('NavLink', () => {
     expect(ids(second)).toEqual(ids(first));
   });
 });
+
+describe('NavLink as an in-place action', () => {
+  it('a button gets type="button"; a link does not', () => {
+    const btn = make({ href: undefined, as: 'button' });
+    expect(btn.find(`.${BASE}__link`).attributes('type')).toBe('button');
+    expect(make().find(`.${BASE}__link`).attributes('type')).toBeUndefined();
+  });
+
+  it('currentType sets the aria-current value, page by default', () => {
+    expect(
+      make({ current: true }).find(`.${BASE}__link`).attributes('aria-current'),
+    ).toBe('page');
+    expect(
+      make({ current: true, currentType: 'true' })
+        .find(`.${BASE}__link`)
+        .attributes('aria-current'),
+    ).toBe('true');
+  });
+
+  it('renders the actions slot in the row, outside the link', () => {
+    const w = make({}, { actions: '<button class="act">More</button>' });
+    expect(w.find(`.${BASE}__row > .act`).exists()).toBe(true);
+    expect(w.find(`.${BASE}__link .act`).exists()).toBe(false);
+  });
+});
