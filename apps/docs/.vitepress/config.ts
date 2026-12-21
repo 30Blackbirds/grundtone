@@ -106,7 +106,8 @@ export default defineConfig({
   title: 'Grundtone',
   description: 'Design system documentation for Grundtone - by 30 blackbirds',
 
-  ignoreDeadLinks: true,
+  // Fail the build on a dead link. Localhost links are examples, not pages.
+  ignoreDeadLinks: [/^https?:\/\/localhost/],
   buildEnd({ outDir, assetsDir }) {
     writeMissingLeanChunks(resolve(outDir, assetsDir));
   },

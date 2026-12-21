@@ -103,9 +103,10 @@ pnpm add @grundtone/vue
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `'default' \| 'bordered' \| 'card'` | `'default'` | Visual variant |
+| `transition` | `'none' \| 'slide' \| 'fade'` | `'slide'` | Panel open/close transition |
 | `showToggleAll` | `boolean` | `true` | Show "Show all / Hide all" button |
-| `toggleAllLabelOpen` | `string` | `'Vis alle'` | Label for show-all state |
-| `toggleAllLabelClose` | `string` | `'Skjul alle'` | Label for hide-all state |
+| `toggleAllLabelOpen` | `string` | `'Show all sections'` | Label for show-all state |
+| `toggleAllLabelClose` | `string` | `'Hide all sections'` | Label for hide-all state |
 | `ariaLabel` | `string` | `'Accordion'` | Accessible label for the region |
 
 ## AccordionItem Props

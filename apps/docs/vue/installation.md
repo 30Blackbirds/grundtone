@@ -29,13 +29,18 @@ export default defineConfig({
 
 ## Import CSS
 
-Import the design system tokens and component styles in your app entry point:
+Import the component styles and the fonts in your app entry point. `style.css` already contains the
+design-system tokens and utilities, so there is no separate design-system import. `fonts.css`
+loads the self-hosted IBM Plex fonts as separate font files; without it the text falls back to
+the system font:
 
 ```ts
 // main.ts
-import '@grundtone/design-system/dist/index.css';
 import '@grundtone/vue/dist/style.css';
+import '@grundtone/design-system/fonts.css';
 ```
+
+The Nuxt module adds both files for you, see [Nuxt](/vue/nuxt).
 
 ## Use components
 

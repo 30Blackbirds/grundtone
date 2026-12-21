@@ -15,7 +15,7 @@ by tokens, so grundtone stays multi-framework.
    ▼
 blocks (token-themed MJML)  →  compile (MJML → inlined HTML)  →  artifact (HTML + text, {{vars}})
                                                                      │
-                                       published to CDN ─────────────┤── notifications service fills vars, sends via Resend
+                                       published to CDN ─────────────┤── notifications service fills vars, sends the email
                                        (same pipeline as design tokens)
 ```
 

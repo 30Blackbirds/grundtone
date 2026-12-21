@@ -1,6 +1,6 @@
 /**
  * Sync `.vitepress/dist/` (the built VitePress site) to Bunny Edge Storage,
- * replacing Vercel per the locked grundtone.com architecture: `docs.grundtone.com`
+ * replacing Vercel per the locked grundtone.dev architecture: `docs.grundtone.dev`
  * = Bunny Edge Storage + Pull Zone (see `infra/docs/BUNNY-SETUP.md` +
  * `infra/docs/MASTER-PLAN.md` #3 — "grundtone.com one-pager + docs.grundtone.com
  * — Bunny Edge Storage + pull-zones; docs væk fra Vercel").
@@ -288,7 +288,7 @@ async function main() {
   }
 
   console.log(
-    `Published docs.grundtone.com (${files.length} files) to the storage zone.`,
+    `Published docs.grundtone.dev (${files.length} files) to the storage zone.`,
   );
 }
 
