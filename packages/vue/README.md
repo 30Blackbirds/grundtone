@@ -80,6 +80,9 @@ npm install @grundtone/vue @grundtone/design-system
 | `useDownload`               | Save a Blob as a file (SSR-safe no-op)             |
 | `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
+`provideDialogDefaults` (or `app.provide(GT_DIALOG_DEFAULTS_KEY, …)`) sets the default `variant`,
+`transition`, `closePosition` and `titleAlign` of every `GTModal` and `GTConfirmDialog`.
+
 ### Validators
 
 All re-exported from `@grundtone/utils`:

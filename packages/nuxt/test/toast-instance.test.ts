@@ -25,3 +25,10 @@ describe('a consumer toast reaches the auto-imported container', () => {
     expect(html).toContain('toast from the package entry');
   });
 });
+
+describe('the dialogDefaults option reaches a dialog that sets nothing', () => {
+  it('renders the window look on the server already', async () => {
+    const html = await $fetch<string>('/');
+    expect(html).toContain('gt-modal__dialog--window');
+  });
+});

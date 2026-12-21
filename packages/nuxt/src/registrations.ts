@@ -108,5 +108,9 @@ export const COMPOSABLE_NAMES = [
   'useToast',
 ] as const;
 
-/** Non-component values the module has always auto-imported from the entry. */
-export const VALUE_NAMES = ['GT_ICON_REGISTRY_KEY'] as const;
+/** Values that are neither components nor composables, auto-imported from the entry. */
+export const VALUE_NAMES = [
+  'GT_DIALOG_DEFAULTS_KEY',
+  'GT_ICON_REGISTRY_KEY',
+  'provideDialogDefaults',
+] as const;

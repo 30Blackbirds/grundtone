@@ -22,7 +22,7 @@
 @keyframes gt-rise {
   from {
     opacity: 0;
-    transform: translateY(var(--space-sm));
+    transform: translateY(var(--rise-distance, var(--space-sm)));
   }
   to {
     opacity: 1;

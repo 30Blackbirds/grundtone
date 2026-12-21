@@ -44,11 +44,19 @@ All classes support breakpoint prefixes: `sm:`, `md:`, `lg:`, `xl:`, `2xl:`.
 
 ## Enter animation
 
-`.animate-rise` fades an element in while it moves up `--space-sm` into place. It runs for
-`--duration-base` with `--ease-out`, so a theme that changes those tokens changes the animation.
+`.animate-rise` fades an element in while it moves up into place, with `--ease-out`. Two tokens
+control it. Set them on the element or on any ancestor:
+
+| Token             | Default                           | Controls               |
+| ----------------- | --------------------------------- | ---------------------- |
+| `--rise-distance` | `var(--space-sm)` (`0.5rem`, 8px) | How far it moves up    |
+| `--rise-duration` | `var(--duration-base)`            | How long the rise runs |
+
+[GTModal](/vue/modal#transitions) with `transition="rise"` reads the same tokens.
 
 ```html
 <div class="animate-rise">Appears with a short rise</div>
+<div class="animate-rise" style="--rise-distance: 1rem; --rise-duration: 200ms">Further, faster</div>
 ```
 
 ---

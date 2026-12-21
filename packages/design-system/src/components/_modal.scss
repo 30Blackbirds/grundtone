@@ -121,6 +121,10 @@
     color: var(--color-text);
   }
 
+  &__dialog--title-center &__header {
+    @include mx.window-titlebar-centered('.modal__title');
+  }
+
   // Persistent: hide close button
   &--persistent .modal__close {
     display: none;

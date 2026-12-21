@@ -1,3 +1,10 @@
+import type {
+  ModalClosePosition,
+  ModalTitleAlign,
+  ModalTransition,
+  ModalVariant,
+} from '../Modal/types';
+
 export interface ConfirmDialogProps {
   /** Controls visibility (v-model:open). */
   open: boolean;
@@ -16,4 +23,12 @@ export interface ConfirmDialogProps {
   destructive?: boolean;
   /** Show a loading spinner on confirm (e.g. while an async action runs). */
   loading?: boolean;
+  /** Dialog look, as on GTModal. */
+  variant?: ModalVariant;
+  /** Enter/exit animation, as on GTModal. */
+  transition?: ModalTransition;
+  /** Window variant: side of the title bar the close button sits on, as on GTModal. */
+  closePosition?: ModalClosePosition;
+  /** Window variant: title alignment in the title bar, as on GTModal. */
+  titleAlign?: ModalTitleAlign;
 }

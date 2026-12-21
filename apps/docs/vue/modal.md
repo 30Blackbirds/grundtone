@@ -78,6 +78,60 @@ close button, the dialog gets `--border-width-medium` + `--color-border-strong`,
 The `#titlebar` slot adds content between the title and the close button (e.g. a key hint). It
 works in both variants.
 
+#### Title bar options
+
+These apply to `variant="window"` only.
+
+```vue
+<GTModal
+  v-model:open="show"
+  title="Settings"
+  variant="window"
+  close-position="start"
+  title-align="center"
+/>
+```
+
+- `close-position="start"` puts the close button before the title, also in the tab order.
+- `title-align="center"` centres the title in the whole bar. The `#titlebar` slot then sits on the
+  side opposite the close button.
+- `--titlebar-height` (default `2.5rem`) sets the minimum height of the bar. Window cards use it too.
+
+For striped title bars, see [Colors](/web/colors#desk-and-window-title-bar).
+
+Modals render in `<body>`, outside your app's root. Put `.window-striped`, `--titlebar-*` and
+`--rise-*` on `<html>` or `<body>` for them to reach a modal.
+
+### Defaults for every dialog {#dialog-defaults}
+
+Set the look once, and every `GTModal` and `GTConfirmDialog` uses it. A prop on a dialog still wins.
+
+```ts
+// main.ts: the whole app
+import { GT_DIALOG_DEFAULTS_KEY } from '@grundtone/vue';
+
+app.provide(GT_DIALOG_DEFAULTS_KEY, {
+  variant: 'window',
+  closePosition: 'start',
+  titleAlign: 'center',
+  transition: 'rise',
+});
+```
+
+```vue
+<!-- or for the components below this one -->
+<script setup>
+import { provideDialogDefaults } from '@grundtone/vue';
+
+provideDialogDefaults({ variant: 'window' });
+</script>
+```
+
+In Nuxt, set the `dialogDefaults` [module option](/vue/nuxt#dialog-defaults) instead.
+
+A nested provider replaces the outer one; the two are not merged. Pass a `reactive()` object to
+change the defaults while the app runs.
+
 ### Sizes
 
 ```vue
@@ -114,8 +168,13 @@ the dialog, e.g. a search field:
 <GTModal transition="slide-up" ... />   <!-- bottom sheet feel -->
 <GTModal transition="slide-down" ... />
 <GTModal transition="slide-right" ... />
+<GTModal transition="rise" ... />       <!-- moves up a little, fades out -->
 <GTModal transition="none" ... />
 ```
+
+`rise` uses the same tokens as [`.animate-rise`](/web/transitions#enter-animation):
+`--rise-distance` (default `var(--space-sm)`) and `--rise-duration` (default
+`var(--duration-base)`). All transitions are off under `prefers-reduced-motion: reduce`.
 
 ## Props
 
@@ -128,12 +187,17 @@ the dialog, e.g. a search field:
 | `ariaLabel` | `string` | — | Screen reader label (defaults to title) |
 | `closeLabel` | `string` | `'Luk'` | Accessible label of the close button |
 | `variant` | `'default' \| 'window'` | `'default'` | `window`: title bar, strong border, hard shadow |
+| `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
+| `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | Dialog width |
 | `initialFocus` | `string` | — | Selector of the element to focus on open |
 
+The defaults of `variant`, `transition`, `closePosition` and `titleAlign` can be changed for
+[every dialog](#dialog-defaults).
+
 ### ModalTransition
 
-`'fade' | 'scale' | 'slide-up' | 'slide-down' | 'slide-right' | 'none'`
+`'fade' | 'scale' | 'slide-up' | 'slide-down' | 'slide-right' | 'rise' | 'none'`
 
 ## Slots
 
@@ -183,6 +247,7 @@ the dialog, e.g. a search field:
 | `gt-modal__footer` | Action buttons |
 | `gt-modal__dialog--sm` / `--md` / `--lg` / `--full` | Sizes |
 | `gt-modal__dialog--window` | Window variant |
+| `gt-modal__dialog--title-center` | Centred title (window variant) |
 | `gt-modal__titlebar-actions` | `#titlebar` slot wrapper |
 
 See [Modal (Design System)](/web/c-modal) for full CSS reference.

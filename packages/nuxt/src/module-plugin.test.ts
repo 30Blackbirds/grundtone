@@ -54,3 +54,16 @@ describe('theme runtime plugin registration', () => {
     expect(addPlugin).not.toHaveBeenCalled();
   });
 });
+
+describe('dialog defaults plugin registration', () => {
+  beforeEach(() => addPlugin.mockClear());
+
+  // A plain path means both sides: a client-only plugin would render the
+  // built-in look on the server and break hydration.
+  it('registers the plugin for server and client when defaults are given', async () => {
+    await run({ dialogDefaults: { variant: 'window' } });
+
+    expect(addPlugin).toHaveBeenCalledTimes(1);
+    expect(addPlugin.mock.calls[0]![0]).toMatch(/runtime\/dialog-defaults$/);
+  });
+});
