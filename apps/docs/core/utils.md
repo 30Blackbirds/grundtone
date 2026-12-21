@@ -109,6 +109,20 @@ fileMatchesAccept({ name: 'notes.txt', type: 'text/plain' }, 'image/*,.pdf'); //
 fileMatchesAccept({ name: 'x.bin', type: '' }, ''); // true
 ```
 
+### `formatAccept(accept?, wildcardNames?)`
+
+Turns an `accept` string into text for people, such as the hint under a file upload. Known types
+get their common name (`image/jpeg` and `.jpg` both read `JPEG`), other types are written in
+capitals, and each name appears once. Wildcards read `Billeder`, `Video`, `Lyd`, `Tekst` and
+`Alle filer` by default; pass `wildcardNames` (the `AcceptWildcardNames` type) for other words.
+An empty or missing `accept` gives an empty string.
+
+```ts
+formatAccept('image/png,image/jpeg,.jpg,.pdf'); // 'PNG, JPEG, PDF'
+formatAccept('image/*,.pdf'); // 'Billeder, PDF'
+formatAccept('image/*,.pdf', { image: 'Images' }); // 'Images, PDF'
+```
+
 ### `downloadBlob(blob, filename)`
 
 Saves a `Blob` as a file through a temporary link click. Returns `true` when a download was started
