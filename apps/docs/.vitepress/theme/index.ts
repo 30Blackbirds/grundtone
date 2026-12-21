@@ -59,6 +59,10 @@ import CheckListDemo from '../../../../packages/vue/src/atoms/CheckList/demo.vue
 import CountdownDemo from '../../../../packages/vue/src/atoms/Countdown/demo.vue';
 import DividerDemo from '../../../../packages/vue/src/atoms/Divider/demo.vue';
 import NavLinkDemo from '../../../../packages/vue/src/molecules/NavLink/demo.vue';
+import StackDemo from '../../../../packages/vue/src/atoms/Stack/demo.vue';
+import ClusterDemo from '../../../../packages/vue/src/atoms/Cluster/demo.vue';
+import PageHeaderDemo from '../../../../packages/vue/src/molecules/PageHeader/demo.vue';
+import PaginationDemo from '../../../../packages/vue/src/molecules/Pagination/demo.vue';
 import KbdDemo from '../../../../packages/vue/src/atoms/Kbd/demo.vue';
 import CommandPaletteDemo from '../../../../packages/vue/src/molecules/CommandPalette/demo.vue';
 import RichTextDemo from '../../../../packages/vue/src/molecules/RichText/demo.vue';
@@ -137,6 +141,10 @@ export default {
     app.component('CountdownDemo', CountdownDemo);
     app.component('DividerDemo', DividerDemo);
     app.component('NavLinkDemo', NavLinkDemo);
+    app.component('StackDemo', StackDemo);
+    app.component('ClusterDemo', ClusterDemo);
+    app.component('PageHeaderDemo', PageHeaderDemo);
+    app.component('PaginationDemo', PaginationDemo);
     app.component('KbdDemo', KbdDemo);
     app.component('CommandPaletteDemo', CommandPaletteDemo);
     app.component('RichTextDemo', RichTextDemo);

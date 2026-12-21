@@ -30,6 +30,10 @@ describe('mcp catalog', () => {
     ],
     ['GTModal', 'molecule', ['variant', 'size', 'initialFocus']],
     ['GTOverflowMenu', 'molecule', ['items', 'groups']],
+    ['GTPagination', 'molecule', ['page', 'pageSize', 'total', 'showPages']],
+    ['GTPageHeader', 'molecule', ['title', 'description', 'level']],
+    ['GTStack', 'atom', ['gap', 'as']],
+    ['GTCluster', 'atom', ['gap', 'align', 'justify', 'as']],
   ])('lists %s as a %s with its props', (name, kind, props) => {
     const doc = byName.get(name);
     expect(doc, name).toBeDefined();
@@ -48,5 +52,58 @@ describe('mcp catalog', () => {
   it('shows the dot label on GTOverflowMenu', () => {
     const names = byName.get('GTOverflowMenu')!.props.map(p => p.name);
     expect(names).toContain('dotLabel');
+  });
+
+  describe('tokens', () => {
+    const groups = new Map(catalog.tokens.map(g => [g.category, g]));
+
+    it.each([
+      ['colors', 'color', 'primary'],
+      ['space', 'space', 'md'],
+      ['radius', 'radius', 'md'],
+      ['shadow', 'shadow', 'md'],
+      ['z-index', 'z', 'modal'],
+      ['duration', 'duration', 'fast'],
+      ['easing', '', 'ease-out'],
+      ['font-family', 'font-family', 'mono'],
+      ['font-size', 'font-size', 'base'],
+      ['font-weight', 'font-weight', 'bold'],
+      ['line-height', 'line-height', 'normal'],
+      ['border-width', 'border-width', 'thin'],
+    ])('lists the %s group', (category, prefix, key) => {
+      const group = groups.get(category);
+      expect(group, category).toBeDefined();
+      expect(group!.cssVarPrefix).toBe(prefix);
+      expect(Object.keys(group!.tokens)).toContain(key);
+    });
+
+    it('reads values from the generated defaults', () => {
+      expect(groups.get('space')!.tokens.md).toBe('1rem');
+      expect(groups.get('z-index')!.tokens.modal).toBe('1050');
+      expect(groups.get('duration')!.tokens.fast).toBe('150ms');
+      expect(groups.get('border-width')!.tokens.thin).toBe('1px');
+    });
+
+    it('keeps multi-line values on one line', () => {
+      const shadow = groups.get('shadow')!.tokens;
+      expect(shadow.none).toBe('none');
+      expect(shadow.md).toMatch(/^0 4px 6px -1px rgba\(0, 0, 0, 0\.1\), 0 2px/);
+      expect(groups.get('font-family')!.tokens.mono).toBe(
+        "'IBM Plex Mono', 'Courier New', monospace",
+      );
+    });
+
+    it('has a value for every space key the CSS defines', () => {
+      expect(Object.keys(groups.get('space')!.tokens)).toEqual([
+        'xs',
+        'sm',
+        'md',
+        'lg',
+        'xl',
+        '2xl',
+        '3xl',
+        '4xl',
+      ]);
+    });
   });
 });

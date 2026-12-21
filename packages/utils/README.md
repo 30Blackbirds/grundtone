@@ -29,6 +29,14 @@ isValidCPR('123456-7890'); // true
 - `toIsoDate({ day, month, year })` - Convert date parts to `YYYY-MM-DD`, or `null` if not a valid
   date
 - `formatPhoneNumber(phone)` - Format Danish phone number
+- `slugify(label, sep = '-')` - URL- and filename-safe slug: lowercase, Danish letters spelled out
+  (`æ` → `ae`, `ø` → `oe`, `å` → `aa`), other diacritics stripped, runs of other characters become
+  `sep`
+
+### Files
+
+- `downloadBlob(blob, filename)` - Save a Blob as a file (object URL, temporary anchor click, URL
+  revoked afterwards). Returns `false` and does nothing without a DOM (SSR)
 
 ### Validation
 

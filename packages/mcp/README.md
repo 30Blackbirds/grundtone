@@ -19,7 +19,7 @@ always accurate and matches the installed version.
 | `grundtone_list_components`   | Every component + one-line summary (discover before building). |
 | `grundtone_get_component`     | Full API of one component: props, types, docs, import path.    |
 | `grundtone_search_components` | Find by keyword (name / summary / prop), e.g. "modal", "nav".  |
-| `grundtone_list_tokens`       | Design-token values by category (colours).                     |
+| `grundtone_list_tokens`       | Design-token values by category.                               |
 | `grundtone_whats_new`         | Pending changesets — new components, breaking changes.         |
 
 ## Build

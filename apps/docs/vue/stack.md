@@ -1,0 +1,44 @@
+# Stack
+
+Vertical layout: children in a column with an even gap from the spacing tokens. Use it instead of
+margins between siblings.
+
+---
+
+## Demo
+
+<StackDemo />
+
+---
+
+## Usage
+
+```vue
+<GTStack gap="lg">
+  <GTInput label="Name" />
+  <GTInput label="Email" />
+  <GTButton>Save</GTButton>
+</GTStack>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'md'` | Space between children (`--space-*`) |
+| `as` | `string` | `'div'` | Element to render |
+
+## Layout in Grundtone
+
+Layout is plain CSS classes first. These components are thin wrappers over the same classes
+(`.stack`, `.cluster`, `.page-header`), so a page can use either. For one-off cases the existing
+utilities (`flex`, `flex-col`, `gap-*`, `items-*`, `justify-*`) still work.
+
+## CSS Classes
+
+| Class | Description |
+| --- | --- |
+| `.gt-stack` | Column with `display: flex` |
+| `.gt-stack--gap-{size}` | Gap from `--space-{size}` (`none` = 0) |
+
+Plain CSS: `.stack`, `.stack--gap-{size}`.

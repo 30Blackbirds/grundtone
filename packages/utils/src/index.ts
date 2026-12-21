@@ -1,6 +1,8 @@
 // Utils
 export * from './utils/format';
+export * from './utils/download';
 export * from './utils/id';
+export * from './utils/slug';
 export * from './utils/validation';
 
 // Types
