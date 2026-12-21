@@ -53,6 +53,12 @@ Auto-flips if not enough space in preferred direction.
 | `trigger` | `'click' \| 'hover'` | `'click'` | Trigger mode |
 | `delay` | `number` | `300` | Hover delay in ms |
 
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | The element the tooltip describes. With `trigger="click"` a help button is added after it |
+
 ## Behavior
 
 - **Click**: (?) icon toggles tooltip. Outside click or Escape closes.

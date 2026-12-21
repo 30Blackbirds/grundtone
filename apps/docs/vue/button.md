@@ -183,6 +183,7 @@ css: {
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Loading state with spinner |
 | `block` | `boolean` | `false` | Full-width display |
+| `rounded` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | — | Border radius, using the design-system radius tokens |
 
 ## Events
 

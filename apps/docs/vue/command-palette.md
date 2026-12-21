@@ -79,7 +79,7 @@ from the [Kbd helpers](/vue/kbd#helpers) in your own listener.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `open` | `boolean` | — | Visibility (v-model:open) |
+| `open` | `boolean` | **required** | Visibility (`v-model:open`) |
 | `groups` | `CommandPaletteGroup[]` | — | `{ label, items: { id, title, detail?, icon?, disabled? }[] }[]` |
 | `query` | `string` | — | Search text (v-model:query); internal when unbound |
 | `filter` | `boolean` | `true` | Built-in filter; `false` = the caller filters |

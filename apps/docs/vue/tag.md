@@ -68,6 +68,7 @@ Use for secondary metadata: categories, filters, keywords. Do not use for primar
 | `selected` | `boolean` | `false` | Selected state (v-model:selected) |
 | `size` | `'sm' \| 'md'` | `'md'` | Size preset |
 | `disabled` | `boolean` | `false` | Disabled state |
+| `removeLabel` | `(label: string) => string` | `` `Fjern ${label}` `` | Accessible label for the × button; receives the tag label |
 
 ## Events
 
