@@ -144,7 +144,7 @@
       font: inherit;
       color: tokens.color('text');
       background: transparent;
-      border: tokens.border-width('thin') solid tokens.color('border');
+      border: tokens.border-width('thin') solid tokens.color('border-medium');
       border-radius: tokens.radius('md');
       cursor: pointer;
 
