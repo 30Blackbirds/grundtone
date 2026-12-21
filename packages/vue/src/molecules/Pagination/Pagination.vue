@@ -158,7 +158,7 @@
       }
 
       &:disabled {
-        color: tokens.color('text-tertiary');
+        opacity: 0.5;
         cursor: not-allowed;
       }
     }
