@@ -1,5 +1,57 @@
 # @grundtone/nuxt
 
+## 3.9.0 - 2026-12-21
+
+### Minor Changes
+
+- [#422](https://github.com/30Blackbirds/grundtone/pull/422)
+  [`0f2a16b`](https://github.com/30Blackbirds/grundtone/commit/0f2a16ba998e8e827a855e315d9f724e2ab0301a)
+  Thanks [@allanasp](https://github.com/allanasp)! - Menu bar, status lamp, controlled menus and
+  three icons:
+
+  - `GTMenuBar`: application menu bar following the WAI-ARIA menubar pattern. Arrow keys move across
+    the menus, one menu is open at a time, pointing switches menus once one is open, and letters
+    jump to items. Data-driven items with shortcut text, separators, `checked`, `disabled` and
+    `onSelect`; slots `start`, `label` and `end`.
+  - `GTStatusLamp`: status dot with a label (`ok`, `warning`, `error`, `idle`, `busy`), sizes `sm`
+    and `md`, optional pulse while busy (off under `prefers-reduced-motion`), the state in words for
+    screen readers.
+  - `GTOverflowMenu`: `v-model:open`; without `open` the menu keeps its own state as before. New
+    item field `checked` (`menuitemcheckbox`). Down and Up on the closed trigger open the menu, and
+    letters jump to items. A click outside that moves focus, e.g. into a text field, no longer gets
+    its focus taken back.
+  - Icons: `globe`, `send`, `file-text`.
+  - Design system: plain CSS for `.menu-bar`, `.status-lamp` and `.overflow-menu__checkmark`.
+  - Nuxt: the new components are auto-imported.
+  - MCP: republished so the catalog includes the new components.
+
+- [#421](https://github.com/30Blackbirds/grundtone/pull/421)
+  [`7a7fbfe`](https://github.com/30Blackbirds/grundtone/commit/7a7fbfe76ca10971f6dbd1dc8fd1afb9603fa014)
+  Thanks [@allanasp](https://github.com/allanasp)! - Theme options for windowed apps. Nothing
+  changes unless you set them.
+
+  - `data-theme="dark"` or `"light"` on `<html>` now switches every colour token.
+  - New optional tokens: `--desk-dot-gap`, `--desk-dot-size`, `--titlebar-stripe-width`,
+    `--titlebar-gap-width`, `--titlebar-stripe-offset`, `--titlebar-height`, `--rise-distance` and
+    `--rise-duration`.
+  - GTModal: `closePosition` and `titleAlign` for the window variant, and `transition="rise"`.
+  - GTConfirmDialog takes the same `variant`, `transition`, `closePosition` and `titleAlign`.
+  - `provideDialogDefaults()`, `GT_DIALOG_DEFAULTS_KEY` and the Nuxt `dialogDefaults` option set the
+    look of every dialog in one place.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f397d70`](https://github.com/30Blackbirds/grundtone/commit/f397d704c136d6bc82f12f9afdd5664e986194b3),
+  [`0f2a16b`](https://github.com/30Blackbirds/grundtone/commit/0f2a16ba998e8e827a855e315d9f724e2ab0301a),
+  [`63338ea`](https://github.com/30Blackbirds/grundtone/commit/63338ea8498d733907f659400e5f0b301e704012),
+  [`7a7fbfe`](https://github.com/30Blackbirds/grundtone/commit/7a7fbfe76ca10971f6dbd1dc8fd1afb9603fa014)]:
+  - @grundtone/vue@3.9.0
+  - @grundtone/design-system@3.9.0
+  - @grundtone/core@3.9.0
+  - @grundtone/icons@3.9.0
+  - @grundtone/utils@3.9.0
+
 ## 3.8.1 - 2026-12-21
 
 ### Patch Changes
