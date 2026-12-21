@@ -1,5 +1,16 @@
 # @grundtone/email
 
+## 0.3.10 - 2026-12-21
+
+### Patch Changes
+
+- [#417](https://github.com/30Blackbirds/grundtone/pull/417)
+  [`790e9e9`](https://github.com/30Blackbirds/grundtone/commit/790e9e99be526a4f38e502e34e07438ddb387f88)
+  Thanks [@allanasp](https://github.com/allanasp)! - Example names in the component demos and the
+  email README now come from one generated fixture
+  ([rockfaker](https://github.com/30Blackbirds/rockfaker), seed 42, Danish locale) instead of
+  hand-written names. No component behaviour or API changes.
+
 ## 0.3.9 - 2026-12-21
 
 ### Patch Changes
