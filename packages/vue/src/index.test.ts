@@ -45,6 +45,7 @@ describe('package entry', () => {
   });
 
   it.each([
+    'GTDropZone',
     'GTFocusPoint',
     'GTFolderList',
     'GTMediaGrid',
@@ -58,5 +59,12 @@ describe('package entry', () => {
     expect(typeof pkg.readMediaDragPayload).toBe('function');
     expect(typeof pkg.hasMediaDragPayload).toBe('function');
     expect(typeof pkg.writeMediaDragPayload).toBe('function');
+  });
+
+  it('exports the drop and focus point helpers', () => {
+    expect(typeof pkg.useFileDrop).toBe('function');
+    expect(typeof pkg.isFileDrag).toBe('function');
+    expect(pkg.focusToObjectPosition({ x: 0.5, y: 0.3 })).toBe('50% 30%');
+    expect(typeof pkg.pointFromEvent).toBe('function');
   });
 });

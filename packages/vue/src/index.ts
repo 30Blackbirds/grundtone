@@ -20,7 +20,13 @@ export type {
 } from './atoms/Autocomplete';
 export { GTFileUpload } from './atoms/FileUpload';
 export type { FileUploadProgress, FileUploadProps } from './atoms/FileUpload';
-export { GTFocusPoint } from './atoms/FocusPoint';
+export { GTDropZone } from './atoms/DropZone';
+export type { DropZoneProps } from './atoms/DropZone';
+export {
+  GTFocusPoint,
+  focusToObjectPosition,
+  pointFromEvent,
+} from './atoms/FocusPoint';
 export type { FocusPointProps, FocusPointValue } from './atoms/FocusPoint';
 export { GTAvatar } from './atoms/Avatar';
 export type { AvatarProps, AvatarSize, AvatarShape } from './atoms/Avatar';
@@ -135,6 +141,11 @@ export type {
 export { useFormValidation } from './composables/useFormValidation';
 export type { UseFormValidationReturn } from './composables/useFormValidation';
 export { useToast } from './composables/useToast';
+export { useFileDrop, isFileDrag } from './composables/useFileDrop';
+export type {
+  UseFileDropOptions,
+  UseFileDropReturn,
+} from './composables/useFileDrop';
 export type { UseToastReturn } from './composables/useToast';
 
 // Validators (re-exported from @grundtone/utils)

@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { computed, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { generateId } from '@grundtone/utils';
+  import { formatBytes, generateId } from '@grundtone/utils';
+  import { useFileDrop } from '../../composables/useFileDrop';
   import { GTIcon } from '../Icon';
   import { GTMeter } from '../Meter';
   import type {
@@ -54,23 +55,16 @@
   );
 
   const files = ref<SelectedFile[]>([]);
-  const dragover = ref(false);
   const inputRef = ref<HTMLInputElement | null>(null);
 
-  function formatSize(bytes: number): string {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  }
-
-  function addFiles(fileList: FileList | null) {
+  function addFiles(fileList: FileList | File[] | null) {
     if (!fileList) return;
 
     for (const file of Array.from(fileList)) {
       if (props.maxSize && file.size > props.maxSize) {
         emit(
           'error',
-          `${file.name} er for stor (maks ${formatSize(props.maxSize)})`,
+          `${file.name} er for stor (maks ${formatBytes(props.maxSize)})`,
         );
         continue;
       }
@@ -95,22 +89,12 @@
     );
   }
 
-  function onDrop(e: Event) {
-    const de = e as DragEvent;
-    de.preventDefault();
-    dragover.value = false;
-    if (props.disabled) return;
-    addFiles(de.dataTransfer?.files ?? null);
-  }
-
-  function onDragOver(e: Event) {
-    e.preventDefault();
-    if (!props.disabled) dragover.value = true;
-  }
-
-  function onDragLeave() {
-    dragover.value = false;
-  }
+  // Shared with GTDropZone: only file drags count, enter/leave are counted.
+  // No accept filter here: a dropped file is listed like a picked one.
+  const { dragging: dragover, handlers: dropHandlers } = useFileDrop({
+    disabled: () => props.disabled,
+    onFiles: files => addFiles(files),
+  });
 
   function onClick() {
     if (!props.disabled) inputRef.value?.click();
@@ -145,16 +129,14 @@
         },
       ]"
       @click="onClick"
-      @drop="onDrop"
-      @dragover="onDragOver"
-      @dragleave="onDragLeave"
+      v-on="dropHandlers"
     >
       <GTIcon name="upload" size="xl" :class="`${base}__icon`" />
       <p :class="`${base}__text`">
         Træk filer hertil eller <span>klik for at vælge</span>
       </p>
       <p v-if="accept || maxSize" :class="`${base}__hint`">
-        <template v-if="maxSize">Maks {{ formatSize(maxSize) }}</template>
+        <template v-if="maxSize">Maks {{ formatBytes(maxSize) }}</template>
         <template v-if="accept && maxSize"> · </template>
         <template v-if="accept">{{ accept }}</template>
       </p>
@@ -177,7 +159,7 @@
       <li v-for="f in files" :key="f.id" :class="`${base}__file`">
         <GTIcon name="file" size="sm" :class="`${base}__file-icon`" />
         <span :class="`${base}__filename`">{{ f.file.name }}</span>
-        <span :class="`${base}__filesize`">{{ formatSize(f.file.size) }}</span>
+        <span :class="`${base}__filesize`">{{ formatBytes(f.file.size) }}</span>
         <button
           type="button"
           :class="`${base}__remove`"

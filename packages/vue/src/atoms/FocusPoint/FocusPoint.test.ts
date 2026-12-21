@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
 import FocusPoint from './FocusPoint.vue';
+import { focusToObjectPosition, pointFromEvent } from './focus-point';
 import type { FocusPointValue } from './types';
 
 const BASE = 'gt-focus-point';
@@ -154,5 +155,36 @@ describe('FocusPoint', () => {
   it('uses an explicit id on the control', () => {
     const w = mountPoint({ id: 'focal' });
     expect(slider(w).attributes('id')).toBe('focal');
+  });
+});
+
+describe('focus point helpers', () => {
+  it('focusToObjectPosition gives a CSS position, centre without a point', () => {
+    expect(focusToObjectPosition({ x: 0.5, y: 0.3 })).toBe('50% 30%');
+    expect(focusToObjectPosition({ x: 0.123456, y: 1.5 })).toBe(
+      '12.3456% 100%',
+    );
+    expect(focusToObjectPosition(null)).toBe('50% 50%');
+    expect(focusToObjectPosition(undefined)).toBe('50% 50%');
+  });
+
+  it('pointFromEvent is relative to the rect and clamped to 0..1', () => {
+    const rect = { left: 100, top: 50, width: 200, height: 100 };
+    expect(pointFromEvent({ clientX: 150, clientY: 125 }, rect)).toEqual({
+      x: 0.25,
+      y: 0.75,
+    });
+    expect(pointFromEvent({ clientX: 0, clientY: 500 }, rect)).toEqual({
+      x: 0,
+      y: 1,
+    });
+  });
+
+  it('pointFromEvent gives the centre for a rect without size', () => {
+    const rect = { left: 0, top: 0, width: 0, height: 0 };
+    expect(pointFromEvent({ clientX: 5, clientY: 5 }, rect)).toEqual({
+      x: 0.5,
+      y: 0.5,
+    });
   });
 });

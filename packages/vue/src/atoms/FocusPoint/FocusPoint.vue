@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { focusToObjectPosition, pointFromEvent } from './focus-point';
   import type { FocusPointProps, FocusPointValue } from './types';
 
   const props = withDefaults(defineProps<FocusPointProps>(), {
@@ -48,10 +49,7 @@
     if (props.disabled) return;
     const rect = controlRef.value?.getBoundingClientRect();
     if (!rect || rect.width === 0 || rect.height === 0) return;
-    set({
-      x: (e.clientX - rect.left) / rect.width,
-      y: (e.clientY - rect.top) / rect.height,
-    });
+    set(pointFromEvent(e, rect));
   }
 
   function onKeydown(e: KeyboardEvent) {
@@ -91,14 +89,12 @@
     set({ x: from.x + dx, y: from.y + dy });
   }
 
-  const markerStyle = computed(() =>
-    props.modelValue
-      ? {
-          left: `${clamp(props.modelValue.x) * 100}%`,
-          top: `${clamp(props.modelValue.y) * 100}%`,
-        }
-      : undefined,
-  );
+  // The marker sits where object-position would put the focus.
+  const markerStyle = computed(() => {
+    if (!props.modelValue) return undefined;
+    const [left, top] = focusToObjectPosition(props.modelValue).split(' ');
+    return { left, top };
+  });
 
   const valueNow = computed(() =>
     props.modelValue ? Math.round(clamp(props.modelValue.x) * 100) : undefined,

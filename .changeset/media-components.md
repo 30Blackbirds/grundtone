@@ -3,6 +3,7 @@
 '@grundtone/design-system': minor
 '@grundtone/nuxt': minor
 '@grundtone/mcp': patch
+'@grundtone/utils': minor
 ---
 
 Media components:
@@ -19,6 +20,16 @@ Media components:
   accept media drops (`drop` with `{ folderId, payload }`). Built on `GTNavList` / `GTNavLink`.
 - `GTFileUpload`: optional `uploads` prop with a `GTMeter` progress bar per file, error text and a
   retry button (`retry` event). Without it the component renders as before.
+- `GTDropZone`: makes any region a drop target for files from the desktop, with a dashed `dragging`
+  state, `accept` and `disabled`, `files` and `rejected` events. Ignores drags without files (such
+  as media tiles) and counts enter/leave so children do not flicker it. The logic is exported as
+  `useFileDrop`; GTFileUpload's drop area now uses it too.
+- `focusToObjectPosition(point)` and `pointFromEvent(event, rect)`: helpers next to GTFocusPoint,
+  which uses them itself.
+- `GTFileUpload` sizes use `formatBytes`: one decimal below 10 and a Danish decimal comma (`1,5 MB`,
+  previously `1.5 MB`; small sizes in KB now keep one decimal).
+- Utils: `formatBytes(bytes, locale?)` (1024-based, Danish decimal comma by default) and
+  `fileMatchesAccept(file, accept)`.
 - `GTNavLink`: `actions` slot beside the link, `currentType` for the `aria-current` value, and
   `type="button"` when rendered as a button.
 - Design system: plain CSS for `.media-grid` / `.media-tile`, `.focus-point`, `.folder-list`, the

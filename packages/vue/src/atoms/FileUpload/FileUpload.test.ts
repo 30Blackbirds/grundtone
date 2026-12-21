@@ -78,7 +78,7 @@ describe('FileUpload', () => {
 
   it('shows max size hint', () => {
     const wrapper = mountUpload({ maxSize: 2 * 1024 * 1024 });
-    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2.0 MB');
+    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2,0 MB');
   });
 });
 
@@ -162,5 +162,50 @@ describe('FileUpload per-file progress', () => {
     );
     expect(rows[1]!.find(`.${BASE}__upload-status`).text()).toBe('Done');
     expect(rows[2]!.find(`.${BASE}__retry`).text()).toBe('Retry: c.png');
+  });
+});
+
+describe('FileUpload drag and drop', () => {
+  const fileDrag = { types: ['Files'], files: [], dropEffect: 'none' };
+
+  it('highlights for a file drag and keeps it over child elements', async () => {
+    const wrapper = mountUpload();
+    const zone = wrapper.find(`.${BASE}__dropzone`);
+    await zone.trigger('dragenter', { dataTransfer: fileDrag });
+    await zone.trigger('dragenter', { dataTransfer: fileDrag });
+    await zone.trigger('dragleave');
+    expect(zone.classes()).toContain(`${BASE}__dropzone--dragover`);
+    await zone.trigger('dragleave');
+    expect(zone.classes()).not.toContain(`${BASE}__dropzone--dragover`);
+  });
+
+  it('ignores drags without files, such as media tiles', async () => {
+    const wrapper = mountUpload();
+    const zone = wrapper.find(`.${BASE}__dropzone`);
+    await zone.trigger('dragenter', {
+      dataTransfer: { types: ['application/x-grundtone-media'] },
+    });
+    expect(zone.classes()).not.toContain(`${BASE}__dropzone--dragover`);
+  });
+
+  it('lists dropped files with their size in Danish format', async () => {
+    const wrapper = mountUpload();
+    const file = new File([new Uint8Array(1536)], 'a.pdf');
+    await wrapper
+      .find(`.${BASE}__dropzone`)
+      .trigger('drop', { dataTransfer: { files: [file] } });
+    expect(wrapper.find(`.${BASE}__filesize`).text()).toBe('1,5 KB');
+    expect(wrapper.emitted('change')![0]![0]).toEqual([file]);
+  });
+
+  it('formats the max-size error with the shared byte formatter', async () => {
+    const wrapper = mountUpload({ maxSize: 1024 });
+    const file = new File([new Uint8Array(2048)], 'big.png');
+    await wrapper
+      .find(`.${BASE}__dropzone`)
+      .trigger('drop', { dataTransfer: { files: [file] } });
+    expect(wrapper.emitted('error')![0]![0]).toBe(
+      'big.png er for stor (maks 1,0 KB)',
+    );
   });
 });

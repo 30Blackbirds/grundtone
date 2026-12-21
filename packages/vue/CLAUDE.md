@@ -30,8 +30,9 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTDateInput`    | `{ day, month, year }` | `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `dayLabel`, `monthLabel`, `yearLabel`, `autocomplete`                        |
 | `GTDetails`      | —                      | `summary` (required), `variant` (default/subtle/card), `open`                                                                                  |
 | `GTDivider`      | —                      | `label` (or default slot), `spacing` (none/xs/sm/md/lg/xl/2xl/3xl)                                                                             |
+| `GTDropZone`     | —                      | `accept`, `disabled`, `as`. Emits `files`, `rejected` (File[]). Slot `{ dragging }`. Logic in `useFileDrop`                                    |
 | `GTFileUpload`   | —                      | `label`, `accept`, `maxSize`, `multiple`, `uploads` (`{ id, name, progress, error }[]`). Emits `change`, `error`, `retry` (id)                 |
-| `GTFocusPoint`   | `{ x, y } \| null`     | `src`, `alt`, `label`, `hint`, `disabled`, `valueText`. Arrows 0.01, Shift 0.1, Delete clears                                                  |
+| `GTFocusPoint`   | `{ x, y } \| null`     | `src`, `alt`, `label`, `hint`, `disabled`, `valueText`. Helpers `focusToObjectPosition`, `pointFromEvent`                                      |
 | `GTIcon`         | —                      | `name`, `size` (xs/sm/md/lg/xl/2xl), `label`, `color`                                                                                          |
 | `GTInput`        | `string`               | `type`, `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `readonly`, `prefix`, `suffix`, `width`, `charWidth`, `autocomplete` |
 | `GTKbd`          | —                      | `keys` (`'mod+k'` or array), `label`, `keyNames`, `platform` (auto/apple/other; auto = non-Apple on SSR, detected after mount), `size`         |
