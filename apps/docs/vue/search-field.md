@@ -44,6 +44,18 @@ For toolbars and table filters, next to other `sm` controls.
 <GTSearchField v-model="query" size="lg" placeholder="Søg i dokumentation..." />
 ```
 
+### Debounced
+
+Emit `update:modelValue` only once typing pauses, e.g. to search as you type without a request per
+keystroke. The field itself updates on every keystroke; Enter, the button, a suggestion and
+clearing the field emit at once.
+
+```vue
+<GTSearchField v-model="query" :debounce="300" />
+```
+
+To debounce a value of your own, use [`useDebouncedRef`](/vue/composables#usedebouncedref).
+
 ### With suggestions
 
 ```vue
@@ -69,6 +81,7 @@ For toolbars and table filters, next to other `sm` controls.
 | `loading` | `boolean` | `false` | Loading state |
 | `minChars` | `number` | `2` | Min chars before suggestions |
 | `noResultsText` | `string` | `'Ingen resultater'` | Empty state text |
+| `debounce` | `number` | `0` | Milliseconds to wait after typing before `update:modelValue` |
 
 ### SearchSuggestion
 

@@ -1,6 +1,7 @@
 # Table
 
-Data table component with sorting, selection, and responsive stacking.
+Data table component with sorting, selection, responsive stacking, loading and empty states,
+and in-place cell editing.
 
 ## Demo
 
@@ -24,6 +25,14 @@ Data table component with sorting, selection, and responsive stacking.
 | `sortBy` | `string` | — | Controlled sort column (v-model:sortBy) |
 | `sortDirection` | `'asc' \| 'desc'` | — | Controlled sort direction (v-model:sortDirection) |
 | `striped` | `boolean` | `false` | Shorthand for `variant="zebra"` |
+| `loading` | `boolean` | `false` | Placeholder rows instead of `rows`, `aria-busy` on the table |
+| `skeletonRows` | `number` | `5` | Number of placeholder rows while loading |
+| `loadingLabel` | `string` | `'Indlæser…'` | Announced politely when loading starts |
+| `emptyText` | `string` | — | Text in one full-width row when `rows` is empty |
+| `editHint` | `string` | `'Tryk Enter for at redigere'` | Screen-reader hint on editable cells |
+| `editLabel` | `(column: string, row: number) => string` | `` `Rediger ${column}, række ${row}` `` | Accessible name of the cell editor |
+| `selectAllLabel` | `string` | `'Vælg alle rækker'` | Accessible name of the select-all checkbox |
+| `selectRowLabel` | `(row: number) => string` | `` `Vælg række ${row}` `` | Accessible name of a row checkbox |
 
 ### TableColumn
 
@@ -34,6 +43,7 @@ Data table component with sorting, selection, and responsive stacking.
 | `numeric` | `boolean` | Right-align and use tabular-nums |
 | `sortable` | `boolean` | Enable sorting on this column |
 | `width` | `string` | Fixed CSS width |
+| `editable` | `boolean` | Cells can be edited in place |
 
 ---
 
@@ -44,6 +54,18 @@ Data table component with sorting, selection, and responsive stacking.
 | `update:modelValue` | `number[]` | Selected row indices changed |
 | `update:sortBy` | `string` | Sort column changed |
 | `update:sortDirection` | `'asc' \| 'desc'` | Sort direction changed |
+| `edit` | `TableEditEvent` | An editable cell was saved with a new value |
+
+### TableEditEvent
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `row` | `Record<string, unknown>` | The row object from `rows` |
+| `rowIndex` | `number` | Index in `rows` (not the sorted position) |
+| `column` | `TableColumn` | The edited column |
+| `value` | `unknown` | New value (a string from the default text input) |
+| `previousValue` | `unknown` | Value before the edit |
+| `fail` | `(message: string) => void` | Reject the edit; the cell reopens with the value and the message |
 
 ---
 
@@ -52,6 +74,8 @@ Data table component with sorting, selection, and responsive stacking.
 | Slot | Props | Description |
 |------|-------|-------------|
 | `#cell-{key}` | `{ row, value }` | Custom cell content for a column |
+| `#edit-{key}` | `TableEditSlotProps` | Custom editor for an editable column |
+| `#empty` | — | Content of the full-width row when `rows` is empty |
 
 ### Example: Custom cell with Badge
 
@@ -112,6 +136,84 @@ const selected = ref<number[]>([]);
   <p>{{ selected.length }} selected</p>
 </template>
 ```
+
+### Loading
+
+```vue
+<GTTable :columns="columns" :rows="rows" :loading="pending" :skeleton-rows="8" />
+```
+
+While `loading`, the body shows placeholder rows with the same columns (hidden from screen
+readers), the headers stay, the table gets `aria-busy="true"` and `loadingLabel` is announced
+through a polite status region. The select-all checkbox is disabled.
+
+### Empty
+
+```vue
+<GTTable :columns="columns" :rows="[]" empty-text="Ingen medlemmer endnu" />
+
+<GTTable :columns="columns" :rows="[]">
+  <template #empty>
+    <GTEmptyState title="Ingen medlemmer endnu" :heading-level="3">
+      <GTButton size="sm">Inviter</GTButton>
+    </GTEmptyState>
+  </template>
+</GTTable>
+```
+
+Without `emptyText` or `#empty` an empty table renders an empty body, as before.
+
+### Editable cells
+
+Mark a column `editable`. The cell opens a text input on click, Enter or F2; Enter saves, Escape
+cancels, and moving focus out of the cell saves. Focus returns to the cell after saving or
+cancelling. Nothing is emitted when the value did not change. Update `rows` yourself in `@edit`,
+or reject the value with `fail(message)`, at once or after a failed request:
+
+```vue
+<script setup lang="ts">
+import type { TableEditEvent } from '@grundtone/vue';
+
+const columns = [
+  { key: 'name', label: 'Navn', editable: true },
+  { key: 'email', label: 'E-mail', editable: true },
+];
+
+async function onEdit({ rowIndex, column, value, fail }: TableEditEvent) {
+  if (!String(value).trim()) return fail('Feltet må ikke være tomt');
+  const ok = await save(rowIndex, column.key, value);
+  if (ok) rows.value[rowIndex][column.key] = value;
+  else fail('Kunne ikke gemme');
+}
+</script>
+
+<template>
+  <GTTable :columns="columns" :rows="rows" @edit="onEdit" />
+</template>
+```
+
+A custom editor goes in `#edit-{key}`. Bind `attrs` on the control for its name and error wiring,
+call `update` with the draft and `save` / `cancel` when done (Enter and Escape also work):
+
+```vue
+<template #edit-role="{ value, update, save, attrs }">
+  <select v-bind="attrs" :value="value" @change="update($event.target.value); save()">
+    <option>Admin</option>
+    <option>Medlem</option>
+  </select>
+</template>
+```
+
+---
+
+## Accessibility
+
+- Editable cells are in the tab order and described by `editHint`; non-editable tables are
+  unchanged.
+- The editor is named by `editLabel` (column and row). A rejected save sets `aria-invalid` and
+  `aria-describedby` to the error text, and the message is announced through the status region.
+- Escape in the editor is stopped there, so it does not also close a surrounding dialog.
+- Enter in a `<textarea>` editor inserts a line break; call `save` yourself there.
 
 ---
 

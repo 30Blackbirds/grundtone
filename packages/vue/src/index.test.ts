@@ -35,11 +35,13 @@ describe('package entry', () => {
     'GTCheckList',
     'GTCountdown',
     'GTDivider',
+    'GTEmptyState',
     'GTNavLink',
     'GTNavList',
     'GTKbd',
     'GTCommandPalette',
     'useCommandPaletteShortcut',
+    'useDebouncedRef',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });

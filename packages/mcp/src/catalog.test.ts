@@ -30,6 +30,17 @@ describe('mcp catalog', () => {
     ],
     ['GTModal', 'molecule', ['variant', 'size', 'initialFocus']],
     ['GTOverflowMenu', 'molecule', ['items', 'groups']],
+    [
+      'GTEmptyState',
+      'molecule',
+      ['title', 'text', 'icon', 'headingLevel', 'live'],
+    ],
+    [
+      'GTTable',
+      'molecule',
+      ['loading', 'skeletonRows', 'loadingLabel', 'emptyText', 'editLabel'],
+    ],
+    ['GTSearchField', 'molecule', ['size', 'debounce']],
   ])('lists %s as a %s with its props', (name, kind, props) => {
     const doc = byName.get(name);
     expect(doc, name).toBeDefined();

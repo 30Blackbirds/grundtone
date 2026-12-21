@@ -277,16 +277,16 @@
   }
 
   // Vary the bar length a little so the rows read as text, not a grid.
-  tr.table__row--skeleton:nth-child(3n + 2) &__skeleton {
+  tr.table__row--skeleton:nth-child(3n + 2) td:not(.table__select) &__skeleton {
     width: 55%;
   }
 
-  tr.table__row--skeleton:nth-child(3n) &__skeleton {
+  tr.table__row--skeleton:nth-child(3n) td:not(.table__select) &__skeleton {
     width: 85%;
   }
 
-  tr.table__row--skeleton &__skeleton--box {
-    width: 1em !important;
+  &__skeleton--box {
+    width: 1em;
     height: 1em;
   }
 

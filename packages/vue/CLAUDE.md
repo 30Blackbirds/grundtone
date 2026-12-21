@@ -49,9 +49,12 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTCard`                          | —               | `title` (required), `variant` (raised/bordered/flat/window), `nav`, `href`, `horizontal`, `image`, slot `titlebar`                                                                                                             |
 | `GTCommandPalette`                | `open`, `query` | `groups` (`{ label, items: { id, title, detail, icon, disabled }[] }[]`), `filter`, `loading`, `error`, text props. Emits `select`. Slots `item-trailing`, `footer`. `useCommandPaletteShortcut(open, keys?)`                  |
 | `GTCookieMessage`                 | —               | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                                                                                                         |
+| `GTEmptyState`                    | —               | `title` (required), `text`, `icon`, `headingLevel` (2–6), `live` (opt-in `role="status"`). Default slot: actions                                                                                                               |
 | `GTNavLink` + `GTNavList`         | `expanded`      | `label`, `href`, `to` + `as`, `icon`, `current`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slot `children` for sub-items                                                                                                   |
 | `GTModal`                         | `open`          | `title`, `variant` (default/window), `size` (sm/md/lg/full), `persistent`, `initialFocus`. Slots `titlebar`, `footer`. Escape stops at the topmost                                                                             |
 | `GTOverflowMenu`                  | —               | `items` (`label`, `value`, `href`, `target`, `rel`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`, `icon`, `hint`, `hintLabel`), `groups`, `label`, `align`, `dotLabel`. Slots `trigger`, `footer` |
+| `GTSearchField`                   | `string`        | `size` (sm/md/lg), `debounce` (ms), `suggestions`, `label`, `buttonLabel`. Emits `submit`                                                                                                                                      |
+| `GTTable`                         | `number[]`      | `columns` (`editable`), `rows`, `loading`, `skeletonRows`, `emptyText`, `selectable`, `sortBy`. Emits `edit` (`fail(message)`). Slots `cell-{key}`, `edit-{key}`, `empty`                                                      |
 | `GTTabs` + `GTTabPanel`           | `string`        | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                                                                                                                  |
 
 ## Composables
@@ -63,6 +66,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `useDateField(options?)`                 | Reactive date validation for GTDateInput                     | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
 | `useFormValidation(fields)`              | Aggregate multiple useField/useDateField instances           | `isValid`, `validateAll()`, `resetAll()`                      |
 | `useDawaAutocomplete(options?)`          | Danish address autocomplete (DAWA API)                       | `query`, `results`, `loading`, `search()`                     |
+| `useDebouncedRef(source, ms)`            | Copy of a ref that follows it after a pause                  | read-only `Ref`                                               |
 | `useCommandPaletteShortcut(open, keys?)` | Toggle `open` on ⌘K / Ctrl+K (document listener, mount only) | —                                                             |
 
 ### Validation pattern

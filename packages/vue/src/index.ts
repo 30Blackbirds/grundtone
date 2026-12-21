@@ -116,6 +116,7 @@ export { getSystemThemeMode } from '@grundtone/utils';
 
 // Composables
 export { useTheme } from './composables/useTheme';
+export { useDebouncedRef } from './composables/useDebouncedRef';
 export { useDawaAutocomplete } from './composables/useDawaAutocomplete';
 export type {
   DawaType,
@@ -193,6 +194,11 @@ export type {
   BulkActionBarProps,
   BulkActionState,
 } from './molecules/BulkActionBar';
+export { GTEmptyState } from './molecules/EmptyState';
+export type {
+  EmptyStateProps,
+  EmptyStateHeadingLevel,
+} from './molecules/EmptyState';
 export { GTDrawer } from './molecules/Drawer';
 export type { DrawerProps, DrawerSide } from './molecules/Drawer';
 export { GTConfirmDialog } from './molecules/ConfirmDialog';
@@ -289,6 +295,8 @@ export type {
   TableDensity,
   SortDirection,
   TableStackBreakpoint,
+  TableEditEvent,
+  TableEditSlotProps,
 } from './molecules/Table';
 
 // Organisms

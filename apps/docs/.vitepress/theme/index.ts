@@ -52,6 +52,7 @@ import CookieMessageDemo from '../../../../packages/vue/src/molecules/CookieMess
 import AppShellDemo from '../../../../packages/vue/src/molecules/AppShell/demo.vue';
 import ConfirmDialogDemo from '../../../../packages/vue/src/molecules/ConfirmDialog/demo.vue';
 import DrawerDemo from '../../../../packages/vue/src/molecules/Drawer/demo.vue';
+import EmptyStateDemo from '../../../../packages/vue/src/molecules/EmptyState/demo.vue';
 import CodeBlockDemo from '../../../../packages/vue/src/atoms/CodeBlock/demo.vue';
 import MeterDemo from '../../../../packages/vue/src/atoms/Meter/demo.vue';
 import AvatarDemo from '../../../../packages/vue/src/atoms/Avatar/demo.vue';
@@ -130,6 +131,7 @@ export default {
     app.component('AppShellDemo', AppShellDemo);
     app.component('ConfirmDialogDemo', ConfirmDialogDemo);
     app.component('DrawerDemo', DrawerDemo);
+    app.component('EmptyStateDemo', EmptyStateDemo);
     app.component('CodeBlockDemo', CodeBlockDemo);
     app.component('MeterDemo', MeterDemo);
     app.component('AvatarDemo', AvatarDemo);
