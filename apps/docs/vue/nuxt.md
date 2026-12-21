@@ -22,7 +22,10 @@ export default defineNuxtConfig({
 
 The module automatically:
 - Auto-imports all components with the configured prefix
-- Injects the design-system CSS (custom properties and component styles)
+- Injects the component CSS bundle from `@grundtone/vue` (custom properties and component styles)
+- Adds `@grundtone/design-system/fonts.css`, the self-hosted IBM Plex fonts
+- Wires the SCSS token namespace, so `tokens.space()` and friends work in your own styles
+- When `theme` is set, registers a client plugin that applies it and follows the system light or dark mode
 
 No manual CSS imports needed.
 
@@ -44,7 +47,7 @@ Components are auto-imported with the configured prefix — no import statements
 | `prefix` | `string` | `'GT'` | Component name prefix |
 | `components` | `boolean` | `true` | Auto-import components |
 | `composables` | `boolean` | `true` | Auto-import composables |
-| `theme` | `object` | `undefined` | Theme configuration |
+| `theme` | `{ light?: Theme; dark?: Theme }` | `undefined` | Theme configuration. Set it to match your brand: without it the module warns in development and the client plugin does not run |
 | `dialogDefaults` | `DialogDefaults` | `undefined` | Default look of every dialog |
 | `themeMode` | `{ default?, cookieName?, inlineScript? }` | see [below](#theme-mode) | Light, dark or system choice |
 
@@ -179,12 +182,19 @@ Then use tokens in any component:
 
 ## What gets auto-imported
 
-The Nuxt module scans these directories from `@grundtone/vue`:
+Everything is registered from the `@grundtone/vue` package entry, from a fixed list of names that a
+test keeps in step with the package exports.
 
-- `atoms/` — Basic components (Button, etc.)
-- `molecules/` — Component combinations
-- `organisms/` — Complex components
+**Components.** Every `GT*` component, under the configured `prefix`.
 
-Only components (PascalCase `.vue` files) are imported. Demo files and utilities are excluded.
+**Composables and values** (when `composables: true`), imported from `@grundtone/vue`:
 
-Composables from `@grundtone/vue/composables` are also auto-imported when `composables: true`.
+- `useCommandPaletteShortcut`, `useDateField`, `useDawaAutocomplete`, `useDebouncedRef`,
+  `useDownload`, `useField`, `useFileDrop`, `useFormValidation`, `useTheme`, `useToast`
+- `GT_DIALOG_DEFAULTS_KEY`, `GT_ICON_REGISTRY_KEY`, `provideDialogDefaults`
+
+**Validators** (when `composables: true`), imported from `@grundtone/utils`: `required`, `email`,
+`phone`, `cpr`, `cvr`, `minLength`, `maxLength`, `pattern`, `url`, `composeValidators`.
+
+Everything else, such as `GrundtoneThemeProvider` or the other exports of `@grundtone/vue`, is
+imported by hand from `@grundtone/vue`.

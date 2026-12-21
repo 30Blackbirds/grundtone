@@ -38,6 +38,13 @@ import { GTOtpInput } from '@grundtone/vue';
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
 | `disabled` | `boolean` | `false` | Disabled |
+| `id` | `string` | auto | HTML `id` prefix of the digit inputs |
+
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:modelValue` | `string` | The combined value changed |
 
 ## Behavior
 

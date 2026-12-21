@@ -50,6 +50,11 @@ import { GTDatePicker } from '@grundtone/vue';
 | `disabled` | `boolean` | `false` | Disabled |
 | `required` | `boolean` | `false` | Required |
 | `locale` | `string` | `'da'` | Locale for names |
+| `id` | `string` | auto | HTML `id` of the input |
+| `previousMonthLabel` | `string` | `'Forrige måned'` | Accessible label for the previous-month button |
+| `nextMonthLabel` | `string` | `'Næste måned'` | Accessible label for the next-month button |
+| `openCalendarLabel` | `string` | `'Åbn kalender'` | Accessible label for the calendar toggle while the calendar is closed |
+| `closeCalendarLabel` | `string` | `'Luk kalender'` | Accessible label for the calendar toggle while the calendar is open |
 
 ## Events
 

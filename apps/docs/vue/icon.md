@@ -1,6 +1,6 @@
 # Icon
 
-SVG icon component with size presets and accessibility support. Renders icons from the `@grundtone/core` icon registry. All styling is driven by `@grundtone/design-system` tokens.
+SVG icon component with size presets and accessibility support. Renders icons from a registry you provide, such as `iconRegistry` from `@grundtone/icons`; see [Icons for Vue](/icons/vue) for the setup. All styling is driven by `@grundtone/design-system` tokens.
 
 ## Demo
 
@@ -9,7 +9,7 @@ SVG icon component with size presets and accessibility support. Renders icons fr
 ## Installation
 
 ```bash
-npm install @grundtone/vue @grundtone/design-system @grundtone/core
+npm install @grundtone/vue @grundtone/icons
 ```
 
 ## Usage
@@ -126,9 +126,16 @@ Heroicons use the same 24x24 grid with `currentColor` strokes, so they work out 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | — | Icon name from the registry |
+| `name` | `string` | — | Icon name, looked up in the provided registry |
+| `icon` | `IconDefinition` | `undefined` | Icon definition used directly; takes precedence over `name` |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'lg'` | Size preset |
 | `label` | `string` | `undefined` | Accessible label |
+| `color` | `string` | `undefined` | Icon color. Falls back to the global `iconColor` config, then `currentColor` |
+
+::: warning Trust boundary
+`icon.body` is rendered as HTML and is not sanitised. Pass only static icon definitions you
+control, never user-controlled or remote data. Use `name` with a provided registry for anything else.
+:::
 
 ## Accessibility
 

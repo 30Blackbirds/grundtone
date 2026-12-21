@@ -1,8 +1,8 @@
 # @grundtone/design-system
 
-Design tokens, SCSS functions, mixins, and CSS utilities for the [Grundtone](https://grundtone.com)
-design system. This is the web styling layer - for React Native, use `@grundtone/react-native`
-instead.
+Design tokens, SCSS functions, mixins, and CSS utilities for the
+[Grundtone](https://docs.grundtone.dev) design system. This is the web styling layer - for React
+Native, use `@grundtone/react-native` instead.
 
 ## Installation
 
@@ -99,8 +99,8 @@ const padding = spacing[4];
 
 ## Documentation
 
-See [grundtone.com](https://grundtone.com) for the full token reference, interactive examples, and
-SCSS API docs.
+See [docs.grundtone.dev](https://docs.grundtone.dev) for the full token reference, interactive
+examples, and SCSS API docs.
 
 ## License
 

@@ -41,6 +41,12 @@ only `gap` spaces the items. Safari drops the list semantics of a list without m
 | `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'md'` | Space between children (`--space-*`) |
 | `as` | `string` | `'div'` | Element to render |
 
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | The items to stack |
+
 ## Layout in Grundtone
 
 Layout is plain CSS classes first. These components are thin wrappers over the same classes

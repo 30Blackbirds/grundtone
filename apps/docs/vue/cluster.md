@@ -43,6 +43,12 @@ only `gap` spaces the items. Safari drops the list semantics of a list without m
 | `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | `justify-content` |
 | `as` | `string` | `'div'` | Element to render |
 
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | The items to lay out in a row |
+
 ## CSS Classes
 
 | Class | Description |

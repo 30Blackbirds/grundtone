@@ -42,9 +42,9 @@ remote font imports, so nothing breaks offline.
 ### Content-Security-Policy
 
 If you harden your app's CSP (recommended — the Tauri default is `null`),
-grundtone's static usage needs nothing beyond your own app's needs. Only the
-**runtime CDN client** (`@grundtone/saas-client`, tokens published from
-Studio) makes network requests — allow its origin:
+grundtone's static usage needs nothing beyond your own app's needs. Only
+loading **tokens published from Studio** at runtime (a `tokens.css` stylesheet served from the
+CDN) makes network requests — allow its origin:
 
 ```json
 {
