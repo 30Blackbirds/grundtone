@@ -1,6 +1,6 @@
 # @grundtone/docs
 
-Documentation site for the [Grundtone](https://grundtone.com) design system, built with VitePress.
+Documentation site for the [Grundtone](https://docs.grundtone.dev) design system, built with VitePress.
 
 ## Development
 
@@ -28,4 +28,4 @@ docs/
 
 ## Deployment
 
-The site is deployed to [grundtone.com](https://grundtone.com).
+The site is deployed to [docs.grundtone.dev](https://docs.grundtone.dev).

@@ -40,9 +40,19 @@ import { GTPasswordInput } from '@grundtone/vue';
 | `size` | `'sm'\|'md'\|'lg'` | `'md'` | Size |
 | `required` | `boolean` | `false` | Required |
 | `disabled` | `boolean` | `false` | Disabled |
-| `autocomplete` | `string` | `'current-password'` | `new-password` or `current-password` |
+| `autocomplete` | `'new-password' \| 'current-password'` | `'current-password'` | Autocomplete hint |
 | `showLabel` | `string` | `'Vis'` | Show button text |
 | `hideLabel` | `string` | `'Skjul'` | Hide button text |
+| `name` | `string` | — | HTML `name` attribute |
+| `id` | `string` | auto | HTML `id` of the input |
+
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:modelValue` | `string` | The value changed |
+| `focus` | `FocusEvent` | The input gained focus |
+| `blur` | `FocusEvent` | The input lost focus |
 
 ## Security
 

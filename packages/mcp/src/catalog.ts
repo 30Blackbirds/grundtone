@@ -23,6 +23,8 @@ export interface ComponentDoc {
   kind: string;
   /** Import path, e.g. "@grundtone/vue". */
   importPath: string;
+  /** Source folder under packages/vue/src, e.g. "molecules/Accordion". */
+  folder: string;
   /** One-line summary derived from the leading file/interface comment. */
   summary: string;
   props: PropDoc[];
@@ -76,7 +78,8 @@ function extractProps(typesPath: string): {
 
   for (const stmt of sf.statements) {
     if (!ts.isInterfaceDeclaration(stmt)) continue;
-    if (!stmt.name.text.endsWith('Props')) continue;
+    // `FooSlotProps` types a slot's scope, not the component's props.
+    if (!/(?<!Slot)Props$/.test(stmt.name.text)) continue;
     if (!summary) summary = jsDocText(stmt);
     for (const member of stmt.members) {
       if (!ts.isPropertySignature(member) || !member.name) continue;
@@ -133,7 +136,14 @@ function scanComponents(vueSrc: string, importPath: string): ComponentDoc[] {
       // er mindre forkert end at udelade den — fravaeret laeses som "findes
       // ikke", en delt beskrivelse laeses som en beskrivelse.
       for (const name of names) {
-        out.push({ name, kind: kind.slice(0, -1), importPath, summary, props });
+        out.push({
+          name,
+          kind: kind.slice(0, -1),
+          importPath,
+          folder: `${kind}/${entry.name}`,
+          summary,
+          props,
+        });
       }
     }
   }

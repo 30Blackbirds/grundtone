@@ -23,9 +23,11 @@ isValidCPR('123456-7890'); // true
 ### Formatting
 
 - `formatCurrency(amount, currency?)` - Format as Danish currency
-- `formatDate(date, options?)` - Format a date in Danish long format (`30. juni 2027`). A bare
-  `YYYY-MM-DD` string is a calendar day and is never time-zone shifted. `Date` instances and full
-  ISO timestamps are read in `options.timeZone` (default `Europe/Copenhagen`)
+- `formatDate(date, options?)` - Format a date in long format (`30. juni 2027`). A bare `YYYY-MM-DD`
+  string is a calendar day and is never time-zone shifted. `Date` instances and full ISO timestamps
+  are read in `options.timeZone` (default `Europe/Copenhagen`). `locale` picks the language (default
+  `da-DK`) and `time: true` adds the time of day (`30. juni 2027 kl. 14.30`). Throws a `RangeError`
+  for a date that cannot be parsed
 - `toIsoDate({ day, month, year })` - Convert date parts to `YYYY-MM-DD`, or `null` if not a valid
   date
 - `formatPhoneNumber(phone)` - Format Danish phone number

@@ -1,6 +1,6 @@
 // Component: Choice (Radio & Checkbox)
 // Shared styling for radio buttons and checkboxes.
-// Uses native <input> elements (visually hidden) with custom indicators.
+// Uses native <input> elements (transparent) on top of custom indicators.
 
 .choice-group {
   border: none;
@@ -36,23 +36,27 @@
 
 // Single choice item (radio or checkbox)
 .choice {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
   cursor: pointer;
 
-  // Hide native input but keep it focusable
+  // Invisible, but exactly on the indicator: the native input is what a click,
+  // a touch-exploring screen reader or a browser test hits.
   &__input {
     position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.125rem 0 0;
     opacity: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
+    cursor: inherit;
   }
 
   // Custom visual indicator
   &__indicator {
     flex-shrink: 0;
+    pointer-events: none; // the input on top of it takes the click
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.125rem; // align with first line of text

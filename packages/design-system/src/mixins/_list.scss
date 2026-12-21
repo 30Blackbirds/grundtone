@@ -1,0 +1,17 @@
+// List mixins: shared by .list-none, the stack and the cluster.
+
+/// Remove markers and indent from a list.
+///
+/// @param {Bool} $reset-items [false] - Also remove the base margin between the
+///   items. Kept at element specificity, so a margin utility on an item wins.
+/// @example .nav-list { @include unstyled-list; }
+@mixin unstyled-list($reset-items: false) {
+  padding-left: 0;
+  list-style: none;
+
+  @if $reset-items {
+    :where(&) > li + li {
+      margin-top: 0;
+    }
+  }
+}

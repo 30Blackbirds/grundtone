@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "name": "theme-mode",
+  "type": "module",
+  "dependencies": {
+    "@grundtone/vue": "workspace:*"
+  }
+}

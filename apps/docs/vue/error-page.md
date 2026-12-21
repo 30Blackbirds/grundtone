@@ -18,6 +18,7 @@ Full-page error display with musical illustrations. Auto-resolves title and desc
 | `showHomeLink` | `boolean` | `true` | Show home button |
 | `homeHref` | `string` | `'/'` | Home link URL |
 | `homeLabel` | `string` | `'Gå til forsiden'` | Home button text |
+| `illustrationLabel` | `(code: number \| undefined) => string` | `` `Fejl ${code}` `` | Accessible label for the illustration; receives `code` |
 | `debug` | `object` | — | Debug info (`{ url, statusCode, message, stack }`) |
 
 ## Slots

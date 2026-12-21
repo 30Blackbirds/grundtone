@@ -21,12 +21,31 @@ margins between siblings.
 </GTStack>
 ```
 
+## As a list
+
+With `as="ul"` or `as="ol"` the markers, the indent and the base margin between items are removed, so
+only `gap` spaces the items. Safari drops the list semantics of a list without markers, so
+`role="list"` is added. With the plain `.stack` class, add the role yourself.
+
+```vue
+<GTStack as="ul" gap="sm">
+  <li>Rock</li>
+  <li>Jazz</li>
+</GTStack>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl' \| '3xl'` | `'md'` | Space between children (`--space-*`) |
 | `as` | `string` | `'div'` | Element to render |
+
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | The items to stack |
 
 ## Layout in Grundtone
 

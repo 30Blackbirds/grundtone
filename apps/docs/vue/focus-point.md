@@ -55,6 +55,12 @@ pointFromEvent(event, img.getBoundingClientRect()); // { x, y }, clamped to 0..1
 | `valueText` | `(value) => string` | `'40 % fra venstre, 60 % fra toppen'` / `'Intet fokuspunkt'` | Spoken value |
 | `id` | `string` | auto | Id of the control |
 
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:modelValue` | `{ x, y } \| null` | The point was placed, moved or cleared |
+
 ## Keyboard
 
 | Key | Action |

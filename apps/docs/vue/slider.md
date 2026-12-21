@@ -21,6 +21,8 @@ Range input component with single and dual-thumb modes.
 | `disabled` | `boolean` | `false` | Disabled state |
 | `label` | `string` | — | Accessible label |
 | `showValue` | `boolean` | `false` | Show current value |
+| `minimumThumbLabel` | `(label: string \| undefined) => string` | `` `${label ?? 'Slider'} minimum` `` | Accessible label for the lower thumb in range mode; receives `label` |
+| `maximumThumbLabel` | `(label: string \| undefined) => string` | `` `${label ?? 'Slider'} maximum` `` | Accessible label for the upper thumb in range mode; receives `label` |
 
 ## Events
 

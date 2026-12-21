@@ -66,9 +66,9 @@ describe('mcp catalog', () => {
     expect(variant?.description).toMatch(/titlebar/);
   });
 
-  it('shows the dot label on GTOverflowMenu', () => {
+  it('shows the dot props on GTOverflowMenu', () => {
     const names = byName.get('GTOverflowMenu')!.props.map(p => p.name);
-    expect(names).toContain('dotLabel');
+    expect(names).toEqual(expect.arrayContaining(['dotLabel', 'triggerDot']));
   });
 
   it.each([
@@ -90,6 +90,18 @@ describe('mcp catalog', () => {
     expect(names).toEqual(
       expect.arrayContaining(['uploads', 'retryLabel', 'uploadDoneLabel']),
     );
+  });
+
+  it('leaves slot scope types out of the props', () => {
+    const names = byName.get('GTMenuBar')!.props.map(p => p.name);
+    expect(names).toContain('menus');
+    expect(names).not.toContain('open');
+  });
+
+  it("names the source folder, shared by a folder's components", () => {
+    expect(byName.get('GTAccordion')!.folder).toBe('molecules/Accordion');
+    expect(byName.get('GTAccordionItem')!.folder).toBe('molecules/Accordion');
+    expect(byName.get('GTBadge')!.folder).toBe('atoms/Badge');
   });
 
   describe('tokens', () => {

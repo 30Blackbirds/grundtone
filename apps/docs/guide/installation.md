@@ -9,17 +9,19 @@ Step-by-step setup for each framework.
 ### Step 1: Install packages
 
 ```bash
-pnpm add @grundtone/vue @grundtone/core
+pnpm add @grundtone/vue @grundtone/design-system @grundtone/core
 # or
-npm install @grundtone/vue @grundtone/core
+npm install @grundtone/vue @grundtone/design-system @grundtone/core
 ```
 
 ### Step 2: Import CSS
 
-In your app entry (e.g. `main.ts`):
+In your app entry (e.g. `main.ts`). The component bundle already contains the design-system styles;
+`fonts.css` adds the self-hosted IBM Plex fonts as separate font files:
 
 ```ts
 import '@grundtone/vue/dist/style.css';
+import '@grundtone/design-system/fonts.css';
 ```
 
 ### Step 3: Configure Vite for SCSS (optional)
@@ -35,7 +37,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use '@grundtone/design-system' as tokens;`,
+        additionalData: `@use '@grundtone/design-system/scss/lib' as tokens;`,
       },
     },
   },
@@ -236,12 +238,14 @@ npm install @grundtone/design-system @grundtone/core
 
 ```html
 <link rel="stylesheet" href="node_modules/@grundtone/design-system/dist/index.css" />
+<link rel="stylesheet" href="node_modules/@grundtone/design-system/dist/fonts.css" />
 ```
 
 Or with a bundler (Vite, webpack):
 
 ```ts
 import '@grundtone/design-system/dist/index.css';
+import '@grundtone/design-system/fonts.css';
 ```
 
 ### Step 3: Use CSS variables
@@ -261,7 +265,7 @@ Override colors in `:root` to match your brand – see
 ### Step 4: Use SCSS and grid (optional)
 
 ```scss
-@use '@grundtone/design-system' as tokens;
+@use '@grundtone/design-system/scss/lib' as tokens;
 
 .card {
   padding: tokens.space('md');
@@ -283,7 +287,7 @@ brand.
 
 | Framework    | Packages            | Theme setup                          |
 | ------------ | ------------------- | ------------------------------------ |
-| Vue 3        | vue, core           | ThemeProvider in App.vue             |
+| Vue 3        | vue, design-system, core | ThemeProvider in App.vue             |
 | Nuxt 3       | nuxt (dev)          | grundtone.theme in nuxt.config.ts    |
 | React Native | react-native, core  | GrundtoneThemeProvider + createTheme |
 | Plain Web    | design-system, core | Import CSS, use CSS vars or SCSS     |

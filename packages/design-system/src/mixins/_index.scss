@@ -2,9 +2,10 @@
 // Only genuinely useful, non-trivial abstractions.
 // Broken/dead mixins removed — see git history for old button, container, grid mixins.
 
-// Window mixins live in their own file so component partials can use them
+// Window and list mixins live in their own files so component partials can use them
 // without loading the breakpoint module before index.scss configures it.
 @forward 'window';
+@forward 'list';
 @forward 'skeleton';
 
 @use 'sass:map';
@@ -150,11 +151,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-@mixin unstyled-list {
-  padding-left: 0;
-  list-style: none;
 }
 
 // ─── Print ───────────────────────────────────────────────────────────────────

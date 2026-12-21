@@ -13,19 +13,11 @@ const sidebar = config.themeConfig!.sidebar as Record<
 >;
 
 /**
- * Pages left out on purpose: classes the design system no longer ships, and
- * icon pages that /icons/ replaced. Do not add a new page here; link it.
+ * Pages left out on purpose: stubs that point to the pages that replaced them.
+ * Do not add a new page here; link it.
  */
 const UNLINKED: Record<string, string[]> = {
-  '/web/': [
-    '/web/c-article-card',
-    '/web/c-article-meta',
-    '/web/c-author-card',
-    '/web/c-callout',
-    '/web/c-product-card',
-    '/web/c-product-gallery',
-    '/web/icon',
-  ],
+  '/web/': ['/web/icon'],
   '/react-native/': ['/react-native/icons'],
 };
 

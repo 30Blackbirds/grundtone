@@ -11,7 +11,7 @@ Range input for selecting numeric values visually. Supports single value, dual-t
 ## When not to use
 
 - Precise values where exact input matters — use [Input](/web/c-input) with `type="number"`
-- Binary choices — use [Toggle](/web/c-toggle)
+- Binary choices — use [Toggle](/vue/toggle)
 - Selecting from discrete options — use [Select](/web/c-select) or [Radio](/web/c-radio)
 
 ---

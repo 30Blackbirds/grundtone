@@ -180,7 +180,7 @@ the dialog, e.g. a search field:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `open` | `boolean` | — | Controls visibility (v-model:open) |
+| `open` | `boolean` | **required** | Controls visibility (`v-model:open`) |
 | `title` | `string` | — | Dialog title (required) |
 | `persistent` | `boolean` | `false` | Only closeable via action buttons |
 | `transition` | `ModalTransition` | `'scale'` | Enter/exit animation |
