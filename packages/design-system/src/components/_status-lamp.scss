@@ -1,0 +1,69 @@
+// Component: Status Lamp
+// Small status dot with a label. Colour alone is not a status, so say the state
+// in words too. Markup:
+// <span class="status-lamp status-lamp--ok status-lamp--md">
+//   <span class="status-lamp__dot" aria-hidden="true"></span>
+//   <span class="status-lamp__label">Backup</span><span class="sr-only">, OK</span>
+// </span>
+// States: --ok, --warning, --error, --idle, --busy. Sizes: --sm, --md.
+@use '../mixins/skeleton' as sk;
+
+.status-lamp {
+  --gt-status-lamp-color: var(--color-text-tertiary);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+
+  // The rim is the state colour mixed with the text colour, so the light
+  // colours (warning, info) still have an edge on a light surface.
+  &__dot {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--gt-status-lamp-color);
+    border: var(--border-width-thin) solid
+      color-mix(in srgb, var(--gt-status-lamp-color) 50%, var(--color-text));
+    border-radius: var(--radius-full);
+  }
+
+  &--sm {
+    gap: var(--space-xs);
+    font-size: var(--font-size-xs);
+  }
+
+  &--sm &__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  &--ok {
+    --gt-status-lamp-color: var(--color-success);
+  }
+
+  &--warning {
+    --gt-status-lamp-color: var(--color-warning);
+  }
+
+  &--error {
+    --gt-status-lamp-color: var(--color-error);
+  }
+
+  &--busy {
+    --gt-status-lamp-color: var(--color-info);
+  }
+
+  // Off is hollow: a difference in shape, not only in colour.
+  &--idle &__dot {
+    background: transparent;
+  }
+
+  // Optional, for --busy. Off for reduced motion.
+  &--pulse &__dot {
+    @include sk.skeleton-pulse;
+  }
+}
