@@ -60,10 +60,10 @@ import { GTSummaryList, GTSummaryItem } from '@grundtone/vue';
 <template>
   <GTSummaryList>
     <GTSummaryItem label="Navn" action="Redigér" action-label="navn">
-      Alice Jensen
+      Jesper Øland
     </GTSummaryItem>
     <GTSummaryItem label="Email" action="Redigér" action-label="email">
-      alice@example.com
+      jesper.oeland@example.com
     </GTSummaryItem>
   </GTSummaryList>
 </template>
@@ -74,7 +74,7 @@ import { GTSummaryList, GTSummaryItem } from '@grundtone/vue';
 ```vue
 <GTSummaryList variant="card" title="Kontaktoplysninger">
   <GTSummaryItem label="Navn" action="Redigér" action-label="navn">
-    Alice Jensen
+    Jesper Øland
   </GTSummaryItem>
   <GTSummaryItem label="Telefon">
     +45 12 34 56 78

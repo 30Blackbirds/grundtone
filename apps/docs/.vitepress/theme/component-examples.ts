@@ -1,3 +1,7 @@
+import { people } from '../../../../fixtures/rockfaker';
+
+const [one, two, three] = people;
+
 export const componentExamples: Record<string, string> = {
   'c-tabs-underline': `<div class="tabs tabs--underline">
   <div class="tabs__list" role="tablist">
@@ -576,7 +580,7 @@ export const componentExamples: Record<string, string> = {
   <div class="fieldset__fields">
     <div class="input-field">
       <label class="input-label" for="fs-name">Fulde navn</label>
-      <input id="fs-name" class="input input--md" type="text" placeholder="Anders Andersen" />
+      <input id="fs-name" class="input input--md" type="text" placeholder="${one.fullName}" />
     </div>
     <div class="input-field">
       <label class="input-label" for="fs-street">Gade</label>
@@ -712,7 +716,7 @@ export const componentExamples: Record<string, string> = {
 
   'c-input-label': `<div class="input-field" style="max-width: 360px">
   <label class="input-label" for="preview-name">Full name <span class="input-label__required">*</span></label>
-  <input id="preview-name" class="input input--md" type="text" placeholder="John Doe" required aria-required="true" />
+  <input id="preview-name" class="input input--md" type="text" placeholder="${one.fullName}" required aria-required="true" />
   <p class="input-help">Enter your full legal name</p>
 </div>`,
 
@@ -732,9 +736,9 @@ export const componentExamples: Record<string, string> = {
     </tr>
   </thead>
   <tbody>
-    <tr><td>Alice Jensen</td><td>Designer</td><td class="table__num">42.000 kr</td></tr>
-    <tr><td>Bob Nielsen</td><td>Developer</td><td class="table__num">48.000 kr</td></tr>
-    <tr><td>Carol Sørensen</td><td>Manager</td><td class="table__num">55.000 kr</td></tr>
+    <tr><td>${one.fullName}</td><td>Designer</td><td class="table__num">42.000 kr</td></tr>
+    <tr><td>${two.fullName}</td><td>Developer</td><td class="table__num">48.000 kr</td></tr>
+    <tr><td>${three.fullName}</td><td>Manager</td><td class="table__num">55.000 kr</td></tr>
   </tbody>
 </table>`,
 
@@ -743,8 +747,8 @@ export const componentExamples: Record<string, string> = {
     <tr><th>Navn</th><th>Email</th></tr>
   </thead>
   <tbody>
-    <tr><td>Alice</td><td>alice@example.com</td></tr>
-    <tr><td>Bob</td><td>bob@example.com</td></tr>
+    <tr><td>${one.firstName}</td><td>${one.email}</td></tr>
+    <tr><td>${two.firstName}</td><td>${two.email}</td></tr>
   </tbody>
 </table>`,
 
@@ -783,9 +787,9 @@ export const componentExamples: Record<string, string> = {
     </tr>
   </thead>
   <tbody>
-    <tr><td>Alice</td><td class="table__num">30</td></tr>
-    <tr><td>Bob</td><td class="table__num">25</td></tr>
-    <tr><td>Carol</td><td class="table__num">35</td></tr>
+    <tr><td>${one.firstName}</td><td class="table__num">30</td></tr>
+    <tr><td>${two.firstName}</td><td class="table__num">25</td></tr>
+    <tr><td>${three.firstName}</td><td class="table__num">35</td></tr>
   </tbody>
 </table>`,
 
@@ -798,8 +802,8 @@ export const componentExamples: Record<string, string> = {
     </tr>
   </thead>
   <tbody>
-    <tr><td class="table__select"><input type="checkbox" aria-label="Vælg Alice" /></td><td>Alice</td><td>alice@example.com</td></tr>
-    <tr class="table__row--selected"><td class="table__select"><input type="checkbox" checked aria-label="Vælg Bob" /></td><td>Bob</td><td>bob@example.com</td></tr>
+    <tr><td class="table__select"><input type="checkbox" aria-label="Vælg ${one.firstName}" /></td><td>${one.firstName}</td><td>${one.email}</td></tr>
+    <tr class="table__row--selected"><td class="table__select"><input type="checkbox" checked aria-label="Vælg ${two.firstName}" /></td><td>${two.firstName}</td><td>${two.email}</td></tr>
   </tbody>
 </table>`,
 
@@ -835,12 +839,12 @@ export const componentExamples: Record<string, string> = {
     </thead>
     <tbody>
       <tr>
-        <td data-label="Navn">Alice Jensen</td>
+        <td data-label="Navn">${one.fullName}</td>
         <td data-label="Rolle">Designer</td>
         <td data-label="Løn" class="table__num">42.000 kr</td>
       </tr>
       <tr>
-        <td data-label="Navn">Bob Nielsen</td>
+        <td data-label="Navn">${two.fullName}</td>
         <td data-label="Rolle">Developer</td>
         <td data-label="Løn" class="table__num">48.000 kr</td>
       </tr>
@@ -851,14 +855,14 @@ export const componentExamples: Record<string, string> = {
   'c-summary-list-default': `<dl class="summary-list" style="max-width: 480px">
   <div class="summary-list__row">
     <dt class="summary-list__key">Navn</dt>
-    <dd class="summary-list__value">Alice Jensen</dd>
+    <dd class="summary-list__value">${one.fullName}</dd>
     <dd class="summary-list__actions">
       <a href="#" class="summary-list__action">Redigér<span class="sr-only">, navn</span></a>
     </dd>
   </div>
   <div class="summary-list__row">
     <dt class="summary-list__key">Email</dt>
-    <dd class="summary-list__value">alice@example.com</dd>
+    <dd class="summary-list__value">${one.email}</dd>
     <dd class="summary-list__actions">
       <a href="#" class="summary-list__action">Redigér<span class="sr-only">, email</span></a>
     </dd>
@@ -895,7 +899,7 @@ export const componentExamples: Record<string, string> = {
     <dl class="summary-list">
       <div class="summary-list__row">
         <dt class="summary-list__key">Navn</dt>
-        <dd class="summary-list__value">Alice Jensen</dd>
+        <dd class="summary-list__value">${one.fullName}</dd>
         <dd class="summary-list__actions">
           <a href="#" class="summary-list__action">Redigér</a>
         </dd>

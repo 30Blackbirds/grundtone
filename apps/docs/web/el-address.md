@@ -20,9 +20,9 @@ Element styles for `<address>`. Resets the browser default italic to `font-style
 
 ```html
 <address>
-  Allan Hansen<br />
+  Jesper Øland<br />
   Copenhagen, Denmark<br />
-  <a href="mailto:hello@example.com">hello@example.com</a>
+  <a href="mailto:jesper.oeland@example.com">jesper.oeland@example.com</a>
 </address>
 ```
 

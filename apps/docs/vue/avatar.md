@@ -15,9 +15,9 @@ invitations, user menus and switchers.
 
 ```vue
 <template>
-  <GTAvatar name="Anna Holm" />
-  <GTAvatar name="Anna Holm" src="/people/anna.jpg" size="lg" />
-  <GTAvatar name="North Studio" shape="square" />
+  <GTAvatar name="Jesper Øland" />
+  <GTAvatar name="Jesper Øland" src="/people/jesper.jpg" size="lg" />
+  <GTAvatar name="Lydhuset Sølv" shape="square" />
 </template>
 ```
 
@@ -29,8 +29,8 @@ hear the name twice.
 ```vue
 <template>
   <span class="flex items-center gap-2">
-    <GTAvatar name="Anna Holm" size="sm" decorative />
-    Anna Holm
+    <GTAvatar name="Jesper Øland" size="sm" decorative />
+    Jesper Øland
   </span>
 </template>
 ```

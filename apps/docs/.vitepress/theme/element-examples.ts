@@ -1,3 +1,5 @@
+import { people } from '../../../../fixtures/rockfaker';
+
 export const elementExamples: Record<string, string> = {
   'el-body': `<div style="font-family: var(--font-family-base); font-size: var(--font-size-base); line-height: var(--line-height-normal); color: var(--color-text); background: var(--color-background); padding: 1rem; border-radius: 8px">
   <p style="margin: 0">This text inherits <code>body</code> base styles: font-family, font-size, line-height, color, and background.</p>
@@ -102,8 +104,8 @@ export const elementExamples: Record<string, string> = {
 </hgroup>`,
 
   'el-address': `<address>
-  Allan Hansen<br />
+  ${people[0].fullName}<br />
   Copenhagen, Denmark<br />
-  <a href="mailto:hello@example.com">hello@example.com</a>
+  <a href="mailto:${people[0].email}">${people[0].email}</a>
 </address>`,
 };

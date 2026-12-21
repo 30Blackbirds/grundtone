@@ -55,7 +55,7 @@ function InputDemo() {
           value={name}
           onChangeText={setName}
           label="Full name"
-          placeholder="John Doe"
+          placeholder="Jesper Øland"
           helpText="Enter your full legal name"
           required
         />
@@ -64,7 +64,7 @@ function InputDemo() {
           onChangeText={setEmail}
           type="email"
           label="Email"
-          placeholder="john@example.com"
+          placeholder="jesper.oeland@example.com"
         />
       </View>
 

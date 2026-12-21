@@ -45,7 +45,7 @@ Class-based input component with label, help text, error state, and accessible m
   <label class="input-label" for="name">
     Full name <span class="input-label__required">*</span>
   </label>
-  <input id="name" class="input input--md" type="text" placeholder="John Doe"
+  <input id="name" class="input input--md" type="text" placeholder="Jesper Øland"
     required aria-required="true" />
   <p class="input-help">Enter your full legal name</p>
 </div>
