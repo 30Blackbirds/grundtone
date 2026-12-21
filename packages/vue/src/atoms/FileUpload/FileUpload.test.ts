@@ -80,6 +80,24 @@ describe('FileUpload', () => {
     const wrapper = mountUpload({ maxSize: 2 * 1024 * 1024 });
     expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2,0 MB');
   });
+
+  it('formats sizes with the locale prop', async () => {
+    const wrapper = mountUpload({ maxSize: 1536, locale: 'en-GB' });
+    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('1.5 KB');
+
+    const input = wrapper.find('input[type="file"]');
+    const pick = async (size: number) => {
+      Object.defineProperty(input.element, 'files', {
+        value: [new File([new Uint8Array(size)], 'a.bin')],
+        configurable: true,
+      });
+      await input.trigger('change');
+    };
+    await pick(1126);
+    expect(wrapper.find(`.${BASE}__filesize`).text()).toBe('1.1 KB');
+    await pick(2048);
+    expect(wrapper.emitted('error')?.[0]?.[0]).toContain('1.5 KB');
+  });
 });
 
 describe('FileUpload per-file progress', () => {
