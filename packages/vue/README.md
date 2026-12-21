@@ -39,6 +39,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTButton`                        | Primary, secondary, outlined, negative, link                    |
 | `GTCard`                          | Content container with media, nav, horizontal, window           |
 | `GTCheckList`                     | Can / cannot list with check and cross                          |
+| `GTCluster`                       | Wrapping row with a token gap, align and justify                |
 | `GTCommandPalette`                | Search-and-run dialog: combobox with grouped listbox            |
 | `GTCookieMessage`                 | GDPR cookie consent                                             |
 | `GTCountdown`                     | m:ss countdown with polite screen-reader updates                |
@@ -54,10 +55,13 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTMediaGrid` / `GTMediaTile`     | Selectable, draggable grid of file tiles (listbox)              |
 | `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)         |
 | `GTModal`                         | Dialog; default or window variant, sizes, stacks on Escape      |
+| `GTPageHeader`                    | Page title and actions that wrap on narrow screens              |
+| `GTPagination`                    | Range text, previous / next and optional page numbers           |
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |
 | `GTOverflowMenu`                  | Action menu; groups, icons, hints, trigger and footer slots     |
 | `GTSelect`                        | Dropdown select with option groups                              |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
+| `GTStack`                         | Column with a token gap between children                        |
 | `GTToggle`                        | On/off switch                                                   |
 
 ### Composables
@@ -69,6 +73,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `useDateField`              | Date field state with validation (for GTDateInput) |
 | `useFormValidation`         | Form-level validation aggregator                   |
 | `useDawaAutocomplete`       | Danish address autocomplete                        |
+| `useDownload`               | Save a Blob as a file (SSR-safe no-op)             |
 | `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
 ### Validators

@@ -30,6 +30,8 @@ export interface ComponentDoc {
 
 export interface TokenGroup {
   category: string;
+  /** CSS custom property prefix: token `md` in `space` is `var(--space-md)`. */
+  cssVarPrefix: string;
   tokens: Record<string, string>;
 }
 
@@ -158,6 +160,122 @@ function extractScssMap(
   return tokens;
 }
 
+/**
+ * Read a generated multi-line SCSS map (`$name: ( 'key': value, ... );`) whose
+ * values may span several lines (shadows, font stacks). Values are returned as
+ * written, whitespace collapsed and the wrapping parentheses removed.
+ */
+function extractScssBlockMap(
+  scssPath: string,
+  mapName: string,
+): Record<string, string> {
+  const tokens: Record<string, string> = {};
+  if (!existsSync(scssPath)) return tokens;
+  const text = readFileSync(scssPath, 'utf8');
+  const block = text.match(
+    new RegExp(String.raw`\$${mapName}\s*:\s*\(\n([\s\S]*?)\n\);`),
+  );
+  if (!block) return tokens;
+  let key: string | undefined;
+  let parts: string[] = [];
+  const flush = () => {
+    if (key === undefined) return;
+    let value = parts.join(' ').replace(/\s+/g, ' ').trim().replace(/,$/, '');
+    if (value.startsWith('(') && value.endsWith(')')) {
+      value = value.slice(1, -1).trim().replace(/,$/, '');
+    }
+    tokens[key] = value;
+  };
+  for (const line of block[1].split('\n')) {
+    const m = line.match(/^ {2}'([^']+)':\s*(.*)$/);
+    if (m) {
+      flush();
+      key = m[1];
+      parts = [m[2]];
+    } else {
+      parts.push(line);
+    }
+  }
+  flush();
+  return tokens;
+}
+
+// Every group reads the generated SCSS defaults that index.scss turns into
+// the CSS custom properties, so the list cannot drift from the CSS.
+const TOKEN_SOURCES: {
+  category: string;
+  file: string;
+  map: string;
+  cssVarPrefix: string;
+}[] = [
+  {
+    category: 'space',
+    file: '_spacing-defaults.scss',
+    map: 'spacing',
+    cssVarPrefix: 'space',
+  },
+  {
+    category: 'radius',
+    file: '_radius-defaults.scss',
+    map: 'radii',
+    cssVarPrefix: 'radius',
+  },
+  {
+    category: 'shadow',
+    file: '_shadow-defaults.scss',
+    map: 'shadows',
+    cssVarPrefix: 'shadow',
+  },
+  {
+    category: 'z-index',
+    file: '_z-index-defaults.scss',
+    map: 'z-indices',
+    cssVarPrefix: 'z',
+  },
+  {
+    category: 'duration',
+    file: '_transition-defaults.scss',
+    map: 'durations',
+    cssVarPrefix: 'duration',
+  },
+  {
+    category: 'easing',
+    file: '_transition-defaults.scss',
+    map: 'timings',
+    cssVarPrefix: '',
+  },
+  {
+    category: 'font-family',
+    file: '_typography-defaults.scss',
+    map: 'font-families',
+    cssVarPrefix: 'font-family',
+  },
+  {
+    category: 'font-size',
+    file: '_typography-defaults.scss',
+    map: 'font-sizes',
+    cssVarPrefix: 'font-size',
+  },
+  {
+    category: 'font-weight',
+    file: '_typography-defaults.scss',
+    map: 'font-weights',
+    cssVarPrefix: 'font-weight',
+  },
+  {
+    category: 'line-height',
+    file: '_typography-defaults.scss',
+    map: 'line-heights',
+    cssVarPrefix: 'line-height',
+  },
+  {
+    category: 'border-width',
+    file: '_border-width-defaults.scss',
+    map: 'border-widths',
+    cssVarPrefix: 'border-width',
+  },
+];
+
 function extractTokens(root: string): TokenGroup[] {
   const dsCore = join(root, 'packages/design-system/src/core');
   const groups: TokenGroup[] = [];
@@ -166,7 +284,16 @@ function extractTokens(root: string): TokenGroup[] {
     'colors-light',
   );
   if (Object.keys(colors).length)
-    groups.push({ category: 'colors', tokens: colors });
+    groups.push({ category: 'colors', cssVarPrefix: 'color', tokens: colors });
+  for (const src of TOKEN_SOURCES) {
+    const tokens = extractScssBlockMap(join(dsCore, src.file), src.map);
+    if (Object.keys(tokens).length)
+      groups.push({
+        category: src.category,
+        cssVarPrefix: src.cssVarPrefix,
+        tokens,
+      });
+  }
   return groups;
 }
 

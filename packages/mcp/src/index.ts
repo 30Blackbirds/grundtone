@@ -220,12 +220,12 @@ server.registerTool(
   {
     title: 'List Grundtone design tokens',
     description:
-      'Return the design-system token values (light theme) by category — e.g. colours. Use these instead of hardcoding hex/spacing values; reference them as CSS vars (`var(--color-primary)`) or component props. Optionally filter to one category.',
+      'Return the design-system token values (light theme) by category: colors, space, radius, shadow, z-index, duration, easing, font-family, font-size, font-weight, line-height and border-width. Use these instead of hardcoding hex/spacing values; reference them as CSS vars (`var(--color-primary)`) or component props. Optionally filter to one category.',
     inputSchema: {
       category: z
         .string()
         .optional()
-        .describe('Optional category filter, e.g. "colors".'),
+        .describe('Optional category filter, e.g. "colors" or "space".'),
     },
     annotations: {
       readOnlyHint: true,
@@ -246,7 +246,7 @@ server.registerTool(
               `## ${g.category}`,
               ...Object.entries(g.tokens).map(
                 ([k, v]) =>
-                  `- \`${k}\`: ${v} (→ \`var(--${g.category === 'colors' ? 'color-' : ''}${k})\`)`,
+                  `- \`${k}\`: ${v} (→ \`var(--${g.cssVarPrefix ? `${g.cssVarPrefix}-` : ''}${k})\`)`,
               ),
             ].join('\n'),
           )

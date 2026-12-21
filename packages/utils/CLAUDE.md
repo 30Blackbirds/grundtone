@@ -58,6 +58,16 @@ All (except `required`) pass on empty string — they are optional by default.
 
 Date validators expect `"DD-MM-YYYY"` hyphen-separated format.
 
+## Slugs and downloads
+
+```typescript
+import { slugify, downloadBlob } from '@grundtone/utils';
+
+slugify('Blå Bjørn & Co.'); // → 'blaa-bjoern-co'
+slugify('Café Müller', '_'); // → 'cafe_muller'
+downloadBlob(new Blob([csv], { type: 'text/csv' }), 'events.csv'); // → true (false on the server)
+```
+
 ## Other Utilities
 
 ```typescript
