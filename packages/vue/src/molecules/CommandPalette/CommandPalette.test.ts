@@ -353,6 +353,37 @@ describe('useCommandPaletteShortcut', () => {
     expect(open.value).toBe(true);
   });
 
+  it('skips a bare-key shortcut while typing in a field', () => {
+    const open = host('/');
+    const input = document.createElement('input');
+    document.body.append(input);
+    input.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: '/',
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(open.value).toBe(false);
+    fire({ key: '/' });
+    expect(open.value).toBe(true);
+  });
+
+  it('still fires a mod chord from a text field', () => {
+    const open = host();
+    const textarea = document.createElement('textarea');
+    document.body.append(textarea);
+    textarea.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'k',
+        ctrlKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(open.value).toBe(true);
+  });
+
   it('stops listening on unmount', () => {
     const open = host();
     mounted.splice(0).forEach(w => w.unmount());

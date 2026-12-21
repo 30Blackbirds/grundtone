@@ -64,6 +64,20 @@ properties. This ensures a consistent, predictable stacking order across your en
 > **Custom values:** Override any layer in your CSS: `--z-modal: 2000;` and all `.z-modal` classes
 > update automatically.
 
+### Layering for an app shell
+
+The scale already covers the usual order of a windowed app shell, with no extra tokens:
+
+| Layer                                    | Use                                                |
+| ---------------------------------------- | -------------------------------------------------- |
+| Menu bar                                 | `--z-fixed` (or `--z-sticky` when it scrolls)      |
+| Overlay that sits below the menu bar     | `--z-sticky`, below the menu bar's `--z-fixed`     |
+| Overlay that covers the menu bar         | `--z-modal-backdrop`                               |
+| Command palette, window modal            | `--z-modal`, above its `--z-modal-backdrop`        |
+| Menus opened from a modal or palette     | `--z-popover`, above `--z-modal`                   |
+
+Draw the scrim with `--color-modal-backdrop` (`.bg-backdrop`).
+
 ---
 
 ## Modal overlay

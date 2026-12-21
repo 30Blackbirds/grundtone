@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import {
+  SEMANTIC_COLOR_KEYS,
   createTheme,
   defaultBorderWidth,
+  defaultColorPreset,
+  defaultColorPresetDark,
   defaultRadius,
   defaultShadowDefinitions,
   defaultShadows,
@@ -199,5 +202,66 @@ describe('shadow overrides', () => {
     });
     expect(Object.keys(light.colors)).not.toContain('borderWidth');
     expect(Object.keys(light.colors)).not.toContain('shadowDefinitions');
+  });
+});
+
+describe('hard shadow per mode', () => {
+  const ink = (opacity: number, colorToken?: 'text') => [
+    {
+      x: 4,
+      y: 4,
+      blur: 0,
+      spread: 0,
+      color: '#000000',
+      opacity,
+      ...(colorToken ? { colorToken } : {}),
+    },
+  ];
+
+  it('lets light and dark draw the hard shadow in different colours', () => {
+    const { light, dark } = createTheme({
+      light: { shadowDefinitions: { hard: ink(0.14, 'text') } },
+      dark: { shadowDefinitions: { hard: ink(0.5) } },
+    });
+    expect(light.shadows.hard).toBe(
+      '4px 4px 0 0 color-mix(in srgb, var(--color-text) 14%, transparent)',
+    );
+    expect(dark.shadows.hard).toBe('4px 4px 0 0 rgba(0, 0, 0, 0.5)');
+  });
+
+  it('keeps the default hard shadow when nothing is set', () => {
+    const { light, dark } = createTheme({});
+    expect(light.shadows.hard).toBe(defaultShadows.hard);
+    expect(dark.shadows.hard).toBe(defaultShadows.hard);
+  });
+});
+
+describe('desk and title bar stripe colours', () => {
+  it('are semantic colour keys with a light and a dark default', () => {
+    for (const key of ['desk', 'deskDot', 'titlebarStripe'] as const) {
+      expect(SEMANTIC_COLOR_KEYS).toContain(key);
+      expect(defaultColorPreset[key]).toMatch(/^#[0-9a-f]{6}$/);
+      expect(defaultColorPresetDark[key]).toMatch(/^#[0-9a-f]{6}$/);
+      expect(defaultColorPresetDark[key]).not.toBe(defaultColorPreset[key]);
+    }
+  });
+
+  it('can be overridden per mode like any other colour', () => {
+    const { light, dark } = createTheme({
+      light: { desk: '#ffffff' },
+      dark: { colors: { deskDot: '#111111' } },
+    });
+    expect(light.colors.desk).toBe('#ffffff');
+    expect(light.colors.deskDot).toBe(defaultColorPreset.deskDot);
+    expect(dark.colors.deskDot).toBe('#111111');
+  });
+
+  it('keeps the colour presets in step with the semantic key list', () => {
+    expect(Object.keys(defaultColorPreset).sort()).toEqual(
+      [...SEMANTIC_COLOR_KEYS].sort(),
+    );
+    expect(Object.keys(defaultColorPresetDark).sort()).toEqual(
+      [...SEMANTIC_COLOR_KEYS].sort(),
+    );
   });
 });

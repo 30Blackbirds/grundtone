@@ -42,6 +42,17 @@ All classes support breakpoint prefixes: `sm:`, `md:`, `lg:`, `xl:`, `2xl:`.
 
 ---
 
+## Enter animation
+
+`.animate-rise` fades an element in while it moves up `--space-sm` into place. It runs for
+`--duration-base` with `--ease-out`, so a theme that changes those tokens changes the animation.
+
+```html
+<div class="animate-rise">Appears with a short rise</div>
+```
+
+---
+
 ## Accessibility
 
 Transitions are automatically disabled for users who have enabled **Reduce Motion** in their OS
@@ -58,6 +69,8 @@ settings:
   }
 }
 ```
+
+`.animate-rise` sets `animation: none` under the same media query.
 
 This sets `transition-duration` to near-zero rather than removing the transition entirely, so
 `transitionend` events still fire and JavaScript logic relying on them continues to work.

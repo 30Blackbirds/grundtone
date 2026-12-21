@@ -70,7 +70,9 @@ the caller filters, e.g. against a server, using `v-model:query` (or `@update:qu
 
 `useCommandPaletteShortcut(open, keys = 'mod+k')` toggles `open` from a document `keydown` listener
 that is added on mount and removed on unmount (nothing runs on the server). It ignores auto-repeat
-and events that were already handled. For another binding, use `matchesKeys(event, keys, apple)`
+and events that were already handled. While focus is in a text field (`isTypingTarget`) it does
+nothing, unless the combination includes `mod`, so `⌘K` still works from a field but a bare key such
+as `/` does not steal typed text. For another binding, use `matchesKeys(event, keys, apple)`
 from the [Kbd helpers](/vue/kbd#helpers) in your own listener.
 
 ## Props

@@ -24,7 +24,8 @@ set by the theme, so shadows adapt to your design tokens.
 `--shadow-hard` is an offset shadow with no blur (`4px 4px 0 0`), drawn in the `--color-border-strong`
 token so it follows light and dark mode. Change its offset or colour per mode with
 `createTheme({ light: { shadowDefinitions: { hard: [...] } } })` — see
-[Theme Configuration](/guide/theme-configuration#shadows-structured-definitions).
+[Theme Configuration](/guide/theme-configuration#shadows-structured-definitions), which also shows
+light and dark drawing it in different colours and opacities.
 
 ```html
 <div class="shadow-hard border rounded-lg p-md">Hard offset shadow</div>

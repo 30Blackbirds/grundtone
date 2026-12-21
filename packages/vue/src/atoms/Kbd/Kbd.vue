@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { describeKey, isApplePlatform, parseKeys } from './keys';
+  import { describeKey, isApplePlatform, parseKeys } from '@grundtone/utils';
   import type { KbdProps } from './types';
 
   const props = withDefaults(defineProps<KbdProps>(), {

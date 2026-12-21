@@ -40,6 +40,12 @@ export interface ThemeColors {
   surfaceRaised: string;
   surfaceOverlay: string;
   modalBackdrop: string;
+  /** Desk: the background behind windows in a windowed app shell */
+  desk: string;
+  /** Dot colour of the desk pattern */
+  deskDot: string;
+  /** Stripe colour of a striped window title bar */
+  titlebarStripe: string;
   // Text
   text: string;
   textSecondary: string;

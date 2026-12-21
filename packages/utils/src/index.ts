@@ -21,3 +21,6 @@ export * from './utils/calendar';
 // DOM utilities
 export * from './utils/focus-trap';
 export * from './utils/scroll-lock';
+
+// Keyboard
+export * from './utils/keys';

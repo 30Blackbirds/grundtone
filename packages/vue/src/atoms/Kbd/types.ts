@@ -1,4 +1,4 @@
-import type { KbdKeyNames, KbdKeys, KbdPlatform } from './keys';
+import type { KbdKeyNames, KbdKeys, KbdPlatform } from '@grundtone/utils';
 
 export type KbdSize = 'sm' | 'md';
 

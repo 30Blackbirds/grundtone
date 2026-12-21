@@ -18,14 +18,14 @@ For SCSS accessor functions that wrap these vars, see [SCSS Functions](/web/func
 
 ## Colors
 
-38 semantic color tokens with automatic `light-dark()` switching. See [Colors & Theming](/web/colors)
+42 semantic color tokens with automatic `light-dark()` switching. See [Colors & Theming](/web/colors)
 for the full list, swatches, and override instructions.
 
 ```css
 var(--color-primary)
 var(--color-text)
 var(--color-background)
-/* etc. — 38 tokens */
+/* etc. — 42 tokens */
 ```
 
 ---

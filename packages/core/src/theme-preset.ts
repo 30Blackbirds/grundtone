@@ -62,6 +62,9 @@ export const SEMANTIC_COLOR_KEYS = [
   'surfaceRaised',
   'surfaceOverlay',
   'modalBackdrop',
+  'desk',
+  'deskDot',
+  'titlebarStripe',
   // Text
   'text',
   'textSecondary',
@@ -115,6 +118,9 @@ export const defaultColorPreset: ColorPreset = {
   surfaceRaised: '#ffffff',
   surfaceOverlay: 'rgba(255,255,255,0.95)',
   modalBackdrop: 'rgba(0,0,0,0.5)',
+  desk: '#e9ecef',
+  deskDot: '#ced4da',
+  titlebarStripe: '#dee2e6',
   // Text
   text: '#212529',
   textSecondary: '#6c757d',
@@ -167,6 +173,9 @@ export const defaultColorPresetDark: ColorPreset = {
   surfaceRaised: '#2a2a2a',
   surfaceOverlay: 'rgba(30,30,30,0.95)',
   modalBackdrop: 'rgba(0,0,0,0.7)',
+  desk: '#161616',
+  deskDot: '#2c2c2c',
+  titlebarStripe: '#3a3a3a',
   // Text
   text: '#ffffff',
   textSecondary: '#b0b0b0',
