@@ -5,6 +5,7 @@
   import { GTButton } from '../../atoms/Button';
   import { GTEmptyState } from '../EmptyState';
   import type { TableColumn, TableEditEvent } from './types';
+  import { people } from '../../../../../fixtures/rockfaker';
 
   const columns: TableColumn[] = [
     { key: 'name', label: 'Navn', sortable: true },
@@ -14,16 +15,26 @@
   ];
 
   const rows = [
-    { name: 'Alice Jensen', role: 'Designer', status: 'active', salary: 42000 },
-    { name: 'Bob Nielsen', role: 'Developer', status: 'active', salary: 48000 },
     {
-      name: 'Carol Sørensen',
+      name: people[0].fullName,
+      role: 'Designer',
+      status: 'active',
+      salary: 42000,
+    },
+    {
+      name: people[1].fullName,
+      role: 'Developer',
+      status: 'active',
+      salary: 48000,
+    },
+    {
+      name: people[2].fullName,
       role: 'Manager',
       status: 'inactive',
       salary: 55000,
     },
     {
-      name: 'Dan Christensen',
+      name: people[3].fullName,
       role: 'Developer',
       status: 'active',
       salary: 46000,

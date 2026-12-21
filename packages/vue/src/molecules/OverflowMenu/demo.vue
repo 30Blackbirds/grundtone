@@ -3,6 +3,14 @@
   import GTOverflowMenu from './OverflowMenu.vue';
   import { GTAvatar } from '../../atoms/Avatar';
   import { GTKbd } from '../../atoms/Kbd';
+  import {
+    people,
+    places as fixturePlaces,
+    venues,
+  } from '../../../../../fixtures/rockfaker';
+
+  const [studio, association] = fixturePlaces;
+  const person = people[0];
 
   const lastAction = ref('');
   const currentSort = ref('newest');
@@ -14,26 +22,26 @@
     { label: 'Navn (Å-A)', value: 'name-desc' },
   ];
 
-  const currentPlace = ref('north');
+  const currentPlace = ref('studio');
   const places = [
     {
-      label: 'North Studio',
-      value: 'north',
+      label: studio.name,
+      value: 'studio',
       description: 'Studio 1 · Tenant',
-      avatar: { name: 'North Studio', shape: 'square' as const },
+      avatar: { name: studio.name, shape: 'square' as const },
     },
     {
-      label: 'Harbour Hall',
-      value: 'harbour',
+      label: venues[0].name,
+      value: 'venue',
       description: 'Owner',
-      avatar: { name: 'Harbour Hall', shape: 'square' as const },
+      avatar: { name: venues[0].name, shape: 'square' as const },
       dot: true,
     },
     {
-      label: 'Old Mill',
-      value: 'mill',
+      label: association.name,
+      value: 'association',
       description: 'Rehearsal room · Member',
-      avatar: { name: 'Old Mill', shape: 'square' as const },
+      avatar: { name: association.name, shape: 'square' as const },
     },
   ];
 
@@ -153,11 +161,11 @@
         @select="lastAction = $event.label"
       >
         <template #trigger>
-          <GTAvatar name="Ada Lovelace" size="xs" decorative />
-          <span>Ada Lovelace</span>
+          <GTAvatar :name="person.fullName" size="xs" decorative />
+          <span>{{ person.fullName }}</span>
         </template>
         <template #footer>
-          ada@example.com · version 1.4.2 ·
+          {{ person.email }} · version 1.4.2 ·
           <GTKbd keys="mod+k" size="sm" /> åbner søgning
         </template>
       </GTOverflowMenu>

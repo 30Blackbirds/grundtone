@@ -1,5 +1,8 @@
 <script setup lang="ts">
   import GTAvatar from './Avatar.vue';
+  import { people, places, venues } from '../../../../../fixtures/rockfaker';
+
+  const [person, other] = people;
 
   // An inline SVG data URL keeps the demo free of network requests.
   const photo =
@@ -17,19 +20,19 @@
     <section class="gt-demo__section">
       <h3>Sizes</h3>
       <div class="flex flex-wrap items-center gap-2">
-        <GTAvatar name="Anna Holm" size="xs" />
-        <GTAvatar name="Anna Holm" size="sm" />
-        <GTAvatar name="Anna Holm" size="md" />
-        <GTAvatar name="Anna Holm" size="lg" />
-        <GTAvatar name="Anna Holm" size="xl" />
+        <GTAvatar :name="person.fullName" size="xs" />
+        <GTAvatar :name="person.fullName" size="sm" />
+        <GTAvatar :name="person.fullName" size="md" />
+        <GTAvatar :name="person.fullName" size="lg" />
+        <GTAvatar :name="person.fullName" size="xl" />
       </div>
     </section>
 
     <section class="gt-demo__section">
       <h3>Photo, and fallback when it fails</h3>
       <div class="flex flex-wrap items-center gap-2">
-        <GTAvatar name="Anna Holm" :src="photo" />
-        <GTAvatar name="Bo Jensen" src="/does-not-exist.jpg" />
+        <GTAvatar :name="person.fullName" :src="photo" />
+        <GTAvatar :name="other.fullName" src="/does-not-exist.jpg" />
         <GTAvatar />
       </div>
     </section>
@@ -37,16 +40,16 @@
     <section class="gt-demo__section">
       <h3>Square, for organisations and places</h3>
       <div class="flex flex-wrap items-center gap-2">
-        <GTAvatar name="North Studio" shape="square" />
-        <GTAvatar name="Harbour Hall" shape="square" size="lg" />
+        <GTAvatar :name="places[0].name" shape="square" />
+        <GTAvatar :name="venues[0].name" shape="square" size="lg" />
       </div>
     </section>
 
     <section class="gt-demo__section">
       <h3>Decorative, next to a visible name</h3>
       <div class="flex items-center gap-2">
-        <GTAvatar name="Anna Holm" size="sm" decorative />
-        <span>Anna Holm</span>
+        <GTAvatar :name="person.fullName" size="sm" decorative />
+        <span>{{ person.fullName }}</span>
       </div>
     </section>
   </div>

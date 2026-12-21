@@ -7,6 +7,7 @@ import { chromium, type Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import GTTable from './Table.vue';
 import type { TableProps } from './types';
+import { people } from '../../../../../fixtures/rockfaker';
 
 // 🔴 Where GTTable stacks its rows (ClickUp 869fbfz8n). `stackBelow` picks a
 // named step of the breakpoint scale; the default stays 40rem (640px). Each
@@ -29,7 +30,7 @@ async function markup(props: Partial<TableProps>): Promise<string> {
           { key: 'name', label: 'Name' },
           { key: 'role', label: 'Role' },
         ],
-        rows: [{ name: 'Ada', role: 'Owner' }],
+        rows: [{ name: people[0].fullName, role: 'Owner' }],
         ...props,
       }),
   });
