@@ -1,0 +1,73 @@
+import type { ModalSize, ModalVariant } from '../Modal/types';
+
+/** One command in the palette. */
+export interface CommandPaletteItem {
+  /** Unique id (used for the option id and emitted with the item) */
+  id: string;
+  /** Visible title, also what the built-in filter matches */
+  title: string;
+  /** Second line, e.g. where the command leads. Matched by the built-in filter */
+  detail?: string;
+  /** Leading icon (GTIcon name from the provided registry), decorative */
+  icon?: string;
+  /** Shown but cannot be chosen; skipped by the arrow keys */
+  disabled?: boolean;
+}
+
+/** A labelled group of commands. Groups without matches are hidden. */
+export interface CommandPaletteGroup {
+  /** Visible group heading, names the group for screen readers */
+  label: string;
+  /** Commands in the group */
+  items: CommandPaletteItem[];
+}
+
+export interface CommandPaletteProps {
+  /** Visibility (v-model:open) */
+  open: boolean;
+  /** Grouped commands */
+  groups: CommandPaletteGroup[];
+  /** Search text (v-model:query). Optional; the palette keeps its own when unbound */
+  query?: string;
+  /** Built-in filter: case-insensitive contains on title and detail. `false` = the caller filters `groups` */
+  filter?: boolean;
+  /** Results are loading (announced with `loadingText`) */
+  loading?: boolean;
+  /** Loading failed (announced with `errorText`) */
+  error?: boolean;
+  /** Dialog title (visible, names the dialog and the list) */
+  title?: string;
+  /** Accessible label of the search field */
+  inputLabel?: string;
+  /** Placeholder of the search field */
+  placeholder?: string;
+  /** Shown when nothing matches */
+  emptyText?: string;
+  /** Shown while loading */
+  loadingText?: string;
+  /** Shown when loading failed */
+  errorText?: string;
+  /** Footer hint after the ↑↓ keys */
+  moveHint?: string;
+  /** Footer hint after the ↵ key */
+  selectHint?: string;
+  /** Footer hint after the esc key */
+  closeHint?: string;
+  /** Accessible label for the close button */
+  closeLabel?: string;
+  /** Close after a command is chosen */
+  closeOnSelect?: boolean;
+  /** Clear the search text when the palette closes */
+  clearOnClose?: boolean;
+  /** Dialog look, passed to GTModal */
+  variant?: ModalVariant;
+  /** Dialog width, passed to GTModal */
+  size?: ModalSize;
+}
+
+/** Slot props for `#item-trailing` */
+export interface CommandPaletteItemSlotProps {
+  item: CommandPaletteItem;
+  /** The option is the active (highlighted) one */
+  active: boolean;
+}

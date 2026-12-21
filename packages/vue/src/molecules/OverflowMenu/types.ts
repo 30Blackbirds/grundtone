@@ -3,8 +3,12 @@ export interface OverflowMenuItem {
   label: string;
   /** Value (emitted on select) */
   value?: string;
-  /** Link href (renders as <a>) */
+  /** Link href: renders a real <a> that navigates (and still emits select) */
   href?: string;
+  /** Link target, e.g. `_blank` (href items only) */
+  target?: string;
+  /** Link rel. Default `noopener noreferrer` when target is `_blank` */
+  rel?: string;
   /** Destructive action styling */
   danger?: boolean;
   /** Disabled state */
@@ -19,6 +23,26 @@ export interface OverflowMenuItem {
   current?: boolean;
   /** Show an unread / new-activity dot */
   dot?: boolean;
+  /** Leading icon (GTIcon name from the provided registry), decorative */
+  icon?: string;
+  /** Short trailing text, e.g. a count or a shortcut. Read as the item's description */
+  hint?: string;
+  /** Screen-reader text for the hint when the visible hint is not enough, e.g. "3 unread" */
+  hintLabel?: string;
+}
+
+/** A labelled group of items. Groups are separated by a separator. */
+export interface OverflowMenuGroup {
+  /** Visible group label (names the group for screen readers) */
+  label?: string;
+  /** Items in the group */
+  items: OverflowMenuItem[];
+}
+
+/** Slot props for `#trigger` */
+export interface OverflowMenuTriggerSlotProps {
+  /** Whether the menu is open */
+  open: boolean;
 }
 
 export interface OverflowMenuItemAvatar {
@@ -33,8 +57,10 @@ export interface OverflowMenuItemAvatar {
 }
 
 export interface OverflowMenuProps {
-  /** Menu items */
-  items: OverflowMenuItem[];
+  /** Menu items (ignored when `groups` has entries) */
+  items?: OverflowMenuItem[];
+  /** Grouped items with optional visible labels, separated by separators */
+  groups?: OverflowMenuGroup[];
   /** Trigger label text (optional — icon-only by default) */
   label?: string;
   /** Panel alignment relative to trigger */

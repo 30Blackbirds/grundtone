@@ -3,4 +3,6 @@ export type {
   OverflowMenuProps,
   OverflowMenuItem,
   OverflowMenuItemAvatar,
+  OverflowMenuGroup,
+  OverflowMenuTriggerSlotProps,
 } from './types';

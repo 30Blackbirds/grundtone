@@ -155,3 +155,38 @@ describe('border widths, hard shadow and the window card', () => {
     expect(css).toMatch(/\.shadow-hard\s*\{/);
   });
 });
+
+describe('shell building blocks', () => {
+  it.each([
+    '.kbd',
+    '.kbd__key',
+    '.command-palette__option',
+    '.command-palette__group-label',
+    '.overflow-menu__separator',
+    '.overflow-menu__group-label',
+    '.overflow-menu__hint',
+    '.overflow-menu__footer',
+    '.modal__dialog--sm',
+    '.modal__dialog--lg',
+    '.modal__dialog--full',
+    '.modal__dialog--window',
+    '.modal__titlebar-actions',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('gives the window modal the same frame tokens as the window card', () => {
+    const block = (selector: string) => {
+      const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+      return css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+    };
+    for (const selector of ['.card--window', '.modal__dialog--window']) {
+      const rules = block(selector);
+      expect(rules, selector).toContain(
+        'border: var(--border-width-medium) solid var(--color-border-strong)',
+      );
+      expect(rules, selector).toContain('box-shadow: var(--shadow-hard)');
+    }
+  });
+});
