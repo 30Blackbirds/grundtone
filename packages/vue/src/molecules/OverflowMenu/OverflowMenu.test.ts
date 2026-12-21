@@ -248,6 +248,64 @@ describe('OverflowMenu', () => {
       wrapper.unmount();
     });
 
+    describe('dot on the closed trigger', () => {
+      const trigger = (w: ReturnType<typeof mount>) =>
+        w.find('.gt-overflow-menu__trigger');
+      const dot = (w: ReturnType<typeof mount>) =>
+        trigger(w).find('.gt-overflow-menu__dot--trigger');
+
+      it('is off unless asked for, also when an item has a dot', () => {
+        const wrapper = mount(OverflowMenu, { props: { items: places } });
+        expect(dot(wrapper).exists()).toBe(false);
+        expect(trigger(wrapper).attributes('aria-label')).toBe(
+          'Flere muligheder',
+        );
+      });
+
+      it('follows the items and adds the text to the accessible name', async () => {
+        const wrapper = mount(OverflowMenu, {
+          props: { items: places, triggerDot: true },
+        });
+        expect(dot(wrapper).attributes('aria-hidden')).toBe('true');
+        expect(trigger(wrapper).attributes('aria-label')).toBe(
+          'Flere muligheder, ny aktivitet',
+        );
+
+        await wrapper.setProps({
+          items: places.map(place => ({ ...place, dot: false })),
+        });
+        expect(dot(wrapper).exists()).toBe(false);
+        expect(trigger(wrapper).attributes('aria-label')).toBe(
+          'Flere muligheder',
+        );
+      });
+
+      it('reads the text after a visible label, and looks in groups', () => {
+        const wrapper = mount(OverflowMenu, {
+          props: {
+            groups: [{ items: places }],
+            label: studio.name,
+            triggerDot: true,
+            dotLabel: 'unread',
+          },
+        });
+        expect(trigger(wrapper).attributes('aria-label')).toBeUndefined();
+        expect(trigger(wrapper).text()).toBe(`${studio.name}, unread`);
+      });
+
+      it('leaves the trigger while the menu is open', async () => {
+        const wrapper = mount(OverflowMenu, {
+          props: { items: places, triggerDot: true },
+        });
+        await trigger(wrapper).trigger('click');
+        expect(dot(wrapper).exists()).toBe(false);
+        expect(wrapper.findAll('.gt-overflow-menu__dot')).toHaveLength(1);
+        await trigger(wrapper).trigger('click');
+        expect(dot(wrapper).exists()).toBe(true);
+        wrapper.unmount();
+      });
+    });
+
     it('still emits the selected item', async () => {
       const wrapper = await openSwitcher();
       await wrapper.findAll('.gt-overflow-menu__link')[1].trigger('click');

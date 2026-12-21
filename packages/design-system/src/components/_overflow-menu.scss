@@ -7,6 +7,7 @@
   display: inline-block;
 
   &__trigger {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -183,6 +184,13 @@
     height: 0.5rem;
     border-radius: var(--radius-full);
     background: var(--color-primary);
+
+    // On the closed trigger: in the corner, so the trigger keeps its size.
+    &--trigger {
+      position: absolute;
+      top: 0.125rem;
+      right: 0.125rem;
+    }
   }
 
   &__check {

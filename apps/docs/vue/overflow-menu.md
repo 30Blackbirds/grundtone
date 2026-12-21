@@ -109,6 +109,8 @@ exactly as before.
   after the label.
 - `avatar` renders a decorative `GTAvatar` (size `sm`); the label already names the item.
 - `dot` shows a dot with screen-reader text from the `dotLabel` prop (default `'ny aktivitet'`).
+- `trigger-dot` on the menu also shows the dot on the closed trigger while any item has one, with
+  `dotLabel` added to the trigger's accessible name. It is off by default.
 
 ### Custom trigger
 
@@ -222,7 +224,8 @@ Enter does.
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
 | `align` | `'left' \| 'right'` | `'right'` | Panel alignment |
 | `ariaLabel` | `string` | `'Flere muligheder'` | Screen reader label for trigger |
-| `dotLabel` | `string` | `'ny aktivitet'` | Screen reader text for an item's dot |
+| `dotLabel` | `string` | `'ny aktivitet'` | Screen reader text for the dot on an item and on the trigger |
+| `triggerDot` | `boolean` | `false` | Also show the dot on the closed trigger while any item has one |
 | `triggerRole` | `'menuitem'` | — | For a menu inside a `role="menubar"`; [`GTMenuBar`](/vue/menu-bar) sets it |
 | `triggerTabindex` | `number` | — | Tab index of the trigger, for a widget with one tab stop |
 

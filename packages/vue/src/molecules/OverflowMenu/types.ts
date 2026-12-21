@@ -78,8 +78,10 @@ export interface OverflowMenuProps {
   align?: 'left' | 'right';
   /** Accessible label for the trigger */
   ariaLabel?: string;
-  /** Screen-reader text for an item's unread dot */
+  /** Screen-reader text for the unread dot on an item and on the trigger */
   dotLabel?: string;
+  /** Also show the dot on the closed trigger while any item has one */
+  triggerDot?: boolean;
   /**
    * Role of the trigger. `menuitem` makes the menu a submenu of a surrounding
    * `role="menubar"`; GTMenuBar sets it
