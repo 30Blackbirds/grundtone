@@ -438,6 +438,41 @@ describe('shared skeleton placeholder', () => {
   );
 });
 
+describe('menu bar and status lamp', () => {
+  it.each([
+    '.menu-bar',
+    '.menu-bar__menus',
+    '.menu-bar__end',
+    '.overflow-menu__checkmark',
+    '.status-lamp',
+    '.status-lamp__dot',
+    '.status-lamp--sm .status-lamp__dot',
+    '.status-lamp--pulse .status-lamp__dot',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it.each([
+    ['ok', 'success'],
+    ['warning', 'warning'],
+    ['error', 'error'],
+    ['busy', 'info'],
+  ])('colours the %s lamp with the %s token', (state, token) => {
+    expect(css).toMatch(
+      new RegExp(
+        `\\.status-lamp--${state}\\s*\\{\\s*--gt-status-lamp-color: var\\(--color-${token}\\)`,
+      ),
+    );
+  });
+
+  it('turns the lamp pulse off for reduced motion', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*\.status-lamp--pulse \.status-lamp__dot\s*\{\s*animation: none/,
+    );
+  });
+});
+
 describe('layout primitives and pagination', () => {
   it.each([
     '.stack',

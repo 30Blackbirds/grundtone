@@ -108,6 +108,18 @@ describe('icon set', () => {
     }
   });
 
+  it('includes globe, send and file-text, each in its category', () => {
+    const expected: Record<string, string> = {
+      globe: 'navigation',
+      send: 'action',
+      'file-text': 'action',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
   it.each(Object.entries(iconRegistry))(
     '%s renders with the set look (24px grid, no overrides)',
     (_, icon) => {

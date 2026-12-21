@@ -29,7 +29,13 @@ describe('mcp catalog', () => {
       ['open', 'groups', 'query', 'filter', 'loading', 'error', 'emptyText'],
     ],
     ['GTModal', 'molecule', ['variant', 'size', 'initialFocus']],
-    ['GTOverflowMenu', 'molecule', ['items', 'groups']],
+    ['GTOverflowMenu', 'molecule', ['open', 'items', 'groups']],
+    ['GTMenuBar', 'molecule', ['menus', 'ariaLabel']],
+    [
+      'GTStatusLamp',
+      'atom',
+      ['state', 'label', 'labelHidden', 'stateLabel', 'pulse', 'size'],
+    ],
     [
       'GTEmptyState',
       'molecule',
