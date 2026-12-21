@@ -94,6 +94,7 @@ pnpm add @grundtone/vue
 | `icon` | `string` | — | Icon name from the registry (renders `GTIcon`) |
 | `dismissible` | `boolean` | `false` | Show close/dismiss button |
 | `ariaLabel` | `string` | — | Accessible label for the alert region |
+| `closeLabel` | `string` | `'Close'` | Accessible label for the dismiss button |
 
 ## Events
 

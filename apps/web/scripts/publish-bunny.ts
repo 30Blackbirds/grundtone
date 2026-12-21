@@ -8,13 +8,15 @@
  *
  * Same sync semantics as `apps/docs/scripts/publish-bunny.ts` (mutable site,
  * unlike packages/email's immutable versioned artifacts):
- *   1. Upload every local file, in parallel, retried, correctly content-typed.
+ *   1. Upload every local file, in parallel, retried, correctly content-typed;
+ *      hashed assets first, so no page goes live before its scripts.
  *   2. Best-effort: delete remote files no longer present locally, so removed
  *      pages don't linger forever on the CDN. A failure here logs a warning
  *      but does NOT fail the deploy — a stray orphaned file is much
  *      lower-severity than a failed publish, and is never confused with a
  *      file that still exists locally (the delete set is strictly
- *      remote-only paths).
+ *      remote-only paths). Replaced hashed assets stay for 7 days, because
+ *      cached pages still ask for them.
  *
  * Requires BUNNY_WEB_STORAGE_ZONE + BUNNY_WEB_STORAGE_API_KEY. Optional:
  * BUNNY_WEB_STORAGE_REGION, BUNNY_WEB_STORAGE_PATH_PREFIX. Skips (exit 0,
@@ -29,7 +31,11 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, relative, join, dirname, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as Sentry from '@sentry/node';
-import { sentryZoneRedaction } from '../../../scripts/lib/bunny-deploy.mjs';
+import {
+  deletableFiles,
+  sentryZoneRedaction,
+  uploadOrder,
+} from '../../../scripts/lib/bunny-deploy.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const distRoot = resolve(here, '../.output/public');
@@ -166,10 +172,16 @@ async function mapLimit<T>(
 interface RemoteEntry {
   ObjectName: string;
   IsDirectory: boolean;
+  LastChanged: string;
+}
+
+interface RemoteFile {
+  path: string;
+  lastChanged: string;
 }
 
 /** Recursively list everything currently on the zone under `remoteDir` ('' = zone root). */
-async function listRemoteFiles(remoteDir: string): Promise<string[]> {
+async function listRemoteFiles(remoteDir: string): Promise<RemoteFile[]> {
   const dir = remoteDir.replace(/\/+$/, '');
   const url = dir ? `${zoneBase}/${dir}/` : `${zoneBase}/`;
   const res = await fetch(url, { headers: { AccessKey: apiKey! } });
@@ -178,14 +190,14 @@ async function listRemoteFiles(remoteDir: string): Promise<string[]> {
     throw new Error(`list ${dir || '/'} → ${res.status} ${await res.text()}`);
   const entries = (await res.json()) as RemoteEntry[];
 
-  const out: string[] = [];
+  const out: RemoteFile[] = [];
   for (const entry of entries) {
     // Root-level entries must NOT get a leading slash — that both broke the
     // recursive list URLs (`…/zone//assets/` → 404 → empty list) and made the
     // orphan comparison skip everything nested (Bugbot medium on #49).
     const childPath = dir ? `${dir}/${entry.ObjectName}` : entry.ObjectName;
     if (entry.IsDirectory) out.push(...(await listRemoteFiles(childPath)));
-    else out.push(childPath);
+    else out.push({ path: childPath, lastChanged: entry.LastChanged });
   }
   return out;
 }
@@ -214,20 +226,23 @@ async function main() {
     { name: 'publish-bunny upload', op: 'ci.publish' },
     async () => {
       let uploaded = 0;
-      await mapLimit(files, 12, async file => {
-        const rel = toPosixRelative(distRoot, file);
-        const remote = remotePath(rel);
-        await Sentry.startSpan(
-          { name: `bunny.upload ${remote}`, op: 'http.client' },
-          () =>
-            putWithRetry(
-              `${zoneBase}/${remote}`,
-              readFileSync(file),
-              contentTypeFor(file),
-            ),
-        );
-        uploaded++;
-      });
+      const relOf = (file: string) => toPosixRelative(distRoot, file);
+      for (const batch of uploadOrder(files, relOf)) {
+        await mapLimit(batch, 12, async file => {
+          const rel = relOf(file);
+          const remote = remotePath(rel);
+          await Sentry.startSpan(
+            { name: `bunny.upload ${remote}`, op: 'http.client' },
+            () =>
+              putWithRetry(
+                `${zoneBase}/${remote}`,
+                readFileSync(file),
+                contentTypeFor(file),
+              ),
+          );
+          uploaded++;
+        });
+      }
       console.log(`  ✓ uploaded ${uploaded}/${files.length} files`);
     },
   );
@@ -243,7 +258,7 @@ async function main() {
         );
         const remoteRoot = prefix ?? '';
         const remoteFiles = await listRemoteFiles(remoteRoot);
-        const orphaned = remoteFiles.filter(f => !localRelPaths.has(f));
+        const orphaned = deletableFiles(remoteFiles, localRelPaths, Date.now());
 
         if (orphaned.length === 0) {
           console.log('  ✓ no orphaned remote files');

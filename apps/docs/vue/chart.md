@@ -23,6 +23,10 @@ Wrapper that provides chart config (colors, labels) via `provide` and sets CSS c
 
 Each config key generates a CSS custom property `--color-{key}` on the container.
 
+| Slot | Description |
+|------|-------------|
+| `default` | The chart: inline SVG, a chart library canvas, or a legend and tooltip |
+
 ### GTChartTooltip
 
 Styled tooltip that resolves labels and colors from the chart config.

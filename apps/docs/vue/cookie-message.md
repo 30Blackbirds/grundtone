@@ -120,6 +120,7 @@ pnpm add @grundtone/vue
 | `settingsLabel` | `string` | — | Label for the settings button (hidden when omitted) |
 | `persistent` | `boolean` | `true` | Keep bar fixed at bottom while scrolling |
 | `ariaLabel` | `string` | `'Cookiemeddelelse'` | Accessible label for the region |
+| `closeLabel` | `string` | `'Luk'` | Accessible label for the close button |
 
 ## Events
 
@@ -127,7 +128,7 @@ pnpm add @grundtone/vue
 | --- | --- | --- |
 | `accept` | — | Emitted when accept button or close button is clicked |
 | `reject` | — | Emitted when reject button is clicked |
-| `settings` | — | Emitted when settings button is clicked |
+| `settings` | — | Emitted when the settings button is clicked; not emitted when the `settings` slot is used |
 
 ## Slots
 
@@ -135,6 +136,7 @@ pnpm add @grundtone/vue
 | --- | --- |
 | `default` | Message body — supports rich text, links, lists |
 | `actions` | Override the entire button row with custom actions |
+| `settings` | Panel under the button row that the settings button opens and closes. With it, the button no longer emits `settings` |
 
 ---
 

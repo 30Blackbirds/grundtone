@@ -18,6 +18,7 @@ and in-place cell editing.
 | `variant` | `'default' \| 'borderless' \| 'zebra'` | `'default'` | Visual variant |
 | `density` | `'normal' \| 'compact' \| 'extra-compact'` | `'normal'` | Row density |
 | `responsive` | `boolean` | `false` | Stack rows on mobile |
+| `stackBelow` | `'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | With `responsive`, stack rows below this breakpoint instead of `sm` (40rem). No effect without `responsive` |
 | `selectable` | `boolean` | `false` | Show checkbox column |
 | `modelValue` | `number[]` | `[]` | Selected row indices (v-model) |
 | `caption` | `string` | — | Table caption for accessibility |

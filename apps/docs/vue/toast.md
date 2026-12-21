@@ -89,6 +89,7 @@ toast.dismissAll();
 | `icon` | `string` | — | Icon name from registry |
 | `duration` | `number` | `5000` | ms (0 = persistent) |
 | `dismissible` | `boolean` | `true` | Show close button |
+| `closeLabel` | `string` | — | Accessible label for this toast's close button |
 
 ## GTToastContainer Props
 
@@ -98,6 +99,27 @@ toast.dismissAll();
 | `visibleToasts` | `number` | `3` | Max visible before stacking |
 | `richColors` | `boolean` | `false` | Filled variant backgrounds |
 | `expand` | `boolean` | `false` | Always expanded (no stacking) |
+| `closeLabel` | `string` | — | Accessible label for every toast's close button, unless a toast sets its own |
+
+## GTToast Props
+
+`GTToastContainer` renders one `GTToast` per toast. Use `GTToast` on its own for a static message.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'success' \| 'warning' \| 'error' \| 'info'` | `'default'` | Toast variant |
+| `message` | `string` | — | Main text (required) |
+| `description` | `string` | — | Secondary text |
+| `icon` | `string` | — | Icon name from the registry |
+| `duration` | `number` | `5000` | Auto-dismiss time in ms (`0` = persistent) |
+| `dismissible` | `boolean` | `true` | Show the close button |
+| `rich` | `boolean` | `false` | Filled variant background |
+| `index` | `number` | `0` | Position in the stack, used for the stacking transform |
+| `closeLabel` | `string` | `'Luk'` | Accessible label for the close button |
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `dismiss` | — | The close button was clicked, or the duration ran out |
 
 ## Features
 

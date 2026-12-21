@@ -106,7 +106,8 @@ export default defineConfig({
   title: 'Grundtone',
   description: 'Design system documentation for Grundtone - by 30 blackbirds',
 
-  ignoreDeadLinks: true,
+  // Fail the build on a dead link. Localhost links are examples, not pages.
+  ignoreDeadLinks: [/^https?:\/\/localhost/],
   buildEnd({ outDir, assetsDir }) {
     writeMissingLeanChunks(resolve(outDir, assetsDir));
   },
@@ -229,6 +230,9 @@ export default defineConfig({
           },
           { text: 'Open Source & Self-Hosting', link: '/core/open-source' },
           { text: 'Keyboard helpers', link: '/core/keyboard' },
+          { text: 'Theme and config', link: '/core/core-api' },
+          { text: 'Utilities', link: '/core/utils' },
+          { text: 'MCP server', link: '/core/mcp' },
           { text: 'Third-Party Acknowledgements', link: '/core/third-party' },
           { text: 'Changelog', link: '/changelog' },
         ],
@@ -606,6 +610,17 @@ export default defineConfig({
               link: '/core/third-party',
             },
             { text: 'Changelog', link: '/changelog' },
+          ],
+        },
+        {
+          text: 'Packages',
+          items: [
+            { text: 'Theme and config', link: '/core/core-api' },
+            { text: 'Utilities', link: '/core/utils' },
+            { text: 'Validation', link: '/core/utils-validation' },
+            { text: 'Dates and calendar', link: '/core/utils-dates' },
+            { text: 'Theme mode', link: '/core/theme-mode' },
+            { text: 'MCP server', link: '/core/mcp' },
           ],
         },
       ],

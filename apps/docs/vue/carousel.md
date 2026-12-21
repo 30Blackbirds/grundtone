@@ -21,6 +21,9 @@ Slideshow component with slide/fade transitions, controls, indicators, and touch
 | `showIndicators` | `boolean` | `true` | Show dot indicators |
 | `pauseOnHover` | `boolean` | `true` | Pause autoplay on hover |
 | `ariaLabel` | `string` | `'Karrusel'` | Accessible label |
+| `previousSlideLabel` | `string` | `'Forrige slide'` | Accessible label for the previous-slide button |
+| `nextSlideLabel` | `string` | `'Næste slide'` | Accessible label for the next-slide button |
+| `goToSlideLabel` | `(slide: number) => string` | `` `Gå til slide ${slide}` `` | Accessible label for an indicator button; receives the 1-based slide number |
 
 ## Events
 

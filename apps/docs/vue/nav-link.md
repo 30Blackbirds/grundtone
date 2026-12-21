@@ -86,6 +86,12 @@ Rendered with `as="button"`, the link gets `type="button"`, so it never submits 
 | `children` | Nested `GTNavLink` elements |
 | `actions` | Controls beside the link in the same row (e.g. a `GTOverflowMenu`); outside the link, so each is its own Tab stop |
 
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:expanded` | `boolean` | The sub-items were opened or closed with the expand button |
+
 ## Accessibility
 
 - `GTNavLink` renders an `<li>`; `GTNavList` renders `<ul role="list">` so list semantics survive

@@ -100,6 +100,30 @@ wins when both are set; with neither the image stays centred.
 | `icon` | `{ item }` | Preview for items without `src` (a file icon by default) |
 | `badge` | `{ item }` | Status badge on the preview; read as part of the tile's description |
 
+## GTMediaTile
+
+`GTMediaGrid` renders one tile per item. Use `GTMediaTile` on its own for a custom layout; the grid
+passes these props from each item and from its own state.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | — | DOM id of the tile (the grid sets it) |
+| `name` | `string` | — | File name (required) |
+| `src` | `string` | — | Preview image URL |
+| `alt` | `string` | `''` | Alternative text for the preview image |
+| `focus` | `{ x, y } \| null` | — | Focal point of the preview, each `0..1` from the left and top |
+| `objectPosition` | `string` | — | CSS `object-position` of the preview; used when there is no `focus` |
+| `meta` | `string` | — | Muted second line |
+| `selected` | `boolean` | `false` | Selected state (`aria-selected`) |
+| `disabled` | `boolean` | `false` | Disabled state (`aria-disabled`, not draggable) |
+| `tabindex` | `number` | `-1` | Roving tabindex: `0` for the active tile, `-1` for the others |
+| `draggable` | `boolean` | `false` | Tile can be dragged |
+
+| Slot | Description |
+| --- | --- |
+| `icon` | Preview when there is no `src` (a file icon by default) |
+| `badge` | Status badge on the preview |
+
 ## Keyboard
 
 | Key | Action |
