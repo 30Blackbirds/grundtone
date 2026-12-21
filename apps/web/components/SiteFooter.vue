@@ -41,10 +41,10 @@
           <a href="mailto:hello@grundtone.com">hello@grundtone.com</a>
         </span>
       </div>
-      <!-- E-handelslovens identifikationskrav ([jura], landing-forlæggets
-           runde 3): navn · geografisk adresse · e-mail · CVR. E-mailen står i
-           link-rækken ovenfor. Pre-launch: verificér at hello@ faktisk
-           modtager post (MX er verificeret, postkassen er ikke). -->
+      <!-- Identification required by e-commerce law: name, geographic
+           address, e-mail and company registration number. The e-mail is in
+           the link row above. Pre-launch: verify that hello@ actually
+           receives mail (MX is verified, the mailbox is not). -->
       <p class="site-footer__legal">
         Asp Productions ApS · CVR 36708077 · Raffinaderivej 20, 2300 København S
       </p>

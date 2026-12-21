@@ -2,7 +2,7 @@
 // every route to plain HTML for Bunny Edge Storage + Pull Zone hosting
 // (infra/docs/MASTER-PLAN.md #3: apex via PullZone/Flatten-record).
 // studio.grundtone.com serves /studio — edge-rule/redirect until it warrants
-// its own build ([infra] call).
+// its own build.
 import { OG_DESCRIPTION, OG_TITLE } from './lib/seo';
 
 // ─── Sentry: declare the branch OUT LOUD, and ship nothing when inert ────────
@@ -65,34 +65,34 @@ export default defineNuxtConfig({
   css: ['~/assets/css/landing.css'],
   app: {
     head: {
-      // English is canonical site copy (Allan-direktiv 2026-08-04, cmo 46b3447).
-      // NB: den gamle description nævnte "React" (web) — den pakke findes ikke;
-      // rettet samtidig med sprogskiftet.
+      // English is canonical site copy.
+      // NB: the old description mentioned "React" (web), a package that does
+      // not exist; corrected together with the language switch.
       htmlAttrs: { lang: 'en' },
       title: 'grundtone — open source design system',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        // Build-sha i HTML'en, så deploy-smoken kan binde "sitet svarer" til
-        // "DENNE commits build er live" — ellers består smoken på enhver
-        // tidligere deploy ([review]-fund på #136). 'dev' lokalt.
+        // Build sha in the HTML, so the deploy smoke test can tie "the site
+        // responds" to "THIS commit's build is live"; otherwise the smoke test
+        // passes on any earlier deploy (#136). 'dev' locally.
         { name: 'build-sha', content: process.env.BUILD_SHA ?? 'dev' },
         {
           name: 'description',
           content:
             'Open source design system for Vue/Nuxt with the same tokens theming your email templates. Token-native. Framework-agnostic. Runtime theming, no rebuild.',
         },
-        // Site-brede Open Graph/Twitter-defaults. Teksten er [cmo]s, ordret fra
-        // seo-baseline-cmo-svar.md §G4 — se lib/seo.ts for kilde og for hvorfor
-        // og:image bevidst mangler. Pr.-rute-felterne (canonical, og:url) kan
-        // ikke stå her: de afhænger af ruten og sættes i siderne.
+        // Site-wide Open Graph/Twitter defaults. The copy is pinned verbatim;
+        // see lib/seo.ts for the source and for why og:image is deliberately
+        // missing. The per-route fields (canonical, og:url) cannot live here:
+        // they depend on the route and are set in the pages.
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'grundtone' },
         { property: 'og:locale', content: 'en_US' },
         { property: 'og:title', content: OG_TITLE },
         { property: 'og:description', content: OG_DESCRIPTION },
-        // summary frem for summary_large_image: det store format viser et
-        // billede vi ikke har endnu, og et tomt stort kort er daarligere end
-        // et lille korrekt. Skiftes naar [designer] leverer og:image.
+        // summary instead of summary_large_image: the large format shows an
+        // image we do not have yet, and an empty large card is worse than a
+        // small correct one. Switch when an og:image exists.
         { name: 'twitter:card', content: 'summary' },
         { name: 'twitter:title', content: OG_TITLE },
         { name: 'twitter:description', content: OG_DESCRIPTION },

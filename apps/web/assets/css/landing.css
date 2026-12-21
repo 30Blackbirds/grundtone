@@ -75,7 +75,7 @@
 /* Under ~30rem får navigationen sin egen række under mærket, så hverken
    logoet eller CTA'en skubbes ud. Ingen burger-menu: den ville skjule tre
    links bag et klik uden at spare plads nok til at retfærdiggøre det.
-   [designer] kan overtage med et rigtigt mobil-nav-mønster hvis de vil. */
+   A proper mobile nav pattern can replace this later. */
 @media (max-width: 30rem) {
   .site-header__inner {
     gap: var(--space-sm);
@@ -363,7 +363,7 @@
   white-space: nowrap;
 }
 
-/* ── Hero: ikon-cyklus ([designer]s forlæg hero-icon-cycle.html) ──────────────
+/* ── Hero: ikon-cyklus ──────────────────────────────────────────────────────
    Syv stablede lag med samme keyframe og forskudt animation-delay. Negative
    delays gør at billede 1 er synligt ved load — uden dem starter siden på et
    tomt felt i 0,6 s. Ingen JS: en JS-drevet cyklus ville flimre ved hydrering
@@ -463,7 +463,7 @@
   }
 }
 
-/* ── "Why grundtone" ([designer]s forlæg section-meaning.html) ────────────── */
+/* ── "Why grundtone" ─────────────────────────────────────────────────────── */
 .meaning {
   display: grid;
   gap: var(--space-xl);

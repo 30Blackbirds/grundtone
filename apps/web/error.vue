@@ -4,7 +4,7 @@
   // The page Nuxt renders when a route fails — and, on this prerendered site,
   // the page that BECOMES `404.html` at build time.
   //
-  // 🔴 WHY THIS FILE EXISTS (riff KH-916, measured by [infra] 2026-09-11).
+  // 🔴 WHY THIS FILE EXISTS (measured on the generated output).
   // apps/web had neither `error.vue` nor `plugins/`. Measured on the generated
   // output before this file was added: `.output/public/404.html` was 2488 bytes
   // whose only visible text was the document title — an empty `<div id="__nuxt">`

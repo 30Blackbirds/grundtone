@@ -4,7 +4,7 @@
  * apex `grundtone.com` = Bunny Edge Storage + Pull Zone with Flatten-record
  * (see `infra/docs/BUNNY-SETUP.md` + `infra/docs/MASTER-PLAN.md` #3).
  * `studio.grundtone.com` serves the same output's `/studio` route via an
- * edge rule/redirect until it warrants its own build ([infra] call).
+ * edge rule/redirect until it warrants its own build.
  *
  * Same sync semantics as `apps/docs/scripts/publish-bunny.ts` (mutable site,
  * unlike packages/email's immutable versioned artifacts):
@@ -60,7 +60,7 @@ if (sentryEnabled) {
 if (!zone || !apiKey) {
   console.warn(
     'publish-bunny: BUNNY_WEB_STORAGE_ZONE / BUNNY_WEB_STORAGE_API_KEY not set — skipping deploy. ' +
-      'grundtone.com stays unpublished until the Bunny zone is provisioned (see infra/docs/BUNNY-SETUP.md, [infra]).',
+      'grundtone.com stays unpublished until the Bunny zone is provisioned (see infra/docs/BUNNY-SETUP.md).',
   );
   process.exit(0);
 }

@@ -1,15 +1,13 @@
-// Flade-metadata for grundtone.com. ÉN kilde, fordi de samme strenge ellers
-// ville ligge i nuxt.config, i to sider og i GitHubs repo-felter — og drifte.
+// Page metadata for grundtone.com. ONE source, because the same strings would
+// otherwise live in nuxt.config, in two pages and in the GitHub repo fields,
+// and drift apart.
 //
-// 🔴 TEKSTEN ER [cmo]s, IKKE MIN. Ordret fra
-// `docs/market/grundtone/2026-08-24-seo-baseline-cmo-svar.md` §G4, som selv
-// genbruger den godkendte hero-copy ordret på kerneclaimet. Skal den ændres,
-// ændres cmo's dokument først.
+// 🔴 The copy below is pinned verbatim and reuses the approved hero copy for
+// the core claim. Change the approved source first, then these constants.
 //
-// 🔴 OG [cmo]+[seo] AFTALTE EN RÆKKEFØLGE, SOM DENNE ÆNDRING OVERHOLDER:
-// felter først → mål igen → KUN DEREFTER hero-rækkefølgen. Ændres begge på én
-// gang, kan en senere forbedring ikke tilskrives nogen af dem. Derfor rører
-// denne ændring INGEN hero- eller sidetekst.
+// 🔴 Order of changes: metadata fields first, measure again, and ONLY THEN
+// the hero order. If both change at once, a later improvement cannot be
+// attributed to either. This module therefore touches NO hero or page text.
 
 /**
  * Sitet er ren SSG (`nuxi generate`), så en canonical kan ikke udledes af
@@ -21,32 +19,31 @@ export const SITE_URL = (
   process.env.NUXT_PUBLIC_SITE_URL ?? 'https://grundtone.com'
 ).replace(/\/$/, '');
 
-/** [cmo] §G4, 43 tegn — bevidst kortere end sidens egen <title>. */
+/** 43 characters, deliberately shorter than the page's own <title>. */
 export const OG_TITLE = 'grundtone — change your brand in one place';
 
-/** [cmo] §G4, 148 tegn. */
+/** 148 characters. */
 export const OG_DESCRIPTION =
   'Open source design system, Vue/Nuxt-first. Update tokens once — your app and email templates restyle instantly. No rebuild, no drift.';
 
 /**
- * [cmo], leveret 2026-08-24 til `/studio` (docs@ad140fe, samme dokument §G4).
+ * Description for `/studio`.
  *
- * 🔴 BEVIDST IKKE en oversaettelse af `OG_DESCRIPTION`: /studio er et ANDET
- * produkt (SaaS, visuelt, no-code) end grundtone selv (OSS-bibliotek), saa
- * beskrivelsen siger hvad Studio ER frem for at gengive bibliotekets
- * kerneclaim. En oversaettelse ville have givet et delekort der beskriver det
- * forkerte produkt.
+ * 🔴 DELIBERATELY NOT a translation of `OG_DESCRIPTION`: /studio is a
+ * DIFFERENT product (SaaS, visual, no-code) than grundtone itself (an OSS
+ * library), so the description says what Studio IS instead of repeating the
+ * library's core claim. A translation would give a share card describing the
+ * wrong product.
  */
 export const OG_DESCRIPTION_STUDIO_DA =
   'grundtone Studio — rediger design-tokens visuelt, uden kode. Opdater ét sted, se ændringen live på tværs af alle dine brands. Bygget på open source grundtone.';
 
 /**
- * 🔴 og:image er BEVIDST UDELADT. [cmo] leverede et billed-KONCEPT til
- * [designer] (§G4: vis princippet — én tokenværdi reflekteret samtidig i
- * 2-3 synligt forskellige overflader), ikke en fil, og der findes ingen fil i
- * `public/`. Et `og:image` der peger på noget ikke-eksisterende giver et
- * ØDELAGT kort, ikke et manglende — værre end ingen tag. Tilføjes når
- * [designer] leverer filen.
+ * 🔴 og:image is DELIBERATELY OMITTED. Only an image concept exists (show the
+ * principle: one token value reflected at once in 2-3 visibly different
+ * surfaces), not a file, and there is no file in `public/`. An `og:image`
+ * pointing at something that does not exist gives a BROKEN card, not a
+ * missing one: worse than no tag. Add it when the file exists.
  */
 
 export interface PageSeo {
