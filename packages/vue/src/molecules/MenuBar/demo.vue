@@ -53,7 +53,7 @@
       items: [
         {
           label: 'Vejledning',
-          icon: 'circle-help',
+          icon: 'help-circle',
           href: 'https://example.com/help',
           target: '_blank',
         },

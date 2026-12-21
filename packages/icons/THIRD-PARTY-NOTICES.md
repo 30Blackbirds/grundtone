@@ -36,8 +36,7 @@ SOFTWARE.
 
 These icons are taken from Lucide `1.94.0` (`lucide-static` on npm), with the stroke width set to
 1.5 to match the rest of the set: `sliders-horizontal`, `keyboard` (`src/icons/svg/action/`),
-`layout-grid`, `app-window` (`navigation/`), `circle-help` (`status/`), `building-2`, `braces`,
-`rocket` (`object/`).
+`layout-grid`, `app-window` (`navigation/`), `building-2`, `braces`, `rocket` (`object/`).
 
 ```text
 ISC License
