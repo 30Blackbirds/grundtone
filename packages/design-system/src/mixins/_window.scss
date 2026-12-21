@@ -15,13 +15,24 @@
 /// so the pattern follows --color-titlebar-stripe and --color-surface-alt. Also
 /// applied by the .window-striped class, so any ancestor can switch a whole
 /// window (card, modal) to a striped title bar without a component option.
+///
+/// Optional tokens for the rhythm, read on this element or an ancestor:
+/// --titlebar-stripe-width and --titlebar-gap-width (default: thin border
+/// width) and --titlebar-stripe-offset (plain surface above the first stripe,
+/// default 0px; it is used in calc(), so it needs a unit).
 @mixin window-stripes {
+  $color: func.color('titlebar-stripe');
+  $thin: func.border-width('thin');
+  $start: var(--titlebar-stripe-offset, 0px);
+  $stripe: var(--titlebar-stripe-width, #{$thin});
+  $gap: var(--titlebar-gap-width, #{$thin});
+
   --window-titlebar-pattern: repeating-linear-gradient(
     to bottom,
-    #{func.color('titlebar-stripe')} 0,
-    #{func.color('titlebar-stripe')} #{func.border-width('thin')},
-    transparent #{func.border-width('thin')},
-    transparent calc(#{func.border-width('thin')} * 2)
+    #{$color} #{$start},
+    #{$color} calc(#{$start} + #{$stripe}),
+    transparent calc(#{$start} + #{$stripe}),
+    transparent calc(#{$start} + #{$stripe} + #{$gap})
   );
   --window-title-background: #{func.color('surface-alt')};
   --window-title-padding: #{func.space('sm')};
@@ -29,6 +40,7 @@
 
 /// Window title bar: alt surface with a strong bottom rule. Plain by default;
 /// striped when $striped is true or an ancestor has .window-striped.
+/// --titlebar-height sets the minimum height (default 2.5rem).
 ///
 /// @param {Boolean} $striped [false] - paint the stripe pattern in this bar
 @mixin window-titlebar($striped: false) {
@@ -40,7 +52,7 @@
   align-items: center;
   justify-content: space-between;
   gap: func.space('sm');
-  min-height: 2.5rem;
+  min-height: var(--titlebar-height, 2.5rem);
   padding: func.space('xs') func.space('md');
   background: func.color('surface-alt');
   color: func.color('text');
@@ -57,17 +69,43 @@
   background: var(--window-title-background, transparent);
 }
 
+/// Centres the title in the whole bar, not just in the space left over. What
+/// comes before the title in the markup sits at the start of the bar and what
+/// comes after it at the end, so allow one element on each side.
+///
+/// @param {String} $title - selector of the title inside the bar
+@mixin window-titlebar-centered($title) {
+  display: grid;
+  grid-template-columns:
+    minmax(max-content, 1fr) minmax(0, auto)
+    minmax(max-content, 1fr);
+  justify-items: start;
+
+  #{$title} {
+    grid-column: 2;
+    text-align: center;
+  }
+
+  #{$title} ~ * {
+    justify-self: end;
+  }
+}
+
 /// Desk: the backdrop behind windows. A dot pattern in --color-desk-dot on
 /// --color-desk, drawn with a radial gradient, so a theme restyles it through
-/// the two colour tokens and the spacing scale.
+/// the two colour tokens, --desk-dot-gap and --desk-dot-size (default: thin
+/// border width).
 ///
-/// @param {String} $step ['md'] - spacing token between dots
+/// @param {String} $step ['md'] - spacing token used when --desk-dot-gap is not set
 @mixin desk($step: 'md') {
+  $gap: var(--desk-dot-gap, #{func.space($step)});
+  $dot: var(--desk-dot-size, #{func.border-width('thin')});
+
   background-color: func.color('desk');
   background-image: radial-gradient(
     circle,
-    #{func.color('desk-dot')} #{func.border-width('thin')},
-    transparent #{func.border-width('thin')}
+    #{func.color('desk-dot')} #{$dot},
+    transparent #{$dot}
   );
-  background-size: func.space($step) func.space($step);
+  background-size: $gap $gap;
 }
