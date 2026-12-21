@@ -27,6 +27,7 @@ import { opacityExamples } from './theme/opacity-examples';
 import { interactivityExamples } from './theme/interactivity-examples';
 import { elementExamples } from './theme/element-examples';
 import { componentExamples } from './theme/component-examples';
+import { writeMissingLeanChunks } from './lean-chunks';
 import { STUDIO_TOKENS_LINK_ID, resolveStudioTokensUrl } from './studio-tokens';
 
 /** All code examples merged */
@@ -106,6 +107,9 @@ export default defineConfig({
   description: 'Design system documentation for Grundtone - by 30 blackbirds',
 
   ignoreDeadLinks: true,
+  buildEnd({ outDir, assetsDir }) {
+    writeMissingLeanChunks(resolve(outDir, assetsDir));
+  },
 
   markdown: {
     config(md) {
@@ -297,6 +301,7 @@ export default defineConfig({
             { text: 'Error Page', link: '/vue/error-page' },
             { text: 'Folder List', link: '/vue/folder-list' },
             { text: 'Hero', link: '/vue/hero' },
+            { text: 'Icon', link: '/vue/icon' },
             { text: 'Kbd', link: '/vue/kbd' },
             { text: 'Media Grid', link: '/vue/media-grid' },
             { text: 'Menu Bar', link: '/vue/menu-bar' },
