@@ -15,6 +15,7 @@
     removeFileLabel: (fileName: string) => `Fjern ${fileName}`,
     dropText: 'Træk filer hertil eller',
     browseText: 'klik for at vælge',
+    locale: 'da-DK',
     maxSizeLabel: (size: string) => `Maks ${size}`,
     tooLargeMessage: (fileName: string, size: string) =>
       `${fileName} er for stor (maks ${size})`,
@@ -43,6 +44,10 @@
     /** Replaces the drop zone text (`dropText` and `browseText`) */
     'drop-text'?: () => unknown;
   }>();
+
+  function fileSize(bytes: number): string {
+    return formatBytes(bytes, props.locale);
+  }
 
   /** Progress as a whole percent, clamped to 0..100. */
   function percent(u: FileUploadProgress): number {
@@ -74,7 +79,7 @@
       if (props.maxSize && file.size > props.maxSize) {
         emit(
           'error',
-          props.tooLargeMessage(file.name, formatBytes(props.maxSize)),
+          props.tooLargeMessage(file.name, fileSize(props.maxSize)),
         );
         continue;
       }
@@ -149,7 +154,7 @@
       </p>
       <p v-if="accept || maxSize" :class="`${base}__hint`">
         <template v-if="maxSize">{{
-          maxSizeLabel(formatBytes(maxSize))
+          maxSizeLabel(fileSize(maxSize))
         }}</template>
         <template v-if="accept && maxSize"> · </template>
         <template v-if="accept">{{ accept }}</template>
@@ -173,7 +178,7 @@
       <li v-for="f in files" :key="f.id" :class="`${base}__file`">
         <GTIcon name="file" size="sm" :class="`${base}__file-icon`" />
         <span :class="`${base}__filename`">{{ f.file.name }}</span>
-        <span :class="`${base}__filesize`">{{ formatBytes(f.file.size) }}</span>
+        <span :class="`${base}__filesize`">{{ fileSize(f.file.size) }}</span>
         <button
           type="button"
           :class="`${base}__remove`"
@@ -287,9 +292,14 @@
       font-weight: tokens.font-weight('medium');
       color: tokens.color('text');
 
+      // The drop zone sits on surface-alt, where a theme's primary may fall
+      // below 4.5:1 although it passes on surface. The link text keeps the
+      // text colour; the underline carries the primary colour.
       span {
-        color: tokens.color('primary');
         text-decoration: underline;
+        text-decoration-color: tokens.color('primary');
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
       }
     }
 

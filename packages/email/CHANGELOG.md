@@ -1,5 +1,13 @@
 # @grundtone/email
 
+## 0.3.11 - 2026-12-21
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f397d70`](https://github.com/30Blackbirds/grundtone/commit/f397d704c136d6bc82f12f9afdd5664e986194b3)]:
+  - @grundtone/core@3.9.0
+
 ## 0.3.10 - 2026-12-21
 
 ### Patch Changes

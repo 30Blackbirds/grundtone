@@ -1,5 +1,32 @@
 # @grundtone/utils
 
+## 3.9.0 - 2026-12-21
+
+### Minor Changes
+
+- [#420](https://github.com/30Blackbirds/grundtone/pull/420)
+  [`63338ea`](https://github.com/30Blackbirds/grundtone/commit/63338ea8498d733907f659400e5f0b301e704012)
+  Thanks [@allanasp](https://github.com/allanasp)! - Small options and fixes:
+
+  - `GTCommandPalette`: `searchIcon` adds a leading search icon; `keyNames` sets the screen-reader
+    names of the footer keys (default stays Danish). The `footer` slot is covered by a type test.
+  - `GTMediaTile` and `GTMediaGrid` items: `focus` (`{ x, y }`, 0..1) and `objectPosition` position
+    the cropped preview image. Default unchanged.
+  - `GTFileUpload`: `dropText`, `browseText`, `maxSizeLabel`, `tooLargeMessage` and a `drop-text`
+    slot replace the hard-coded texts, and `locale` sets the number format of file sizes; defaults
+    unchanged.
+  - `GTPageHeader` renders no heading element when there is neither a `title` nor a `title` slot.
+  - `slugify` also spells out letters that Unicode does not decompose (`ß` → `ss`, `ł`, `đ`, `œ`,
+    `ı`, `þ`, `ð` and others), so "Straße" gives `strasse`.
+  - `debounce` returns a function with `cancel()`. `useDebouncedRef`, `GTSearchField` and
+    `useDawaAutocomplete` drop pending calls when they are disposed or unmounted.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`f397d70`](https://github.com/30Blackbirds/grundtone/commit/f397d704c136d6bc82f12f9afdd5664e986194b3)]:
+  - @grundtone/core@3.9.0
+
 ## 3.8.0 - 2026-12-21
 
 ### Minor Changes

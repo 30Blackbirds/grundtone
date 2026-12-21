@@ -141,9 +141,22 @@
     }
 
     // Selected: a thicker primary ring and a check mark, never colour alone.
+    // The preview paints over an inset shadow on the tile, so the ring is an
+    // overlay on top of it. Its inner edge is a surface line, which keeps the
+    // ring visible on light and dark images alike. It takes no space.
     &--selected {
       border-color: tokens.color('primary');
-      box-shadow: inset 0 0 0 2px tokens.color('primary');
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: calc(#{tokens.radius('md')} - 1px);
+        box-shadow:
+          inset 0 0 0 2px tokens.color('primary'),
+          inset 0 0 0 4px tokens.color('surface');
+        pointer-events: none;
+      }
     }
 
     &--disabled {
@@ -198,6 +211,9 @@
       border-radius: tokens.radius('full');
       background: tokens.color('primary');
       color: tokens.color('on-primary');
+      // A surface ring keeps the disc visible on any image (3:1) and apart
+      // from the focus outline, which sits on the tile edge.
+      box-shadow: 0 0 0 2px tokens.color('surface');
 
       svg {
         width: 1rem;
