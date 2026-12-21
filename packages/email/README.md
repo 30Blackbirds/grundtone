@@ -15,7 +15,7 @@ by tokens, so grundtone stays multi-framework.
    ▼
 blocks (token-themed MJML)  →  compile (MJML → inlined HTML)  →  artifact (HTML + text, {{vars}})
                                                                      │
-                                              published to CDN ──────┤── notifications service (Go) fills vars, sends via Resend
+                                              published to CDN ──────┤── notifications service (Go) fills vars, sends the email
                                               (same pipeline as tokens)
 ```
 
@@ -106,7 +106,7 @@ templates use system-generated URLs); URL-scheme allowlisting belongs at the dat
 
 `renderTemplate(artifact, data)` performs the substitution in JS (for previews, tests, and
 TypeScript consumers). The Go notifications service performs the equivalent substitution on the
-published artifact before sending via Resend.
+published artifact before sending the email.
 
 ## Publishing
 
