@@ -54,4 +54,16 @@ describe('PageHeader', () => {
     });
     expect(w.find('.gt-page-header__actions button').text()).toBe('New');
   });
+
+  it('renders no heading without a title or a title slot', () => {
+    const w = mount(PageHeader, { props: { description: 'About' } });
+    expect(w.find('h1').exists()).toBe(false);
+    expect(w.find('.gt-page-header__title').exists()).toBe(false);
+    expect(w.find('.gt-page-header__description').text()).toBe('About');
+  });
+
+  it('renders the heading for a title slot alone', () => {
+    const w = mount(PageHeader, { slots: { title: 'Slot' } });
+    expect(w.find('h1').text()).toBe('Slot');
+  });
 });

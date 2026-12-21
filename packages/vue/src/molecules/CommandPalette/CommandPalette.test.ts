@@ -1,6 +1,10 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { defineComponent, h, nextTick, ref } from 'vue';
+import { iconRegistry } from '@grundtone/icons';
+import { GT_ICON_REGISTRY_KEY } from '../../atoms/Icon/types';
 import CommandPalette from './CommandPalette.vue';
 import { useCommandPaletteShortcut } from './useCommandPaletteShortcut';
 import type { CommandPaletteGroup } from './types';
@@ -34,7 +38,9 @@ async function render(props: Record<string, unknown> = {}, slots = {}) {
     props: { open: true, groups, ...props },
     slots,
     attachTo: document.body,
-    global: { stubs: { GTIcon: true } },
+    global: {
+      provide: { [GT_ICON_REGISTRY_KEY as symbol]: iconRegistry },
+    },
   });
   mounted.push(w);
   await flushPromises();
@@ -265,6 +271,24 @@ describe('GTCommandPalette', () => {
       ).toHaveLength(0);
     });
 
+    it('names the footer keys in Danish by default', async () => {
+      await render();
+      const names = document
+        .querySelector('.gt-command-palette__footer')!
+        .textContent!.replace(/\s+/g, ' ');
+      expect(names).toContain('Pil op');
+      expect(names).toContain('Pil ned');
+    });
+
+    it('passes keyNames to the footer keys', async () => {
+      await render({ keyNames: { up: 'Arrow up', down: 'Arrow down' } });
+      const names = document
+        .querySelector('.gt-command-palette__footer')!
+        .textContent!.replace(/\s+/g, ' ');
+      expect(names).toContain('Arrow up Arrow down');
+      expect(names).not.toContain('Pil op');
+    });
+
     it('renders #item-trailing per option with the item', async () => {
       await render(
         {},
@@ -302,6 +326,42 @@ describe('GTCommandPalette', () => {
     await type('home');
     await w.setProps({ open: false });
     expect(w.emitted('update:query')!.at(-1)).toEqual(['']);
+  });
+
+  describe('search icon', () => {
+    it('shows no icon by default', async () => {
+      await render();
+      expect(
+        document.querySelector('.gt-command-palette__search-icon'),
+      ).toBeNull();
+      expect(
+        document.querySelector('.gt-command-palette__field--icon'),
+      ).toBeNull();
+    });
+
+    it('shows a leading search icon with searchIcon', async () => {
+      await render({ searchIcon: true });
+      expect(
+        document.querySelector(
+          '.gt-command-palette__field--icon .gt-command-palette__search-icon',
+        ),
+      ).not.toBeNull();
+    });
+  });
+
+  describe('emitted types', () => {
+    const dts = resolve(__dirname, '../../../dist/molecules/CommandPalette');
+    const file = resolve(dts, 'CommandPalette.vue.d.ts');
+
+    // Needs a built package (pnpm build:packages); skipped without one.
+    it.skipIf(!existsSync(file))(
+      'lists the footer and item-trailing slots in the .d.ts',
+      () => {
+        const text = readFileSync(file, 'utf8');
+        expect(text).toMatch(/footer\?: \(\) => unknown/);
+        expect(text).toMatch(/'item-trailing'\?: /);
+      },
+    );
   });
 });
 

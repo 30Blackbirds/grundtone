@@ -244,6 +244,8 @@
       :name="item.name"
       :src="item.src"
       :alt="item.alt"
+      :focus="item.focus"
+      :object-position="item.objectPosition"
       :meta="item.meta"
       :selected="isSelected(item)"
       :disabled="item.disabled"

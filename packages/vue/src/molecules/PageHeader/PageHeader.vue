@@ -17,7 +17,11 @@
 <template>
   <header :class="base">
     <div :class="`${base}__text`">
-      <component :is="heading" :class="`${base}__title`">
+      <component
+        :is="heading"
+        v-if="$slots.title || title"
+        :class="`${base}__title`"
+      >
         <slot name="title">{{ title }}</slot>
       </component>
       <p
