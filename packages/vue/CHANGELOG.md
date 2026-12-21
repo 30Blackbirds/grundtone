@@ -1,5 +1,26 @@
 # @grundtone/vue
 
+## 3.8.1 - 2026-12-21
+
+### Patch Changes
+
+- [#417](https://github.com/30Blackbirds/grundtone/pull/417)
+  [`790e9e9`](https://github.com/30Blackbirds/grundtone/commit/790e9e99be526a4f38e502e34e07438ddb387f88)
+  Thanks [@allanasp](https://github.com/allanasp)! - Example names in the component demos and the
+  email README now come from one generated fixture
+  ([rockfaker](https://github.com/30Blackbirds/rockfaker), seed 42, Danish locale) instead of
+  hand-written names. No component behaviour or API changes.
+
+- [#416](https://github.com/30Blackbirds/grundtone/pull/416)
+  [`d7cb6c5`](https://github.com/30Blackbirds/grundtone/commit/d7cb6c5919334b1370d1352a96d7fc63b07f9c20)
+  Thanks [@allanasp](https://github.com/allanasp)! - One shared loading placeholder style. The new
+  `skeleton-pulse` mixin and `gt-skeleton-pulse` keyframes (off under `prefers-reduced-motion`)
+  replace the separate table and media grid pulses, and a `.skeleton` utility is added. Class names
+  are unchanged; the pulse is now 1.5s to 50% opacity for both components.
+- Updated dependencies
+  [[`d7cb6c5`](https://github.com/30Blackbirds/grundtone/commit/d7cb6c5919334b1370d1352a96d7fc63b07f9c20)]:
+  - @grundtone/design-system@3.8.1
+
 ## 3.8.0 - 2026-12-21
 
 ### Minor Changes
