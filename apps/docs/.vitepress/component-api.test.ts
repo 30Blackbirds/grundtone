@@ -12,15 +12,6 @@ const catalog = buildCatalog(root);
 const kebab = (name: string) =>
   name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
-/**
- * Gaps that another change closes. The test fails when one is fixed, so the
- * entry has to go with it. Do not add a new entry here; document the API.
- */
-const PENDING: Record<string, string[]> = {
-  'molecules/Accordion': ['prop transition'],
-  'atoms/Icon': ['prop icon', 'prop color'],
-};
-
 type Kind = 'props' | 'emits' | 'slots' | 'exposed';
 const KIND_OF_HEADER: [RegExp, Kind][] = [
   [/^(prop|property|option|attribute)/i, 'props'],
@@ -100,9 +91,7 @@ describe('Vue component docs cover the public API', () => {
         .filter(name => !has('exposed', name))
         .map(name => `exposed ${name}`),
     ];
-    expect(missing, `missing: ${missing.join(', ')}`).toEqual(
-      PENDING[folder] ?? [],
-    );
+    expect(missing, `missing: ${missing.join(', ')}`).toEqual([]);
   });
 });
 
