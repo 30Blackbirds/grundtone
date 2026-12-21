@@ -24,7 +24,7 @@ below the title on narrow screens.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `string` | — | Heading text (the `title` slot wins) |
+| `title` | `string` | — | Heading text (the `title` slot wins). With neither a title nor the slot no heading element is rendered |
 | `description` | `string` | — | Text under the title (the `description` slot wins) |
 | `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `1` | Heading level |
 

@@ -4,7 +4,7 @@
  * screens.
  */
 export interface PageHeaderProps {
-  /** Heading text (the `title` slot wins over it) */
+  /** Heading text (the `title` slot wins over it). Without a title or slot no heading is rendered */
   title?: string;
   /** Short text under the title (the `description` slot wins over it) */
   description?: string;

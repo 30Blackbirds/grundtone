@@ -382,4 +382,51 @@ describe('MediaTile on its own', () => {
     expect(w.attributes('tabindex')).toBe('-1');
     expect(w.find(`.${TILE}__meta`).text()).toBe('2 KB');
   });
+
+  describe('focal point', () => {
+    const img = (props: Record<string, unknown>) =>
+      mount(MediaTile, {
+        props: { name: 'a.jpg', src: '/a.jpg', ...props },
+      }).find('img');
+
+    it('leaves object-position alone by default', () => {
+      expect(img({}).attributes('style')).toBeUndefined();
+    });
+
+    it('maps a focal point (0..1) to object-position', () => {
+      expect(
+        img({ focus: { x: 0.25, y: 0.8 } }).element.style.objectPosition,
+      ).toBe('25% 80%');
+    });
+
+    it('takes an objectPosition string when there is no focal point', () => {
+      expect(
+        img({ objectPosition: 'left top' }).element.style.objectPosition,
+      ).toBe('left top');
+      expect(
+        img({ focus: null, objectPosition: 'left top' }).element.style
+          .objectPosition,
+      ).toBe('left top');
+    });
+
+    it('lets the focal point win over objectPosition', () => {
+      const el = img({
+        focus: { x: 0, y: 1 },
+        objectPosition: 'left top',
+      }).element;
+      expect(el.style.objectPosition).toBe('0% 100%');
+    });
+
+    it('passes focus and objectPosition from the grid items', () => {
+      const w = mountGrid({
+        items: [
+          { id: 'a', name: 'a.jpg', src: '/a.jpg', focus: { x: 0.1, y: 0.9 } },
+          { id: 'b', name: 'b.jpg', src: '/b.jpg', objectPosition: 'bottom' },
+        ],
+      });
+      const imgs = w.findAll('img');
+      expect(imgs[0]!.element.style.objectPosition).toBe('10% 90%');
+      expect(imgs[1]!.element.style.objectPosition).toBe('center bottom');
+    });
+  });
 });

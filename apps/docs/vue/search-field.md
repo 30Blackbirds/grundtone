@@ -54,7 +54,7 @@ clearing the field emit at once.
 <GTSearchField v-model="query" :debounce="300" />
 ```
 
-To debounce a value of your own, use [`useDebouncedRef`](/vue/composables#usedebouncedref).
+A pending debounced update is dropped when the field unmounts. To debounce a value of your own, use [`useDebouncedRef`](/vue/composables#usedebouncedref).
 
 ### With suggestions
 

@@ -19,6 +19,8 @@ All composables and validators are available from `@grundtone/vue`. In Nuxt, com
 getter) `ms` milliseconds after its last change. Built on `debounce` from `@grundtone/utils`; with
 `ms <= 0` it follows at once.
 
+A pending update is cancelled when the component (or effect scope) is disposed.
+
 ```ts
 import { ref, watch } from 'vue';
 import { useDebouncedRef } from '@grundtone/vue';
