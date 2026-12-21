@@ -24,7 +24,7 @@ const css = readFileSync(
 const t = tokens(css);
 const modes = ['light', 'dark'] as const;
 const rule = (selector: string) => {
-  const esc = selector.replace(/[.[\]:]/g, '\\$&');
+  const esc = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const m = css.match(new RegExp(`(?:^|[}\\s,])${esc}\\{([^}]*)\\}`));
   if (!m) throw new Error(`rule not found: ${selector}`);
   return m[1]!;
