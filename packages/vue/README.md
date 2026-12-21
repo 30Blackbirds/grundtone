@@ -27,37 +27,42 @@ npm install @grundtone/vue @grundtone/design-system
 
 ## Components
 
-| Component                         | Description                                                 |
-| --------------------------------- | ----------------------------------------------------------- |
-| `GTAccordion` / `GTAccordionItem` | Expandable sections with toggle-all                         |
-| `GTAlert`                         | Info, success, warning, error alerts                        |
-| `GTAnchorLinks`                   | In-page navigation                                          |
-| `GTAutocomplete`                  | Typeahead search input                                      |
-| `GTAvatar`                        | Photo or initials, circle or square, with fallback          |
-| `GTBadge`                         | Status labels with dot/icon                                 |
-| `GTBreadcrumb`                    | Navigation trail                                            |
-| `GTButton`                        | Primary, secondary, outlined, negative, link                |
-| `GTCard`                          | Content container with media, nav, horizontal, window       |
-| `GTCheckList`                     | Can / cannot list with check and cross                      |
-| `GTCluster`                       | Wrapping row with a token gap, align and justify            |
-| `GTCommandPalette`                | Search-and-run dialog: combobox with grouped listbox        |
-| `GTCookieMessage`                 | GDPR cookie consent                                         |
-| `GTCountdown`                     | m:ss countdown with polite screen-reader updates            |
-| `GTDateInput`                     | Day/month/year date entry (3 separate fields)               |
-| `GTDetails`                       | Collapsible content (native `<details>`)                    |
-| `GTDivider`                       | Horizontal rule with optional centred label                 |
-| `GTIcon`                          | SVG icon renderer                                           |
-| `GTInput`                         | Text input with label, help, error, prefix/suffix           |
-| `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)     |
-| `GTModal`                         | Dialog; default or window variant, sizes, stacks on Escape  |
-| `GTPageHeader`                    | Page title and actions that wrap on narrow screens          |
-| `GTPagination`                    | Range text, previous / next and optional page numbers       |
-| `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items      |
-| `GTOverflowMenu`                  | Action menu; groups, icons, hints, trigger and footer slots |
-| `GTSelect`                        | Dropdown select with option groups                          |
-| `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                   |
-| `GTStack`                         | Column with a token gap between children                    |
-| `GTToggle`                        | On/off switch                                               |
+| Component                         | Description                                                     |
+| --------------------------------- | --------------------------------------------------------------- |
+| `GTAccordion` / `GTAccordionItem` | Expandable sections with toggle-all                             |
+| `GTAlert`                         | Info, success, warning, error alerts                            |
+| `GTAnchorLinks`                   | In-page navigation                                              |
+| `GTAutocomplete`                  | Typeahead search input                                          |
+| `GTAvatar`                        | Photo or initials, circle or square, with fallback              |
+| `GTBadge`                         | Status labels with dot/icon                                     |
+| `GTBreadcrumb`                    | Navigation trail                                                |
+| `GTButton`                        | Primary, secondary, outlined, negative, link                    |
+| `GTCard`                          | Content container with media, nav, horizontal, window           |
+| `GTCheckList`                     | Can / cannot list with check and cross                          |
+| `GTCluster`                       | Wrapping row with a token gap, align and justify                |
+| `GTCommandPalette`                | Search-and-run dialog: combobox with grouped listbox            |
+| `GTCookieMessage`                 | GDPR cookie consent                                             |
+| `GTCountdown`                     | m:ss countdown with polite screen-reader updates                |
+| `GTDateInput`                     | Day/month/year date entry (3 separate fields)                   |
+| `GTDetails`                       | Collapsible content (native `<details>`)                        |
+| `GTDivider`                       | Horizontal rule with optional centred label                     |
+| `GTDropZone`                      | Makes any region a drop target for files (an extra to a button) |
+| `GTFileUpload`                    | Drop zone and file list, optional per-file upload progress      |
+| `GTFocusPoint`                    | Image with a focal point set by click or arrow keys             |
+| `GTFolderList`                    | Folders with "All", counts, actions and media drop targets      |
+| `GTIcon`                          | SVG icon renderer                                               |
+| `GTInput`                         | Text input with label, help, error, prefix/suffix               |
+| `GTMediaGrid` / `GTMediaTile`     | Selectable, draggable grid of file tiles (listbox)              |
+| `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)         |
+| `GTModal`                         | Dialog; default or window variant, sizes, stacks on Escape      |
+| `GTPageHeader`                    | Page title and actions that wrap on narrow screens              |
+| `GTPagination`                    | Range text, previous / next and optional page numbers           |
+| `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |
+| `GTOverflowMenu`                  | Action menu; groups, icons, hints, trigger and footer slots     |
+| `GTSelect`                        | Dropdown select with option groups                              |
+| `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
+| `GTStack`                         | Column with a token gap between children                        |
+| `GTToggle`                        | On/off switch                                                   |
 
 ### Composables
 
@@ -68,8 +73,8 @@ npm install @grundtone/vue @grundtone/design-system
 | `useDateField`              | Date field state with validation (for GTDateInput) |
 | `useFormValidation`         | Form-level validation aggregator                   |
 | `useDawaAutocomplete`       | Danish address autocomplete                        |
-| `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 | `useDownload`               | Save a Blob as a file (SSR-safe no-op)             |
+| `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
 ### Validators
 

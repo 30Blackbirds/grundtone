@@ -98,3 +98,39 @@ export const formatPhoneNumber = (phone: string): string => {
   }
   return phone;
 };
+
+const BYTE_UNITS = ['B', 'KB', 'MB', 'GB'] as const;
+
+/**
+ * Formats a byte count with 1024-based units (B, KB, MB, GB): one decimal
+ * below 10, whole numbers from 10 up, and whole bytes. Uses the Danish decimal
+ * comma by default, like the other formatters here.
+ *
+ * @example
+ * formatBytes(512); // '512 B'
+ * formatBytes(1536); // '1,5 KB'
+ * formatBytes(5 * 1024 * 1024); // '5,0 MB'
+ * formatBytes(42 * 1024 * 1024); // '42 MB'
+ * formatBytes(1536, 'en-GB'); // '1.5 KB'
+ */
+export const formatBytes = (bytes: number, locale = 'da-DK'): string => {
+  let value = Number.isFinite(bytes) && bytes > 0 ? bytes : 0;
+  let unit = 0;
+  while (value >= 1024 && unit < BYTE_UNITS.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  let digits = unit === 0 ? 0 : value < 10 ? 1 : 0;
+  // 1023.7 KB would round to "1.024 KB": show the next unit instead.
+  if (unit < BYTE_UNITS.length - 1 && Math.round(value) >= 1024) {
+    value /= 1024;
+    unit++;
+    digits = 1;
+  }
+  const text = new Intl.NumberFormat(locale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+    useGrouping: false,
+  }).format(value);
+  return `${text} ${BYTE_UNITS[unit]}`;
+};

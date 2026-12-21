@@ -1,5 +1,25 @@
 # @grundtone/utils
 
+## 3.7.0 - 2026-12-21
+
+### Minor Changes
+
+- [#406](https://github.com/30Blackbirds/grundtone/pull/406)
+  [`785c03d`](https://github.com/30Blackbirds/grundtone/commit/785c03df6cfa6ad96777b07a591dfa70182f2ea5)
+  Thanks [@allanasp](https://github.com/allanasp)! - Fix `isValidEmail` and `formatDate`, and add
+  `toIsoDate`.
+
+  - `isValidEmail` is now a deliberately loose client-side check. It accepts `+` tags, apostrophes
+    and internationalised domains (`kim+band@example.org`, `o'neil@example.org`, `kim@blåbær.dk`)
+    and still rejects whitespace, multiple `@`, empty domain labels and one-letter TLDs. The
+    `email()` validator delegates to it.
+  - `formatDate` formats a bare `YYYY-MM-DD` string as that calendar day in any time zone (it used
+    to show the previous day west of UTC). It takes an optional `{ timeZone }` for `Date` instances
+    and full ISO timestamps, defaulting to `Europe/Copenhagen`; output for those inputs no longer
+    depends on the process time zone.
+  - New `toIsoDate({ day, month, year })` returns `YYYY-MM-DD` for a valid date, otherwise `null`.
+    `useDateField` exposes it as `isoValue`.
+
 ## 3.6.0 - 2026-12-19
 
 ### Patch Changes

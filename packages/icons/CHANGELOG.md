@@ -1,5 +1,17 @@
 # @grundtone/icons
 
+## 3.7.0 - 2026-12-21
+
+### Minor Changes
+
+- [#407](https://github.com/30Blackbirds/grundtone/pull/407)
+  [`3e7fcf8`](https://github.com/30Blackbirds/grundtone/commit/3e7fcf88f44b36a461c9a757a296f006286de35d)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add 20 icons to `@grundtone/icons` (plus,
+  help-circle, activity, sliders-horizontal, log-out, user, keyboard, book-open, braces,
+  message-square, mail, copy, box, building-2, app-window, chevron-down, image, layout-grid, tag,
+  rocket) and a new `object` category. Add `applyThemeTokens()` to `@grundtone/vue`, which writes
+  only the CSS variables it is given; `applyThemeToDOM()` is unchanged.
+
 ## 3.5.0 - 2026-12-19
 
 ### Patch Changes
