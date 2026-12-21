@@ -30,6 +30,12 @@ is no room. For toolbars, tag lists and groups of buttons.
 | `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | `justify-content` |
 | `as` | `string` | `'div'` | Element to render |
 
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | The items to lay out in a row |
+
 ## CSS Classes
 
 | Class | Description |
