@@ -3,9 +3,12 @@ import {
   applyDeployMode,
   checkUploaded,
   classifyBunnyAuthFailure,
+  deletableFiles,
+  KEEP_ASSETS_MS,
   probeBunnyRead,
   reportBunnyAuthFailure,
   resolveDeployMode,
+  uploadOrder,
 } from './bunny-deploy.mjs';
 
 const label = 'publish-bunny';
@@ -296,5 +299,53 @@ describe('reportBunnyAuthFailure', () => {
       fetchImpl: async () => ({ status: 401 }),
     });
     expect(reason).toContain('cannot be told apart');
+  });
+});
+
+describe('uploadOrder', () => {
+  it('puts hashed assets before pages', () => {
+    const files = [
+      'index.html',
+      'assets/app.a1.js',
+      'sub/_nuxt/b2.js',
+      'x.svg',
+    ];
+    expect(uploadOrder(files, f => f)).toEqual([
+      ['assets/app.a1.js', 'sub/_nuxt/b2.js'],
+      ['index.html', 'x.svg'],
+    ]);
+  });
+});
+
+describe('deletableFiles', () => {
+  const now = Date.parse('2026-12-21T12:00:00Z');
+  const at = (path, age) => ({
+    path,
+    // Bunny's format: UTC without a zone suffix.
+    lastChanged: new Date(now - age).toISOString().slice(0, -1),
+  });
+  const deletable = (...remote) =>
+    deletableFiles(remote, new Set(['index.html', 'assets/new.js']), now);
+
+  it('never deletes a file this deploy uploaded', () => {
+    expect(deletable(at('assets/new.js', KEEP_ASSETS_MS * 2))).toEqual([]);
+  });
+
+  it('deletes a removed page at once', () => {
+    expect(deletable(at('old.html', 0))).toEqual(['old.html']);
+  });
+
+  it('keeps a replaced asset for the whole period, then deletes it', () => {
+    const minute = 60_000;
+    expect(deletable(at('assets/old.js', KEEP_ASSETS_MS - minute))).toEqual([]);
+    expect(deletable(at('assets/old.js', KEEP_ASSETS_MS + minute))).toEqual([
+      'assets/old.js',
+    ]);
+  });
+
+  it('keeps an asset with an unreadable date', () => {
+    expect(
+      deletable({ path: 'assets/old.js', lastChanged: 'unknown' }),
+    ).toEqual([]);
   });
 });

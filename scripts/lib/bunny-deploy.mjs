@@ -99,6 +99,52 @@ export function checkUploaded(uploaded, label) {
   };
 }
 
+/** How long a replaced hashed file (`assets/`, `_nuxt/`) stays on the zone. */
+export const KEEP_ASSETS_MS = 7 * 24 * 60 * 60 * 1000;
+
+const isHashedAsset = path => /(^|\/)(assets|_nuxt)\//.test(path);
+
+/**
+ * Hashed assets first, pages last, so a page never goes live before the
+ * scripts it points to.
+ *
+ * @template T
+ * @param {T[]} files
+ * @param {(file: T) => string} pathOf
+ * @returns {[assets: T[], rest: T[]]}
+ */
+export function uploadOrder(files, pathOf) {
+  return [
+    files.filter(f => isHashedAsset(pathOf(f))),
+    files.filter(f => !isHashedAsset(pathOf(f))),
+  ];
+}
+
+/**
+ * Which remote files may be deleted after a deploy.
+ *
+ * A page cached at the edge, or open in a browser, still asks for the assets
+ * of its own build. Deleting those at once turned cached pages into pages
+ * without scripts (measured 2026-12-21). Every deploy uploads all current
+ * files again, so `lastChanged` is the last deploy an asset was part of.
+ *
+ * @param {{path: string, lastChanged: string}[]} remote
+ * @param {Set<string>} current  paths this deploy uploaded
+ * @param {number} now           epoch milliseconds
+ * @returns {string[]}
+ */
+export function deletableFiles(remote, current, now) {
+  return remote
+    .filter(({ path }) => !current.has(path))
+    .filter(({ path, lastChanged }) => {
+      if (!isHashedAsset(path)) return true;
+      // Bunny sends UTC without a zone suffix. An unreadable date keeps the file.
+      const changed = Date.parse(`${lastChanged.replace(/Z$/, '')}Z`);
+      return now - changed > KEEP_ASSETS_MS;
+    })
+    .map(({ path }) => path);
+}
+
 /**
  * Can this key READ the zone at this endpoint?
  *
