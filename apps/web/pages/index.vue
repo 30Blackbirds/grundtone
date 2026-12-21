@@ -1,10 +1,7 @@
 <script setup lang="ts">
   import { pageSeo } from '../lib/seo';
   // grundtone.com — OSS home (Sentry model: OSS IS the identity).
-  // Rebuilt 2026-08-04 from [designer]'s approved forlæg
-  // (docs/design/grundtone/prototypes/landing-page-v2.html, verified by
-  // cmo+grundtone+jura) on Allan's direct order. English is canonical copy
-  // (cmo brief §"Engelsk hero-copy", 46b3447).
+  // English is canonical copy.
   //
   // The hero is the REAL GTHero (#128). The theme switcher is the REAL
   // mechanism: createTheme() resolves partial sets over defaults exactly like
@@ -15,19 +12,18 @@
 
   useHead({
     title: 'grundtone — change your brand in one place, see it live everywhere',
-    // Canonical og og:url kan ikke staa i nuxt.config: de afhaenger af ruten.
-    // og:title/description arves fra de site-brede defaults, som netop er
-    // skrevet til forsiden.
+    // Canonical and og:url cannot live in nuxt.config: they depend on the
+    // route. og:title/description are inherited from the site-wide defaults,
+    // which are written for the front page.
     ...pageSeo({ path: '/' }),
   });
 
-  // ── Whole-page theme switcher ([klanghaus-ideas] #1) ──────────────────────
-  // Only REAL palettes get a pill. "KlangHaus Blog" is the published v2 set
-  // (docs/design/klanghaus-blog/grundtone-tokens.json — live on CDN, consumed
-  // by the running blog). Studio/Etude/Resonans deliberately have NO pill:
-  // they are neutral-by-design and inherit grundtone verbatim, so a switch
-  // would show nothing (cmo brand-afklaring 33b73bd). Future pills must be
-  // "real AND demonstrably different" — diversity over count.
+  // ── Whole-page theme switcher ─────────────────────────────────────────────
+  // Only REAL palettes get a pill. The blog palette is a published token set
+  // (live on the CDN, consumed by a running blog). Neutral-by-design brands
+  // deliberately have NO pill: they inherit grundtone verbatim, so a switch
+  // would show nothing. Future pills must be "real AND demonstrably
+  // different": diversity over count.
   const stock = createTheme({});
   const blog = createTheme({
     light: {
@@ -99,7 +95,7 @@ const b = createBlocks(resolveEmailTheme());
 b.button({ label: 'Buy ticket', href: '{{url}}' });`,
   };
 
-  // ── Rollback micro-demo ([klanghaus-ideas] #4) ───────────────────────────
+  // ── Rollback micro-demo ───────────────────────────────────────────────────
   const rolledBack = ref(false);
 </script>
 
@@ -109,10 +105,9 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
       <template #eyebrow>
         <GTBadge variant="neutral">MIT license</GTBadge>
         <GTBadge variant="neutral">npm · @grundtone/vue</GTBadge>
-        <!-- "40+" i stedet for et eksakt tal: 48 var sandt da forlægget blev målt,
-             50 da PR-reviewet blev kørt — eksakte tal drifter for hver release.
-             Eksakt build-genereret tal kræver `import *` af hele pakken (dræber
-             tree-shaking på en statisk side). cmo kan overstyre formen. -->
+        <!-- "40+" instead of an exact number: exact counts drift with every
+             release. A build-generated exact number would need `import *` of
+             the whole package, which defeats tree-shaking on a static page. -->
         <GTBadge variant="success" dot>40+ components</GTBadge>
       </template>
       <template #title>
@@ -143,12 +138,11 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
         </GTButton>
       </template>
       <template #visual>
-        <!-- Ikon-cyklus ([designer]s forlæg hero-icon-cycle.html, Allan-
-             direktiv 2026-08-19): de syv IKKE-inverterede Iconic Mark-
-             varianter. Det er ikke pynt — samme mærke i syv farver ER
-             påstanden om runtime-theming, lige over switcheren der beviser
-             den. Ren CSS; ingen JS, ingen hydrerings-flimmer.
-             Assets er vendorede WebP'er, se public/hero/VENDORED.md. -->
+        <!-- Icon cycle: the seven NON-inverted Iconic Mark variants. It is
+             not decoration: the same mark in seven colors IS the claim about
+             runtime theming, right above the switcher that proves it. Pure
+             CSS; no JS, no hydration flicker.
+             Assets are vendored WebPs, see public/hero/VENDORED.md. -->
         <!-- 🔴 role="img" er BEVIDST og bliver stående. Sonar flager den:
              "Use <img> or <svg> instead of the img role to ensure
              accessibility across all devices." Den regel er skrevet mod det
@@ -157,8 +151,8 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
              det modsatte: SYV dekorative alt=""-lag der tilsammen er ÉT
              logisk billede. role="img" gør netop lagene præsentationelle og
              giver helheden ét tilgængeligt navn. Alternativet ville skjule
-             mærket helt for skærmlæsere. Vurderet med [review] 2026-08-19 mod
-             annotationens ordlyd; ret den ikke uden at genlæse den. -->
+             mærket helt for skærmlæsere. Ret den ikke uden at genlæse
+             annotationens ordlyd. -->
         <div
           class="icon-cycle"
           role="img"
@@ -240,9 +234,8 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
       </template>
     </GTHero>
 
-    <!-- Mening før mekanik ([designer]s forlæg section-meaning.html, Allan-
-         direktiv 2026-08-19). Definitionen er hentet fra Allans egen
-         navngivningspost, ikke opfundet. -->
+    <!-- Meaning before mechanics. The definition comes from the project's own
+         naming write-up, not invented here. -->
     <section class="section" aria-labelledby="meaning-heading">
       <p class="section__eyebrow">The name</p>
       <div class="meaning">
