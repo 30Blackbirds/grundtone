@@ -2,7 +2,9 @@
   import { ref } from 'vue';
   import GTTable from './Table.vue';
   import { GTBadge } from '../../atoms/Badge';
-  import type { TableColumn } from './types';
+  import { GTButton } from '../../atoms/Button';
+  import { GTEmptyState } from '../EmptyState';
+  import type { TableColumn, TableEditEvent } from './types';
 
   const columns: TableColumn[] = [
     { key: 'name', label: 'Navn', sortable: true },
@@ -29,6 +31,24 @@
   ];
 
   const selectedRows = ref<number[]>([]);
+
+  const loading = ref(true);
+
+  const editColumns: TableColumn[] = [
+    { key: 'name', label: 'Navn', editable: true },
+    { key: 'role', label: 'Rolle', editable: true },
+    { key: 'salary', label: 'Løn', numeric: true },
+  ];
+  const editRows = ref<Record<string, unknown>[]>(rows.map(r => ({ ...r })));
+
+  function onEdit(e: TableEditEvent) {
+    const value = String(e.value).trim();
+    if (!value) {
+      e.fail('Feltet må ikke være tomt');
+      return;
+    }
+    editRows.value[e.rowIndex] = { ...e.row, [e.column.key]: value };
+  }
 
   const statusVariant = (s: string) => (s === 'active' ? 'success' : 'neutral');
   const statusLabel = (s: string) => (s === 'active' ? 'Aktiv' : 'Inaktiv');
@@ -87,6 +107,48 @@
       />
       <p class="text-sm text-secondary mt-1">
         Valgte: {{ selectedRows.length }} rækker
+      </p>
+    </div>
+
+    <div>
+      <h4>Loading</h4>
+      <GTButton size="sm" variant="secondary" @click="loading = !loading">
+        {{ loading ? 'Vis data' : 'Indlæs igen' }}
+      </GTButton>
+      <GTTable
+        :columns="columns"
+        :rows="rows"
+        :loading="loading"
+        :skeleton-rows="4"
+        caption="Medarbejdere (loading)"
+      />
+    </div>
+
+    <div>
+      <h4>Empty</h4>
+      <GTTable :columns="columns" :rows="[]" caption="Ingen medarbejdere">
+        <template #empty>
+          <GTEmptyState
+            title="Ingen medarbejdere endnu"
+            text="Inviter den første, så vises de her."
+            :heading-level="5"
+          >
+            <GTButton size="sm">Inviter</GTButton>
+          </GTEmptyState>
+        </template>
+      </GTTable>
+    </div>
+
+    <div>
+      <h4>Editable cells (click, Enter or F2)</h4>
+      <GTTable
+        :columns="editColumns"
+        :rows="editRows"
+        caption="Redigerbare medarbejdere"
+        @edit="onEdit"
+      />
+      <p class="text-sm text-secondary mt-1">
+        Tøm et felt og tryk Enter for at se en fejl.
       </p>
     </div>
 

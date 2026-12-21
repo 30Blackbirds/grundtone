@@ -37,6 +37,11 @@
     border-bottom: none;
   }
 
+  #{$scope} .table tbody td.table__empty {
+    display: block;
+    text-align: center;
+  }
+
   #{$scope} .table tbody td::before {
     content: attr(data-label);
     font-weight: var(--font-weight-medium);
@@ -250,6 +255,100 @@
     }
   }
 
+  // Loading: placeholder rows (GTTable `loading`). Bars in currentColor at
+  // low strength, so they follow the text colour in light and dark.
+  tbody tr.table__row--skeleton:hover {
+    background-color: transparent;
+  }
+
+  &__skeleton {
+    display: inline-block;
+    width: 70%;
+    max-width: 12rem;
+    height: 0.75em;
+    vertical-align: middle;
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in oklch, var(--color-text) 10%, transparent);
+    animation: table-skeleton-pulse 1.6s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  // Vary the bar length a little so the rows read as text, not a grid.
+  tr.table__row--skeleton:nth-child(3n + 2) &__skeleton {
+    width: 55%;
+  }
+
+  tr.table__row--skeleton:nth-child(3n) &__skeleton {
+    width: 85%;
+  }
+
+  tr.table__row--skeleton &__skeleton--box {
+    width: 1em !important;
+    height: 1em;
+  }
+
+  // Empty: one row across all columns (GTTable `emptyText` / `#empty`)
+  &__empty {
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    color: var(--color-text-secondary);
+  }
+
+  tbody tr.table__row--empty:hover {
+    background-color: transparent;
+  }
+
+  // In-place editing (GTTable column `editable`)
+  &__cell--editable {
+    cursor: text;
+
+    &:hover {
+      box-shadow: inset 0 -1px 0 var(--color-border-medium);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  td.table__cell--editing {
+    padding-block: var(--space-xs);
+  }
+
+  &__editor {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 6rem;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-focus-ring);
+    }
+  }
+
+  &__cell--invalid &__editor {
+    border-color: var(--color-error);
+  }
+
+  &__edit-error {
+    display: block;
+    margin-top: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--color-error);
+    text-align: left;
+  }
+
   // Status footer
   &__footer {
     display: flex;
@@ -263,6 +362,17 @@
 
   &__count {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes table-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
   }
 }
 
