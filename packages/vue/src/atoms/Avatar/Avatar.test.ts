@@ -2,12 +2,19 @@ import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Avatar from './Avatar.vue';
 import { initialsFromName } from './initials';
+import { people } from '../../../../../fixtures/rockfaker';
+
+const person = people[0];
+const initials = `${person.firstName[0]}${person.lastName[0]}`;
 
 const BASE = 'gt-avatar';
 
 describe('initialsFromName', () => {
   it('takes the first letter of the first and the last word', () => {
-    expect(initialsFromName('Anna Marie Holm')).toBe('AH');
+    const middle = people[1].firstName;
+    expect(
+      initialsFromName(`${person.firstName} ${middle} ${person.lastName}`),
+    ).toBe(initials);
   });
 
   it('gives one letter for a single word', () => {
@@ -26,7 +33,7 @@ describe('initialsFromName', () => {
 
 describe('Avatar', () => {
   it('renders base, size and shape classes with defaults', () => {
-    const w = mount(Avatar, { props: { name: 'Anna Holm' } });
+    const w = mount(Avatar, { props: { name: person.fullName } });
     expect(w.classes()).toEqual(
       expect.arrayContaining([BASE, `${BASE}--md`, `${BASE}--circle`]),
     );
@@ -45,29 +52,31 @@ describe('Avatar', () => {
   });
 
   it('shows initials derived from the name', () => {
-    const w = mount(Avatar, { props: { name: 'Anna Holm' } });
-    expect(w.find(`.${BASE}__initials`).text()).toBe('AH');
+    const w = mount(Avatar, { props: { name: person.fullName } });
+    expect(w.find(`.${BASE}__initials`).text()).toBe(initials);
   });
 
   it('explicit initials win over the name', () => {
-    const w = mount(Avatar, { props: { name: 'Anna Holm', initials: 'XY' } });
+    const w = mount(Avatar, {
+      props: { name: person.fullName, initials: 'XY' },
+    });
     expect(w.find(`.${BASE}__initials`).text()).toBe('XY');
   });
 
   it('exposes initials as one image named after the person', () => {
-    const w = mount(Avatar, { props: { name: 'Anna Holm' } });
+    const w = mount(Avatar, { props: { name: person.fullName } });
     expect(w.attributes('role')).toBe('img');
-    expect(w.attributes('aria-label')).toBe('Anna Holm');
+    expect(w.attributes('aria-label')).toBe(person.fullName);
     expect(w.find(`.${BASE}__initials`).attributes('aria-hidden')).toBe('true');
   });
 
   it('renders the photo with alt text from the name', () => {
     const w = mount(Avatar, {
-      props: { name: 'Anna Holm', src: '/a.jpg' },
+      props: { name: person.fullName, src: '/a.jpg' },
     });
     const img = w.find('img');
     expect(img.attributes('src')).toBe('/a.jpg');
-    expect(img.attributes('alt')).toBe('Anna Holm');
+    expect(img.attributes('alt')).toBe(person.fullName);
     // The img carries the name; the wrapper must not add a second one.
     expect(w.attributes('role')).toBeUndefined();
     expect(w.attributes('aria-label')).toBeUndefined();
@@ -75,24 +84,30 @@ describe('Avatar', () => {
 
   it('prefers an explicit alt', () => {
     const w = mount(Avatar, {
-      props: { name: 'Anna Holm', src: '/a.jpg', alt: 'Portrait of Anna' },
+      props: {
+        name: person.fullName,
+        src: '/a.jpg',
+        alt: `Portrait of ${person.firstName}`,
+      },
     });
-    expect(w.find('img').attributes('alt')).toBe('Portrait of Anna');
+    expect(w.find('img').attributes('alt')).toBe(
+      `Portrait of ${person.firstName}`,
+    );
   });
 
   it('falls back to initials when the photo fails to load', async () => {
     const w = mount(Avatar, {
-      props: { name: 'Anna Holm', src: '/broken.jpg' },
+      props: { name: person.fullName, src: '/broken.jpg' },
     });
     await w.find('img').trigger('error');
     expect(w.find('img').exists()).toBe(false);
-    expect(w.find(`.${BASE}__initials`).text()).toBe('AH');
+    expect(w.find(`.${BASE}__initials`).text()).toBe(initials);
     expect(w.attributes('role')).toBe('img');
   });
 
   it('tries again when src changes after a failure', async () => {
     const w = mount(Avatar, {
-      props: { name: 'Anna Holm', src: '/broken.jpg' },
+      props: { name: person.fullName, src: '/broken.jpg' },
     });
     await w.find('img').trigger('error');
     await w.setProps({ src: '/ok.jpg' });
@@ -100,7 +115,9 @@ describe('Avatar', () => {
   });
 
   it('is hidden from assistive technology when decorative', () => {
-    const w = mount(Avatar, { props: { name: 'Anna Holm', decorative: true } });
+    const w = mount(Avatar, {
+      props: { name: person.fullName, decorative: true },
+    });
     expect(w.attributes('aria-hidden')).toBe('true');
     expect(w.attributes('role')).toBeUndefined();
     expect(w.attributes('aria-label')).toBeUndefined();
@@ -108,7 +125,7 @@ describe('Avatar', () => {
 
   it('gives a decorative photo an empty alt', () => {
     const w = mount(Avatar, {
-      props: { name: 'Anna Holm', src: '/a.jpg', decorative: true },
+      props: { name: person.fullName, src: '/a.jpg', decorative: true },
     });
     expect(w.find('img').attributes('alt')).toBe('');
   });

@@ -85,17 +85,17 @@ exactly as before.
   align="left"
   :items="[
     {
-      label: 'North Studio',
-      value: 'north',
+      label: 'Lydhuset Sølv',
+      value: 'studio',
       description: 'Studio 1 · Tenant',
-      avatar: { name: 'North Studio', shape: 'square' },
+      avatar: { name: 'Lydhuset Sølv', shape: 'square' },
       current: true,
     },
     {
-      label: 'Harbour Hall',
-      value: 'harbour',
+      label: 'Lyskaster Scene',
+      value: 'venue',
       description: 'Owner',
-      avatar: { name: 'Harbour Hall', src: '/logos/harbour.png' },
+      avatar: { name: 'Lyskaster Scene', src: '/logos/venue.png' },
       dot: true,
     },
   ]"
@@ -119,8 +119,8 @@ The `#trigger` slot replaces the "⋯" content. The trigger stays the real `<but
 ```vue
 <GTOverflowMenu :items="items">
   <template #trigger="{ open }">
-    <GTAvatar name="Ada Lovelace" size="xs" decorative />
-    <span>Ada Lovelace</span>
+    <GTAvatar name="Jesper Øland" size="xs" decorative />
+    <span>Jesper Øland</span>
   </template>
 </GTOverflowMenu>
 
@@ -164,7 +164,7 @@ Clicking it does not close the menu.
 
 ```vue
 <GTOverflowMenu :groups="groups">
-  <template #footer>ada@example.com · version 1.4.2</template>
+  <template #footer>jesper.oeland@example.com · version 1.4.2</template>
 </GTOverflowMenu>
 ```
 

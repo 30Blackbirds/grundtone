@@ -3,6 +3,7 @@ import { nextTick } from 'vue';
 import { useField } from './useField';
 import { useFormValidation } from './useFormValidation';
 import { required, email } from '@grundtone/utils';
+import { people } from '../../../../fixtures/rockfaker';
 
 function withSetup<T>(fn: () => T): T {
   let result!: T;
@@ -54,11 +55,11 @@ describe('useFormValidation', () => {
     const { form } = withSetup(() => {
       const nameField = useField({
         validators: [required()],
-        initialValue: 'John',
+        initialValue: people[0].firstName,
       });
       const emailField = useField({
         validators: [required(), email()],
-        initialValue: 'john@example.com',
+        initialValue: people[0].email,
       });
       const form = useFormValidation({ name: nameField, email: emailField });
       return { form, nameField, emailField };

@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { ref, computed } from 'vue';
+  import { people } from '../../../../../fixtures/rockfaker';
   import {
     GTStepper,
     GTInput,
@@ -188,7 +189,7 @@
             :error-text="nameField.errorText.value"
             v-on="nameField.handlers"
             label="Fulde navn"
-            placeholder="Anders Andersen"
+            :placeholder="people[0].fullName"
             autocomplete="name"
             required
           />
@@ -198,7 +199,7 @@
             v-on="emailField.handlers"
             label="Email"
             type="email"
-            placeholder="anders@example.dk"
+            :placeholder="people[0].email"
             autocomplete="email"
             required
           />

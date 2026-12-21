@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '../core/breakpoints-defaults' as bp;
+@use '../mixins/skeleton' as sk;
 
 // Table
 // A systematic layout for displaying data in columns and rows.
@@ -269,11 +270,8 @@
     vertical-align: middle;
     border-radius: var(--radius-sm);
     background-color: color-mix(in oklch, var(--color-text) 10%, transparent);
-    animation: table-skeleton-pulse 1.6s ease-in-out infinite;
 
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
+    @include sk.skeleton-pulse;
   }
 
   // Vary the bar length a little so the rows read as text, not a grid.
@@ -362,17 +360,6 @@
 
   &__count {
     font-variant-numeric: tabular-nums;
-  }
-}
-
-@keyframes table-skeleton-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
   }
 }
 

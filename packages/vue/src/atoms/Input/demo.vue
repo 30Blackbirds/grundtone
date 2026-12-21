@@ -1,6 +1,9 @@
 <script setup lang="ts">
   import { ref } from 'vue';
   import GTInput from './Input.vue';
+  import { people } from '../../../../../fixtures/rockfaker';
+
+  const person = people[0];
 
   const name = ref('');
   const email = ref('');
@@ -24,7 +27,7 @@
         <GTInput
           v-model="name"
           label="Full name"
-          placeholder="John Doe"
+          :placeholder="person.fullName"
           help-text="Enter your full legal name"
           required
         />
@@ -32,7 +35,7 @@
           v-model="email"
           type="email"
           label="Email"
-          placeholder="john@example.com"
+          :placeholder="person.email"
           autocomplete="email"
         />
       </div>

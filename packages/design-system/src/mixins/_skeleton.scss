@@ -1,0 +1,13 @@
+// Skeleton mixin: the pulse shared by all loading placeholders (GTTable rows,
+// GTMediaGrid tiles, the .skeleton utility). The keyframes live in core/animations.
+@use '../core/animations';
+
+/// Pulse animation for a loading placeholder. Off for reduced motion.
+/// Set the placeholder's own background and size where it is used.
+@mixin skeleton-pulse {
+  animation: gt-skeleton-pulse 1.5s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

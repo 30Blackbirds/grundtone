@@ -352,7 +352,7 @@ cookie.addEventListener('gt:cookie-accept', () => {
   <tbody>
     <tr>
       <td class="table__select"><input type="checkbox" /></td>
-      <td>Alice</td><td class="table__num">30</td>
+      <td>Jesper</td><td class="table__num">30</td>
     </tr>
   </tbody>
 </table>
