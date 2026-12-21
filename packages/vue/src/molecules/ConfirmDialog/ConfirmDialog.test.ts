@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import ConfirmDialog from './ConfirmDialog.vue';
+import { GTModal, GT_DIALOG_DEFAULTS_KEY } from '../Modal';
 
 function mountDialog(props: Record<string, unknown> = {}) {
   return mount(ConfirmDialog, {
@@ -61,5 +62,42 @@ describe('ConfirmDialog', () => {
 
   it('does not render when closed', () => {
     expect(mountDialog({ open: false }).text()).not.toContain('Slet nøgle?');
+  });
+
+  it('forwards the look to GTModal', () => {
+    const look = {
+      variant: 'window',
+      transition: 'rise',
+      closePosition: 'start',
+      titleAlign: 'center',
+    } as const;
+    expect(mountDialog(look).findComponent(GTModal).props()).toMatchObject(
+      look,
+    );
+  });
+
+  it('keeps the default look when nothing is set', () => {
+    const wrapper = mountDialog();
+    expect(wrapper.find('.gt-modal__dialog--window').exists()).toBe(false);
+    expect(wrapper.findComponent({ name: 'Transition' }).props('name')).toBe(
+      'gt-modal--scale',
+    );
+  });
+
+  it('follows the dialog defaults, and its own props win', () => {
+    const mountWith = (props: Record<string, unknown>) =>
+      mount(ConfirmDialog, {
+        props: { open: true, title: 'Delete?', ...props },
+        global: {
+          stubs: { Teleport: true },
+          provide: {
+            [GT_DIALOG_DEFAULTS_KEY as symbol]: { variant: 'window' },
+          },
+        },
+      });
+    const isWindow = (w: ReturnType<typeof mountWith>) =>
+      w.find('.gt-modal__dialog--window').exists();
+    expect(isWindow(mountWith({}))).toBe(true);
+    expect(isWindow(mountWith({ variant: 'default' }))).toBe(false);
   });
 });
