@@ -1,0 +1,80 @@
+// Component: .pagination
+// "1–25 af 240" with previous / next buttons and an optional page-number list.
+// <nav class="pagination" aria-label="Sidenavigation">
+//   <p class="pagination__range">1–25 af 240</p>
+//   <ul class="pagination__list">
+//     <li><button class="pagination__button" disabled>Forrige</button></li>
+//     <li><button class="pagination__button pagination__page pagination__page--current" aria-current="page">1</button></li>
+//     <li><span class="pagination__ellipsis" aria-hidden="true">…</span></li>
+//     <li><button class="pagination__button">Næste</button></li>
+//   </ul>
+// </nav>
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.pagination__range {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.pagination__button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 var(--space-sm);
+  font: inherit;
+  color: var(--color-text);
+  background: transparent;
+  border: var(--border-width-thin) solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--color-surface-alt);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
+  }
+}
+
+.pagination__page--current {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.pagination__ellipsis {
+  display: inline-block;
+  min-width: 1.5rem;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}

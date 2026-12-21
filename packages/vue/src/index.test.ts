@@ -40,6 +40,11 @@ describe('package entry', () => {
     'GTKbd',
     'GTCommandPalette',
     'useCommandPaletteShortcut',
+    'GTCluster',
+    'GTPageHeader',
+    'GTPagination',
+    'GTStack',
+    'useDownload',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });
