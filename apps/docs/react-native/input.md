@@ -28,7 +28,7 @@ import { GTInput } from '@grundtone/react-native';
   onChangeText={setEmail}
   type="email"
   label="Email"
-  placeholder="john@example.com"
+  placeholder="jesper.oeland@example.com"
   helpText="We'll never share your email."
   required
 />

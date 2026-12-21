@@ -41,7 +41,7 @@ Help text is placed **between the label and the input** so it stays visible duri
   v-model="email"
   type="email"
   label="Email"
-  placeholder="john@example.com"
+  placeholder="jesper.oeland@example.com"
   help-text="We'll never share your email."
   required
 />

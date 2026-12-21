@@ -106,8 +106,8 @@ const columns = [
 ];
 
 const rows = [
-  { name: 'Alice', role: 'Designer', salary: 42000 },
-  { name: 'Bob', role: 'Developer', salary: 48000 },
+  { name: 'Jesper', role: 'Designer', salary: 42000 },
+  { name: 'Nikolaj', role: 'Developer', salary: 48000 },
 ];
 </script>
 

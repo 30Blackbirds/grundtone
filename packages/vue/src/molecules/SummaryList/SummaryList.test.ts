@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SummaryList from './SummaryList.vue';
 import SummaryItem from './SummaryItem.vue';
+import { people } from '../../../../../fixtures/rockfaker';
+
+const name = people[0].fullName;
 
 const _slots = {
   default: () => [
@@ -60,16 +63,16 @@ describe('GTSummaryItem', () => {
   it('renders key and value', () => {
     const w = mount(SummaryItem, {
       props: { label: 'Name' },
-      slots: { default: () => 'Alice' },
+      slots: { default: () => name },
     });
     expect(w.find('.summary-list__key').text()).toBe('Name');
-    expect(w.find('.summary-list__value').text()).toBe('Alice');
+    expect(w.find('.summary-list__value').text()).toBe(name);
   });
 
   it('renders action button', () => {
     const w = mount(SummaryItem, {
       props: { label: 'Name', action: 'Change' },
-      slots: { default: () => 'Alice' },
+      slots: { default: () => name },
     });
     const btn = w.find('.summary-list__action');
     expect(btn.exists()).toBe(true);
@@ -79,7 +82,7 @@ describe('GTSummaryItem', () => {
   it('renders visually hidden action label', () => {
     const w = mount(SummaryItem, {
       props: { label: 'Name', action: 'Change', actionLabel: 'name' },
-      slots: { default: () => 'Alice' },
+      slots: { default: () => name },
     });
     expect(w.find('.sr-only').text()).toBe(', name');
   });
@@ -87,7 +90,7 @@ describe('GTSummaryItem', () => {
   it('emits action event on click', async () => {
     const w = mount(SummaryItem, {
       props: { label: 'Name', action: 'Change' },
-      slots: { default: () => 'Alice' },
+      slots: { default: () => name },
     });
     await w.find('.summary-list__action').trigger('click');
     expect(w.emitted('action')).toHaveLength(1);
@@ -96,7 +99,7 @@ describe('GTSummaryItem', () => {
   it('adds no-actions class when no action', () => {
     const w = mount(SummaryItem, {
       props: { label: 'Name' },
-      slots: { default: () => 'Alice' },
+      slots: { default: () => name },
     });
     expect(w.find('.summary-list__row').classes()).toContain(
       'summary-list__row--no-actions',
@@ -107,7 +110,7 @@ describe('GTSummaryItem', () => {
     const w = mount(SummaryItem, {
       props: { label: 'Name' },
       slots: {
-        default: () => 'Alice',
+        default: () => name,
         actions: () => 'Custom action',
       },
     });

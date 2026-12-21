@@ -5,6 +5,7 @@
 // Window mixins live in their own file so component partials can use them
 // without loading the breakpoint module before index.scss configures it.
 @forward 'window';
+@forward 'skeleton';
 
 @use 'sass:map';
 @use '../core/breakpoints' as *;

@@ -83,7 +83,7 @@ const artifact = await compileTemplate(welcome, 'en'); // { subject, html, text,
 
 // Or compile + fill data in one step (direct send from TypeScript):
 const { subject, html, text } = await renderEmail(welcome, 'en', {
-  name: 'Allan',
+  name: 'Jesper',
   url: 'https://…',
 });
 ```

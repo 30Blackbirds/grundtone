@@ -8,6 +8,10 @@
     GTBreadcrumb,
     GTDetails,
   } from '@grundtone/vue';
+  import { people } from '../../../../../fixtures/rockfaker';
+
+  const author = people[0];
+  const initials = `${author.firstName[0]}${author.lastName[0]}`;
 </script>
 
 <template>
@@ -151,10 +155,10 @@
               style="width: 3rem; height: 3rem"
               aria-hidden="true"
             >
-              AH
+              {{ initials }}
             </div>
             <div>
-              <div class="font-semibold">Allan Hansen</div>
+              <div class="font-semibold">{{ author.fullName }}</div>
               <div class="text-sm text-secondary">
                 Designer og frontend-arkitekt. Bygger Grundtone.
               </div>

@@ -3,6 +3,13 @@ import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { GT_ICON_REGISTRY_KEY } from '../../atoms/Icon/types';
 import OverflowMenu from './OverflowMenu.vue';
+import {
+  people,
+  places as fixturePlaces,
+} from '../../../../../fixtures/rockfaker';
+
+const [studio, association] = fixturePlaces;
+const person = people[0];
 
 const items = [
   { label: 'Edit', value: 'edit' },
@@ -149,24 +156,24 @@ describe('OverflowMenu', () => {
   describe('switcher items (description, avatar, current, dot)', () => {
     const places = [
       {
-        label: 'North Studio',
-        value: 'north',
+        label: studio.name,
+        value: 'studio',
         description: 'Studio 1 · Tenant',
-        avatar: { name: 'North Studio', shape: 'square' as const },
+        avatar: { name: studio.name, shape: 'square' as const },
         current: true,
       },
       {
-        label: 'Harbour Hall',
-        value: 'harbour',
+        label: association.name,
+        value: 'association',
         description: 'Owner',
-        avatar: { name: 'Harbour Hall', src: '/logo.png' },
+        avatar: { name: association.name, src: '/logo.png' },
         dot: true,
       },
     ];
 
     async function openSwitcher(props = {}) {
       const wrapper = mount(OverflowMenu, {
-        props: { items: places, label: 'North Studio', ...props },
+        props: { items: places, label: studio.name, ...props },
         attachTo: document.body,
       });
       await wrapper.find('.gt-overflow-menu__trigger').trigger('click');
@@ -220,7 +227,7 @@ describe('OverflowMenu', () => {
     it('focuses the current item when the menu opens', async () => {
       const items = [places[1], places[0]];
       const wrapper = await openSwitcher({ items });
-      expect(document.activeElement?.textContent).toContain('North Studio');
+      expect(document.activeElement?.textContent).toContain(studio.name);
       wrapper.unmount();
     });
 
@@ -276,11 +283,15 @@ describe('OverflowMenu shell extensions', () => {
         props: { items },
         slots: {
           trigger: ({ open }: { open: boolean }) =>
-            h('span', { class: 'me' }, open ? 'Ada (open)' : 'Ada'),
+            h(
+              'span',
+              { class: 'me' },
+              open ? `${person.firstName} (open)` : person.firstName,
+            ),
         },
       });
       const trigger = wrapper.find('button.gt-overflow-menu__trigger');
-      expect(trigger.find('.me').text()).toBe('Ada');
+      expect(trigger.find('.me').text()).toBe(person.firstName);
       expect(trigger.text()).not.toContain('\u22EF');
       expect(trigger.attributes('aria-haspopup')).toBe('menu');
       expect(trigger.attributes('aria-expanded')).toBe('false');
@@ -288,7 +299,7 @@ describe('OverflowMenu shell extensions', () => {
       expect(trigger.attributes('aria-label')).toBeUndefined();
       await trigger.trigger('click');
       expect(trigger.attributes('aria-expanded')).toBe('true');
-      expect(trigger.find('.me').text()).toBe('Ada (open)');
+      expect(trigger.find('.me').text()).toBe(`${person.firstName} (open)`);
     });
 
     it('labels the menu with its trigger', async () => {
@@ -415,13 +426,13 @@ describe('OverflowMenu shell extensions', () => {
     it('renders below the items, outside the menu and its focus order', async () => {
       const wrapper = await open(
         {},
-        { footer: '<span class="ver">Signed in as ada@example.com</span>' },
+        { footer: `<span class="ver">Signed in as ${person.email}</span>` },
       );
       const panel = wrapper.find('.gt-overflow-menu__panel');
       expect(panel.attributes('role')).toBeUndefined();
       const menu = panel.find('[role="menu"]');
       const footer = panel.find('.gt-overflow-menu__footer');
-      expect(footer.text()).toContain('ada@example.com');
+      expect(footer.text()).toContain(person.email);
       expect(menu.element.contains(footer.element)).toBe(false);
       expect(footer.find('[tabindex]').exists()).toBe(false);
       expect(menu.attributes('id')).toBe(

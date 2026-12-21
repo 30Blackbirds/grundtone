@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "source": "https://github.com/30Blackbirds/rockfaker",
+    "rockfakerVersion": "1.1.0",
+    "rockfakerCommit": "ce9f1cc29abba21dc3724ffd450fc9576ea3882c",
+    "seed": 42,
+    "locale": "da",
+    "command": "pnpm exec tsx scripts/generate-rockfaker-fixture.ts <rockfaker-checkout>"
+  },
+  "people": [
+    {
+      "firstName": "Jesper",
+      "lastName": "Øland",
+      "fullName": "Jesper Øland",
+      "email": "jesper.oeland@example.com"
+    },
+    {
+      "firstName": "Nikolaj",
+      "lastName": "Ørsted",
+      "fullName": "Nikolaj Ørsted",
+      "email": "nikolaj.oersted@example.com"
+    },
+    {
+      "firstName": "Søren",
+      "lastName": "Graham",
+      "fullName": "Søren Graham",
+      "email": "soeren.graham@example.com"
+    },
+    {
+      "firstName": "Poul",
+      "lastName": "Christensen",
+      "fullName": "Poul Christensen",
+      "email": "poul.christensen@example.com"
+    },
+    {
+      "firstName": "Morten",
+      "lastName": "Sørensen",
+      "fullName": "Morten Sørensen",
+      "email": "morten.soerensen@example.com"
+    },
+    {
+      "firstName": "Lukas",
+      "lastName": "Obel",
+      "fullName": "Lukas Obel",
+      "email": "lukas.obel@example.com"
+    }
+  ],
+  "bands": [
+    {
+      "name": "Rav Havn",
+      "genre": "Viking Metal",
+      "formedYear": 1975,
+      "city": "Malmö",
+      "country": "Sverige"
+    },
+    {
+      "name": "Neon Sølv",
+      "genre": "Smørrebrød Soul",
+      "formedYear": 2018,
+      "city": "København",
+      "country": "Danmark"
+    },
+    {
+      "name": "Ulve Bølger",
+      "genre": "Dansk Rock",
+      "formedYear": 2023,
+      "city": "Aarhus",
+      "country": "Danmark"
+    }
+  ],
+  "venues": [
+    {
+      "name": "Lyskaster Scene",
+      "city": "Aarhus",
+      "country": "Danmark",
+      "capacity": 1560
+    },
+    {
+      "name": "Rav Kælderen",
+      "city": "Aarhus",
+      "country": "Danmark",
+      "capacity": 160
+    },
+    {
+      "name": "Skygger Klub",
+      "city": "Aalborg",
+      "country": "Danmark",
+      "capacity": 300
+    }
+  ],
+  "places": [
+    {
+      "name": "Lydhuset Sølv",
+      "slug": "lydhuset-soelv",
+      "kind": "studio_house",
+      "kindLabel": "Studiehus",
+      "city": "Aalborg"
+    },
+    {
+      "name": "Øvelokaleforeningen Rav",
+      "slug": "oevelokaleforeningen-rav",
+      "kind": "rehearsal_association",
+      "kindLabel": "Øvelokaleforening",
+      "city": "Aarhus"
+    }
+  ]
+}

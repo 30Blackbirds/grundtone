@@ -27,7 +27,7 @@ step:
 
 ```ts
 const artifact = compileTemplate(welcome, 'en'); // { subject, html, text, variables, errors }
-const { subject, html, text } = renderEmail(welcome, 'en', { name: 'Allan', url: 'https://…' });
+const { subject, html, text } = renderEmail(welcome, 'en', { name: 'Jesper', url: 'https://…' });
 ```
 
 The built-in templates — `magic-link`, `verify-email`, `org-invite`, `invoice` — are exported from

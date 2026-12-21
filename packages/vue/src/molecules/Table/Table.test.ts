@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Table from './Table.vue';
 import type { TableColumn } from './types';
+import { people } from '../../../../../fixtures/rockfaker';
 
 const columns: TableColumn[] = [
   { key: 'name', label: 'Name' },
@@ -9,9 +10,9 @@ const columns: TableColumn[] = [
 ];
 
 const rows = [
-  { name: 'Alice', age: 30 },
-  { name: 'Bob', age: 25 },
-  { name: 'Carol', age: 35 },
+  { name: people[0].firstName, age: 30 },
+  { name: people[1].firstName, age: 25 },
+  { name: people[2].firstName, age: 35 },
 ];
 
 describe('GTTable', () => {
@@ -24,7 +25,7 @@ describe('GTTable', () => {
 
     const tds = w.findAll('tbody td');
     expect(tds).toHaveLength(6);
-    expect(tds[0].text()).toBe('Alice');
+    expect(tds[0].text()).toBe(rows[0].name);
     expect(tds[1].text()).toBe('30');
   });
 
@@ -170,7 +171,7 @@ describe('GTTable', () => {
     });
 
     const td = w.find('tbody td');
-    expect(td.text()).toBe('Custom: Alice');
+    expect(td.text()).toBe(`Custom: ${rows[0].name}`);
   });
 
   it('selected indices remain stable across sort', async () => {
@@ -178,7 +179,7 @@ describe('GTTable', () => {
       { key: 'name', label: 'Name', sortable: true },
       { key: 'age', label: 'Age', numeric: true },
     ];
-    // Select Alice (index 0)
+    // Select the first row (index 0)
     const w = mount(Table, {
       props: {
         columns: sortColumns,
@@ -191,7 +192,7 @@ describe('GTTable', () => {
     // Sort by name — order changes but selection stays on original index 0
     await w.find('.table__sort').trigger('click');
 
-    // Alice is still at original index 0, so first row in sorted view should be selected
+    // The first row is still at original index 0, so exactly one row stays selected
     const selectedRows = w.findAll('.table__row--selected');
     expect(selectedRows).toHaveLength(1);
   });

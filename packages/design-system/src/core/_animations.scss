@@ -30,6 +30,13 @@
   }
 }
 
+// Loading placeholders: shared by the skeleton mixin, GTTable and GTMediaGrid.
+@keyframes gt-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
 @keyframes gt-scale-in {
   from {
     opacity: 0;
