@@ -1,3 +1,4 @@
+import type { KbdKeyNames } from '@grundtone/utils';
 import type { ModalSize, ModalVariant } from '../Modal/types';
 
 /** One command in the palette. */
@@ -55,6 +56,10 @@ export interface CommandPaletteProps {
   closeHint?: string;
   /** Accessible label for the close button */
   closeLabel?: string;
+  /** Show a leading search icon in the field (decorative) */
+  searchIcon?: boolean;
+  /** Accessible names of the footer keys, e.g. `{ up: 'Arrow up' }`. Danish defaults for arrows */
+  keyNames?: KbdKeyNames;
   /** Close after a command is chosen */
   closeOnSelect?: boolean;
   /** Clear the search text when the palette closes */

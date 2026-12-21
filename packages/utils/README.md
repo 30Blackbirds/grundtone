@@ -30,8 +30,11 @@ isValidCPR('123456-7890'); // true
   date
 - `formatPhoneNumber(phone)` - Format Danish phone number
 - `slugify(label, sep = '-')` - URL- and filename-safe slug: lowercase, Danish letters spelled out
-  (`æ` → `ae`, `ø` → `oe`, `å` → `aa`), other diacritics stripped, runs of other characters become
-  `sep`
+  (`æ` → `ae`, `ø` → `oe`, `å` → `aa`) and letters Unicode does not decompose too (`ß` → `ss`, `ł` →
+  `l`, `đ` → `d`, `œ` → `oe`, `ı` → `i`, `þ` → `th`, `ð` → `d`), other diacritics stripped, runs of
+  other characters become `sep`
+- `debounce(fn, delay)` - Delay `fn` until `delay` ms after the last call; the returned function has
+  `cancel()` to drop a pending call (call it on unmount)
 - `formatBytes(bytes, locale?)` - File size with 1024-based units (B, KB, MB, GB), one decimal below
   10, Danish decimal comma by default (`1,5 MB`)
 

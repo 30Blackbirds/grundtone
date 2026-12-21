@@ -58,6 +58,16 @@ All (except `required`) pass on empty string — they are optional by default.
 
 Date validators expect `"DD-MM-YYYY"` hyphen-separated format.
 
+## Debounce
+
+```typescript
+import { debounce } from '@grundtone/utils';
+
+const save = debounce(value => api.save(value), 300);
+save('a');
+save.cancel(); // drops the pending call, e.g. in onBeforeUnmount
+```
+
 ## Slugs and downloads
 
 ```typescript
@@ -65,6 +75,7 @@ import { slugify, downloadBlob } from '@grundtone/utils';
 
 slugify('Blå Bjørn & Co.'); // → 'blaa-bjoern-co'
 slugify('Café Müller', '_'); // → 'cafe_muller'
+slugify('Straße'); // → 'strasse' (ß, ł, đ, œ, ı, þ, ð … are spelled out like æ ø å)
 downloadBlob(new Blob([csv], { type: 'text/csv' }), 'events.csv'); // → true (false on the server)
 ```
 

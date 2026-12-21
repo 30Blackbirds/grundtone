@@ -81,10 +81,20 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 | `required` | `boolean` | `false` | Required field |
 | `id` | `string` | auto | HTML id |
 | `removeFileLabel` | `(fileName) => string` | `'Fjern …'` | Accessible name of a file's remove button |
+| `dropText` | `string` | `'Træk filer hertil eller'` | Drop zone text before the browse action |
+| `browseText` | `string` | `'klik for at vælge'` | Emphasised browse action text after `dropText` |
+| `maxSizeLabel` | `(size) => string` | `'Maks …'` | Size limit line; receives the formatted size |
+| `tooLargeMessage` | `(fileName, size) => string` | `'… er for stor (maks …)'` | Message of the `error` event for a file over `maxSize` |
 | `uploads` | `{ id, name, progress, error? }[]` | `[]` | Uploads in progress; `progress` is `0..1` |
 | `uploadProgressLabel` | `(fileName) => string` | `'Upload af …'` | Accessible name of an upload's progress bar |
 | `uploadDoneLabel` | `string` | `'Færdig'` | Text at 100 % |
 | `retryLabel` | `string` | `'Prøv igen'` | Retry button text (the file name is added for screen readers) |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `drop-text` | Replaces the whole drop zone text (`dropText` and `browseText`) |
 
 ## Events
 

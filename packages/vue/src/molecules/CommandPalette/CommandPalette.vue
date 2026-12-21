@@ -26,6 +26,8 @@
     selectHint: 'for at vælge',
     closeHint: 'for at lukke',
     closeLabel: 'Luk',
+    searchIcon: false,
+    keyNames: () => ({}),
     closeOnSelect: true,
     clearOnClose: true,
     variant: 'default',
@@ -207,24 +209,34 @@
     @update:open="setOpen"
   >
     <div :class="base">
-      <input
-        :id="inputId"
-        :class="`${base}__input`"
-        type="text"
-        role="combobox"
-        aria-autocomplete="list"
-        :aria-expanded="flat.length > 0"
-        :aria-controls="listboxId"
-        :aria-activedescendant="activeId"
-        :aria-label="inputLabel"
-        :placeholder="placeholder"
-        :value="localQuery"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
-        @input="setQuery(($event.target as HTMLInputElement).value)"
-        @keydown="onKeydown"
-      />
+      <div
+        :class="[`${base}__field`, { [`${base}__field--icon`]: searchIcon }]"
+      >
+        <GTIcon
+          v-if="searchIcon"
+          name="search"
+          size="sm"
+          :class="`${base}__search-icon`"
+        />
+        <input
+          :id="inputId"
+          :class="`${base}__input`"
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          :aria-expanded="flat.length > 0"
+          :aria-controls="listboxId"
+          :aria-activedescendant="activeId"
+          :aria-label="inputLabel"
+          :placeholder="placeholder"
+          :value="localQuery"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          @input="setQuery(($event.target as HTMLInputElement).value)"
+          @keydown="onKeydown"
+        />
+      </div>
 
       <div
         :id="listboxId"
@@ -298,15 +310,15 @@
       <div :class="`${base}__footer`">
         <slot name="footer">
           <span :class="`${base}__hint`">
-            <GTKbd :keys="['up', 'down']" size="sm" />
+            <GTKbd :keys="['up', 'down']" :key-names="keyNames" size="sm" />
             {{ moveHint }}
           </span>
           <span :class="`${base}__hint`">
-            <GTKbd keys="enter" size="sm" />
+            <GTKbd keys="enter" :key-names="keyNames" size="sm" />
             {{ selectHint }}
           </span>
           <span :class="`${base}__hint`">
-            <GTKbd keys="esc" size="sm" />
+            <GTKbd keys="esc" :key-names="keyNames" size="sm" />
             {{ closeHint }}
           </span>
         </slot>
@@ -323,6 +335,23 @@
     flex-direction: column;
     gap: tokens.space('sm');
     min-height: 0;
+
+    &__field {
+      position: relative;
+    }
+
+    &__search-icon {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: tokens.space('md');
+      transform: translateY(-50%);
+      color: tokens.color('text-secondary');
+      pointer-events: none;
+    }
+
+    &__field--icon &__input {
+      padding-inline-start: calc(tokens.space('md') + 1.5rem);
+    }
 
     &__input {
       width: 100%;

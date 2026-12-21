@@ -13,6 +13,11 @@
 
   const props = withDefaults(defineProps<FileUploadProps>(), {
     removeFileLabel: (fileName: string) => `Fjern ${fileName}`,
+    dropText: 'Træk filer hertil eller',
+    browseText: 'klik for at vælge',
+    maxSizeLabel: (size: string) => `Maks ${size}`,
+    tooLargeMessage: (fileName: string, size: string) =>
+      `${fileName} er for stor (maks ${size})`,
     label: undefined,
     helpText: undefined,
     errorText: undefined,
@@ -32,6 +37,11 @@
     change: [files: File[]];
     error: [message: string];
     retry: [id: string | number];
+  }>();
+
+  defineSlots<{
+    /** Replaces the drop zone text (`dropText` and `browseText`) */
+    'drop-text'?: () => unknown;
   }>();
 
   /** Progress as a whole percent, clamped to 0..100. */
@@ -64,7 +74,7 @@
       if (props.maxSize && file.size > props.maxSize) {
         emit(
           'error',
-          `${file.name} er for stor (maks ${formatBytes(props.maxSize)})`,
+          props.tooLargeMessage(file.name, formatBytes(props.maxSize)),
         );
         continue;
       }
@@ -133,10 +143,14 @@
     >
       <GTIcon name="upload" size="xl" :class="`${base}__icon`" />
       <p :class="`${base}__text`">
-        Træk filer hertil eller <span>klik for at vælge</span>
+        <slot name="drop-text">
+          {{ dropText }} <span>{{ browseText }}</span>
+        </slot>
       </p>
       <p v-if="accept || maxSize" :class="`${base}__hint`">
-        <template v-if="maxSize">Maks {{ formatBytes(maxSize) }}</template>
+        <template v-if="maxSize">{{
+          maxSizeLabel(formatBytes(maxSize))
+        }}</template>
         <template v-if="accept && maxSize"> · </template>
         <template v-if="accept">{{ accept }}</template>
       </p>

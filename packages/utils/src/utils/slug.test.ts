@@ -15,6 +15,21 @@ describe('slugify', () => {
     expect(slugify(input)).toBe(expected);
   });
 
+  it.each([
+    ['Straße', 'strasse'],
+    ['STRAẞE', 'strasse'],
+    ['Łódź', 'lodz'],
+    ['Đorđe', 'dorde'],
+    ['Œuvre', 'oeuvre'],
+    ['cœur', 'coeur'],
+    ['ıstanbul', 'istanbul'],
+    ['Þór', 'thor'],
+    ['Ólafur Ðór', 'olafur-dor'],
+    ['Ħal Ŧest Ŋ', 'hal-test-ng'],
+  ])('spells out letters NFD does not split in %s', (input, expected) => {
+    expect(slugify(input)).toBe(expected);
+  });
+
   it('strips other diacritics', () => {
     expect(slugify('Café Müller Señor')).toBe('cafe-muller-senor');
   });

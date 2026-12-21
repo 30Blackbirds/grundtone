@@ -208,4 +208,59 @@ describe('FileUpload drag and drop', () => {
       'big.png er for stor (maks 1,0 KB)',
     );
   });
+
+  describe('texts', () => {
+    it('keeps the Danish drop text and size line by default', () => {
+      const wrapper = mountUpload({ maxSize: 1024 });
+      expect(wrapper.find(`.${BASE}__text`).text()).toBe(
+        'Træk filer hertil eller klik for at vælge',
+      );
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Maks 1,0 KB');
+    });
+
+    it('takes the drop text and browse action as props', () => {
+      const wrapper = mountUpload({
+        dropText: 'Drop files here or',
+        browseText: 'click to choose',
+      });
+      const text = wrapper.find(`.${BASE}__text`);
+      expect(text.text()).toBe('Drop files here or click to choose');
+      expect(text.find('span').text()).toBe('click to choose');
+    });
+
+    it('replaces the drop text with the drop-text slot', () => {
+      const wrapper = mount(FileUpload, {
+        global: { stubs },
+        slots: { 'drop-text': '<b class="own">Own text</b>' },
+      });
+      expect(wrapper.find(`.${BASE}__text .own`).text()).toBe('Own text');
+      expect(wrapper.find(`.${BASE}__text span`).exists()).toBe(false);
+    });
+
+    it('formats the size line with maxSizeLabel', () => {
+      const wrapper = mountUpload({
+        maxSize: 2048,
+        accept: 'image/*',
+        maxSizeLabel: (size: string) => `Max ${size}`,
+      });
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe(
+        'Max 2,0 KB · image/*',
+      );
+    });
+
+    it('builds the too-large error with tooLargeMessage', async () => {
+      const wrapper = mountUpload({
+        maxSize: 1024,
+        tooLargeMessage: (name: string, size: string) =>
+          `${name} is too large (max ${size})`,
+      });
+      const file = new File([new Uint8Array(2048)], 'big.png');
+      await wrapper
+        .find(`.${BASE}__dropzone`)
+        .trigger('drop', { dataTransfer: { files: [file] } });
+      expect(wrapper.emitted('error')![0]![0]).toBe(
+        'big.png is too large (max 1,0 KB)',
+      );
+    });
+  });
 });

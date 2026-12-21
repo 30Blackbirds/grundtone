@@ -1,3 +1,5 @@
+import type { FocusPointValue } from '../../atoms/FocusPoint';
+
 export type MediaId = string | number;
 
 /** One file in a GTMediaGrid. */
@@ -10,6 +12,10 @@ export interface MediaItem {
   src?: string;
   /** Alternative text for the preview image. Defaults to empty (the name already names the tile) */
   alt?: string;
+  /** Focal point of the preview image (0..1 from the left and top), kept in view when cropped */
+  focus?: FocusPointValue | null;
+  /** CSS `object-position` of the preview image; used when there is no `focus` */
+  objectPosition?: string;
   /** Muted second line, e.g. size and date */
   meta?: string;
   /** Cannot be selected or dragged */
@@ -69,6 +75,10 @@ export interface MediaTileProps {
   src?: string;
   /** Alternative text for the preview image */
   alt?: string;
+  /** Focal point of the preview image (0..1 from the left and top), kept in view when cropped */
+  focus?: FocusPointValue | null;
+  /** CSS `object-position` of the preview image; used when there is no `focus` */
+  objectPosition?: string;
   /** Muted second line */
   meta?: string;
   /** Selected state (aria-selected) */

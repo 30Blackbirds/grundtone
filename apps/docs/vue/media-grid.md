@@ -64,7 +64,7 @@ screen-reader users.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` | `MediaItem[]` | — | `{ id, name, src?, alt?, meta?, disabled? }` |
+| `items` | `MediaItem[]` | — | `{ id, name, src?, alt?, focus?, objectPosition?, meta?, disabled? }` |
 | `selected` | `MediaId[] \| MediaId \| null` | — | Selection (`v-model:selected`): array with `multiple` |
 | `multiple` | `boolean` | `false` | Several files; sets `aria-multiselectable` |
 | `columns` | `number` | — | Fixed column count. Without it the grid auto-fills tiles of at least `--gt-media-grid-min` (10rem) and reads the columns from the layout |
@@ -72,6 +72,19 @@ screen-reader users.
 | `skeletonCount` | `number` | `8` | Number of skeleton tiles |
 | `draggable` | `boolean` | `true` | Tiles can be dragged |
 | `label` | `string` | `'Filer'` | Accessible name of the listbox (or pass `aria-labelledby`) |
+
+## Focal point
+
+Tiles crop the preview to fit. Give an item a `focus` (`{ x, y }`, each `0..1` from the left and
+top, the value of [`GTFocusPoint`](/vue/focus-point)) to keep that spot in view, or an
+`objectPosition` string (any CSS `object-position`, e.g. `'left top'`) for a plain position. `focus`
+wins when both are set; with neither the image stays centred.
+
+```vue
+<GTMediaGrid :items="[{ id: 1, name: 'band.jpg', src: '/band.jpg', focus: { x: 0.3, y: 0.2 } }]" />
+```
+
+`GTMediaTile` takes the same `focus` and `objectPosition` props.
 
 ## Events
 
