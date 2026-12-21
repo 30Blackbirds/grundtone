@@ -46,6 +46,8 @@ describe('package entry', () => {
     'GTPageHeader',
     'GTPagination',
     'GTStack',
+    'GTMenuBar',
+    'GTStatusLamp',
     'useDownload',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();

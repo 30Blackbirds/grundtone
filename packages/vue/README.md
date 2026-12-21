@@ -55,16 +55,18 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTInput`                         | Text input with label, help, error, prefix/suffix               |
 | `GTMediaGrid` / `GTMediaTile`     | Selectable, draggable grid of file tiles (listbox)              |
 | `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)         |
+| `GTMenuBar`                       | Desktop menu bar (menubar pattern): shortcuts, checks, hover    |
 | `GTModal`                         | Dialog; default or window variant, sizes, stacks on Escape      |
 | `GTPageHeader`                    | Page title and actions that wrap on narrow screens              |
 | `GTPagination`                    | Range text, previous / next and optional page numbers           |
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |
-| `GTOverflowMenu`                  | Action menu; groups, icons, hints, trigger and footer slots     |
+| `GTOverflowMenu`                  | Action menu; groups, icons, hints, checks, slots, v-model:open  |
 | `GTSearchField`                   | Search input and button, sm/md/lg, optional debounce            |
 | `GTSelect`                        | Dropdown select with option groups                              |
 | `GTTable`                         | Sortable, selectable data table; loading, empty, editable cells |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
 | `GTStack`                         | Column with a token gap between children                        |
+| `GTStatusLamp`                    | Status dot with label: ok, warning, error, idle, busy           |
 | `GTToggle`                        | On/off switch                                                   |
 
 ### Composables
