@@ -169,6 +169,7 @@ describe('media grid, focus point, folder list and upload progress', () => {
     '.folder-list__item--drop-target',
     '.file-upload__upload',
     '.file-upload__retry',
+    '.drop-zone--dragging',
   ])('emits %s', selector => {
     const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
     expect(css).toMatch(new RegExp(`${escaped}[ ,:{]`));
