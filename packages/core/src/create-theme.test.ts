@@ -10,6 +10,7 @@ import {
   defaultRadius,
   defaultShadowDefinitions,
   defaultShadows,
+  defaultShadowHard,
   defaultSpacing,
   defaultTypography,
   shadowLayersToCSS,
@@ -152,7 +153,18 @@ describe('hard shadow', () => {
   });
 
   it('is drawn in a colour token, so it follows light and dark', () => {
-    expect(defaultShadows.hard).toBe('4px 4px 0 0 var(--color-border-strong)');
+    // Built from the parts; the parts default to exactly the old value.
+    expect(defaultShadows.hard).toBe(
+      'var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color)',
+    );
+    expect(defaultShadowHard).toEqual({
+      x: '4px',
+      y: '4px',
+      color: 'var(--color-border-strong)',
+    });
+    expect(shadowLayersToCSS(defaultShadowDefinitions.hard!)).toBe(
+      `${defaultShadowHard.x} ${defaultShadowHard.y} 0 0 ${defaultShadowHard.color}`,
+    );
   });
 
   it('mixes a token colour with transparency when opacity is below 1', () => {
@@ -303,5 +315,40 @@ describe('old-style colour sets', () => {
     expect(dark.colors.titlebarStripe).toBe(
       defaultColorPresetDark.titlebarStripe,
     );
+  });
+});
+
+describe('hard shadow tokens', () => {
+  it('has default parts in both modes', () => {
+    const { light, dark } = createTheme({});
+    expect(light.shadowHard).toEqual(defaultShadowHard);
+    expect(dark.shadowHard).toEqual(defaultShadowHard);
+  });
+
+  it('lets a mode set only the colour', () => {
+    const { light, dark } = createTheme({
+      light: { shadowHard: { color: 'rgba(28,32,36,0.14)' } },
+      dark: { shadowHard: { color: 'rgba(0,0,0,0.5)' } },
+    });
+    expect(light.shadowHard).toEqual({
+      x: '4px',
+      y: '4px',
+      color: 'rgba(28,32,36,0.14)',
+    });
+    expect(dark.shadowHard?.color).toBe('rgba(0,0,0,0.5)');
+    expect(light.shadows.hard).toBe(defaultShadows.hard);
+  });
+
+  it('keeps an explicit shadowDefinitions.hard as written', () => {
+    const { light } = createTheme({
+      light: {
+        shadowDefinitions: {
+          hard: [
+            { x: 6, y: 6, blur: 0, spread: 0, color: '#ff00ff', opacity: 1 },
+          ],
+        },
+      },
+    });
+    expect(light.shadows.hard).toBe('6px 6px 0 0 rgba(255, 0, 255, 1)');
   });
 });

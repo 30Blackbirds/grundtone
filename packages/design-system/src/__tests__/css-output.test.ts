@@ -112,7 +112,13 @@ describe('border widths, hard shadow and the window card', () => {
     ['--border-width-thin', '1px'],
     ['--border-width-medium', '2px'],
     ['--border-width-thick', '4px'],
-    ['--shadow-hard', '4px 4px 0 0 var(--color-border-strong)'],
+    [
+      '--shadow-hard',
+      'var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color)',
+    ],
+    ['--shadow-hard-x', '4px'],
+    ['--shadow-hard-y', '4px'],
+    ['--shadow-hard-color', 'var(--color-border-strong)'],
   ])('defines %s', (name, value) => {
     expect(css).toContain(`${name}: ${value};`);
   });

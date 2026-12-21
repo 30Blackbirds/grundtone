@@ -169,6 +169,11 @@ const { light, dark } = createTheme({
 });
 ```
 
+To change only the colour or the offset, set `shadowHard` (`x`, `y`, `color`, all optional) instead:
+`createTheme({ light: { shadowHard: { color: 'rgba(28,32,36,0.14)' } } })`. It sets
+`--shadow-hard-x`, `--shadow-hard-y` and `--shadow-hard-color`, from which `--shadow-hard` is built.
+`shadowDefinitions.hard` wins when you set it. React Native reads `shadowDefinitions.hard`.
+
 Apply each theme with `applyThemeToDOM()` (or `GTThemeProvider`) when its mode is active. Without
 overrides both modes keep the default `borderStrong` shadow.
 

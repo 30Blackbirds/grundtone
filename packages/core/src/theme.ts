@@ -156,6 +156,21 @@ export interface ShadowLayer {
   colorToken?: keyof ThemeColors;
 }
 
+/**
+ * Parts of the hard shadow as CSS-level tokens. Web: `--shadow-hard-x`,
+ * `--shadow-hard-y` and `--shadow-hard-color`, from which `--shadow-hard` is
+ * built (`x y 0 0 color`). Set per mode, so light and dark can use different
+ * colours.
+ */
+export interface ThemeShadowHard {
+  /** Horizontal offset, e.g. `4px` */
+  x: string;
+  /** Vertical offset, e.g. `4px` */
+  y: string;
+  /** Any CSS colour, e.g. `rgba(28,32,36,0.14)` or a `var(--color-*)` */
+  color: string;
+}
+
 export interface ThemeRadius {
   none: string;
   xs: string;
@@ -210,6 +225,11 @@ export interface Theme {
   typography: ThemeTypography;
   shadows: ThemeShadows;
   shadowDefinitions: Record<string, ShadowLayer[]>;
+  /**
+   * Offsets and colour of the hard shadow. Optional so that hand-built `Theme`
+   * literals still type-check; `createTheme()` always sets it.
+   */
+  shadowHard?: ThemeShadowHard;
   radius: ThemeRadius;
   /**
    * Border width scale. Optional so that hand-built `Theme` literals from

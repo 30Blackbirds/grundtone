@@ -154,7 +154,9 @@ function extractScssMap(
   );
   if (!block) return tokens;
   for (const line of block[1].split('\n')) {
-    const m = line.match(/'([^']+)'\s*:\s*([^,]+),?/);
+    // The value runs to the end of the line: commas inside rgba(), hsla() or
+    // cubic-bezier() belong to it, only a trailing comma separates entries.
+    const m = line.match(/'([^']+)'\s*:\s*(.+?),?\s*$/);
     if (m) tokens[m[1]] = m[2].trim();
   }
   return tokens;

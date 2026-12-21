@@ -12,6 +12,7 @@ import {
   defaultRadius,
   defaultBorderWidth,
   defaultShadows,
+  defaultShadowHard,
   defaultZIndex,
   defaultTransitions,
   defaultTypography,
@@ -101,7 +102,13 @@ writeFile(
 
 // ─── Shadows ──────────────────────────────────────────────────────────────────
 {
-  const items = Object.entries(defaultShadows);
+  // The hard shadow parts are shadow tokens too: --shadow-hard-x/-y/-color.
+  const items = [
+    ...Object.entries(defaultShadows),
+    ['hard-x', defaultShadowHard.x],
+    ['hard-y', defaultShadowHard.y],
+    ['hard-color', defaultShadowHard.color],
+  ];
   const lines = items.map(([key, val], i) => {
     const scssVal = val === 'none' ? 'none' : `(${val})`;
     const comma = i < items.length - 1 ? ',' : '';

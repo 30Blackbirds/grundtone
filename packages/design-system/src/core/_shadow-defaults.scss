@@ -28,7 +28,10 @@ $shadows: (
     inset 0 2px 4px 0 rgba(0, 0, 0, 0.06),
   ),
   'hard': (
-    4px 4px 0 0 var(--color-border-strong),
+    var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color),
   ),
   'none': none,
+  'hard-x': (4px),
+  'hard-y': (4px),
+  'hard-color': (var(--color-border-strong)),
 );

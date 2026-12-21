@@ -112,6 +112,28 @@ describe('mcp catalog', () => {
       expect(colors['titlebar-stripe']).toBe('#dee2e6');
     });
 
+    it('keeps commas inside parentheses: rgba and cubic-bezier values', () => {
+      expect(groups.get('colors')!.tokens['surface-overlay']).toBe(
+        'rgba(255, 255, 255, 0.95)',
+      );
+      expect(groups.get('colors')!.tokens['modal-backdrop']).toBe(
+        'rgba(0, 0, 0, 0.5)',
+      );
+      expect(groups.get('easing')!.tokens['ease-out']).toBe(
+        'cubic-bezier(0, 0, 0.2, 1)',
+      );
+    });
+
+    it('lists the hard shadow parts, and builds the hard shadow from them', () => {
+      const shadow = groups.get('shadow')!.tokens;
+      expect(shadow['hard-x']).toBe('4px');
+      expect(shadow['hard-y']).toBe('4px');
+      expect(shadow['hard-color']).toBe('var(--color-border-strong)');
+      expect(shadow.hard).toBe(
+        'var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color)',
+      );
+    });
+
     it('keeps multi-line values on one line', () => {
       const shadow = groups.get('shadow')!.tokens;
       expect(shadow.none).toBe('none');
