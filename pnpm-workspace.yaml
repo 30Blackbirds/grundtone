@@ -100,6 +100,11 @@ overrides:
   # GHSA-j8rw-jp99-435v and GHSA-w4xr-hqv8-ch44 (all <=1.4.2, fixed 1.4.3).
   # Raised again to 1.4.4 for GHSA-w73w-hhm4-q25p (<=1.4.3).
   node-forge: '>=1.4.4 <2'
+  # GHSA-rwwr-mcmf-whxp (high): uncontrolled recursion in plist's binary parser,
+  # fixed 5.0.1 with no backport to 3.x. Reached only through the Expo playground
+  # (xcode > simple-plist, which pins 3.1.1). plist 5 is ESM only, so simple-plist
+  # needs a Node version that can require() ES modules (20.19 or 22.12 and later).
+  plist: '>=5.0.1 <6'
   happy-dom: '>=21.0.4 <22'
   picomatch: '>=4.0.4'
   # Raised from '>=7.0.5' for GHSA-gfhx-hw2g-v5hg (fixed 7.1.2).
