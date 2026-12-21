@@ -5,8 +5,8 @@
 These icons are taken from Feather `4.29.2` (`feather-icons` on npm), with the stroke width set to
 1.5 to match the rest of the set: `home`, `folder`, `users`, `list`, `key`, `credit-card`,
 `settings` (`src/icons/svg/navigation/`), and `plus`, `copy`, `log-out`, `mail`, `message-square`,
-`tag`, `image` (`action/`), `chevron-down`, `book-open` (`navigation/`), `help-circle`, `activity`
-(`status/`), `user`, `box` (`object/`).
+`tag`, `image`, `send`, `file-text` (`action/`), `chevron-down`, `book-open`, `globe`
+(`navigation/`), `help-circle`, `activity` (`status/`), `user`, `box` (`object/`).
 
 ```text
 The MIT License (MIT)
@@ -36,7 +36,8 @@ SOFTWARE.
 
 These icons are taken from Lucide `1.94.0` (`lucide-static` on npm), with the stroke width set to
 1.5 to match the rest of the set: `sliders-horizontal`, `keyboard` (`src/icons/svg/action/`),
-`layout-grid`, `app-window` (`navigation/`), `building-2`, `braces`, `rocket` (`object/`).
+`layout-grid`, `app-window` (`navigation/`), `circle-help` (`status/`), `building-2`, `braces`,
+`rocket` (`object/`).
 
 ```text
 ISC License

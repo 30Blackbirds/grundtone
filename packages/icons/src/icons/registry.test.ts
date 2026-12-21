@@ -108,6 +108,32 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the menu bar and window icons, each in its category', () => {
+    const expected: Record<string, string> = {
+      'circle-help': 'status',
+      globe: 'navigation',
+      send: 'action',
+      'file-text': 'action',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
+  // circle-help is the Lucide name of the Feather help-circle glyph. Both
+  // names exist so either convention resolves, and they must draw the same.
+  it('draws circle-help and help-circle alike', () => {
+    const norm = (body: string) =>
+      body.replace(
+        '<line x1="12" y1="17" x2="12.01" y2="17"/>',
+        '<path d="M12 17h.01"/>',
+      );
+    expect(norm(iconRegistry['circle-help'].body)).toBe(
+      norm(iconRegistry['help-circle'].body),
+    );
+  });
+
   it.each(Object.entries(iconRegistry))(
     '%s renders with the set look (24px grid, no overrides)',
     (_, icon) => {
