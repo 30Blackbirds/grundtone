@@ -3,6 +3,7 @@
 // Disabled for users who prefer reduced motion.
 @use '../core/animations';
 @use '../core/breakpoints' as bp;
+@use '../mixins/skeleton' as sk;
 
 // Rise: fade in while moving up a few pixels into place.
 .animate-rise {
@@ -11,4 +12,12 @@
   @include bp.prefers-reduced-motion {
     animation: none;
   }
+}
+
+// Skeleton: a pulsing loading placeholder. Set the size on the element.
+.skeleton {
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+
+  @include sk.skeleton-pulse;
 }

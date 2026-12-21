@@ -1,3 +1,5 @@
+@use '../mixins/skeleton' as sk;
+
 // Component: .media-grid / .media-tile
 // A responsive grid of file tiles, as an APG listbox.
 // Markup: <div class="media-grid" role="listbox" aria-label="Files" aria-multiselectable="true">
@@ -170,15 +172,7 @@
   width: 50%;
 }
 
-@keyframes media-grid-pulse {
-  50% {
-    opacity: 0.5;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .media-grid__skeleton-preview,
-  .media-grid__skeleton-line {
-    animation: media-grid-pulse 1.5s ease-in-out infinite;
-  }
+.media-grid__skeleton-preview,
+.media-grid__skeleton-line {
+  @include sk.skeleton-pulse;
 }
