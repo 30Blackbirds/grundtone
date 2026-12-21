@@ -49,6 +49,13 @@ tokens.duration('fast')          // fast | base | slow
 tokens.ease('ease-out')          // ease | ease-in | ease-out | ease-in-out | linear
 ```
 
+Optional CSS tokens (set them on `:root` or any element; each has a default where it is used):
+`--desk-dot-gap`, `--desk-dot-size`, `--titlebar-stripe-width`, `--titlebar-gap-width`,
+`--titlebar-stripe-offset`, `--titlebar-height`, `--rise-distance`, `--rise-duration`.
+
+Dark mode follows the system. `data-theme="dark"` or `"light"` on `<html>` picks one mode for every
+colour token.
+
 ## Component CSS Classes
 
 All components use BEM naming. Classes are unprefixed in SCSS source but some use configurable

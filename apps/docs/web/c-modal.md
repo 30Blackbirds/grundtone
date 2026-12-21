@@ -129,6 +129,25 @@ goes in `.modal__titlebar-actions` between the title and the close button.
 
 ---
 
+### Title bar options
+
+- **Close button first:** put `.modal__close` before the title in the markup.
+- **Centred title:** add `.modal__dialog--title-center`. What comes before the title sits at the
+  start of the bar and what comes after it at the end, so use at most one element on each side.
+- **Height:** set `--titlebar-height` (default `2.5rem`) on the dialog or an ancestor.
+
+```html
+<div class="modal__dialog modal__dialog--window modal__dialog--title-center" role="dialog" aria-modal="true" aria-labelledby="c-title">
+  <div class="modal__header">
+    <button class="modal__close" aria-label="Close">&times;</button>
+    <h2 class="modal__title" id="c-title">Settings</h2>
+  </div>
+  <div class="modal__body">…</div>
+</div>
+```
+
+---
+
 ## Accessibility
 
 - `role="dialog"` and `aria-modal="true"` on the dialog

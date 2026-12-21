@@ -12,6 +12,7 @@
   const showSlideDown = ref(false);
   const showWindow = ref(false);
   const showNested = ref(false);
+  const showOptions = ref(false);
   const sizeOpen = ref<ModalSize | null>(null);
   const sizes: ModalSize[] = ['sm', 'md', 'lg', 'full'];
 </script>
@@ -80,6 +81,24 @@
         >
           <p>Escape lukker kun denne.</p>
         </GTModal>
+      </GTModal>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Window options (close first, centred title, rise)</h3>
+      <GTButton size="sm" @click="showOptions = true">Open window</GTButton>
+      <GTModal
+        v-model:open="showOptions"
+        title="Settings"
+        variant="window"
+        close-position="start"
+        title-align="center"
+        transition="rise"
+      >
+        <template #titlebar>
+          <GTKbd keys="esc" size="sm" />
+        </template>
+        <p>The title is centred in the whole bar.</p>
       </GTModal>
     </section>
 

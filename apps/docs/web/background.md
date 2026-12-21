@@ -26,7 +26,7 @@ GTModal uses).
 ## Desk
 
 `.desk` paints a dot pattern with `--color-desk` and `--color-desk-dot` for the area windows sit
-on. See [Colors](/web/colors#desk-and-window-title-bar).
+on. `--desk-dot-gap` and `--desk-dot-size` set the dot spacing and size. See [Colors](/web/colors#desk-and-window-title-bar).
 
 ## Brand & Status
 

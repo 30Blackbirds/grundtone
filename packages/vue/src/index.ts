@@ -282,10 +282,17 @@ export type {
   MediaItem,
   MediaTileProps,
 } from './molecules/MediaGrid';
-export { GTModal } from './molecules/Modal';
+export {
+  GTModal,
+  GT_DIALOG_DEFAULTS_KEY,
+  provideDialogDefaults,
+} from './molecules/Modal';
 export type {
+  DialogDefaults,
+  ModalClosePosition,
   ModalProps,
   ModalSize,
+  ModalTitleAlign,
   ModalTransition,
   ModalVariant,
 } from './molecules/Modal';
