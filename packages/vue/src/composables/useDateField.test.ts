@@ -101,6 +101,17 @@ describe('useDateField', () => {
     expect(field.errorText.value).toBeUndefined();
   });
 
+  it('exposes isoValue as YYYY-MM-DD for a valid date, otherwise null', () => {
+    const field = withSetup(() => useDateField());
+    expect(field.isoValue.value).toBeNull();
+
+    field.dateValue.value = { day: '5', month: '3', year: '1990' };
+    expect(field.isoValue.value).toBe('1990-03-05');
+
+    field.dateValue.value = { day: '31', month: '02', year: '1990' };
+    expect(field.isoValue.value).toBeNull();
+  });
+
   it('reset() restores initial state', async () => {
     const initial = { day: '01', month: '01', year: '2020' };
     const field = withSetup(() =>

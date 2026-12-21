@@ -39,6 +39,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTButton`                        | Primary, secondary, outlined, negative, link                |
 | `GTCard`                          | Content container with media, nav, horizontal, window       |
 | `GTCheckList`                     | Can / cannot list with check and cross                      |
+| `GTCommandPalette`                | Search-and-run dialog: combobox with grouped listbox        |
 | `GTCookieMessage`                 | GDPR cookie consent                                         |
 | `GTCountdown`                     | m:ss countdown with polite screen-reader updates            |
 | `GTDateInput`                     | Day/month/year date entry (3 separate fields)               |
@@ -50,21 +51,24 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTIcon`                          | SVG icon renderer                                           |
 | `GTInput`                         | Text input with label, help, error, prefix/suffix           |
 | `GTMediaGrid` / `GTMediaTile`     | Selectable, draggable grid of file tiles (listbox)          |
+| `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)     |
+| `GTModal`                         | Dialog; default or window variant, sizes, stacks on Escape  |
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items      |
-| `GTOverflowMenu`                  | Action menu; items can carry avatar, sub-line, current, dot |
+| `GTOverflowMenu`                  | Action menu; groups, icons, hints, trigger and footer slots |
 | `GTSelect`                        | Dropdown select with option groups                          |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                   |
 | `GTToggle`                        | On/off switch                                               |
 
 ### Composables
 
-| Composable            | Description                                        |
-| --------------------- | -------------------------------------------------- |
-| `useTheme`            | Access theme context (dark mode, toggle)           |
-| `useField`            | Reactive field state with validation               |
-| `useDateField`        | Date field state with validation (for GTDateInput) |
-| `useFormValidation`   | Form-level validation aggregator                   |
-| `useDawaAutocomplete` | Danish address autocomplete                        |
+| Composable                  | Description                                        |
+| --------------------------- | -------------------------------------------------- |
+| `useTheme`                  | Access theme context (dark mode, toggle)           |
+| `useField`                  | Reactive field state with validation               |
+| `useDateField`              | Date field state with validation (for GTDateInput) |
+| `useFormValidation`         | Form-level validation aggregator                   |
+| `useDawaAutocomplete`       | Danish address autocomplete                        |
+| `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
 ### Validators
 

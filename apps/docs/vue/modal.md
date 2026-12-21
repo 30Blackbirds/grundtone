@@ -59,6 +59,53 @@ Cannot be closed with Escape, backdrop click, or close button. User must click a
 </GTModal>
 ```
 
+### Window variant
+
+Same frame and title bar as `GTCard variant="window"`: the title sits in a title bar with the
+close button, the dialog gets `--border-width-medium` + `--color-border-strong`, `--shadow-hard` and
+`--radius-lg`, and the body is normal body text. Card and modal share the same SCSS mixins
+(`window-frame`, `window-titlebar`, `window-title`), so a theme restyles both through tokens.
+
+```vue
+<GTModal v-model:open="show" title="Indstillinger" variant="window">
+  <template #titlebar>
+    <GTKbd keys="esc" size="sm" />
+  </template>
+  <p>Indhold</p>
+</GTModal>
+```
+
+The `#titlebar` slot adds content between the title and the close button (e.g. a key hint). It
+works in both variants.
+
+### Sizes
+
+```vue
+<GTModal size="sm" ... />   <!-- 24rem -->
+<GTModal size="md" ... />   <!-- 32rem, default (the previous fixed width) -->
+<GTModal size="lg" ... />   <!-- 48rem -->
+<GTModal size="full" ... /> <!-- the viewport minus the backdrop padding (--space-lg) -->
+```
+
+The dialog never grows past the viewport: header and footer stay, the body scrolls.
+
+### Stacked modals
+
+A modal opened from another modal works as expected: Escape closes the topmost one only. When a
+modal handles Escape it stops the event, so layers underneath (another modal, a drawer, a document
+listener) do not close on the same press. A persistent modal also keeps Escape to itself.
+
+### Initial focus
+
+Focus goes to the first focusable element by default. `initial-focus` takes a CSS selector inside
+the dialog, e.g. a search field:
+
+```vue
+<GTModal v-model:open="show" title="Søg" initial-focus="#search">
+  <input id="search" type="search" />
+</GTModal>
+```
+
 ### Transitions
 
 ```vue
@@ -79,6 +126,10 @@ Cannot be closed with Escape, backdrop click, or close button. User must click a
 | `persistent` | `boolean` | `false` | Only closeable via action buttons |
 | `transition` | `ModalTransition` | `'scale'` | Enter/exit animation |
 | `ariaLabel` | `string` | — | Screen reader label (defaults to title) |
+| `closeLabel` | `string` | `'Luk'` | Accessible label of the close button |
+| `variant` | `'default' \| 'window'` | `'default'` | `window`: title bar, strong border, hard shadow |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | Dialog width |
+| `initialFocus` | `string` | — | Selector of the element to focus on open |
 
 ### ModalTransition
 
@@ -90,6 +141,7 @@ Cannot be closed with Escape, backdrop click, or close button. User must click a
 |------|-------------|
 | `default` | Modal body content |
 | `footer` | Action buttons |
+| `titlebar` | Extra title-bar content between the title and the close button |
 
 ## Events
 
@@ -103,7 +155,10 @@ Cannot be closed with Escape, backdrop click, or close button. User must click a
 - **Focus trap**: Tab/Shift+Tab cycles within the modal
 - **Focus restore**: Focus returns to the trigger element on close
 - **Scroll lock**: Body scroll disabled with scrollbar compensation
-- **Escape**: Closes the modal (standard variant)
+- **Escape**: Closes the modal (standard variant) and stops there, so stacked layers close one at
+  a time
+- **Open on mount**: A modal rendered with `open` already true gets its focus trap and scroll lock
+  after mount
 - **Backdrop click**: Closes the modal (standard variant)
 - **Teleport**: Rendered in `<body>` for z-index isolation
 
@@ -126,5 +181,8 @@ Cannot be closed with Escape, backdrop click, or close button. User must click a
 | `gt-modal__close` | Close button |
 | `gt-modal__body` | Content area |
 | `gt-modal__footer` | Action buttons |
+| `gt-modal__dialog--sm` / `--md` / `--lg` / `--full` | Sizes |
+| `gt-modal__dialog--window` | Window variant |
+| `gt-modal__titlebar-actions` | `#titlebar` slot wrapper |
 
 See [Modal (Design System)](/web/c-modal) for full CSS reference.

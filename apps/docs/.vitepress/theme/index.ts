@@ -62,6 +62,8 @@ import NavLinkDemo from '../../../../packages/vue/src/molecules/NavLink/demo.vue
 import FocusPointDemo from '../../../../packages/vue/src/atoms/FocusPoint/demo.vue';
 import FolderListDemo from '../../../../packages/vue/src/molecules/FolderList/demo.vue';
 import MediaGridDemo from '../../../../packages/vue/src/molecules/MediaGrid/demo.vue';
+import KbdDemo from '../../../../packages/vue/src/atoms/Kbd/demo.vue';
+import CommandPaletteDemo from '../../../../packages/vue/src/molecules/CommandPalette/demo.vue';
 import RichTextDemo from '../../../../packages/vue/src/molecules/RichText/demo.vue';
 import HeroDemo from '../../../../packages/vue/src/molecules/Hero/demo.vue';
 import IconGallery from './components/IconGallery.vue';
@@ -141,6 +143,8 @@ export default {
     app.component('FocusPointDemo', FocusPointDemo);
     app.component('FolderListDemo', FolderListDemo);
     app.component('MediaGridDemo', MediaGridDemo);
+    app.component('KbdDemo', KbdDemo);
+    app.component('CommandPaletteDemo', CommandPaletteDemo);
     app.component('RichTextDemo', RichTextDemo);
     app.component('HeroDemo', HeroDemo);
     app.component('IconGallery', IconGallery);

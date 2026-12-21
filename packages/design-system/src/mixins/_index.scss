@@ -2,6 +2,10 @@
 // Only genuinely useful, non-trivial abstractions.
 // Broken/dead mixins removed — see git history for old button, container, grid mixins.
 
+// Window mixins live in their own file so component partials can use them
+// without loading the breakpoint module before index.scss configures it.
+@forward 'window';
+
 @use 'sass:map';
 @use '../core/breakpoints' as *;
 @use '../core/typography' as type;

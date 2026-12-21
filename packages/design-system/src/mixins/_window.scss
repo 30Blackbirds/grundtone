@@ -1,0 +1,32 @@
+// Window mixins: shared by the window card and the window modal.
+
+@use '../functions' as func;
+
+/// Window frame: solid strong border, hard offset shadow, raised surface.
+/// Shared by the window card and the window modal, so a theme restyles both
+/// through --border-width-medium, --color-border-strong and --shadow-hard.
+@mixin window-frame {
+  background: func.color('surface-raised');
+  border: func.border-width('medium') solid func.color('border-strong');
+  box-shadow: func.shadow('hard');
+}
+
+/// Window title bar: alt surface with a strong bottom rule.
+@mixin window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: func.space('sm');
+  min-height: 2.5rem;
+  padding: func.space('xs') func.space('md');
+  background: func.color('surface-alt');
+  color: func.color('text');
+  border-bottom: func.border-width('medium') solid func.color('border-strong');
+}
+
+/// Title text inside a window title bar.
+@mixin window-title {
+  font-size: func.font-size('base');
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

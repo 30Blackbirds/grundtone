@@ -41,6 +41,7 @@ export const COMPONENT_NAMES = [
   'GTCheckbox',
   'GTCheckboxGroup',
   'GTCodeBlock',
+  'GTCommandPalette',
   'GTConfirmDialog',
   'GTCookieMessage',
   'GTCountdown',
@@ -56,6 +57,7 @@ export const COMPONENT_NAMES = [
   'GTHero',
   'GTIcon',
   'GTInput',
+  'GTKbd',
   'GTMediaGrid',
   'GTMediaTile',
   'GTMeter',
@@ -88,6 +90,7 @@ export const COMPONENT_NAMES = [
 
 /** Composables exported by @grundtone/vue (auto-imported for consumers). */
 export const COMPOSABLE_NAMES = [
+  'useCommandPaletteShortcut',
   'useDateField',
   'useDawaAutocomplete',
   'useField',

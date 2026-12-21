@@ -1,2 +1,7 @@
 export { default as GTModal } from './Modal.vue';
-export type { ModalProps, ModalTransition } from './types';
+export type {
+  ModalProps,
+  ModalSize,
+  ModalTransition,
+  ModalVariant,
+} from './types';

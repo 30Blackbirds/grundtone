@@ -34,36 +34,40 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTFocusPoint`   | `{ x, y } \| null`     | `src`, `alt`, `label`, `hint`, `disabled`, `valueText`. Arrows 0.01, Shift 0.1, Delete clears                                                  |
 | `GTIcon`         | —                      | `name`, `size` (xs/sm/md/lg/xl/2xl), `label`, `color`                                                                                          |
 | `GTInput`        | `string`               | `type`, `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `readonly`, `prefix`, `suffix`, `width`, `charWidth`, `autocomplete` |
+| `GTKbd`          | —                      | `keys` (`'mod+k'` or array), `label`, `keyNames`, `platform` (auto/apple/other; auto = non-Apple on SSR, detected after mount), `size`         |
 | `GTSelect`       | `string`               | `options` (required), `size`, `label`, `helpText`, `errorText`, `placeholder`                                                                  |
 | `GTSkipLink`     | —                      | `href` (default `'#main'`). Slot: link text. Hidden until keyboard focus.                                                                      |
 | `GTToggle`       | `boolean`              | `label`, `size`, `disabled`                                                                                                                    |
 
 ### Molecules
 
-| Component                         | v-model    | Key Props                                                                                                                                   |
-| --------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GTAccordion` + `GTAccordionItem` | —          | `variant` (default/bordered/card), `transition`, `showToggleAll`; item: `heading` (required), `open`                                        |
-| `GTAddressInput`                  | `string`   | `type` (adresse/vejnavn/postnummer), `size`, `label`, `helpText`, `errorText`                                                               |
-| `GTAlert`                         | —          | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                                                          |
-| `GTAnchorLinks`                   | —          | `items` (required), `heading`, `activeHighlight`                                                                                            |
-| `GTBreadcrumb`                    | —          | `items` (required), `separator`                                                                                                             |
-| `GTCard`                          | —          | `title` (required), `variant` (raised/bordered/flat/window), `nav`, `href`, `horizontal`, `image`, slot `titlebar`                          |
-| `GTCookieMessage`                 | —          | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                      |
-| `GTFolderList`                    | —          | `items` (`{ id, name, count }[]`), `current` (null = All), `allLabel`, `allCount`. Emits `select`, `drop`. Slot `actions`                   |
-| `GTMediaGrid` + `GTMediaTile`     | `selected` | `items`, `multiple`, `columns`, `loading`, `skeletonCount`, `draggable`, `label`. Emits `dragstart`. Slots `icon`, `badge`                  |
-| `GTNavLink` + `GTNavList`         | `expanded` | `label`, `href`, `to` + `as`, `icon`, `current`, `currentType`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slots `children`, `actions`   |
-| `GTOverflowMenu`                  | —          | `items` (`label`, `value`, `href`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`), `label`, `align`, `dotLabel` |
-| `GTTabs` + `GTTabPanel`           | `string`   | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                               |
+| Component                         | v-model         | Key Props                                                                                                                                                                                                                      |
+| --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GTAccordion` + `GTAccordionItem` | —               | `variant` (default/bordered/card), `transition`, `showToggleAll`; item: `heading` (required), `open`                                                                                                                           |
+| `GTAddressInput`                  | `string`        | `type` (adresse/vejnavn/postnummer), `size`, `label`, `helpText`, `errorText`                                                                                                                                                  |
+| `GTAlert`                         | —               | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                                                                                                                                             |
+| `GTAnchorLinks`                   | —               | `items` (required), `heading`, `activeHighlight`                                                                                                                                                                               |
+| `GTBreadcrumb`                    | —               | `items` (required), `separator`                                                                                                                                                                                                |
+| `GTCard`                          | —               | `title` (required), `variant` (raised/bordered/flat/window), `nav`, `href`, `horizontal`, `image`, slot `titlebar`                                                                                                             |
+| `GTCommandPalette`                | `open`, `query` | `groups` (`{ label, items: { id, title, detail, icon, disabled }[] }[]`), `filter`, `loading`, `error`, text props. Emits `select`. Slots `item-trailing`, `footer`. `useCommandPaletteShortcut(open, keys?)`                  |
+| `GTCookieMessage`                 | —               | `heading`, `acceptLabel`, `rejectLabel`, `settingsLabel`, `persistent`                                                                                                                                                         |
+| `GTFolderList`                    | —               | `items` (`{ id, name, count }[]`), `current` (null = All), `allLabel`, `allCount`. Emits `select`, `drop`. Slot `actions`                                                                                                      |
+| `GTMediaGrid` + `GTMediaTile`     | `selected`      | `items`, `multiple`, `columns`, `loading`, `skeletonCount`, `draggable`, `label`. Emits `dragstart`. Slots `icon`, `badge`                                                                                                     |
+| `GTNavLink` + `GTNavList`         | `expanded`      | `label`, `href`, `to` + `as`, `icon`, `current`, `currentType`, `dot`, `dotLabel`, `children`, `toggleLabel`. Slots `children`, `actions`                                                                                      |
+| `GTModal`                         | `open`          | `title`, `variant` (default/window), `size` (sm/md/lg/full), `persistent`, `initialFocus`. Slots `titlebar`, `footer`. Escape stops at the topmost                                                                             |
+| `GTOverflowMenu`                  | —               | `items` (`label`, `value`, `href`, `target`, `rel`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`, `icon`, `hint`, `hintLabel`), `groups`, `label`, `align`, `dotLabel`. Slots `trigger`, `footer` |
+| `GTTabs` + `GTTabPanel`           | `string`        | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                                                                                                                  |
 
 ## Composables
 
-| Composable                      | Purpose                                                    | Key Return                                                    |
-| ------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
-| `useTheme()`                    | Theme context (requires `GrundtoneThemeProvider` ancestor) | `isDark`, `mode`, `setMode`, `toggleMode`                     |
-| `useField(options?)`            | Reactive field validation for GTInput                      | `value`, `errorText`, `handlers`, `validate()`, `reset()`     |
-| `useDateField(options?)`        | Reactive date validation for GTDateInput                   | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
-| `useFormValidation(fields)`     | Aggregate multiple useField/useDateField instances         | `isValid`, `validateAll()`, `resetAll()`                      |
-| `useDawaAutocomplete(options?)` | Danish address autocomplete (DAWA API)                     | `query`, `results`, `loading`, `search()`                     |
+| Composable                               | Purpose                                                      | Key Return                                                    |
+| ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
+| `useTheme()`                             | Theme context (requires `GrundtoneThemeProvider` ancestor)   | `isDark`, `mode`, `setMode`, `toggleMode`                     |
+| `useField(options?)`                     | Reactive field validation for GTInput                        | `value`, `errorText`, `handlers`, `validate()`, `reset()`     |
+| `useDateField(options?)`                 | Reactive date validation for GTDateInput                     | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
+| `useFormValidation(fields)`              | Aggregate multiple useField/useDateField instances           | `isValid`, `validateAll()`, `resetAll()`                      |
+| `useDawaAutocomplete(options?)`          | Danish address autocomplete (DAWA API)                       | `query`, `results`, `loading`, `search()`                     |
+| `useCommandPaletteShortcut(open, keys?)` | Toggle `open` on ⌘K / Ctrl+K (document listener, mount only) | —                                                             |
 
 ### Validation pattern
 

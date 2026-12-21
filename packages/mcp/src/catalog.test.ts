@@ -22,6 +22,14 @@ describe('mcp catalog', () => {
     ['GTDivider', 'atom', ['label', 'spacing']],
     ['GTNavLink', 'molecule', ['href', 'to', 'as', 'current', 'dot']],
     ['GTNavList', 'molecule', []],
+    ['GTKbd', 'atom', ['keys', 'label', 'keyNames', 'platform', 'size']],
+    [
+      'GTCommandPalette',
+      'molecule',
+      ['open', 'groups', 'query', 'filter', 'loading', 'error', 'emptyText'],
+    ],
+    ['GTModal', 'molecule', ['variant', 'size', 'initialFocus']],
+    ['GTOverflowMenu', 'molecule', ['items', 'groups']],
   ])('lists %s as a %s with its props', (name, kind, props) => {
     const doc = byName.get(name);
     expect(doc, name).toBeDefined();

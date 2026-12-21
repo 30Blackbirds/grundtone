@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { isValidEmail } from './validation';
 import {
   required,
   email,
@@ -48,6 +49,19 @@ describe('email', () => {
 
   it('passes on empty (optional)', () => {
     expect(v('').isValid).toBe(true);
+  });
+
+  it('stays consistent with isValidEmail', () => {
+    for (const address of [
+      'kim+band@example.org',
+      "o'neil@example.org",
+      'kim@blåbær.dk',
+      'kim@band@example.org',
+      'kim@example..org',
+      'kim hansen@example.org',
+    ]) {
+      expect(v(address).isValid).toBe(isValidEmail(address));
+    }
   });
 });
 
