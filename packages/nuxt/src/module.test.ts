@@ -1,4 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+// addPlugin needs a real Nuxt context; module-plugin.test.ts covers the plugins.
+vi.mock('@nuxt/kit', async importOriginal => ({
+  ...(await importOriginal<typeof import('@nuxt/kit')>()),
+  addPlugin: () => {},
+}));
 
 import module from './module';
 
