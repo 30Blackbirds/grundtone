@@ -51,6 +51,7 @@ describe('mcp catalog', () => {
   });
 
   it.each([
+    ['GTDropZone', 'atom', ['accept', 'disabled', 'as']],
     ['GTFocusPoint', 'atom', ['modelValue', 'src', 'alt', 'label', 'hint']],
     ['GTFolderList', 'molecule', ['items', 'current', 'allLabel', 'droppable']],
     ['GTMediaGrid', 'molecule', ['items', 'selected', 'multiple', 'loading']],
