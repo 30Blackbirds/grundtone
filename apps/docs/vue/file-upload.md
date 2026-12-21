@@ -63,6 +63,10 @@ update `progress` and `error` as your requests report, and handle `retry`.
 />
 ```
 
+Sizes (the max-size hint, the error and the file list) are written with `formatBytes` from
+`@grundtone/utils`: 1024-based, one decimal below 10, Danish decimal comma (`1,5 MB`). Dropping uses
+the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags highlight the area.
+
 ## Props
 
 | Prop | Type | Default | Description |

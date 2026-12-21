@@ -59,6 +59,7 @@ import CheckListDemo from '../../../../packages/vue/src/atoms/CheckList/demo.vue
 import CountdownDemo from '../../../../packages/vue/src/atoms/Countdown/demo.vue';
 import DividerDemo from '../../../../packages/vue/src/atoms/Divider/demo.vue';
 import NavLinkDemo from '../../../../packages/vue/src/molecules/NavLink/demo.vue';
+import DropZoneDemo from '../../../../packages/vue/src/atoms/DropZone/demo.vue';
 import FocusPointDemo from '../../../../packages/vue/src/atoms/FocusPoint/demo.vue';
 import FolderListDemo from '../../../../packages/vue/src/molecules/FolderList/demo.vue';
 import MediaGridDemo from '../../../../packages/vue/src/molecules/MediaGrid/demo.vue';
@@ -140,6 +141,7 @@ export default {
     app.component('CountdownDemo', CountdownDemo);
     app.component('DividerDemo', DividerDemo);
     app.component('NavLinkDemo', NavLinkDemo);
+    app.component('DropZoneDemo', DropZoneDemo);
     app.component('FocusPointDemo', FocusPointDemo);
     app.component('FolderListDemo', FolderListDemo);
     app.component('MediaGridDemo', MediaGridDemo);

@@ -290,6 +290,7 @@ export default defineConfig({
             { text: 'Details', link: '/vue/details' },
             { text: 'Divider', link: '/vue/divider' },
             { text: 'Drawer', link: '/vue/drawer' },
+            { text: 'Drop Zone', link: '/vue/drop-zone' },
             { text: 'Error Page', link: '/vue/error-page' },
             { text: 'Folder List', link: '/vue/folder-list' },
             { text: 'Hero', link: '/vue/hero' },
