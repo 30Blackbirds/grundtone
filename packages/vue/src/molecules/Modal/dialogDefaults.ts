@@ -1,0 +1,32 @@
+import { provide } from 'vue';
+import type { InjectionKey } from 'vue';
+import type { ModalProps } from './types';
+
+/** Look shared by every dialog. A prop on the dialog itself wins. */
+export type DialogDefaults = Pick<
+  ModalProps,
+  'variant' | 'transition' | 'closePosition' | 'titleAlign'
+>;
+
+/**
+ * Injection key for the dialog defaults. For a whole app:
+ * `app.provide(GT_DIALOG_DEFAULTS_KEY, { variant: 'window' })`.
+ */
+export const GT_DIALOG_DEFAULTS_KEY: InjectionKey<DialogDefaults> =
+  Symbol('gt-dialog-defaults');
+
+/**
+ * Set the defaults of every GTModal and GTConfirmDialog below the calling
+ * component. Call it in setup. Replaces the defaults of an outer provider.
+ *
+ * @param defaults - The look to use when a dialog does not set the prop. Pass
+ *   a `reactive()` object to change it later.
+ *
+ * @example
+ * ```ts
+ * provideDialogDefaults({ variant: 'window', titleAlign: 'center' });
+ * ```
+ */
+export function provideDialogDefaults(defaults: DialogDefaults): void {
+  provide(GT_DIALOG_DEFAULTS_KEY, defaults);
+}

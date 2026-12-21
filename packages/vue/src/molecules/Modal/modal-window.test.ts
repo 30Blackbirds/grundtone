@@ -54,6 +54,17 @@ describe('GTModal window variant', () => {
     }
   });
 
+  it('rises for as long as the backdrop fades, from the rise tokens', () => {
+    const timing =
+      /(gt-[a-z-]+) var\(--rise-duration,\s*var\(--duration-base\)\) var\(--ease-out\)/;
+    const animation = (selector: string) =>
+      declarations(selector).match(timing)?.[1];
+    expect(animation('.gt-modal--rise-enter-active')).toBe('gt-fade-in');
+    expect(animation('.gt-modal--rise-enter-active .gt-modal__dialog')).toBe(
+      'gt-rise',
+    );
+  });
+
   it('keeps the default dialog unchanged', () => {
     const dialog = declarations('.gt-modal__dialog');
     expect(dialog).toMatch(/max-width:\s*32rem/);

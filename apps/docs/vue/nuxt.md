@@ -45,6 +45,24 @@ Components are auto-imported with the configured prefix — no import statements
 | `components` | `boolean` | `true` | Auto-import components |
 | `composables` | `boolean` | `true` | Auto-import composables |
 | `theme` | `object` | `undefined` | Theme configuration |
+| `dialogDefaults` | `DialogDefaults` | `undefined` | Default look of every dialog |
+
+### Dialog defaults {#dialog-defaults}
+
+Give every `GTModal` and `GTConfirmDialog` the same look. A prop on a dialog still wins. The
+defaults also apply on the server.
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@grundtone/nuxt'],
+  grundtone: {
+    dialogDefaults: { variant: 'window', closePosition: 'start', titleAlign: 'center' },
+  },
+});
+```
+
+See [Modal](/vue/modal#dialog-defaults) for the available keys.
 
 ## Remove prefix
 

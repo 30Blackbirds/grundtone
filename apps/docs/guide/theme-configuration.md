@@ -230,6 +230,31 @@ applyThemeTokens({ mode: 'dark' }, el); // also sets color-scheme
 `color-scheme` is only written when `mode` is given, and `--shadow-none` is only written by
 `applyThemeToDOM`. Without a `document` (SSR) the call does nothing.
 
+## Choosing light or dark with data-theme {#data-theme}
+
+The colour tokens are written with `light-dark()` and follow the system setting by default. To set
+the mode yourself, put `data-theme` on `<html>`:
+
+```html
+<html data-theme="dark"> <!-- or "light"; remove it to follow the system again -->
+```
+
+The attribute only sets `color-scheme`, so every colour token switches at once, also the ones you
+defined with `light-dark()`. Native controls and scrollbars follow too. There is no need to repeat
+tokens per mode:
+
+```css
+:root {
+  --color-primary: light-dark(#0059b3, #4dabf7);
+}
+```
+
+Set it on `<html>`, not on part of a page: in the `@grundtone/vue` stylesheet the tokens are resolved
+there for older browsers, so a nested `data-theme` does not change them.
+
+`GrundtoneThemeProvider`, the Nuxt `theme` option and `applyThemeToDOM()` write one mode's values
+inline on `<html>`, and inline values win over `data-theme`. Use one approach or the other.
+
 ## Changing the Default Colors (Self-Hosting)
 
 If you fork or self-host Grundtone, you can change the **system-wide defaults** so every app that

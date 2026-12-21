@@ -1,16 +1,27 @@
 <script setup lang="ts">
-  import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+  import {
+    computed,
+    inject,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useId,
+    watch,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, createScrollLock } from '@grundtone/utils';
   import type { FocusTrap } from '@grundtone/utils';
+  import { GT_DIALOG_DEFAULTS_KEY } from './dialogDefaults';
   import type { ModalProps } from './types';
 
   const props = withDefaults(defineProps<ModalProps>(), {
     closeLabel: 'Luk',
     persistent: false,
-    transition: 'scale',
+    transition: undefined,
     ariaLabel: undefined,
-    variant: 'default',
+    variant: undefined,
+    closePosition: undefined,
+    titleAlign: undefined,
     size: 'md',
     initialFocus: undefined,
   });
@@ -19,6 +30,32 @@
     'update:open': [value: boolean];
     close: [];
   }>();
+
+  // Prop first, then the app's dialog defaults, then the built-in look.
+  const defaults = inject(GT_DIALOG_DEFAULTS_KEY, {});
+  const transitionName = computed(
+    () => props.transition ?? defaults.transition ?? 'scale',
+  );
+  const isWindow = computed(
+    () => (props.variant ?? defaults.variant) === 'window',
+  );
+  const closeFirst = computed(
+    () =>
+      isWindow.value &&
+      (props.closePosition ?? defaults.closePosition) === 'start',
+  );
+  const titleCentered = computed(
+    () =>
+      isWindow.value && (props.titleAlign ?? defaults.titleAlign) === 'center',
+  );
+  // Markup order is visual order, so Tab follows what is on screen. A centred
+  // title has room for one element on each side.
+  const headerParts = computed(() => {
+    if (closeFirst.value) return ['close', 'title', 'actions'];
+    return titleCentered.value
+      ? ['actions', 'title', 'close']
+      : ['title', 'actions', 'close'];
+  });
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-modal`);
@@ -93,7 +130,9 @@
 <template>
   <Teleport to="body">
     <Transition
-      :name="transition === 'none' ? undefined : `${base}--${transition}`"
+      :name="
+        transitionName === 'none' ? undefined : `${base}--${transitionName}`
+      "
     >
       <div
         v-if="open"
@@ -108,7 +147,8 @@
             `${base}__dialog--${size}`,
             {
               [`${base}--persistent`]: persistent,
-              [`${base}__dialog--window`]: variant === 'window',
+              [`${base}__dialog--window`]: isWindow,
+              [`${base}__dialog--title-center`]: titleCentered,
             },
           ]"
           role="dialog"
@@ -117,19 +157,30 @@
           :aria-label="ariaLabel"
         >
           <div :class="`${base}__header`">
-            <h2 :id="titleId" :class="`${base}__title`">{{ title }}</h2>
-            <div v-if="$slots.titlebar" :class="`${base}__titlebar-actions`">
-              <slot name="titlebar" />
-            </div>
-            <button
-              v-if="!persistent"
-              :class="`${base}__close`"
-              type="button"
-              :aria-label="closeLabel"
-              @click="handleClose"
-            >
-              &times;
-            </button>
+            <template v-for="part in headerParts" :key="part">
+              <h2
+                v-if="part === 'title'"
+                :id="titleId"
+                :class="`${base}__title`"
+              >
+                {{ title }}
+              </h2>
+              <div
+                v-else-if="part === 'actions' && $slots.titlebar"
+                :class="`${base}__titlebar-actions`"
+              >
+                <slot name="titlebar" />
+              </div>
+              <button
+                v-else-if="part === 'close' && !persistent"
+                :class="`${base}__close`"
+                type="button"
+                :aria-label="closeLabel"
+                @click="handleClose"
+              >
+                &times;
+              </button>
+            </template>
           </div>
 
           <div :class="`${base}__body`">
@@ -274,6 +325,10 @@
       }
     }
 
+    &__dialog--title-center &__header {
+      @include tokens.window-titlebar-centered('.#{$prefix}-modal__title');
+    }
+
     // Vue Transition classes per animation type
     // Backdrop always fades
     &--scale-enter-active,
@@ -286,6 +341,7 @@
 
     &--scale-leave-active,
     &--fade-leave-active,
+    &--rise-leave-active,
     &--slide-up-leave-active,
     &--slide-down-leave-active,
     &--slide-right-leave-active {
@@ -327,12 +383,25 @@
       animation: gt-slide-right-out tokens.duration('fast') ease-in;
     }
 
+    // Rise: in with the .animate-rise tokens, out with a fade. The backdrop
+    // fades for as long, because Vue ends the transition with the backdrop.
+    &--rise-enter-active {
+      animation: gt-fade-in var(--rise-duration, #{tokens.duration('base')})
+        tokens.ease('ease-out');
+    }
+
+    &--rise-enter-active .#{$prefix}-modal__dialog {
+      animation: gt-rise var(--rise-duration, #{tokens.duration('base')})
+        tokens.ease('ease-out');
+    }
+
     // Fade — dialog also fades (no transform)
     &--fade-enter-active .#{$prefix}-modal__dialog {
       animation: gt-fade-in tokens.duration('fast') tokens.ease('ease-out');
     }
 
-    &--fade-leave-active .#{$prefix}-modal__dialog {
+    &--fade-leave-active .#{$prefix}-modal__dialog,
+    &--rise-leave-active .#{$prefix}-modal__dialog {
       animation: gt-fade-out tokens.duration('fast') ease-in;
     }
 

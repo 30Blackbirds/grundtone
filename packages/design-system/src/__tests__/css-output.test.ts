@@ -285,7 +285,12 @@ describe('desk, striped title bars and the rise animation', () => {
     const desk = rule('.desk');
     expect(desk).toContain('background-color: var(--color-desk)');
     expect(desk).toMatch(/radial-gradient\([^;]*var\(--color-desk-dot\)/);
-    expect(desk).toContain('background-size: var(--space-md) var(--space-md)');
+    expect(desk).toContain(
+      'background-size: var(--desk-dot-gap, var(--space-md)) var(--desk-dot-gap, var(--space-md))',
+    );
+    expect(desk).toContain(
+      'var(--color-desk-dot) var(--desk-dot-size, var(--border-width-thin))',
+    );
     expect(desk).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|\d+px/i);
   });
 
@@ -312,6 +317,39 @@ describe('desk, striped title bars and the rise animation', () => {
     );
   });
 
+  it('takes the stripe rhythm from optional tokens, one thin line each by default', () => {
+    const start = 'var(--titlebar-stripe-offset, 0px)';
+    const stripe = 'var(--titlebar-stripe-width, var(--border-width-thin))';
+    const gap = 'var(--titlebar-gap-width, var(--border-width-thin))';
+    const color = 'var(--color-titlebar-stripe)';
+    expect(rule('.window-striped').replace(/\s+/g, ' ')).toContain(
+      `repeating-linear-gradient( to bottom, ${color} ${start}, ` +
+        `${color} calc(${start} + ${stripe}), ` +
+        `transparent calc(${start} + ${stripe}), ` +
+        `transparent calc(${start} + ${stripe} + ${gap}) )`,
+    );
+  });
+
+  it.each([
+    '.card--window .card__titlebar',
+    '.modal__dialog--window .modal__header',
+  ])('takes the height of %s from --titlebar-height', selector => {
+    expect(rule(selector)).toContain(
+      'min-height: var(--titlebar-height, 2.5rem)',
+    );
+  });
+
+  it('centres a modal title between two equal side columns', () => {
+    const header = rule('.modal__dialog--title-center .modal__header');
+    expect(header).toContain('display: grid');
+    expect(header.replace(/\s+/g, ' ')).toContain(
+      'grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr)',
+    );
+    expect(
+      rule('.modal__dialog--title-center .modal__header .modal__title'),
+    ).toContain('grid-column: 2');
+  });
+
   it('draws the modal backdrop with the backdrop colour token', () => {
     expect(rule('.modal')).toContain('background: var(--color-modal-backdrop)');
   });
@@ -319,11 +357,31 @@ describe('desk, striped title bars and the rise animation', () => {
   it('emits .animate-rise from the motion tokens and turns it off for reduced motion', () => {
     expect(css).toMatch(/@keyframes gt-rise \{/);
     expect(rule('.animate-rise')).toContain(
-      'animation: gt-rise var(--duration-base) var(--ease-out) both',
+      'animation: gt-rise var(--rise-duration, var(--duration-base)) var(--ease-out) both',
+    );
+    expect(css).toMatch(
+      /@keyframes gt-rise \{\s*from \{[^}]*translateY\(var\(--rise-distance, var\(--space-sm\)\)\)/,
     );
     expect(css).toMatch(
       /@media \(prefers-reduced-motion: reduce\) \{\s*\.animate-rise \{\s*animation: none;/,
     );
+  });
+});
+
+describe('data-theme', () => {
+  it.each(['light', 'dark'])('switches every token to %s', mode => {
+    expect(css).toMatch(
+      new RegExp(
+        `\\[data-theme=['"]?${mode}['"]?\\] \\{\\s*color-scheme: ${mode};`,
+      ),
+    );
+  });
+
+  it('comes after the :root rule, which has the same specificity', () => {
+    const root = css.indexOf('color-scheme: light dark;');
+    expect(root).toBeGreaterThan(-1);
+    expect(css.indexOf('color-scheme: light;')).toBeGreaterThan(root);
+    expect(css.indexOf('color-scheme: dark;')).toBeGreaterThan(root);
   });
 });
 
