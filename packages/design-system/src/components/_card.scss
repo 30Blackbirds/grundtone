@@ -1,3 +1,5 @@
+@use '../mixins/window' as mx;
+
 // Card — unified content grouping and navigation component.
 // Replaces product-card, article-card, and author-card.
 
@@ -85,9 +87,7 @@
 // --------------------------------------------------------------------------
 
 .card--window {
-  background: var(--color-surface-raised);
-  border: var(--border-width-medium) solid var(--color-border-strong);
-  box-shadow: var(--shadow-hard);
+  @include mx.window-frame;
 
   // A window holds forms and content, so its body is normal body text, not
   // the small muted description the other variants use.
@@ -97,21 +97,11 @@
   }
 
   .card__titlebar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    min-height: 2.5rem;
-    padding: var(--space-xs) var(--space-md);
-    background: var(--color-surface-alt);
-    color: var(--color-text);
-    border-bottom: var(--border-width-medium) solid var(--color-border-strong);
+    @include mx.window-titlebar;
   }
 
   .card__titlebar .card__title {
-    font-size: var(--font-size-base);
-    min-width: 0;
-    overflow-wrap: anywhere;
+    @include mx.window-title;
   }
 
   .card__titlebar-actions {

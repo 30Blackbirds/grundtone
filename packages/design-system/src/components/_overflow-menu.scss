@@ -191,3 +191,47 @@
     color: var(--color-primary);
   }
 }
+
+// Groups, separators, icons, hints and a footer. Groups are role="group"
+// with a visible label (aria-labelledby); separators are role="separator".
+// Keyboard navigation only visits role="menuitem", so labels and separators
+// are skipped. The footer sits outside role="menu".
+.overflow-menu {
+  &__separator {
+    height: 0;
+    margin: 0;
+    border-top: var(--border-width-thin) solid var(--color-border-medium);
+  }
+
+  // Text colour, not text-secondary (under 4.5:1 on the panel in light mode).
+  &__group-label {
+    padding: var(--space-sm) 1rem 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__hint {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-left: var(--space-md);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__footer {
+    padding: var(--space-sm) 1rem;
+    border-top: var(--border-width-thin) solid var(--color-border-medium);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+    user-select: text;
+    cursor: auto;
+  }
+}

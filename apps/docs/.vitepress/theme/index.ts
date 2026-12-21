@@ -59,6 +59,8 @@ import CheckListDemo from '../../../../packages/vue/src/atoms/CheckList/demo.vue
 import CountdownDemo from '../../../../packages/vue/src/atoms/Countdown/demo.vue';
 import DividerDemo from '../../../../packages/vue/src/atoms/Divider/demo.vue';
 import NavLinkDemo from '../../../../packages/vue/src/molecules/NavLink/demo.vue';
+import KbdDemo from '../../../../packages/vue/src/atoms/Kbd/demo.vue';
+import CommandPaletteDemo from '../../../../packages/vue/src/molecules/CommandPalette/demo.vue';
 import RichTextDemo from '../../../../packages/vue/src/molecules/RichText/demo.vue';
 import HeroDemo from '../../../../packages/vue/src/molecules/Hero/demo.vue';
 import IconGallery from './components/IconGallery.vue';
@@ -135,6 +137,8 @@ export default {
     app.component('CountdownDemo', CountdownDemo);
     app.component('DividerDemo', DividerDemo);
     app.component('NavLinkDemo', NavLinkDemo);
+    app.component('KbdDemo', KbdDemo);
+    app.component('CommandPaletteDemo', CommandPaletteDemo);
     app.component('RichTextDemo', RichTextDemo);
     app.component('HeroDemo', HeroDemo);
     app.component('IconGallery', IconGallery);

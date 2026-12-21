@@ -1,6 +1,8 @@
 <script setup lang="ts">
   import { ref } from 'vue';
   import GTOverflowMenu from './OverflowMenu.vue';
+  import { GTAvatar } from '../../atoms/Avatar';
+  import { GTKbd } from '../../atoms/Kbd';
 
   const lastAction = ref('');
   const currentSort = ref('newest');
@@ -32,6 +34,47 @@
       value: 'mill',
       description: 'Rehearsal room · Member',
       avatar: { name: 'Old Mill', shape: 'square' as const },
+    },
+  ];
+
+  const accountGroups = [
+    {
+      label: 'Konto',
+      items: [
+        { label: 'Profil', value: 'profile', icon: 'users' },
+        {
+          label: 'Indstillinger',
+          value: 'settings',
+          icon: 'settings',
+          hint: '⌘,',
+        },
+        { label: 'Fakturering', value: 'billing', icon: 'credit-card' },
+      ],
+    },
+    {
+      label: 'Arbejde',
+      items: [
+        {
+          label: 'Kalender',
+          value: 'calendar',
+          icon: 'calendar',
+          hint: '3',
+          hintLabel: '3 nye',
+        },
+        { label: 'Filer', value: 'files', icon: 'folder' },
+      ],
+    },
+    {
+      items: [
+        {
+          label: 'Hjælp',
+          href: 'https://example.com/help',
+          target: '_blank',
+          icon: 'external-link',
+        },
+        { label: 'Skriv til support', href: 'mailto:support@example.com' },
+        { label: 'Log ud', value: 'logout', danger: true },
+      ],
     },
   ];
 </script>
@@ -100,6 +143,24 @@
         "
         @select="currentPlace = $event.value ?? currentPlace"
       />
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Account menu (trigger slot, groups, icons, hints, links, footer)</h3>
+      <GTOverflowMenu
+        align="left"
+        :groups="accountGroups"
+        @select="lastAction = $event.label"
+      >
+        <template #trigger>
+          <GTAvatar name="Ada Lovelace" size="xs" decorative />
+          <span>Ada Lovelace</span>
+        </template>
+        <template #footer>
+          ada@example.com · version 1.4.2 ·
+          <GTKbd keys="mod+k" size="sm" /> åbner søgning
+        </template>
+      </GTOverflowMenu>
     </section>
 
     <section class="gt-demo__section">

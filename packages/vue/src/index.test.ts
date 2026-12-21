@@ -37,6 +37,9 @@ describe('package entry', () => {
     'GTDivider',
     'GTNavLink',
     'GTNavList',
+    'GTKbd',
+    'GTCommandPalette',
+    'useCommandPaletteShortcut',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });
