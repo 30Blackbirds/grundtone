@@ -124,7 +124,8 @@ Responsive variants via breakpoint prefixes (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`)
 
 Categories: spacing, display, flex, grid, text alignment, text color, background, border, radius,
 shadow, opacity, sizing, position, z-index, transitions, aspect-ratio, interactivity, typography,
-containers, container queries.
+containers, container queries, lists (`list-none`: no markers, indent or item margin; add
+`role="list"` for Safari).
 
 ## Build
 

@@ -36,6 +36,25 @@ Base element styles for `<ul>`, `<ol>`, and `<li>`. Resets margins and provides 
 
 ---
 
+## Without markers {#without-markers}
+
+`list-none` removes the markers, the indent and the margin between the items. It has responsive
+variants (`md:list-none`), and spacing utilities on the items still work.
+
+```html
+<ul class="list-none" role="list">
+  <li>First item</li>
+  <li>Second item</li>
+</ul>
+```
+
+`.stack` and `.cluster` on a `<ul>` or `<ol>` do the same and space the items with their gap.
+
+Add `role="list"`: Safari with VoiceOver stops announcing a list as a list when it has no markers.
+[`GTStack`](/vue/stack) and [`GTCluster`](/vue/cluster) add it for you.
+
+---
+
 ## Use for
 
 - Use lists when you need to list words or sentences.

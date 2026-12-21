@@ -31,4 +31,13 @@ describe('Cluster', () => {
   it('renders another element with `as`', () => {
     expect(mount(Cluster, { props: { as: 'ul' } }).element.tagName).toBe('UL');
   });
+
+  it('keeps list semantics on ul and ol, which have no markers', () => {
+    const role = (options: object) =>
+      mount(Cluster, options).attributes('role');
+    expect(role({ props: { as: 'ul' } })).toBe('list');
+    expect(role({ props: { as: 'ol' } })).toBe('list');
+    expect(role({ props: { as: 'nav' } })).toBeUndefined();
+    expect(role({ props: { as: 'ul' }, attrs: { role: 'menu' } })).toBe('menu');
+  });
 });

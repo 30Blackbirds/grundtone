@@ -66,9 +66,9 @@ describe('mcp catalog', () => {
     expect(variant?.description).toMatch(/titlebar/);
   });
 
-  it('shows the dot label on GTOverflowMenu', () => {
+  it('shows the dot props on GTOverflowMenu', () => {
     const names = byName.get('GTOverflowMenu')!.props.map(p => p.name);
-    expect(names).toContain('dotLabel');
+    expect(names).toEqual(expect.arrayContaining(['dotLabel', 'triggerDot']));
   });
 
   it.each([

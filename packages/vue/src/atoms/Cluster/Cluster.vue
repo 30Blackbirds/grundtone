@@ -3,7 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import type { ClusterProps } from './types';
 
-  withDefaults(defineProps<ClusterProps>(), {
+  const props = withDefaults(defineProps<ClusterProps>(), {
     gap: 'md',
     align: 'center',
     justify: 'start',
@@ -12,11 +12,17 @@
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-cluster`);
+
+  // Safari drops the list semantics of a list without markers.
+  const role = computed(() =>
+    props.as === 'ul' || props.as === 'ol' ? 'list' : undefined,
+  );
 </script>
 
 <template>
   <component
     :is="as"
+    :role="role"
     :class="[
       base,
       `${base}--gap-${gap}`,
@@ -30,6 +36,12 @@
 
 <style lang="scss">
   $prefix: 'gt' !default;
+
+  // As a list: no markers, no indent, and the gap instead of the base item
+  // margin. Element specificity, so utilities on the list or its items win.
+  :is(ul, ol):where(.#{$prefix}-cluster) {
+    @include tokens.unstyled-list($reset-items: true);
+  }
 
   .#{$prefix}-cluster {
     display: flex;

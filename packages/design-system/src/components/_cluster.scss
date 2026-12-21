@@ -2,6 +2,8 @@
 // Wrapping row with an even gap (spacing tokens), for toolbars, tags and buttons.
 // <div class="cluster cluster--gap-sm cluster--justify-between">…</div>
 
+@use '../mixins/list' as mx;
+
 $_cluster-sizes: ('xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl');
 
 .cluster {
@@ -9,6 +11,12 @@ $_cluster-sizes: ('xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl');
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md);
+}
+
+// As a list: no markers, no indent, and the gap instead of the base item margin.
+// Element specificity, so utilities on the list or its items win.
+:is(ul, ol):where(.cluster) {
+  @include mx.unstyled-list($reset-items: true);
 }
 
 .cluster--gap-none {
