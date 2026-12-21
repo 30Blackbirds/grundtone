@@ -94,6 +94,18 @@ describe('mcp catalog', () => {
     );
   });
 
+  it('leaves slot scope types out of the props', () => {
+    const names = byName.get('GTMenuBar')!.props.map(p => p.name);
+    expect(names).toContain('menus');
+    expect(names).not.toContain('open');
+  });
+
+  it("names the source folder, shared by a folder's components", () => {
+    expect(byName.get('GTAccordion')!.folder).toBe('molecules/Accordion');
+    expect(byName.get('GTAccordionItem')!.folder).toBe('molecules/Accordion');
+    expect(byName.get('GTBadge')!.folder).toBe('atoms/Badge');
+  });
+
   describe('tokens', () => {
     const groups = new Map(catalog.tokens.map(g => [g.category, g]));
 

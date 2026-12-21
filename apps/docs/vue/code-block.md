@@ -54,6 +54,8 @@ pnpm add @grundtone/vue
 | `language` | `string` | — | Language label in the header (e.g. `bash`, `json`). It is a label; there is no syntax highlighting |
 | `label` | `string` | — | Caption in the header (e.g. `Install`, `tokens.json`) |
 | `copyable` | `boolean` | `true` | Show a copy-to-clipboard button |
+| `copyLabel` | `string` | `'Kopiér kode'` | Accessible label for the copy button |
+| `copiedLabel` | `string` | `'Kopieret'` | Accessible label for the copy button after copying |
 
 The header renders when `label` or `language` is set, or when `copyable` is `true`.
 

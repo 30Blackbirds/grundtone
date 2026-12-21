@@ -73,6 +73,7 @@ Do not use when only one value can be selected (use radio). Do not use when ther
 | `helpText` | `string` | — | Group help text |
 | `errorText` | `string` | — | Group error message |
 | `required` | `boolean` | `false` | At least one must be selected |
+| `requiredLabel` | `string` | `'mindst én skal vælges'` | Screen-reader text added to the legend when `required` is set |
 | `disabled` | `boolean` | `false` | Disable all options |
 | `id` | `string` | auto | ID prefix |
 
@@ -91,6 +92,12 @@ Do not use when only one value can be selected (use radio). Do not use when ther
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `string[]` | Emitted on change |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `#content-{value}` | Content shown under the option with that `value` while it is checked; the option needs `content: true` |
 
 ## Accessibility
 

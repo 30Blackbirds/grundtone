@@ -108,6 +108,12 @@ pnpm add @grundtone/vue
 | --- | --- | --- |
 | `id` | `string` | Must match a TabItem.id |
 
+## Slots
+
+| Slot | Description |
+| --- | --- |
+| `default` | `GTTabs`: one `GTTabPanel` per tab. `GTTabPanel`: the panel content |
+
 ## Events
 
 | Event | Payload | Description |

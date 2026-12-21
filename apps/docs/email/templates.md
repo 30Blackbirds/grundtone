@@ -44,7 +44,7 @@ The compiled artifact carries **Handlebars** syntax that survives MJML compilati
 
 `renderTemplate(artifact, data)` performs the substitution in JS — for previews, tests, and
 TypeScript consumers. The Go notifications service performs the equivalent (Handlebars-compatible)
-substitution on the published artifact before sending via Resend.
+substitution on the published artifact before sending the email.
 
 ::: warning URL placeholders
 HTML escaping makes recipient data safe in HTML text and quoted-attribute contexts, but it does
