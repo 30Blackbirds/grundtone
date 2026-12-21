@@ -1,3 +1,5 @@
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   SEMANTIC_COLOR_KEYS,
@@ -262,6 +264,44 @@ describe('desk and title bar stripe colours', () => {
     );
     expect(Object.keys(defaultColorPresetDark).sort()).toEqual(
       [...SEMANTIC_COLOR_KEYS].sort(),
+    );
+  });
+});
+
+describe('old-style colour sets', () => {
+  it('compile without desk, deskDot and titlebarStripe', () => {
+    const pkg = resolve(__dirname, '..');
+    const tsc = resolve(pkg, '../../node_modules/typescript/bin/tsc');
+    const run = spawnSync(
+      process.execPath,
+      [
+        tsc,
+        '--noEmit',
+        '--strict',
+        '--skipLibCheck',
+        '--target',
+        'es2022',
+        '--module',
+        'esnext',
+        '--moduleResolution',
+        'bundler',
+        '--pretty',
+        'false',
+        'test-types/old-theme-colors.typecheck.ts',
+      ],
+      { cwd: pkg, encoding: 'utf8' },
+    );
+    const own = `${run.stdout}${run.stderr}`
+      .split('\n')
+      .filter(line => line.startsWith('test-types/'));
+    expect(own).toEqual([]);
+  }, 120_000);
+
+  it('get the default desk colours from createTheme', () => {
+    const { light, dark } = createTheme({ light: { primary: '#123456' } });
+    expect(light.colors.desk).toBe(defaultColorPreset.desk);
+    expect(dark.colors.titlebarStripe).toBe(
+      defaultColorPresetDark.titlebarStripe,
     );
   });
 });

@@ -40,12 +40,17 @@ export interface ThemeColors {
   surfaceRaised: string;
   surfaceOverlay: string;
   modalBackdrop: string;
-  /** Desk: the background behind windows in a windowed app shell */
-  desk: string;
+  /**
+   * Desk: the background behind windows in a windowed app shell. The three
+   * desk and title bar keys are optional so that hand-written colour sets from
+   * before they existed still type-check; `createTheme()` fills them from the
+   * presets and the design system defines the CSS variables.
+   */
+  desk?: string;
   /** Dot colour of the desk pattern */
-  deskDot: string;
+  deskDot?: string;
   /** Stripe colour of a striped window title bar */
-  titlebarStripe: string;
+  titlebarStripe?: string;
   // Text
   text: string;
   textSecondary: string;
