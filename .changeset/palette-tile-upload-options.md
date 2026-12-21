@@ -10,7 +10,8 @@ Small options and fixes:
 - `GTMediaTile` and `GTMediaGrid` items: `focus` (`{ x, y }`, 0..1) and `objectPosition` position
   the cropped preview image. Default unchanged.
 - `GTFileUpload`: `dropText`, `browseText`, `maxSizeLabel`, `tooLargeMessage` and a `drop-text` slot
-  replace the hard-coded texts; defaults unchanged.
+  replace the hard-coded texts, and `locale` sets the number format of file sizes; defaults
+  unchanged.
 - `GTPageHeader` renders no heading element when there is neither a `title` nor a `title` slot.
 - `slugify` also spells out letters that Unicode does not decompose (`ß` → `ss`, `ł`, `đ`, `œ`, `ı`,
   `þ`, `ð` and others), so "Straße" gives `strasse`.
