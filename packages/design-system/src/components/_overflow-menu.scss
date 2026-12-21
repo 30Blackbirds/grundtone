@@ -216,6 +216,13 @@
     flex-shrink: 0;
   }
 
+  // Check column for role="menuitemcheckbox" items; put it, empty, on the other
+  // items of the menu too so the labels line up.
+  &__checkmark {
+    flex-shrink: 0;
+    width: 1em;
+  }
+
   &__hint {
     flex-shrink: 0;
     margin-left: auto;

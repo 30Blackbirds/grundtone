@@ -1,0 +1,59 @@
+// Component: Menu Bar
+// Application menu bar: a role="menubar" row of .overflow-menu, each with its
+// trigger as role="menuitem". Arrow keys across the menus, hover switching and
+// the single tab stop need the Vue component or own JS. Markup:
+// <div class="menu-bar">
+//   <div class="menu-bar__start">…</div>
+//   <div class="menu-bar__menus" role="menubar" aria-label="…">
+//     <div class="overflow-menu overflow-menu--left" role="none">
+//       <button class="overflow-menu__trigger" role="menuitem"
+//         aria-haspopup="menu" aria-expanded="false">File</button>
+//       <div class="overflow-menu__panel" role="menu">…</div>
+//     </div>
+//   </div>
+//   <div class="menu-bar__end">…</div>
+// </div>
+
+// Placement (sticky, fixed) is the consumer's. The panels are on --z-dropdown.
+.menu-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-bottom: var(--border-width-thin) solid var(--color-border-medium);
+
+  // Wraps rather than scrolls: a scroll container would clip the panels.
+  &__menus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &__start,
+  &__end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__end {
+    margin-left: auto;
+  }
+
+  .overflow-menu__trigger {
+    color: var(--color-text);
+    font-weight: var(--font-weight-normal);
+    border-radius: var(--radius-sm);
+
+    // Neighbours touch, so the ring goes inside.
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .overflow-menu--open .overflow-menu__trigger {
+    background: var(--color-surface-alt);
+  }
+}

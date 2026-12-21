@@ -15,6 +15,12 @@ export interface OverflowMenuItem {
   disabled?: boolean;
   /** Active/checked state (for sort menus) */
   active?: boolean;
+  /**
+   * On/off item: `menuitemcheckbox` with `aria-checked`, and a check column in
+   * the menu. Set it on every item that can be checked, also when false
+   * (items without href only)
+   */
+  checked?: boolean;
   /** Second line under the label, e.g. a role or a location */
   description?: string;
   /** Avatar shown before the label (rendered with GTAvatar, decorative) */
@@ -57,6 +63,11 @@ export interface OverflowMenuItemAvatar {
 }
 
 export interface OverflowMenuProps {
+  /**
+   * Whether the menu is open (v-model:open). Leave it out and the menu keeps
+   * its own state
+   */
+  open?: boolean;
   /** Menu items (ignored when `groups` has entries) */
   items?: OverflowMenuItem[];
   /** Grouped items with optional visible labels, separated by separators */
@@ -69,4 +80,11 @@ export interface OverflowMenuProps {
   ariaLabel?: string;
   /** Screen-reader text for an item's unread dot */
   dotLabel?: string;
+  /**
+   * Role of the trigger. `menuitem` makes the menu a submenu of a surrounding
+   * `role="menubar"`; GTMenuBar sets it
+   */
+  triggerRole?: 'menuitem';
+  /** Tab index of the trigger, for a surrounding widget with one tab stop */
+  triggerTabindex?: number;
 }

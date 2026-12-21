@@ -168,6 +168,34 @@ Clicking it does not close the menu.
 </GTOverflowMenu>
 ```
 
+### Checkable items
+
+Set `checked` on items that are switched on and off. They become `role="menuitemcheckbox"` with
+`aria-checked`, and the menu gets a check column so all labels line up. The menu does not change the
+value; do that in `select`.
+
+```vue
+<GTOverflowMenu
+  :items="[
+    { label: 'Vis lineal', value: 'ruler', checked: showRuler },
+    { label: 'Nulstil visning', value: 'reset' },
+  ]"
+  @select="$event.value === 'ruler' && (showRuler = !showRuler)"
+/>
+```
+
+### Controlled open state
+
+Without `open` the menu keeps its own state. Bind `v-model:open` to open or close it from outside,
+or to know when it is open. `update:open` is emitted in both cases.
+
+```vue
+<GTOverflowMenu v-model:open="menuOpen" :items="items" />
+```
+
+With `:open` alone the menu only asks: it stays as it is until the parent changes the value. When
+the parent closes the menu while focus is on an item, focus goes back to the trigger.
+
 ### Links that navigate
 
 Items with `href` are real links: they navigate (including `target`, `rel` and `mailto:`) and still
@@ -188,12 +216,15 @@ Enter does.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `open` | `boolean` | — | Open state (`v-model:open`). Omit it for a menu that keeps its own state |
 | `items` | `OverflowMenuItem[]` | `[]` | Menu items (ignored when `groups` has entries) |
 | `groups` | `OverflowMenuGroup[]` | — | Grouped items `{ label?, items }[]` |
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
 | `align` | `'left' \| 'right'` | `'right'` | Panel alignment |
 | `ariaLabel` | `string` | `'Flere muligheder'` | Screen reader label for trigger |
 | `dotLabel` | `string` | `'ny aktivitet'` | Screen reader text for an item's dot |
+| `triggerRole` | `'menuitem'` | — | For a menu inside a `role="menubar"`; [`GTMenuBar`](/vue/menu-bar) sets it |
+| `triggerTabindex` | `number` | — | Tab index of the trigger, for a widget with one tab stop |
 
 ### OverflowMenuItem
 
@@ -205,6 +236,7 @@ Enter does.
 | `danger` | `boolean` | Destructive styling |
 | `disabled` | `boolean` | Disabled state |
 | `active` | `boolean` | Checkmark (sort menus) |
+| `checked` | `boolean` | On/off item: `menuitemcheckbox`, `aria-checked`, check mark (not with `href`) |
 | `description` | `string` | Second line under the label |
 | `avatar` | `{ name?, initials?, src?, shape? }` | Avatar before the label (GTAvatar, decorative) |
 | `current` | `boolean` | Current choice: check mark and `aria-current="true"` |
@@ -227,12 +259,14 @@ Enter does.
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `select` | `OverflowMenuItem` | Emitted when an item is selected |
+| `update:open` | `boolean` | The menu opens or closes (`v-model:open`) |
 
 ## Keyboard
 
 - **Enter/Space**: Open menu, select item
-- **Arrow Down/Up**: Navigate items
+- **Arrow Down/Up**: On the closed trigger, open on the first/last item. In the menu, navigate items
 - **Home/End**: First/last item
+- **A letter**: Next item that starts with it
 - **Escape**: Close menu, return focus to trigger. An open menu keeps Escape to itself, so a modal
   around it stays open
 
