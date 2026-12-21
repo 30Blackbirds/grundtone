@@ -73,6 +73,16 @@
   }
 
   // Sizes
+  &--sm &__input {
+    font-size: var(--font-size-sm);
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  &--sm &__button {
+    font-size: var(--font-size-xs);
+    padding: var(--space-xs) var(--space-sm);
+  }
+
   &--md &__input {
     font-size: var(--font-size-base);
     padding: var(--space-sm) var(--space-md);

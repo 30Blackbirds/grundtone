@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { debounce } from '@grundtone/utils';
   import type { SearchFieldProps, SearchSuggestion } from './types';
 
   const props = withDefaults(defineProps<SearchFieldProps>(), {
@@ -15,6 +16,7 @@
     loading: false,
     minChars: 2,
     noResultsText: 'Ingen resultater',
+    debounce: 0,
   });
 
   const emit = defineEmits<{
@@ -30,27 +32,54 @@
   const showSuggestions = ref(false);
   const highlightIndex = ref(-1);
 
+  // The input shows `text`, which follows every keystroke. With `debounce`
+  // above 0 only `update:modelValue` waits for a pause in typing; submitting
+  // and clearing emit at once, so a pending update is never needed after them.
+  const text = ref(props.modelValue);
+  let lastEmitted = props.modelValue;
+  watch(
+    () => props.modelValue,
+    val => {
+      lastEmitted = val;
+      text.value = val;
+    },
+  );
+
+  function emitValue(value: string) {
+    if (value === lastEmitted) return;
+    lastEmitted = value;
+    emit('update:modelValue', value);
+  }
+  // Emits the field's value at the time it fires, never a stale keystroke.
+  const emitDebounced = computed(() =>
+    debounce(() => emitValue(text.value), Math.max(0, props.debounce)),
+  );
+
   const hasSuggestions = computed(
     () =>
       props.suggestions &&
       props.suggestions.length > 0 &&
-      props.modelValue.length >= props.minChars,
+      text.value.length >= props.minChars,
   );
 
   function handleInput(e: Event) {
     const value = (e.target as HTMLInputElement).value;
-    emit('update:modelValue', value);
+    text.value = value;
+    if (props.debounce > 0 && value !== '') emitDebounced.value();
+    else emitValue(value);
     showSuggestions.value = true;
     highlightIndex.value = -1;
   }
 
   function handleSubmit() {
     showSuggestions.value = false;
-    emit('submit', props.modelValue);
+    emitValue(text.value);
+    emit('submit', text.value);
   }
 
   function selectSuggestion(suggestion: SearchSuggestion) {
-    emit('update:modelValue', suggestion.value);
+    text.value = suggestion.value;
+    emitValue(suggestion.value);
     showSuggestions.value = false;
     emit('submit', suggestion.value);
   }
@@ -89,12 +118,9 @@
     }, 150);
   }
 
-  watch(
-    () => props.modelValue,
-    val => {
-      if (val.length < props.minChars) showSuggestions.value = false;
-    },
-  );
+  watch(text, val => {
+    if (val.length < props.minChars) showSuggestions.value = false;
+  });
 </script>
 
 <template>
@@ -111,7 +137,7 @@
       type="search"
       inputmode="search"
       :placeholder="placeholder"
-      :value="modelValue"
+      :value="text"
       :disabled="disabled"
       autocomplete="off"
       aria-autocomplete="list"
@@ -155,7 +181,7 @@
         showSuggestions &&
         suggestions &&
         suggestions.length === 0 &&
-        modelValue.length >= minChars &&
+        text.length >= minChars &&
         !loading
       "
       :class="`${base}__suggestions`"
@@ -238,6 +264,16 @@
         -webkit-mask-size: contain;
         -webkit-mask-repeat: no-repeat;
       }
+    }
+
+    &--sm &__input {
+      font-size: tokens.font-size('sm');
+      padding: tokens.space('xs') tokens.space('sm');
+    }
+
+    &--sm &__button {
+      font-size: tokens.font-size('xs');
+      padding: tokens.space('xs') tokens.space('sm');
     }
 
     &--md &__input {

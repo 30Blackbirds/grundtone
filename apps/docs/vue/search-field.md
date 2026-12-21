@@ -30,6 +30,14 @@ Do not use on single-page sites or where search is unnecessary.
 <GTSearchField v-model="query" @submit="search" />
 ```
 
+### Small
+
+For toolbars and table filters, next to other `sm` controls.
+
+```vue
+<GTSearchField v-model="query" size="sm" placeholder="Filtrer..." />
+```
+
 ### Large
 
 ```vue
@@ -54,7 +62,7 @@ Do not use on single-page sites or where search is unnecessary.
 | `placeholder` | `string` | `'Søg...'` | Placeholder text |
 | `label` | `string` | `'Søg'` | Accessible label (sr-only) |
 | `buttonLabel` | `string` | `'Søg'` | Submit button label |
-| `size` | `'md' \| 'lg'` | `'md'` | Size preset |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | HTML id |
 | `suggestions` | `SearchSuggestion[]` | — | Autocomplete suggestions |
