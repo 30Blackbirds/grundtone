@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { nextTick, ref } from 'vue';
+import { effectScope, nextTick, ref } from 'vue';
 import { useDebouncedRef } from './useDebouncedRef';
 
 describe('useDebouncedRef', () => {
@@ -42,5 +42,16 @@ describe('useDebouncedRef', () => {
     await nextTick();
     vi.advanceTimersByTime(100);
     expect(settled.value).toBe(10);
+  });
+
+  it('drops a pending update when its scope is disposed', async () => {
+    const source = ref('a');
+    const scope = effectScope();
+    const settled = scope.run(() => useDebouncedRef(source, 100))!;
+    source.value = 'b';
+    await nextTick();
+    scope.stop();
+    vi.advanceTimersByTime(500);
+    expect(settled.value).toBe('a');
   });
 });

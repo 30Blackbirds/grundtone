@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, ref, useId, watch } from 'vue';
+  import { computed, onBeforeUnmount, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { debounce } from '@grundtone/utils';
   import type { SearchFieldProps, SearchSuggestion } from './types';
@@ -54,6 +54,11 @@
   const emitDebounced = computed(() =>
     debounce(() => emitValue(text.value), Math.max(0, props.debounce)),
   );
+
+  // A changed `debounce` makes a new debounced function; drop the old one's
+  // pending call, and any pending call when the field goes away.
+  watch(emitDebounced, (_, previous) => previous?.cancel());
+  onBeforeUnmount(() => emitDebounced.value.cancel());
 
   const hasSuggestions = computed(
     () =>

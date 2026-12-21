@@ -162,6 +162,15 @@ describe('SearchField', () => {
       expect(w.emitted('update:modelValue')).toEqual([['']]);
     });
 
+    it('drops a pending update when the field unmounts', async () => {
+      vi.useFakeTimers();
+      const w = mount(SearchField, { props: { debounce: 300 } });
+      await w.find('input').setValue('rock');
+      w.unmount();
+      vi.advanceTimersByTime(300);
+      expect(w.emitted('update:modelValue')).toBeUndefined();
+    });
+
     it('keeps emitting on every keystroke by default', async () => {
       const w = mount(SearchField);
       await w.find('input').setValue('a');

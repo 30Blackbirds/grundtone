@@ -1,4 +1,5 @@
-import { ref, watch, type Ref } from 'vue';
+import { getCurrentScope, onScopeDispose, ref, watch, type Ref } from 'vue';
+import { debounce } from '@grundtone/utils';
 
 export type DawaType = 'adresse' | 'adgangsadresse' | 'vejnavn' | 'postnummer';
 
@@ -58,7 +59,6 @@ export function useDawaAutocomplete(
   const error = ref<string | null>(null);
 
   let abortController: AbortController | null = null;
-  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
   async function fetchResults(q: string) {
     // Cancel previous request
@@ -120,15 +120,25 @@ export function useDawaAutocomplete(
     error.value = null;
   }
 
+  const fetchDebounced = debounce(fetchResults, debounceMs);
+
   // Debounced watch on query
   watch(query, q => {
-    if (debounceTimer) clearTimeout(debounceTimer);
+    fetchDebounced.cancel();
     if (q.length < minChars) {
       results.value = [];
       return;
     }
-    debounceTimer = setTimeout(() => fetchResults(q), debounceMs);
+    fetchDebounced(q);
   });
+
+  // No pending search or request outlives the component.
+  if (getCurrentScope()) {
+    onScopeDispose(() => {
+      fetchDebounced.cancel();
+      abortController?.abort();
+    });
+  }
 
   return { query, results, loading, error, search, clear };
 }
