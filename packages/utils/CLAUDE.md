@@ -68,6 +68,14 @@ slugify('Café Müller', '_'); // → 'cafe_muller'
 downloadBlob(new Blob([csv], { type: 'text/csv' }), 'events.csv'); // → true (false on the server)
 ```
 
+## Keyboard
+
+```typescript
+import { matchesKeys, isApplePlatform, isTypingTarget } from '@grundtone/utils';
+
+if (!isTypingTarget(e.target) && matchesKeys(e, 'mod+k', isApplePlatform())) open();
+```
+
 ## Other Utilities
 
 ```typescript

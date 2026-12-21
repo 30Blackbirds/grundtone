@@ -1,0 +1,14 @@
+// Animation Utilities
+// Enter animations built from the motion tokens (--duration-*, --ease-*).
+// Disabled for users who prefer reduced motion.
+@use '../core/animations';
+@use '../core/breakpoints' as bp;
+
+// Rise: fade in while moving up a few pixels into place.
+.animate-rise {
+  animation: gt-rise var(--duration-base) var(--ease-out) both;
+
+  @include bp.prefers-reduced-motion {
+    animation: none;
+  }
+}

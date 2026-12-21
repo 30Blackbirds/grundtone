@@ -1,6 +1,6 @@
 # Colors
 
-Grundtone uses **38 semantic color tokens** defined in `@grundtone/core`. Every token maps to a CSS
+Grundtone uses **42 semantic color tokens** defined in `@grundtone/core`. Every token maps to a CSS
 custom property (`--color-{kebab-case}`). Core is the single source of truth — design-system and
 Vue/Nuxt derive their values from it.
 
@@ -47,6 +47,36 @@ Shorthand classes for applying surface/background tokens:
 <div class="fixed inset-0 z-modal-backdrop bg-modal">
   <div class="z-modal">...</div>
 </div>
+```
+
+`--color-modal-backdrop` (theme key `modalBackdrop`) is the scrim colour for every overlay: GTModal
+and GTDrawer draw their backdrop with it, and `.bg-backdrop` / `.bg-modal` apply it to your own
+overlays. Set it per mode like any other colour.
+
+### Desk and window title bar
+
+Three tokens serve windowed, desktop-like app shells:
+
+| Token (theme key)           | CSS custom property        | Light     | Dark      |
+| --------------------------- | -------------------------- | --------- | --------- |
+| `desk`                      | `--color-desk`             | `#e9ecef` | `#161616` |
+| `deskDot`                   | `--color-desk-dot`         | `#ced4da` | `#2c2c2c` |
+| `titlebarStripe`            | `--color-titlebar-stripe`  | `#dee2e6` | `#3a3a3a` |
+
+`.desk` paints the dot pattern (`--color-desk` with `--color-desk-dot` dots, spaced by
+`--space-md`). In SCSS, `@include desk;` (or `desk('lg')` for wider spacing) does the same.
+
+`.window-striped` switches the title bar of every window inside it, such as a window
+[card](/vue/card) or [modal](/vue/modal#window-variant), to horizontal stripes in
+`--color-titlebar-stripe`. Without it the title bar looks as before. In SCSS,
+`@include window-titlebar($striped: true);` stripes one title bar.
+
+```html
+<main class="desk min-h-screen">
+  <div class="window-striped">
+    <GTCard variant="window" title="Settings">...</GTCard>
+  </div>
+</main>
 ```
 
 ---

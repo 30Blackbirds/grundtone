@@ -6,7 +6,12 @@
  */
 
 import type { Theme } from '@grundtone/core';
-import { defaultBorderWidth, shadowLayersToCSS } from '@grundtone/core';
+import {
+  defaultBorderWidth,
+  HARD_SHADOW_CSS,
+  isDefaultHardShadow,
+  shadowLayersToCSS,
+} from '@grundtone/core';
 import { camelToKebab } from '@grundtone/utils';
 
 /**
@@ -26,6 +31,7 @@ export interface PartialThemeTokens {
   radius?: Partial<Theme['radius']>;
   borderWidth?: Partial<NonNullable<Theme['borderWidth']>>;
   shadowDefinitions?: Theme['shadowDefinitions'];
+  shadowHard?: Partial<NonNullable<Theme['shadowHard']>>;
   zIndex?: Partial<Theme['zIndex']>;
   transitions?: {
     duration?: Partial<Theme['transitions']['duration']>;
@@ -125,8 +131,18 @@ function writeTokens(
   }
 
   // Shadows — convert structured definitions to CSS strings
+  // The default hard shadow stays built from --shadow-hard-x/-y/-color, so a
+  // theme that sets only the colour restyles it.
   for (const [key, layers] of defined(theme.shadowDefinitions)) {
-    root.style.setProperty(`--shadow-${key}`, shadowLayersToCSS(layers));
+    root.style.setProperty(
+      `--shadow-${key}`,
+      key === 'hard' && isDefaultHardShadow(layers)
+        ? HARD_SHADOW_CSS
+        : shadowLayersToCSS(layers),
+    );
+  }
+  for (const [key, value] of defined(theme.shadowHard)) {
+    root.style.setProperty(`--shadow-hard-${key}`, value);
   }
   if (withShadowNone) root.style.setProperty('--shadow-none', 'none');
 

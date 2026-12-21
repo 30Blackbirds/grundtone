@@ -112,7 +112,13 @@ describe('border widths, hard shadow and the window card', () => {
     ['--border-width-thin', '1px'],
     ['--border-width-medium', '2px'],
     ['--border-width-thick', '4px'],
-    ['--shadow-hard', '4px 4px 0 0 var(--color-border-strong)'],
+    [
+      '--shadow-hard',
+      'var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color)',
+    ],
+    ['--shadow-hard-x', '4px'],
+    ['--shadow-hard-y', '4px'],
+    ['--shadow-hard-color', 'var(--color-border-strong)'],
   ])('defines %s', (name, value) => {
     expect(css).toContain(`${name}: ${value};`);
   });
@@ -216,6 +222,69 @@ describe('shell building blocks', () => {
       );
       expect(rules, selector).toContain('box-shadow: var(--shadow-hard)');
     }
+  });
+});
+
+describe('desk, striped title bars and the rise animation', () => {
+  const rule = (selector: string) => {
+    const escaped = selector.replace(/[.\\-]/g, m => `\\${m}`);
+    return (
+      css.match(new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`))?.[1] ??
+      ''
+    );
+  };
+
+  it.each([
+    ['--color-desk', 'light-dark(#e9ecef, #161616)'],
+    ['--color-desk-dot', 'light-dark(#ced4da, #2c2c2c)'],
+    ['--color-titlebar-stripe', 'light-dark(#dee2e6, #3a3a3a)'],
+  ])('defines %s for light and dark', (name, value) => {
+    expect(css).toContain(`${name}: ${value};`);
+  });
+
+  it('paints the desk as a dot pattern from tokens only', () => {
+    const desk = rule('.desk');
+    expect(desk).toContain('background-color: var(--color-desk)');
+    expect(desk).toMatch(/radial-gradient\([^;]*var\(--color-desk-dot\)/);
+    expect(desk).toContain('background-size: var(--space-md) var(--space-md)');
+    expect(desk).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|\d+px/i);
+  });
+
+  it('keeps the window title bar plain unless a pattern is set', () => {
+    const bar = rule('.card--window .card__titlebar');
+    expect(bar).toContain('var(--window-titlebar-pattern, none)');
+    expect(bar).toContain('var(--color-surface-alt)');
+    expect(rule('.card--window .card__titlebar .card__title')).toContain(
+      'var(--window-title-background, transparent)',
+    );
+  });
+
+  it('stripes every title bar below .window-striped, from the stripe token', () => {
+    const striped = rule('.window-striped');
+    expect(striped).toContain(
+      '--window-titlebar-pattern: repeating-linear-gradient',
+    );
+    expect(striped).toContain('var(--color-titlebar-stripe)');
+    expect(striped).toContain(
+      '--window-title-background: var(--color-surface-alt)',
+    );
+    expect(css).toMatch(
+      /\.modal__dialog--window \.modal__header \{[^}]*var\(--window-titlebar-pattern, none\)/,
+    );
+  });
+
+  it('draws the modal backdrop with the backdrop colour token', () => {
+    expect(rule('.modal')).toContain('background: var(--color-modal-backdrop)');
+  });
+
+  it('emits .animate-rise from the motion tokens and turns it off for reduced motion', () => {
+    expect(css).toMatch(/@keyframes gt-rise \{/);
+    expect(rule('.animate-rise')).toContain(
+      'animation: gt-rise var(--duration-base) var(--ease-out) both',
+    );
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.animate-rise \{\s*animation: none;/,
+    );
   });
 });
 

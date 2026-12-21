@@ -42,6 +42,13 @@ isValidCPR('123456-7890'); // true
 - `fileMatchesAccept(file, accept)` - True when `{ name, type }` matches a file input's `accept`
   list (`.pdf`, `image/png`, `image/*`); an empty `accept` matches everything
 
+### Keyboard
+
+- `parseKeys`, `normaliseKey`, `describeKey`, `keyLabel`, `matchesKeys(event, keys, apple)`,
+  `isApplePlatform()` - Key combinations (`'mod+k'`) and platform labels
+- `isTypingTarget(target)` - True for text inputs, textarea, select, contenteditable and
+  `role="textbox"` / `"combobox"` targets
+
 ### Validation
 
 - `isValidCPR(cpr)` - Validate Danish CPR number

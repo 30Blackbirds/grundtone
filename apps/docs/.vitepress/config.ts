@@ -224,6 +224,7 @@ export default defineConfig({
             link: '/core/package-architecture',
           },
           { text: 'Open Source & Self-Hosting', link: '/core/open-source' },
+          { text: 'Keyboard helpers', link: '/core/keyboard' },
           { text: 'Third-Party Acknowledgements', link: '/core/third-party' },
           { text: 'Changelog', link: '/changelog' },
         ],
@@ -592,6 +593,7 @@ export default defineConfig({
               text: 'Open Source & Self-Hosting',
               link: '/core/open-source',
             },
+            { text: 'Keyboard helpers', link: '/core/keyboard' },
             {
               text: 'Third-Party Acknowledgements',
               link: '/core/third-party',

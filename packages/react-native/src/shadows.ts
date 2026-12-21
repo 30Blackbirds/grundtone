@@ -41,7 +41,8 @@ export function shadowToRN(
 
   return {
     shadowColor:
-      layer.colorToken && colors ? colors[layer.colorToken] : layer.color,
+      (layer.colorToken && colors ? colors[layer.colorToken] : undefined) ??
+      layer.color,
     shadowOffset: { width: layer.x, height: layer.y },
     shadowOpacity: layer.opacity,
     shadowRadius: layer.blur / 2,

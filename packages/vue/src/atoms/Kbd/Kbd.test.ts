@@ -4,7 +4,7 @@ import { nextTick } from 'vue';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from '@vue/server-renderer';
 import Kbd from './Kbd.vue';
-import { describeKey, matchesKeys, parseKeys } from './keys';
+import { describeKey, matchesKeys, parseKeys } from '@grundtone/utils';
 
 function setPlatform(platform: string) {
   vi.spyOn(navigator, 'platform', 'get').mockReturnValue(platform);

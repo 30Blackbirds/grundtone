@@ -11,8 +11,31 @@
   box-shadow: func.shadow('hard');
 }
 
-/// Window title bar: alt surface with a strong bottom rule.
-@mixin window-titlebar {
+/// Title bar stripes: sets the custom properties the title bar and title read,
+/// so the pattern follows --color-titlebar-stripe and --color-surface-alt. Also
+/// applied by the .window-striped class, so any ancestor can switch a whole
+/// window (card, modal) to a striped title bar without a component option.
+@mixin window-stripes {
+  --window-titlebar-pattern: repeating-linear-gradient(
+    to bottom,
+    #{func.color('titlebar-stripe')} 0,
+    #{func.color('titlebar-stripe')} #{func.border-width('thin')},
+    transparent #{func.border-width('thin')},
+    transparent calc(#{func.border-width('thin')} * 2)
+  );
+  --window-title-background: #{func.color('surface-alt')};
+  --window-title-padding: #{func.space('sm')};
+}
+
+/// Window title bar: alt surface with a strong bottom rule. Plain by default;
+/// striped when $striped is true or an ancestor has .window-striped.
+///
+/// @param {Boolean} $striped [false] - paint the stripe pattern in this bar
+@mixin window-titlebar($striped: false) {
+  @if $striped {
+    @include window-stripes;
+  }
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -21,6 +44,7 @@
   padding: func.space('xs') func.space('md');
   background: func.color('surface-alt');
   color: func.color('text');
+  background-image: var(--window-titlebar-pattern, none);
   border-bottom: func.border-width('medium') solid func.color('border-strong');
 }
 
@@ -28,5 +52,22 @@
 @mixin window-title {
   font-size: func.font-size('base');
   min-width: 0;
+  padding-inline: var(--window-title-padding, 0);
   overflow-wrap: anywhere;
+  background: var(--window-title-background, transparent);
+}
+
+/// Desk: the backdrop behind windows. A dot pattern in --color-desk-dot on
+/// --color-desk, drawn with a radial gradient, so a theme restyles it through
+/// the two colour tokens and the spacing scale.
+///
+/// @param {String} $step ['md'] - spacing token between dots
+@mixin desk($step: 'md') {
+  background-color: func.color('desk');
+  background-image: radial-gradient(
+    circle,
+    #{func.color('desk-dot')} #{func.border-width('thin')},
+    transparent #{func.border-width('thin')}
+  );
+  background-size: func.space($step) func.space($step);
 }

@@ -60,6 +60,8 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
 @use 'utilities/opacity';
 @use 'utilities/interactivity';
 @use 'utilities/transition';
+@use 'utilities/animation';
+@use 'utilities/window';
 @use 'utilities/shadow';
 @use 'utilities/accessibility';
 

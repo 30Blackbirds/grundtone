@@ -66,6 +66,10 @@ switches to Apple symbols after mount. Pass `platform="apple"` or `"other"` to s
 `parseKeys`, `matchesKeys(event, keys, apple)`, `describeKey` and `isApplePlatform` are exported for
 custom shortcut handling. `isApplePlatform()` reads `navigator`; call it after mount.
 
+The logic lives in `@grundtone/utils` (see [Keyboard helpers](/core/keyboard)); `@grundtone/vue`
+re-exports the same functions. `useCommandPaletteShortcut` skips its shortcut while focus is in a
+text field, unless the combination includes `mod`.
+
 ## CSS Classes
 
 | Class | Description |
