@@ -288,6 +288,29 @@ describe('desk, striped title bars and the rise animation', () => {
   });
 });
 
+describe('empty state, table loading and editing, small search field', () => {
+  it.each([
+    '.empty-state',
+    '.empty-state__title',
+    '.empty-state__actions',
+    '.table__skeleton',
+    '.table__empty',
+    '.table__cell--editable',
+    '.table__editor',
+    '.table__edit-error',
+    '.search-field--sm',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('stops the skeleton pulse for reduced motion', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*\.table__skeleton\s*\{\s*animation: none/,
+    );
+  });
+});
+
 describe('layout primitives and pagination', () => {
   it.each([
     '.stack',

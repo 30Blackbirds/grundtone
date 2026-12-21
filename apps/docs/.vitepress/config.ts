@@ -293,6 +293,7 @@ export default defineConfig({
             { text: 'Divider', link: '/vue/divider' },
             { text: 'Drawer', link: '/vue/drawer' },
             { text: 'Drop Zone', link: '/vue/drop-zone' },
+            { text: 'Empty State', link: '/vue/empty-state' },
             { text: 'Error Page', link: '/vue/error-page' },
             { text: 'Folder List', link: '/vue/folder-list' },
             { text: 'Hero', link: '/vue/hero' },
@@ -348,6 +349,10 @@ export default defineConfig({
             { text: 'useField', link: '/vue/use-field' },
             { text: 'useDateField', link: '/vue/use-date-field' },
             { text: 'useFormValidation', link: '/vue/use-form-validation' },
+            {
+              text: 'useDebouncedRef',
+              link: '/vue/composables#usedebouncedref',
+            },
             { text: 'useDownload', link: '/vue/use-download' },
           ],
         },

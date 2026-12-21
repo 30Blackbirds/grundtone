@@ -47,6 +47,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTDetails`                       | Collapsible content (native `<details>`)                        |
 | `GTDivider`                       | Horizontal rule with optional centred label                     |
 | `GTDropZone`                      | Makes any region a drop target for files (an extra to a button) |
+| `GTEmptyState`                    | "Nothing here yet" with title, text, icon and action            |
 | `GTFileUpload`                    | Drop zone and file list, optional per-file upload progress      |
 | `GTFocusPoint`                    | Image with a focal point set by click or arrow keys             |
 | `GTFolderList`                    | Folders with "All", counts, actions and media drop targets      |
@@ -59,7 +60,9 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTPagination`                    | Range text, previous / next and optional page numbers           |
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |
 | `GTOverflowMenu`                  | Action menu; groups, icons, hints, trigger and footer slots     |
+| `GTSearchField`                   | Search input and button, sm/md/lg, optional debounce            |
 | `GTSelect`                        | Dropdown select with option groups                              |
+| `GTTable`                         | Sortable, selectable data table; loading, empty, editable cells |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
 | `GTStack`                         | Column with a token gap between children                        |
 | `GTToggle`                        | On/off switch                                                   |
@@ -73,6 +76,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `useDateField`              | Date field state with validation (for GTDateInput) |
 | `useFormValidation`         | Form-level validation aggregator                   |
 | `useDawaAutocomplete`       | Danish address autocomplete                        |
+| `useDebouncedRef`           | Copy of a ref that follows it after a pause        |
 | `useDownload`               | Save a Blob as a file (SSR-safe no-op)             |
 | `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 

@@ -56,6 +56,20 @@ Wrap in `.table-wrapper--responsive` to stack rows as cards on small screens. Ad
 
 <CodePreview id="c-table-responsive" />
 
+## Loading
+
+Placeholder rows with the same columns: `.table__row--skeleton` rows (with `aria-hidden="true"`)
+holding `.table__skeleton` bars, and `aria-busy="true"` on the table. The pulse stops for reduced
+motion.
+
+<CodePreview id="c-table-loading" />
+
+## Empty
+
+One row across all columns with `.table__empty`; it can hold an `.empty-state`.
+
+<CodePreview id="c-table-empty" />
+
 ## Key-value pairs?
 
 For key-value displays (profiles, summaries, review pages), use [Summary List](/web/c-summary-list) instead of a table. Summary List uses `<dl>` semantics and supports actions and a card variant.
@@ -78,6 +92,12 @@ For key-value displays (profiles, summaries, review pages), use [Summary List](/
 | `.table__select` | Checkbox column cell |
 | `.table__row--selected` | Selected row highlight |
 | `.table__footer` | Table footer with count/actions |
+| `.table__row--skeleton` | Placeholder row while loading |
+| `.table__skeleton` | Placeholder bar in a cell |
+| `.table__row--empty` / `.table__empty` | Full-width empty row and cell |
+| `.table__cell--editable` | Cell that can be edited in place |
+| `.table__editor` | Text input of an open cell |
+| `.table__cell--invalid` / `.table__edit-error` | Rejected edit and its message |
 | `.table__count` | Tabular-nums count display |
 | `.table-wrapper` | Overflow container |
 | `.table-wrapper--responsive` | Enables stacked mobile layout |

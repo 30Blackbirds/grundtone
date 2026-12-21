@@ -30,11 +30,31 @@ Do not use on single-page sites or where search is unnecessary.
 <GTSearchField v-model="query" @submit="search" />
 ```
 
+### Small
+
+For toolbars and table filters, next to other `sm` controls.
+
+```vue
+<GTSearchField v-model="query" size="sm" placeholder="Filtrer..." />
+```
+
 ### Large
 
 ```vue
 <GTSearchField v-model="query" size="lg" placeholder="Søg i dokumentation..." />
 ```
+
+### Debounced
+
+Emit `update:modelValue` only once typing pauses, e.g. to search as you type without a request per
+keystroke. The field itself updates on every keystroke; Enter, the button, a suggestion and
+clearing the field emit at once.
+
+```vue
+<GTSearchField v-model="query" :debounce="300" />
+```
+
+To debounce a value of your own, use [`useDebouncedRef`](/vue/composables#usedebouncedref).
 
 ### With suggestions
 
@@ -54,13 +74,14 @@ Do not use on single-page sites or where search is unnecessary.
 | `placeholder` | `string` | `'Søg...'` | Placeholder text |
 | `label` | `string` | `'Søg'` | Accessible label (sr-only) |
 | `buttonLabel` | `string` | `'Søg'` | Submit button label |
-| `size` | `'md' \| 'lg'` | `'md'` | Size preset |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | HTML id |
 | `suggestions` | `SearchSuggestion[]` | — | Autocomplete suggestions |
 | `loading` | `boolean` | `false` | Loading state |
 | `minChars` | `number` | `2` | Min chars before suggestions |
 | `noResultsText` | `string` | `'Ingen resultater'` | Empty state text |
+| `debounce` | `number` | `0` | Milliseconds to wait after typing before `update:modelValue` |
 
 ### SearchSuggestion
 

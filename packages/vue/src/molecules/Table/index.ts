@@ -6,4 +6,6 @@ export type {
   TableDensity,
   SortDirection,
   TableStackBreakpoint,
+  TableEditEvent,
+  TableEditSlotProps,
 } from './types';

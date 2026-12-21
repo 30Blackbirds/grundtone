@@ -1,6 +1,13 @@
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue';
-  import type { TableProps, SortDirection } from './types';
+  import { computed, nextTick, ref, useId, watch } from 'vue';
+  import type {
+    TableColumn,
+    TableEditEvent,
+    TableEditSlotProps,
+    TableProps,
+    SortDirection,
+  } from './types';
+  import { useTableEditing } from './useTableEditing';
 
   const props = withDefaults(defineProps<TableProps>(), {
     selectAllLabel: 'Vælg alle rækker',
@@ -16,13 +23,31 @@
     sortBy: undefined,
     sortDirection: undefined,
     striped: false,
+    loading: false,
+    skeletonRows: 5,
+    loadingLabel: 'Indlæser…',
+    emptyText: undefined,
+    editHint: 'Tryk Enter for at redigere',
+    editLabel: (column: string, row: number) =>
+      `Rediger ${column}, række ${row}`,
   });
 
   const emit = defineEmits<{
     'update:modelValue': [indices: number[]];
     'update:sortBy': [key: string];
     'update:sortDirection': [dir: SortDirection];
+    edit: [event: TableEditEvent];
   }>();
+
+  defineSlots<
+    {
+      empty?: () => unknown;
+    } & Record<
+      `cell-${string}`,
+      (props: { row: Record<string, unknown>; value: unknown }) => unknown
+    > &
+      Record<`edit-${string}`, (props: TableEditSlotProps) => unknown>
+  >();
 
   // Internal sort state
   const internalSortBy = ref(props.sortBy ?? '');
@@ -126,6 +151,76 @@
     emit('update:modelValue', Array.from(current));
   }
 
+  // Loading, empty and live region
+  const columnCount = computed(
+    () => props.columns.length + (props.selectable ? 1 : 0),
+  );
+  const placeholderCount = computed(() =>
+    Math.max(0, Math.floor(props.skeletonRows)),
+  );
+
+  // One polite status region, rendered from the start so that changing its
+  // text is announced: the loading label and rejected edits are read here.
+  const liveMessage = ref('');
+  function announce(message: string) {
+    liveMessage.value = '';
+    if (message) void nextTick(() => (liveMessage.value = message));
+  }
+  watch(
+    () => props.loading,
+    loading => announce(loading ? props.loadingLabel : ''),
+  );
+
+  // In-place editing
+  const uid = useId();
+  const hintId = `${uid}-edit-hint`;
+  const editorId = `${uid}-editor`;
+  const errorId = `${uid}-edit-error`;
+  const hasEditable = computed(() => props.columns.some(c => c.editable));
+
+  const edit = useTableEditing({
+    rows: () => props.rows,
+    columns: () => props.columns,
+    emitEdit: e => emit('edit', e),
+    announce,
+  });
+  const { error: editError, isEditing } = edit;
+
+  const draftText = computed(() =>
+    edit.draft.value == null ? '' : String(edit.draft.value),
+  );
+
+  function editorAttrs(origIdx: number, col: TableColumn) {
+    return {
+      id: editorId,
+      'aria-label': props.editLabel(col.label, origIdx + 1),
+      'aria-invalid': editError.value ? 'true' : undefined,
+      'aria-describedby': editError.value ? errorId : undefined,
+    };
+  }
+
+  function editSlotProps(
+    origIdx: number,
+    col: TableColumn,
+  ): TableEditSlotProps {
+    return {
+      row: props.rows[origIdx],
+      column: col,
+      value: edit.draft.value,
+      update: (v: unknown) => (edit.draft.value = v),
+      save: () => edit.commit(),
+      cancel: edit.cancel,
+      error: editError.value,
+      attrs: editorAttrs(origIdx, col),
+    };
+  }
+
+  function cellRef(origIdx: number, col: TableColumn) {
+    return col.editable
+      ? (el: unknown) => edit.setCellRef(origIdx, col.key, el)
+      : undefined;
+  }
+
   function toggleAll() {
     if (allSelected.value) {
       emit('update:modelValue', []);
@@ -149,7 +244,7 @@
       },
     ]"
   >
-    <table :class="tableClasses">
+    <table :class="tableClasses" :aria-busy="loading || undefined">
       <caption v-if="caption" :class="{ 'sr-only': !captionVisible }">
         {{
           caption
@@ -163,6 +258,7 @@
               type="checkbox"
               :checked="allSelected"
               :indeterminate="someSelected"
+              :disabled="loading"
               :aria-label="selectAllLabel"
               @change="toggleAll"
             />
@@ -199,38 +295,110 @@
       </thead>
 
       <tbody>
-        <tr
-          v-for="origIdx in sortedIndices"
-          :key="origIdx"
-          :class="{
-            'table__row--selected': selectable && selected.has(origIdx),
-          }"
-        >
-          <td v-if="selectable" class="table__select">
-            <input
-              type="checkbox"
-              :checked="selected.has(origIdx)"
-              :aria-label="selectRowLabel(origIdx + 1)"
-              @change="toggleRow(origIdx)"
-            />
-          </td>
-          <td
-            v-for="col in columns"
-            :key="col.key"
-            :class="{ table__num: col.numeric }"
-            :data-label="responsive ? col.label : undefined"
+        <template v-if="loading">
+          <tr
+            v-for="n in placeholderCount"
+            :key="`skeleton-${n}`"
+            class="table__row--skeleton"
+            aria-hidden="true"
           >
-            <slot
-              :name="`cell-${col.key}`"
-              :row="rows[origIdx]"
-              :value="rows[origIdx][col.key]"
+            <td v-if="selectable" class="table__select">
+              <span class="table__skeleton table__skeleton--box" />
+            </td>
+            <td
+              v-for="col in columns"
+              :key="col.key"
+              :class="{ table__num: col.numeric }"
+              :data-label="responsive ? col.label : undefined"
             >
-              {{ rows[origIdx][col.key] }}
-            </slot>
+              <span class="table__skeleton" />
+            </td>
+          </tr>
+        </template>
+        <tr
+          v-else-if="rows.length === 0 && (emptyText || $slots.empty)"
+          class="table__row--empty"
+        >
+          <td :colspan="columnCount" class="table__empty">
+            <slot name="empty">{{ emptyText }}</slot>
           </td>
         </tr>
+        <template v-else>
+          <tr
+            v-for="origIdx in sortedIndices"
+            :key="origIdx"
+            :class="{
+              'table__row--selected': selectable && selected.has(origIdx),
+            }"
+          >
+            <td v-if="selectable" class="table__select">
+              <input
+                type="checkbox"
+                :checked="selected.has(origIdx)"
+                :aria-label="selectRowLabel(origIdx + 1)"
+                @change="toggleRow(origIdx)"
+              />
+            </td>
+            <td
+              v-for="col in columns"
+              :key="col.key"
+              :ref="cellRef(origIdx, col)"
+              :class="{
+                table__num: col.numeric,
+                'table__cell--editable': col.editable,
+                'table__cell--editing': isEditing(origIdx, col.key),
+                'table__cell--invalid':
+                  isEditing(origIdx, col.key) && !!editError,
+              }"
+              :data-label="responsive ? col.label : undefined"
+              :tabindex="
+                col.editable && !isEditing(origIdx, col.key) ? 0 : undefined
+              "
+              :aria-describedby="
+                col.editable && !isEditing(origIdx, col.key)
+                  ? hintId
+                  : undefined
+              "
+              @click="col.editable && edit.start(origIdx, col)"
+              @keydown="edit.onKeydown($event, origIdx, col)"
+              @focusout="edit.onFocusout($event, origIdx, col.key)"
+            >
+              <template v-if="isEditing(origIdx, col.key)">
+                <slot
+                  :name="`edit-${col.key}`"
+                  v-bind="editSlotProps(origIdx, col)"
+                >
+                  <input
+                    class="table__editor"
+                    type="text"
+                    :value="draftText"
+                    v-bind="editorAttrs(origIdx, col)"
+                    @input="
+                      edit.draft.value = (
+                        $event.target as HTMLInputElement
+                      ).value
+                    "
+                  />
+                </slot>
+                <span v-if="editError" :id="errorId" class="table__edit-error">
+                  {{ editError }}
+                </span>
+              </template>
+              <slot
+                v-else
+                :name="`cell-${col.key}`"
+                :row="rows[origIdx]"
+                :value="rows[origIdx][col.key]"
+              >
+                {{ rows[origIdx][col.key] }}
+              </slot>
+            </td>
+          </tr>
+        </template>
       </tbody>
     </table>
+    <span v-if="hasEditable" :id="hintId" class="sr-only">{{ editHint }}</span>
+    <div class="sr-only" role="status">{{ liveMessage }}</div>
   </div>
 </template>
 
