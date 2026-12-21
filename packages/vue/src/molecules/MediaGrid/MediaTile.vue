@@ -1,12 +1,15 @@
 <script setup lang="ts">
   import { computed, useId, useSlots } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { focusToObjectPosition } from '../../atoms/FocusPoint';
   import type { MediaTileProps } from './types';
 
   const props = withDefaults(defineProps<MediaTileProps>(), {
     id: undefined,
     src: undefined,
     alt: '',
+    focus: undefined,
+    objectPosition: undefined,
     meta: undefined,
     selected: false,
     disabled: false,
@@ -25,6 +28,12 @@
 
   // Name labels the option; meta and badge describe it, so a screen reader
   // reads "name, selected, …" and then the details.
+  // A focal point wins over a plain object-position string; with neither the
+  // image keeps the browser default (centred).
+  const imagePosition = computed(() =>
+    props.focus ? focusToObjectPosition(props.focus) : props.objectPosition,
+  );
+
   const describedBy = computed(() => {
     const ids = [props.meta ? metaId : '', slots.badge ? badgeId : ''].filter(
       Boolean,
@@ -57,6 +66,7 @@
         :class="`${base}__image`"
         :src="src"
         :alt="alt"
+        :style="imagePosition ? { objectPosition: imagePosition } : undefined"
         loading="lazy"
         draggable="false"
       />

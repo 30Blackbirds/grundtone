@@ -36,6 +36,14 @@ export interface FileUploadProps {
   id?: string;
   /** Accessible label for a file's remove button; receives the file name */
   removeFileLabel?: (fileName: string) => string;
+  /** Drop zone text before the browse action */
+  dropText?: string;
+  /** Drop zone browse action text (emphasised, after `dropText`) */
+  browseText?: string;
+  /** Size limit line in the drop zone; receives the formatted size, e.g. "5 MB" */
+  maxSizeLabel?: (size: string) => string;
+  /** Message emitted by `error` for a file over `maxSize`; receives the file name and the formatted limit */
+  tooLargeMessage?: (fileName: string, size: string) => string;
   /** Uploads in progress (or failed), one row each with a progress bar */
   uploads?: FileUploadProgress[];
   /** Accessible name of an upload's progress bar; receives the file name */
