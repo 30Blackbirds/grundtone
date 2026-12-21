@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils';
 import { h } from 'vue';
 import { GT_ICON_REGISTRY_KEY } from '../../atoms/Icon/types';
 import OverflowMenu from './OverflowMenu.vue';
@@ -548,5 +548,134 @@ describe('OverflowMenu shell extensions', () => {
       wrapper.unmount();
       host.remove();
     });
+  });
+});
+
+describe('OverflowMenu open state', () => {
+  const isOpen = (w: VueWrapper) => w.find('.gt-overflow-menu__panel').exists();
+  const trigger = (w: VueWrapper) => w.find('.gt-overflow-menu__trigger');
+
+  function mountAttached(props: Record<string, unknown> = {}) {
+    return mount(OverflowMenu, {
+      props: { items, ...props },
+      attachTo: document.body,
+    });
+  }
+
+  it('keeps its own state and reports it when open is not given', async () => {
+    const wrapper = mountAttached();
+    await trigger(wrapper).trigger('click');
+    expect(isOpen(wrapper)).toBe(true);
+    await trigger(wrapper).trigger('click');
+    expect(isOpen(wrapper)).toBe(false);
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]]);
+    wrapper.unmount();
+  });
+
+  it('only asks when open is controlled', async () => {
+    const wrapper = mountAttached({ open: false });
+    await trigger(wrapper).trigger('click');
+    expect(wrapper.emitted('update:open')).toEqual([[true]]);
+    expect(isOpen(wrapper)).toBe(false);
+    await wrapper.setProps({ open: true });
+    await flushPromises();
+    expect(isOpen(wrapper)).toBe(true);
+    expect(document.activeElement?.textContent).toBe('Edit');
+    await wrapper.find('.gt-overflow-menu__link').trigger('click');
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]]);
+    expect(isOpen(wrapper)).toBe(true);
+    wrapper.unmount();
+  });
+
+  it('opens on mount and closes on an outside click', async () => {
+    const wrapper = mountAttached({ open: true });
+    await flushPromises();
+    expect(document.activeElement?.textContent).toBe('Edit');
+    document.body.click();
+    expect(wrapper.emitted('update:open')).toEqual([[false]]);
+    wrapper.unmount();
+  });
+
+  it('hands focus back when the parent closes it from under the focus', async () => {
+    const wrapper = mountAttached({ open: true });
+    await flushPromises();
+    await wrapper.setProps({ open: false });
+    expect(document.activeElement).toBe(trigger(wrapper).element);
+    wrapper.unmount();
+  });
+
+  it('is not closed by the click that opened it from another button', async () => {
+    const button = document.body.appendChild(document.createElement('button'));
+    const wrapper = mountAttached({
+      open: false,
+      'onUpdate:open': (open: boolean) => wrapper.setProps({ open }),
+    });
+    button.addEventListener('click', () => wrapper.setProps({ open: true }));
+    // Real listeners run microtasks (Vue's flush) between them; so does this.
+    button.click();
+    await flushPromises();
+    expect(isOpen(wrapper)).toBe(true);
+    wrapper.unmount();
+    button.remove();
+  });
+
+  it('does not take focus back from a field the outside click moved to', async () => {
+    const field = document.body.appendChild(document.createElement('input'));
+    const wrapper = mountAttached();
+    await trigger(wrapper).trigger('click');
+    await flushPromises();
+    field.focus();
+    field.click();
+    await flushPromises();
+    expect(isOpen(wrapper)).toBe(false);
+    expect(document.activeElement).toBe(field);
+    wrapper.unmount();
+    field.remove();
+  });
+
+  it.each([
+    ['ArrowDown', 'Edit'],
+    ['ArrowUp', 'Delete'],
+  ])('opens from the trigger with %s, on %s', async (key, label) => {
+    const wrapper = mountAttached();
+    await trigger(wrapper).trigger('keydown', { key });
+    await flushPromises();
+    expect(document.activeElement?.textContent).toBe(label);
+    wrapper.unmount();
+  });
+});
+
+describe('OverflowMenu checkable items', () => {
+  it('uses menuitemcheckbox and a check column for the whole menu', async () => {
+    const wrapper = mount(OverflowMenu, {
+      props: {
+        items: [
+          { label: 'Ruler', checked: true },
+          { label: 'Grid', checked: false },
+          { label: 'Reset' },
+        ],
+      },
+    });
+    await wrapper.find('.gt-overflow-menu__trigger').trigger('click');
+    const links = wrapper.findAll('.gt-overflow-menu__link');
+    expect(links.map(l => l.attributes('role'))).toEqual([
+      'menuitemcheckbox',
+      'menuitemcheckbox',
+      'menuitem',
+    ]);
+    expect(links.map(l => l.attributes('aria-checked'))).toEqual([
+      'true',
+      'false',
+      undefined,
+    ]);
+    const marks = wrapper.findAll('.gt-overflow-menu__checkmark');
+    expect(marks.map(m => m.text())).toEqual(['\u2713', '', '']);
+    expect(marks[0]!.attributes('aria-hidden')).toBe('true');
+  });
+
+  it('has no check column without checkable items', async () => {
+    const wrapper = mountMenu();
+    await wrapper.find('.gt-overflow-menu__trigger').trigger('click');
+    expect(wrapper.find('.gt-overflow-menu__checkmark').exists()).toBe(false);
   });
 });

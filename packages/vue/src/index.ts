@@ -121,6 +121,12 @@ export type {
 } from './atoms/Cluster';
 export { GTStack } from './atoms/Stack';
 export type { LayoutGap, StackProps } from './atoms/Stack';
+export { GTStatusLamp } from './atoms/StatusLamp';
+export type {
+  StatusLampProps,
+  StatusLampSize,
+  StatusLampState,
+} from './atoms/StatusLamp';
 export { GTToggle } from './atoms/Toggle';
 export type { ToggleProps, ToggleSize } from './atoms/Toggle';
 
@@ -302,6 +308,15 @@ export type {
 } from './molecules/CommandPalette';
 export { GTNavLink, GTNavList } from './molecules/NavLink';
 export type { NavLinkProps, NavLinkItem } from './molecules/NavLink';
+export { GTMenuBar } from './molecules/MenuBar';
+export type {
+  MenuBarEntry,
+  MenuBarItem,
+  MenuBarLabelSlotProps,
+  MenuBarMenu,
+  MenuBarProps,
+  MenuBarSeparator,
+} from './molecules/MenuBar';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
 export type {
   OverflowMenuProps,

@@ -1,8 +1,17 @@
 <script setup lang="ts">
-  import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
+  import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    useId,
+    watch,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTAvatar } from '../../atoms/Avatar';
   import { GTIcon } from '../../atoms/Icon';
+  import { typeaheadIndex } from './typeahead';
   import type {
     OverflowMenuGroup,
     OverflowMenuItem,
@@ -11,16 +20,22 @@
   } from './types';
 
   const props = withDefaults(defineProps<OverflowMenuProps>(), {
+    // Explicit undefined: an absent boolean prop would otherwise be `false`,
+    // and the menu could not tell "not controlled" from "closed".
+    open: undefined,
     items: () => [],
     groups: undefined,
     label: undefined,
     align: 'right',
     ariaLabel: 'Flere muligheder',
     dotLabel: 'ny aktivitet',
+    triggerRole: undefined,
+    triggerTabindex: undefined,
   });
 
   const emit = defineEmits<{
     select: [item: OverflowMenuItem];
+    'update:open': [open: boolean];
   }>();
 
   defineSlots<{
@@ -35,7 +50,8 @@
 
   const menuId = `overflow-${useId()}`;
   const triggerId = `${menuId}-trigger`;
-  const isOpen = ref(false);
+  const localOpen = ref(false);
+  const isOpen = computed(() => props.open ?? localOpen.value);
   const triggerRef = ref<HTMLElement | null>(null);
   const panelRef = ref<HTMLElement | null>(null);
   const panelPosition = ref<Record<string, string>>({});
@@ -51,6 +67,19 @@
   const sections = computed<OverflowMenuGroup[]>(() =>
     grouped.value ? props.groups! : [{ items: props.items }],
   );
+
+  const enabledItems = computed(() =>
+    sections.value.flatMap(section => section.items.filter(i => !i.disabled)),
+  );
+
+  /** One checkable item gives the whole menu a check column, so labels align. */
+  const hasChecks = computed(() =>
+    sections.value.some(section => section.items.some(isCheckable)),
+  );
+
+  function isCheckable(item: OverflowMenuItem) {
+    return item.checked !== undefined && !item.href;
+  }
 
   const descId = (g: number, i: number) => `${menuId}-desc-${g}-${i}`;
   const hintId = (g: number, i: number) => `${menuId}-hint-${g}-${i}`;
@@ -68,6 +97,11 @@
   function relFor(item: OverflowMenuItem) {
     if (item.rel) return item.rel;
     return item.target === '_blank' ? 'noopener noreferrer' : undefined;
+  }
+
+  function setOpen(open: boolean) {
+    localOpen.value = open;
+    emit('update:open', open);
   }
 
   function toggle() {
@@ -107,32 +141,73 @@
     panelPosition.value = style;
   }
 
-  function open() {
-    isOpen.value = true;
-    document.addEventListener('click', onOutsideClick);
+  // `[role^=]`: plain items and checkable ones (menuitemcheckbox).
+  const enabledSelector = '[role^="menuitem"]:not([aria-disabled="true"])';
+
+  function itemElements() {
+    return Array.from(
+      panelRef.value?.querySelectorAll<HTMLElement>(enabledSelector) ?? [],
+    );
+  }
+
+  /** Where the next opening puts focus. */
+  let focusOnOpen: 'first' | 'last' = 'first';
+
+  function open(focus: 'first' | 'last' = 'first') {
+    focusOnOpen = focus;
+    setOpen(true);
+  }
+
+  function close(restoreFocus = true) {
+    setOpen(false);
+    if (restoreFocus) triggerRef.value?.focus();
+  }
+
+  // Everything that follows from being open or closed hangs on the state, not
+  // on the click, so it also runs when a parent changes `open`.
+  function onOpened() {
+    const focus = focusOnOpen;
+    focusOnOpen = 'first';
+    // Capture: a click handler that sets `open` has already passed the capture
+    // phase, so the opening click itself is not taken for an outside click.
+    document.addEventListener('click', onOutsideClick, true);
     nextTick(() => {
       computePosition();
+      const items = itemElements();
       // Start on the current choice when there is one (e.g. a switcher).
-      const enabled = '[role="menuitem"]:not([aria-disabled="true"])';
-      const first =
-        panelRef.value?.querySelector<HTMLElement>(
-          `${enabled}[aria-current="true"]`,
-        ) ?? panelRef.value?.querySelector<HTMLElement>(enabled);
-      first?.focus();
+      const target =
+        focus === 'last'
+          ? items[items.length - 1]
+          : (items.find(el => el.getAttribute('aria-current') === 'true') ??
+            items[0]);
+      target?.focus();
     });
   }
 
-  function close() {
-    isOpen.value = false;
-    document.removeEventListener('click', onOutsideClick);
-    triggerRef.value?.focus();
+  function onClosed() {
+    document.removeEventListener('click', onOutsideClick, true);
+    // Closed from outside while focus is on an item: the item is about to go
+    // away, so hand focus back instead of dropping it on the body.
+    if (panelRef.value?.contains(document.activeElement))
+      triggerRef.value?.focus();
   }
 
+  // Runs before the DOM update, so onClosed still sees the panel.
+  watch(isOpen, now => (now ? onOpened() : onClosed()));
+  onMounted(() => {
+    if (isOpen.value) onOpened();
+  });
+
   function onOutsideClick(e: Event) {
-    const target = e.target as HTMLElement;
+    const target = e.target as Node;
     if (triggerRef.value?.contains(target) || panelRef.value?.contains(target))
       return;
-    close();
+    // Focus goes back to the trigger unless the click moved it elsewhere, e.g.
+    // into a text field.
+    const active = document.activeElement;
+    close(
+      !active || active === document.body || !!panelRef.value?.contains(active),
+    );
   }
 
   // Links navigate: only items without href (buttons) and disabled items have
@@ -148,18 +223,21 @@
   }
 
   function onKeydown(e: Event) {
-    const ke = e as { key?: string };
+    const ke = e as KeyboardEvent;
     if (!ke.key) return;
-    const items = Array.from(
-      panelRef.value?.querySelectorAll<HTMLElement>(
-        '[role="menuitem"]:not([aria-disabled="true"])',
-      ) ?? [],
-    );
+    if (!isOpen.value) {
+      // APG menu button: Down opens on the first item, Up on the last.
+      if (ke.key === 'ArrowDown' || ke.key === 'ArrowUp') {
+        e.preventDefault();
+        open(ke.key === 'ArrowUp' ? 'last' : 'first');
+      }
+      return;
+    }
+    const items = itemElements();
     const idx = items.indexOf(document.activeElement as HTMLElement);
 
     switch (ke.key) {
       case 'Escape':
-        if (!isOpen.value) return;
         // The open menu is the topmost layer: a modal or drawer around it
         // must not close on the same press.
         e.preventDefault();
@@ -191,11 +269,16 @@
         e.preventDefault();
         items[items.length - 1]?.focus();
         break;
+      default: {
+        if (idx < 0 || ke.ctrlKey || ke.metaKey || ke.altKey) return;
+        const labels = enabledItems.value.map(item => item.label);
+        items[typeaheadIndex(labels, idx, ke.key)]?.focus();
+      }
     }
   }
 
   onBeforeUnmount(() => {
-    document.removeEventListener('click', onOutsideClick);
+    document.removeEventListener('click', onOutsideClick, true);
   });
 </script>
 
@@ -208,6 +291,7 @@
         [`${base}--bordered`]: !!label,
       },
     ]"
+    :role="triggerRole ? 'none' : undefined"
     @keydown="onKeydown"
   >
     <button
@@ -215,6 +299,8 @@
       ref="triggerRef"
       :class="`${base}__trigger`"
       type="button"
+      :role="triggerRole"
+      :tabindex="triggerTabindex"
       :aria-expanded="isOpen"
       aria-haspopup="menu"
       :aria-controls="menuId"
@@ -281,13 +367,20 @@
                     [`${base}__link--current`]: item.current,
                   },
                 ]"
-                role="menuitem"
+                :role="isCheckable(item) ? 'menuitemcheckbox' : 'menuitem'"
+                :aria-checked="isCheckable(item) ? item.checked : undefined"
                 :tabindex="item.disabled ? -1 : 0"
                 :aria-disabled="item.disabled || undefined"
                 :aria-current="item.current ? 'true' : undefined"
                 :aria-describedby="describedBy(item, g, i)"
                 @click="onItemClick($event, item)"
               >
+                <span
+                  v-if="hasChecks"
+                  :class="`${base}__checkmark`"
+                  aria-hidden="true"
+                  >{{ isCheckable(item) && item.checked ? '\u2713' : '' }}</span
+                >
                 <GTIcon
                   v-if="item.icon"
                   :name="item.icon"
@@ -480,6 +573,12 @@
       width: 1rem;
       height: 1rem;
       color: tokens.color('primary');
+    }
+
+    // Check column, reserved on every item once one item is checkable.
+    &__checkmark {
+      flex-shrink: 0;
+      width: 1em;
     }
 
     &__divider {
