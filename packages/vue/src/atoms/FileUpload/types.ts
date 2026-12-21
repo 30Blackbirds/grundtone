@@ -40,6 +40,8 @@ export interface FileUploadProps {
   dropText?: string;
   /** Drop zone browse action text (emphasised, after `dropText`) */
   browseText?: string;
+  /** BCP 47 locale for the formatted file sizes */
+  locale?: string;
   /** Size limit line in the drop zone; receives the formatted size, e.g. "5 MB" */
   maxSizeLabel?: (size: string) => string;
   /** Message emitted by `error` for a file over `maxSize`; receives the file name and the formatted limit */
