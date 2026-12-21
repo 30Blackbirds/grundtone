@@ -347,12 +347,6 @@
   flex-wrap: wrap;
 }
 
-.site-footer__legal {
-  font-size: 0.69rem;
-  color: var(--color-text-tertiary);
-  margin-top: var(--space-sm);
-}
-
 /* ── A11y ───────────────────────────────────────────────── */
 .visually-hidden {
   position: absolute;
