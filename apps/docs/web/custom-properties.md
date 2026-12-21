@@ -186,6 +186,27 @@ var(--color-background)
 
 ---
 
+## Optional Tokens
+
+Not emitted on `:root`. Each has a default where it is used, and takes effect when you set it on the
+element or an ancestor.
+
+| Custom property            | Default                    | Used by                                   |
+| -------------------------- | -------------------------- | ----------------------------------------- |
+| `--desk-dot-gap`           | `var(--space-md)`          | `.desk`                                   |
+| `--desk-dot-size`          | `var(--border-width-thin)` | `.desk`                                   |
+| `--titlebar-stripe-width`  | `var(--border-width-thin)` | `.window-striped`                         |
+| `--titlebar-gap-width`     | `var(--border-width-thin)` | `.window-striped`                         |
+| `--titlebar-stripe-offset` | `0px`                      | `.window-striped`                         |
+| `--titlebar-height`        | `2.5rem`                   | Window cards and modals                   |
+| `--rise-distance`          | `var(--space-sm)`          | `.animate-rise`, GTModal rise transition  |
+| `--rise-duration`          | `var(--duration-base)`     | `.animate-rise`, GTModal rise transition  |
+
+See [Desk and window title bar](/web/colors#desk-and-window-title-bar) and
+[Enter animation](/web/transitions#enter-animation).
+
+---
+
 ## Overriding at Runtime
 
 All properties can be overridden on any element:

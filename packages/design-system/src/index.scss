@@ -147,3 +147,13 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
 :root {
   color-scheme: light dark;
 }
+
+// Opt-in mode: data-theme on <html> picks one side of every light-dark()
+// token instead of the system setting.
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}

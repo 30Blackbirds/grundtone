@@ -41,6 +41,8 @@ describe('package entry', () => {
     'GTKbd',
     'GTCommandPalette',
     'useCommandPaletteShortcut',
+    'GT_DIALOG_DEFAULTS_KEY',
+    'provideDialogDefaults',
     'useDebouncedRef',
     'GTCluster',
     'GTPageHeader',
