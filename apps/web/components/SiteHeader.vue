@@ -1,9 +1,8 @@
 <script setup lang="ts">
-  // Sentry-model nav (jf. [cmo]-retningen 2026-07-10): OSS-identiteten ejer
-  // navigationen — Docs/Components/GitHub er de primære destinationer.
-  // Studio står som den ENE fremhævede knap til højre (Sentrys
-  // "Get Started"-plads), men med tier-sprog, ikke som konkurrerende produkt.
-  // Engelsk chrome (Allan-direktiv 2026-08-04; cmo gjorde engelsk kanonisk).
+  // The open source identity owns the navigation: Docs, Components and GitHub
+  // are the primary destinations. Studio is the ONE highlighted button on the
+  // right (the usual "Get Started" slot), phrased as a tier, not as a
+  // competing product. Header chrome is English.
   const route = useRoute();
   const onStudio = computed(() => route.path.startsWith('/studio'));
 </script>

@@ -63,7 +63,7 @@ describe('pageSeo', () => {
   });
 });
 
-describe('konstanterne er [cmo]s, ordret', () => {
+describe('site-wide constants are pinned verbatim', () => {
   it('pinner apex-teksten', () => {
     expect(OG_TITLE).toBe('grundtone — change your brand in one place');
     expect(OG_DESCRIPTION).toBe(

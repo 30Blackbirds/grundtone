@@ -1,25 +1,23 @@
 <script setup lang="ts">
   import { OG_DESCRIPTION_STUDIO_DA, pageSeo } from '../lib/seo';
-  // studio.grundtone.com — tier/upgrade-siden (Sentry-model: en del af
-  // grundtone-huset, ikke et frit svævende brand). Ingen priser (ikke sat) —
-  // kun "per brand, ikke per bruger"-princippet + early access-CTA.
+  // studio.grundtone.com: the tier/upgrade page (part of the grundtone house,
+  // not a free-floating brand). No prices (not set), only the "per brand, not
+  // per user" principle and an early access CTA.
   //
-  // Early access-CTA er en mailto indtil en waitlist-endpoint findes.
-  // hello@grundtone.com er nu fuldt live (MX på Proton, SPF/DKIM/DMARC grønt,
-  // domænet verificeret — bekræftet af [infra] 2026-07-28). Vi bruger
-  // brand-domænets adresse.
+  // The early access CTA is a mailto until a waitlist endpoint exists.
+  // hello@grundtone.com is fully live (MX, SPF/DKIM/DMARC and domain
+  // verification are in place). We use the brand domain's address.
   useHead({
     title: 'grundtone Studio — dit brand, overalt, uden at røre koden',
-    // Sitets globale lang er "en" (nuxt.config), men denne side består på
-    // dansk til [cmo] leverer Side 2-kanonen — uden override læser
-    // skærmlæsere dansk tekst med engelsk stemme.
+    // The site-wide lang is "en" (nuxt.config), but this page stays Danish
+    // until English canonical copy exists; without the override, screen
+    // readers would read Danish text with an English voice.
     htmlAttrs: { lang: 'da' },
-    // og:title genbruger sidens EGEN godkendte titel frem for den site-brede
-    // engelske — kortet skal matche det man lander paa.
+    // og:title reuses the page's OWN approved title instead of the site-wide
+    // English one: the card must match what the visitor lands on.
     //
-    // og:description er nu ogsaa sidens egen: [cmo] leverede en dansk tekst
-    // til /studio (docs@ad140fe). Den er BEVIDST ikke en oversaettelse af
-    // apex-teksten — Studio er et andet produkt end biblioteket.
+    // og:description is also the page's own, deliberately not a translation
+    // of the apex text: Studio is a different product than the library.
     ...pageSeo({
       path: '/studio',
       title: 'grundtone Studio — dit brand, overalt, uden at røre koden',
@@ -36,7 +34,7 @@
   <div>
     <!-- GTHero (#128) — landing.css' lokale .hero-styles er fjernet; begge
          sider konsumerer nu samme organism. Dansk copy her består indtil
-         [cmo] leverer engelsk kanon for /studio (Side 2 i briefen). -->
+         engelsk kanon for /studio foreligger. -->
     <GTHero
       title="Dit brand, overalt — uden at røre koden."
       subtitle="Skift farver, typografi og logo på tværs af web, app og email i ét visuelt interface. Live på sekunder. Per brand, ikke per bruger."
@@ -72,8 +70,8 @@
         Træk i en farveskyder — se komponenterne opdatere live. Publicér — og
         det rammer web, app og email-skabeloner på én gang.
       </p>
-      <!-- Demo-sektion: interaktiv demo/screencast koordineres med [designer]
-           (brief-krav). Pladsholderen holder layoutet ærligt indtil da. -->
+      <!-- Demo section: an interactive demo/screencast is still to come. The
+           placeholder keeps the layout honest until then. -->
       <div
         class="demo-placeholder"
         role="img"
@@ -129,14 +127,16 @@
           SSO/SCIM, ubegrænsede brands.
         </GTCard>
       </div>
-      <!-- 🔴 Garanti-formuleringen er KANONISK ([jura], vilkaars-bilaget
-           1ed4892) og bevidst snaevrere end eller lig med §6 — aldrig bredere.
-           Tre led der ikke maa falde vaek hver for sig: (1) "din plan" — §6.3(a)
-           binder garantien til PLANEN, ikke kontoen; et planskifte starter en
-           ny periode til dagspris. (2) "din foerste betalte periode" — §6.2's
-           startpunkt; "tegningstidspunktet" er IKKE det samme (proeveperiode,
-           midt-i-maaned, forsinket foerste betaling). (3) §6-henvisningen.
-           Ret ALDRIG denne tekst frit — kopiér fra bilaget. -->
+      <!-- 🔴 The guarantee wording is CANONICAL (taken from the subscription
+           terms annex) and deliberately narrower than or equal to §6, never
+           broader.
+           Three parts must not be dropped individually: (1) "your plan": the
+           guarantee is bound to the PLAN, not the account; a plan change
+           starts a new period at the daily rate. (2) "your first paid
+           period": the start point; the sign-up moment is NOT the same
+           (trial period, mid-month, delayed first payment). (3) The
+           reference to §6. NEVER edit this text freely; copy it from the
+           annex. -->
       <p class="section__lead">
         <strong>Intro-pris-garanti:</strong> tegner du en betalt plan nu, stiger
         prisen på <strong>din plan</strong> ikke i
