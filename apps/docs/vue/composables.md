@@ -11,6 +11,7 @@ All composables and validators are available from `@grundtone/vue`. In Nuxt, com
 | [useDateField](/vue/use-date-field) | Date field state with validation (for GTDateInput) |
 | [useFormValidation](/vue/use-form-validation) | Form-level validation aggregator |
 | [useDebouncedRef](#usedebouncedref) | A copy of a ref that follows it after a pause |
+| [useDownload](/vue/use-download) | Save a Blob as a file (SSR-safe) |
 
 ## useDebouncedRef
 

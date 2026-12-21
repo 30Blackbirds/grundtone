@@ -1,0 +1,40 @@
+// Component: .page-header
+// Title (and description) with actions; the actions wrap below on narrow screens.
+// <header class="page-header">
+//   <div class="page-header__text"><h1 class="page-header__title">…</h1></div>
+//   <div class="page-header__actions">…</div>
+// </header>
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.page-header__text {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.page-header__title {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.page-header__description {
+  margin: var(--space-xs) 0 0;
+  color: var(--color-text-secondary);
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}

@@ -241,3 +241,29 @@ describe('empty state, table loading and editing, small search field', () => {
     );
   });
 });
+
+describe('layout primitives and pagination', () => {
+  it.each([
+    '.stack',
+    '.stack--gap-none',
+    '.stack--gap-lg',
+    '.cluster',
+    '.cluster--gap-sm',
+    '.cluster--align-baseline',
+    '.cluster--justify-between',
+    '.page-header',
+    '.page-header__actions',
+    '.pagination',
+    '.pagination__range',
+    '.pagination__button',
+    '.pagination__page--current',
+    '.pagination__ellipsis',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('takes the gap from the spacing tokens', () => {
+    expect(css).toMatch(/\.stack--gap-lg\s*\{\s*gap:\s*var\(--space-lg\)/);
+  });
+});
