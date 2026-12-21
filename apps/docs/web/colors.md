@@ -444,7 +444,7 @@ export default defineNuxtConfig({
 ```
 
 The Nuxt plugin applies the correct theme based on system preference (`prefers-color-scheme`) and
-reacts to changes.
+reacts to changes. To let people choose, use [`useThemeMode()`](/vue/nuxt#theme-mode).
 
 ---
 

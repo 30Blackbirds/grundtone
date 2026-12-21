@@ -104,6 +104,8 @@ import { formatDate, toIsoDate, formatPhoneNumber } from '@grundtone/utils';
 formatDate('2027-06-30'); // → '30. juni 2027' (calendar day, no time-zone shift)
 formatDate(new Date('2027-03-01T23:30:00Z')); // → '2. marts 2027' (Europe/Copenhagen)
 formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // → '1. marts 2027'
+formatDate('2027-06-30T12:30:00Z', { time: true }); // → '30. juni 2027 kl. 14.30'
+formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // → '30 June 2027 at 14:30'
 toIsoDate({ day: '5', month: '3', year: '1990' }); // → '1990-03-05' (null if invalid)
 formatPhoneNumber('12345678'); // → '12 34 56 78'
 formatBytes(1536); // → '1,5 KB' (1024-based, one decimal below 10)
@@ -112,4 +114,5 @@ formatAccept('image/png,.pdf'); // → 'PNG, PDF' (image/* → 'Billeder'; pass 
 ```
 
 `formatDate` reads `Date` instances and full ISO timestamps in `options.timeZone` (default
-`'Europe/Copenhagen'`). A bare `'YYYY-MM-DD'` string is a calendar day and ignores it.
+`'Europe/Copenhagen'`). A bare `'YYYY-MM-DD'` string is a calendar day and ignores it, and `time`
+too. An invalid date throws a `RangeError`.

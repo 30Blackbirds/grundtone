@@ -157,7 +157,12 @@ Remove default list styling.
 ```scss
 .nav-list { @include gt.unstyled-list; }
 // → padding-left: 0; list-style: none;
+
+.cards { @include gt.unstyled-list($reset-items: true); }
+// → also removes the base margin between the items
 ```
+
+In HTML, use the [`list-none`](/web/el-list#without-markers) class.
 
 ---
 

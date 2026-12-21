@@ -50,7 +50,7 @@ Radio buttons let the user select one option from a visible list. Uses native `<
 | `.choice--checked` | Selected state |
 | `.choice--error` | Error state |
 | `.choice--disabled` | Disabled state |
-| `.choice__input` | Hidden native input |
+| `.choice__input` | Native input, transparent, on top of the indicator |
 | `.choice__indicator` | Custom visual circle/square |
 | `.choice__body` | Label + hint container |
 | `.choice__label` | Option label text |
@@ -64,6 +64,7 @@ Radio buttons let the user select one option from a visible list. Uses native `<
 - `role="radiogroup"` on the list
 - Focus visible on indicator via `:focus-visible` on input
 - Label click selects option (native `<label for>`)
+- [In browser tests](/web/c-checkbox#in-browser-tests)
 
 ## References
 

@@ -53,21 +53,26 @@
   $prefix: 'gt' !default;
 
   .#{$prefix}-choice {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: tokens.space('sm');
     cursor: pointer;
 
+    // Invisible, but exactly on the indicator: the native input is what a click,
+    // a touch-exploring screen reader or a browser test hits.
     &__input {
       position: absolute;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0.125rem 0 0;
       opacity: 0;
-      width: 0;
-      height: 0;
-      pointer-events: none;
+      cursor: inherit;
     }
 
     &__indicator {
       flex-shrink: 0;
+      pointer-events: none; // the input on top of it takes the click
       width: 1.25rem;
       height: 1.25rem;
       margin-top: 0.125rem;

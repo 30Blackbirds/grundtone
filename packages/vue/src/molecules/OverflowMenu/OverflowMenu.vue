@@ -29,6 +29,7 @@
     align: 'right',
     ariaLabel: 'Flere muligheder',
     dotLabel: 'ny aktivitet',
+    triggerDot: false,
     triggerRole: undefined,
     triggerTabindex: undefined,
   });
@@ -75,6 +76,20 @@
   /** One checkable item gives the whole menu a check column, so labels align. */
   const hasChecks = computed(() =>
     sections.value.some(section => section.items.some(isCheckable)),
+  );
+
+  /** Only while closed: in the open menu the items show their own dots. */
+  const showTriggerDot = computed(
+    () =>
+      props.triggerDot &&
+      !isOpen.value &&
+      sections.value.some(section => section.items.some(item => item.dot)),
+  );
+
+  const triggerAriaLabel = computed(() =>
+    showTriggerDot.value
+      ? `${props.ariaLabel}, ${props.dotLabel}`
+      : props.ariaLabel,
   );
 
   function isCheckable(item: OverflowMenuItem) {
@@ -304,13 +319,20 @@
       :aria-expanded="isOpen"
       aria-haspopup="menu"
       :aria-controls="menuId"
-      :aria-label="label || $slots.trigger ? undefined : ariaLabel"
+      :aria-label="label || $slots.trigger ? undefined : triggerAriaLabel"
       @click.stop="toggle"
     >
       <slot name="trigger" :open="isOpen">
         <span v-if="label">{{ label }}</span>
         <span v-else aria-hidden="true">&#x22EF;</span>
       </slot>
+      <template v-if="showTriggerDot">
+        <span
+          :class="[`${base}__dot`, `${base}__dot--trigger`]"
+          aria-hidden="true"
+        />
+        <span class="sr-only">, {{ dotLabel }}</span>
+      </template>
     </button>
 
     <!-- With a footer the panel holds the menu and the footer side by side in
@@ -461,6 +483,7 @@
     display: inline-block;
 
     &__trigger {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -566,6 +589,13 @@
       height: 0.5rem;
       border-radius: tokens.radius('full');
       background: tokens.color('primary');
+
+      // In the corner, so the trigger keeps its size when the dot comes and goes.
+      &--trigger {
+        position: absolute;
+        top: 0.125rem;
+        right: 0.125rem;
+      }
     }
 
     &__check {

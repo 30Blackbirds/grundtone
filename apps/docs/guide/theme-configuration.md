@@ -252,8 +252,12 @@ tokens per mode:
 Set it on `<html>`, not on part of a page: in the `@grundtone/vue` stylesheet the tokens are resolved
 there for older browsers, so a nested `data-theme` does not change them.
 
+In Nuxt, [`useThemeMode()`](/vue/nuxt#theme-mode) stores the person's choice in a cookie and sets the
+attribute for you, on the server too.
+
 `GrundtoneThemeProvider`, the Nuxt `theme` option and `applyThemeToDOM()` write one mode's values
-inline on `<html>`, and inline values win over `data-theme`. Use one approach or the other.
+inline on `<html>`, and inline values win over `data-theme`. Use one approach or the other. The Nuxt `theme` option is the exception: it
+follows `useThemeMode()`.
 
 ## Changing the Default Colors (Self-Hosting)
 

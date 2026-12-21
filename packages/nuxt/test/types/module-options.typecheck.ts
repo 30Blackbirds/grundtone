@@ -25,3 +25,12 @@ export const notADialogDefault: ModuleOptions = {
   // @ts-expect-error unknown variant
   dialogDefaults: { variant: 'nope' },
 };
+
+export const withThemeMode: ModuleOptions = {
+  themeMode: { default: 'dark', cookieName: 'theme', inlineScript: true },
+};
+
+export const notAThemeMode: ModuleOptions = {
+  // @ts-expect-error the setting that follows the device is `system`
+  themeMode: { default: 'auto' },
+};

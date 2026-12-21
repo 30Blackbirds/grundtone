@@ -20,24 +20,38 @@ export interface FormatDateOptions {
    * days and are never shifted.
    */
   timeZone?: string;
+  /** BCP 47 locale the date is written in. Defaults to `'da-DK'`. */
+  locale?: string;
+  /**
+   * Add the time of day (hours and minutes, in the clock the locale uses).
+   * Ignored for bare `YYYY-MM-DD` strings, which have no time.
+   */
+  time?: boolean;
 }
 
+const DEFAULT_LOCALE = 'da-DK';
 const DEFAULT_TIME_ZONE = 'Europe/Copenhagen';
 const BARE_ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /**
- * Formats a date in Danish long format, e.g. "30. juni 2027".
+ * Formats a date in long format, e.g. "30. juni 2027", in Danish unless
+ * `options.locale` says otherwise. `options.time` adds the time of day.
  *
  * - A bare `'YYYY-MM-DD'` string is a calendar day: it is formatted as is,
  *   without any time-zone shift, whatever the process time zone is.
  * - A `Date` or any other date string (e.g. a full ISO timestamp) is an
  *   instant: the calendar day is read in `options.timeZone`, default
- *   `'Europe/Copenhagen'`.
+ *   `'Europe/Copenhagen'`, summer time included.
+ *
+ * @throws {RangeError} For a date that cannot be parsed, an unknown time zone or
+ *   an invalid locale.
  *
  * @example
  * formatDate('2027-06-30'); // '30. juni 2027'
  * formatDate(new Date('2027-03-01T23:30:00Z')); // '2. marts 2027'
  * formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // '1. marts 2027'
+ * formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30'
+ * formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // '30 June 2027 at 14:30'
  */
 export const formatDate = (
   date: Date | string,
@@ -55,10 +69,14 @@ export const formatDate = (
     instant = typeof date === 'string' ? new Date(date) : date;
   }
 
-  return new Intl.DateTimeFormat('da-DK', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  // Intl does not mix a time style with separate date fields. The long date
+  // style writes the same date as the fields do.
+  const fields: Intl.DateTimeFormatOptions =
+    options.time && !bare
+      ? { dateStyle: 'long', timeStyle: 'short' }
+      : { year: 'numeric', month: 'long', day: 'numeric' };
+  return new Intl.DateTimeFormat(options.locale ?? DEFAULT_LOCALE, {
+    ...fields,
     timeZone,
   }).format(instant);
 };

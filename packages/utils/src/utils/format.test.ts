@@ -60,8 +60,66 @@ describe('formatDate', () => {
     expect(formatDate(new Date('2027-06-30T12:00:00Z'))).toBe('30. juni 2027');
   });
 
+  it('writes the date in the given locale', () => {
+    const date = '2027-06-30';
+    expect(formatDate(date, { locale: 'da-DK' })).toBe(formatDate(date));
+    expect(formatDate(date, { locale: 'en-GB' })).toBe('30 June 2027');
+    expect(formatDate(date, { locale: 'en-US' })).toBe('June 30, 2027');
+    expect(formatDate(date, { locale: 'de' })).toBe('30. Juni 2027');
+  });
+
+  describe('with time', () => {
+    const summer = '2027-06-30T12:30:00Z';
+    const winter = '2027-01-05T07:05:00Z';
+
+    it.each(processZones)('uses Danish time by default in TZ=%s', zone => {
+      process.env.TZ = zone;
+      expect(formatDate(summer, { time: true })).toBe(
+        '30. juni 2027 kl. 14.30',
+      );
+      expect(formatDate(new Date(winter), { time: true })).toBe(
+        '5. januar 2027 kl. 08.05',
+      );
+    });
+
+    it('switches between winter and summer time at the right minute', () => {
+      const at = (iso: string) =>
+        formatDate(iso, { time: true, locale: 'en-GB' });
+      expect(at('2027-03-28T00:59:00Z')).toBe('28 March 2027 at 01:59');
+      expect(at('2027-03-28T01:00:00Z')).toBe('28 March 2027 at 03:00');
+      expect(at('2027-10-31T00:59:00Z')).toBe('31 October 2027 at 02:59');
+      expect(at('2027-10-31T01:00:00Z')).toBe('31 October 2027 at 02:00');
+    });
+
+    it('takes the time zone and the locale together', () => {
+      const options = {
+        time: true,
+        locale: 'en-US',
+        timeZone: 'America/New_York',
+      };
+      // Newer ICU data puts a narrow no-break space before AM and PM.
+      expect(formatDate(summer, options).replace(/\s/gu, ' ')).toBe(
+        'June 30, 2027 at 8:30 AM',
+      );
+    });
+
+    it('adds no time to a bare calendar day, which has none', () => {
+      expect(formatDate('2027-06-30', { time: true })).toBe('30. juni 2027');
+    });
+  });
+
   it('throws a RangeError for an unparseable date, as before', () => {
     expect(() => formatDate('not a date')).toThrow(RangeError);
+    expect(() => formatDate(new Date(NaN), { time: true })).toThrow(RangeError);
+  });
+
+  it('throws a RangeError for an unknown time zone or invalid locale', () => {
+    expect(() =>
+      formatDate('2027-06-30T12:30:00Z', { timeZone: 'No/Where' }),
+    ).toThrow(RangeError);
+    expect(() => formatDate('2027-06-30', { locale: 'not_a_locale' })).toThrow(
+      RangeError,
+    );
   });
 });
 

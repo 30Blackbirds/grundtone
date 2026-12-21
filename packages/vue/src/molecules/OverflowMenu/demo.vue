@@ -142,6 +142,7 @@
       <h3>Switcher (avatar, sub-line, current, unread dot)</h3>
       <GTOverflowMenu
         :label="places.find(p => p.value === currentPlace)?.label"
+        trigger-dot
         align="left"
         :items="
           places.map(place => ({

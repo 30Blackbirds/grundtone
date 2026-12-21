@@ -24,6 +24,11 @@ const components: Registered[] = [];
 const imports: Registered[] = [];
 const dirCalls: string[] = [];
 
+// The module's own composables need Nuxt, so they live in its runtime folder
+// and not in another package.
+const ownRuntime = new URL('./runtime/', import.meta.url).pathname;
+const isOwn = (entry: Registered) => entry.from.startsWith(ownRuntime);
+
 vi.mock('@nuxt/kit', () => ({
   // Enough of defineNuxtModule to call setup with the module's own defaults.
   defineNuxtModule:
@@ -35,7 +40,9 @@ vi.mock('@nuxt/kit', () => ({
       def.setup({ ...def.defaults, ...options }, nuxt),
   addComponent: (c: { name: string; export: string; filePath: string }) =>
     components.push({ name: c.name, from: c.filePath }),
-  addImports: (list: { name: string; from: string }[]) => imports.push(...list),
+  addImports: (list: Registered | Registered[]) =>
+    imports.push(...[list].flat()),
+  addPlugin: () => {},
   // If the module ever goes back to directory scanning, these record it
   // instead of throwing — the assertion below names the defect.
   addComponentsDir: (c: { path: string }) => dirCalls.push(c.path),
@@ -94,6 +101,7 @@ describe('everything is registered from the package entry', () => {
     ]);
     const composableSources = imports
       .filter(i => i.name.startsWith('use') || i.name.startsWith('GT'))
+      .filter(i => !isOwn(i))
       .map(i => i.from);
     expect([...new Set(composableSources)]).toEqual(['@grundtone/vue']);
   });
@@ -111,7 +119,7 @@ describe('everything is registered from the package entry', () => {
       '@grundtone/utils': '../../utils',
     };
 
-    const registered = [...components, ...imports];
+    const registered = [...components, ...imports].filter(e => !isOwn(e));
     expect(registered.length).toBeGreaterThan(50);
     for (const entry of registered) {
       const [scope, name, ...rest] = entry.from.split('/');
@@ -181,7 +189,7 @@ describe('everything is registered from the package entry', () => {
   // from package.json leaves the installed symlink (manifest red, resolution
   // green), and deleting the symlink leaves the manifest (the reverse).
   function registeredPackages(): string[] {
-    const registered = [...components, ...imports];
+    const registered = [...components, ...imports].filter(e => !isOwn(e));
     // Denominator, so neither cell can pass by registering nothing.
     expect(registered.length).toBeGreaterThan(50);
     const packages = [
@@ -225,6 +233,11 @@ describe('everything is registered from the package entry', () => {
         pkgName,
       ).not.toThrow();
     }
+  });
+
+  it('registers only its own composable from its own runtime folder', async () => {
+    await module({}, fakeNuxt());
+    expect(imports.filter(isOwn).map(i => i.name)).toEqual(['useThemeMode']);
   });
 
   it('honours a custom prefix without changing the export it points at', async () => {

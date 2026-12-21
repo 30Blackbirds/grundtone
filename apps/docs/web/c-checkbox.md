@@ -65,6 +65,12 @@ All other classes (`.choice-group`, `.choice`, `.choice__*`) are shared with rad
 - Focus visible on indicator
 - Label click toggles (native `<label for>`)
 
+## In browser tests
+
+The native input is transparent and lies on top of the indicator, so a test can use it directly:
+`page.getByRole('checkbox', { name: 'Dansk' }).check()` in Playwright. The same works for radio
+buttons, and for the switch in [`GTToggle`](/vue/toggle) with `getByRole('switch')`.
+
 ## References
 
 - [GOV.UK Checkboxes](https://design-system.service.gov.uk/components/checkboxes/)
