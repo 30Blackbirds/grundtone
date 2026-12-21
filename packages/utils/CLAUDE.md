@@ -108,6 +108,7 @@ toIsoDate({ day: '5', month: '3', year: '1990' }); // → '1990-03-05' (null if 
 formatPhoneNumber('12345678'); // → '12 34 56 78'
 formatBytes(1536); // → '1,5 KB' (1024-based, one decimal below 10)
 fileMatchesAccept({ name: 'a.pdf', type: '' }, 'image/*,.pdf'); // → true
+formatAccept('image/png,.pdf'); // → 'PNG, PDF' (image/* → 'Billeder'; pass { image: 'Images' })
 ```
 
 `formatDate` reads `Date` instances and full ISO timestamps in `options.timeZone` (default

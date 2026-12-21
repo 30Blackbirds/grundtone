@@ -63,6 +63,15 @@ update `progress` and `error` as your requests report, and handle `retry`.
 />
 ```
 
+The accepted types are written as `PNG, JPEG, PDF`. For other words than the Danish ones for
+`image/*` and the like, set `accept-label`:
+
+```ts
+import { formatAccept } from '@grundtone/utils';
+
+const acceptLabel = (accept: string) => formatAccept(accept, { image: 'Images' });
+```
+
 Set `retryable: false` on an upload that a retry cannot help, such as a file the server finds too
 large. It shows the error without a retry button:
 
@@ -94,6 +103,7 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 | `browseText` | `string` | `'klik for at vælge'` | Emphasised browse action text after `dropText` |
 | `locale` | `string` | `'da-DK'` | Locale for the formatted file sizes |
 | `maxSizeLabel` | `(size) => string` | `'Maks …'` | Size limit line; receives the formatted size |
+| `acceptLabel` | `(accept) => string` | `'PNG, JPEG'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Billeder` |
 | `tooLargeMessage` | `(fileName, size) => string` | `'… er for stor (maks …)'` | Message of the `error` event for a file over `maxSize` |
 | `uploads` | `{ id, name, progress, error?, retryable? }[]` | `[]` | Uploads in progress; `progress` is `0..1`, `retryable` defaults to `true` |
 | `uploadProgressLabel` | `(fileName) => string` | `'Upload af …'` | Accessible name of an upload's progress bar |

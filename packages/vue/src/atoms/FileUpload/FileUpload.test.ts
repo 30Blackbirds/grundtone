@@ -306,8 +306,18 @@ describe('FileUpload drag and drop', () => {
         maxSizeLabel: (size: string) => `Max ${size}`,
       });
       expect(wrapper.find(`.${BASE}__hint`).text()).toBe(
-        'Max 2,0 KB · image/*',
+        'Max 2,0 KB · Billeder',
       );
+    });
+
+    it('names the accepted types, or uses acceptLabel', async () => {
+      const accept = 'image/png,image/webp,.pdf';
+      const wrapper = mountUpload({ accept });
+      const hint = wrapper.find(`.${BASE}__hint`);
+      expect(hint.text()).toBe('PNG, WebP, PDF');
+      expect(wrapper.find('input').attributes('accept')).toBe(accept);
+      await wrapper.setProps({ acceptLabel: (a: string) => `Only ${a}` });
+      expect(hint.text()).toBe(`Only ${accept}`);
     });
 
     it('builds the too-large error with tooLargeMessage', async () => {

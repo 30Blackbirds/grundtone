@@ -3,6 +3,7 @@
 '@grundtone/vue': minor
 '@grundtone/design-system': minor
 '@grundtone/nuxt': minor
+'@grundtone/utils': minor
 '@grundtone/mcp': patch
 ---
 
@@ -10,6 +11,8 @@
   `remove-formatting` and `graduation-cap`.
 - GTFileUpload: `retryable: false` on an entry in `uploads` leaves out the retry button. When a
   focused retry button disappears, focus moves to the row of that upload.
+- GTFileUpload writes the accepted types as `PNG, JPEG, PDF` instead of the raw `accept` value. The
+  new `acceptLabel` prop replaces the text. `@grundtone/utils` has the helper, `formatAccept`.
 - GTCommandPalette follows the dialog defaults (`provideDialogDefaults`, Nuxt `dialogDefaults`), and
   takes `transition`, `closePosition` and `titleAlign`. Its own props win.
 - GTModal, GTConfirmDialog and GTCommandPalette: `closeIcon="box"` draws the close button of the

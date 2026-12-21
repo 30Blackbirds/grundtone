@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, onBeforeUpdate, onUpdated, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { formatBytes, generateId } from '@grundtone/utils';
+  import { formatAccept, formatBytes, generateId } from '@grundtone/utils';
   import { useFileDrop } from '../../composables/useFileDrop';
   import { GTIcon } from '../Icon';
   import { GTMeter } from '../Meter';
@@ -17,6 +17,7 @@
     browseText: 'klik for at vælge',
     locale: 'da-DK',
     maxSizeLabel: (size: string) => `Maks ${size}`,
+    acceptLabel: (accept: string) => formatAccept(accept),
     tooLargeMessage: (fileName: string, size: string) =>
       `${fileName} er for stor (maks ${size})`,
     label: undefined,
@@ -169,7 +170,7 @@
           maxSizeLabel(fileSize(maxSize))
         }}</template>
         <template v-if="accept && maxSize"> · </template>
-        <template v-if="accept">{{ accept }}</template>
+        <template v-if="accept">{{ acceptLabel(accept) }}</template>
       </p>
 
       <input
