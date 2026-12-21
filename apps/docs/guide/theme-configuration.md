@@ -52,6 +52,8 @@ colors come from the theme you configure.
 | `secondary`, `secondaryLight`, `secondaryDark`                                                                                                          | Secondary actions               |
 | `success`, `successLight`, `successDark`, `warning`, `warningLight`, `warningDark`, `error`, `errorLight`, `errorDark`, `info`, `infoLight`, `infoDark` | Status and feedback             |
 | `background`, `backgroundAlt`, `surface`, `surfaceAlt`, `surfaceRaised`, `surfaceOverlay`                                                               | Backgrounds                     |
+| `modalBackdrop`                                                                                                                                         | Scrim behind modals and overlays |
+| `desk`, `deskDot`, `titlebarStripe`                                                                                                                     | Windowed app shells: desk, desk dots, striped window title bar |
 | `text`, `textSecondary`, `textTertiary`, `textInverse`, `textPlaceholder`, `textDisabled`                                                               | Text colors                     |
 | `borderLight`, `borderMedium`, `borderStrong`, `borderInverse`                                                                                          | Borders                         |
 | `focus`, `focusRing`                                                                                                                                    | Focus states                    |
@@ -149,6 +151,32 @@ React Native resolves it with `shadowToRN(layers, theme.colors)`. `color` stays 
 The `hard` shadow is an offset shadow with no blur — `4px 4px 0 0` in the `borderStrong` colour
 token. The card [window variant](/vue/card#window) uses it.
 
+Each mode has its own `shadowDefinitions`, so light and dark can draw the hard shadow in different
+colours or opacities. For example, 14% of the text colour in light and 50% black in dark:
+
+```ts
+const { light, dark } = createTheme({
+  light: {
+    shadowDefinitions: {
+      hard: [{ x: 4, y: 4, blur: 0, spread: 0, color: '#000000', opacity: 0.14, colorToken: 'text' }],
+    },
+  },
+  dark: {
+    shadowDefinitions: {
+      hard: [{ x: 4, y: 4, blur: 0, spread: 0, color: '#000000', opacity: 0.5 }],
+    },
+  },
+});
+```
+
+To change only the colour or the offset, set `shadowHard` (`x`, `y`, `color`, all optional) instead:
+`createTheme({ light: { shadowHard: { color: 'rgba(28,32,36,0.14)' } } })`. It sets
+`--shadow-hard-x`, `--shadow-hard-y` and `--shadow-hard-color`, from which `--shadow-hard` is built.
+`shadowDefinitions.hard` wins when you set it. React Native reads `shadowDefinitions.hard`.
+
+Apply each theme with `applyThemeToDOM()` (or `GTThemeProvider`) when its mode is active. Without
+overrides both modes keep the default `borderStrong` shadow.
+
 The `theme.shadows` object contains pre-built CSS `box-shadow` strings derived from these
 definitions — web consumers use it as before. The `theme.shadowDefinitions` object contains the
 structured data for cross-platform use:
@@ -179,6 +207,57 @@ corresponding export in `packages/core/src/theme-preset.ts` and rebuild:
 | `defaultZIndex`               | Z-index layer stack                   |
 
 ---
+
+## Applying only some tokens
+
+`applyThemeToDOM(theme)` writes every token of a full theme inline on the root element. If your app
+maps some tokens itself (for example in its own stylesheet), use `applyThemeTokens()` from
+`@grundtone/vue`. It writes only the variables you pass and never fills in defaults:
+
+```ts
+import { applyThemeTokens } from '@grundtone/vue';
+
+// Sets --color-primary and --radius-md; nothing else is touched.
+applyThemeTokens({
+  colors: { primary: '#0a7d5a' },
+  radius: { md: '6px' },
+});
+
+// Optional second argument: a target element instead of <html>.
+applyThemeTokens({ mode: 'dark' }, el); // also sets color-scheme
+```
+
+`color-scheme` is only written when `mode` is given, and `--shadow-none` is only written by
+`applyThemeToDOM`. Without a `document` (SSR) the call does nothing.
+
+## Choosing light or dark with data-theme {#data-theme}
+
+The colour tokens are written with `light-dark()` and follow the system setting by default. To set
+the mode yourself, put `data-theme` on `<html>`:
+
+```html
+<html data-theme="dark"> <!-- or "light"; remove it to follow the system again -->
+```
+
+The attribute only sets `color-scheme`, so every colour token switches at once, also the ones you
+defined with `light-dark()`. Native controls and scrollbars follow too. There is no need to repeat
+tokens per mode:
+
+```css
+:root {
+  --color-primary: light-dark(#0059b3, #4dabf7);
+}
+```
+
+Set it on `<html>`, not on part of a page: in the `@grundtone/vue` stylesheet the tokens are resolved
+there for older browsers, so a nested `data-theme` does not change them.
+
+In Nuxt, [`useThemeMode()`](/vue/nuxt#theme-mode) stores the person's choice in a cookie and sets the
+attribute for you, on the server too.
+
+`GrundtoneThemeProvider`, the Nuxt `theme` option and `applyThemeToDOM()` write one mode's values
+inline on `<html>`, and inline values win over `data-theme`. Use one approach or the other. The Nuxt `theme` option is the exception: it
+follows `useThemeMode()`.
 
 ## Changing the Default Colors (Self-Hosting)
 

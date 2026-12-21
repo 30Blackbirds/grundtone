@@ -14,8 +14,8 @@ export interface SearchFieldProps {
   label?: string;
   /** Submit button label */
   buttonLabel?: string;
-  /** Size preset */
-  size?: 'md' | 'lg';
+  /** Size preset; `sm` matches the small inputs (toolbars, table filters) */
+  size?: 'sm' | 'md' | 'lg';
   /** Disabled state */
   disabled?: boolean;
   /** HTML id */
@@ -28,4 +28,10 @@ export interface SearchFieldProps {
   minChars?: number;
   /** Text when no suggestions match */
   noResultsText?: string;
+  /**
+   * Wait this many milliseconds after the last keystroke before emitting
+   * `update:modelValue`. 0 (default) emits on every keystroke. Submitting
+   * (Enter, the button, a suggestion) and clearing the field emit at once.
+   */
+  debounce?: number;
 }

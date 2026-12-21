@@ -1,0 +1,111 @@
+// Window mixins: shared by the window card and the window modal.
+
+@use '../functions' as func;
+
+/// Window frame: solid strong border, hard offset shadow, raised surface.
+/// Shared by the window card and the window modal, so a theme restyles both
+/// through --border-width-medium, --color-border-strong and --shadow-hard.
+@mixin window-frame {
+  background: func.color('surface-raised');
+  border: func.border-width('medium') solid func.color('border-strong');
+  box-shadow: func.shadow('hard');
+}
+
+/// Title bar stripes: sets the custom properties the title bar and title read,
+/// so the pattern follows --color-titlebar-stripe and --color-surface-alt. Also
+/// applied by the .window-striped class, so any ancestor can switch a whole
+/// window (card, modal) to a striped title bar without a component option.
+///
+/// Optional tokens for the rhythm, read on this element or an ancestor:
+/// --titlebar-stripe-width and --titlebar-gap-width (default: thin border
+/// width) and --titlebar-stripe-offset (plain surface above the first stripe,
+/// default 0px; it is used in calc(), so it needs a unit).
+@mixin window-stripes {
+  $color: func.color('titlebar-stripe');
+  $thin: func.border-width('thin');
+  $start: var(--titlebar-stripe-offset, 0px);
+  $stripe: var(--titlebar-stripe-width, #{$thin});
+  $gap: var(--titlebar-gap-width, #{$thin});
+
+  --window-titlebar-pattern: repeating-linear-gradient(
+    to bottom,
+    #{$color} #{$start},
+    #{$color} calc(#{$start} + #{$stripe}),
+    transparent calc(#{$start} + #{$stripe}),
+    transparent calc(#{$start} + #{$stripe} + #{$gap})
+  );
+  --window-title-background: #{func.color('surface-alt')};
+  --window-title-padding: #{func.space('sm')};
+}
+
+/// Window title bar: alt surface with a strong bottom rule. Plain by default;
+/// striped when $striped is true or an ancestor has .window-striped.
+/// --titlebar-height sets the minimum height (default 2.5rem).
+///
+/// @param {Boolean} $striped [false] - paint the stripe pattern in this bar
+@mixin window-titlebar($striped: false) {
+  @if $striped {
+    @include window-stripes;
+  }
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: func.space('sm');
+  min-height: var(--titlebar-height, 2.5rem);
+  padding: func.space('xs') func.space('md');
+  background: func.color('surface-alt');
+  color: func.color('text');
+  background-image: var(--window-titlebar-pattern, none);
+  border-bottom: func.border-width('medium') solid func.color('border-strong');
+}
+
+/// Title text inside a window title bar.
+@mixin window-title {
+  font-size: func.font-size('base');
+  min-width: 0;
+  padding-inline: var(--window-title-padding, 0);
+  overflow-wrap: anywhere;
+  background: var(--window-title-background, transparent);
+}
+
+/// Centres the title in the whole bar, not just in the space left over. What
+/// comes before the title in the markup sits at the start of the bar and what
+/// comes after it at the end, so allow one element on each side.
+///
+/// @param {String} $title - selector of the title inside the bar
+@mixin window-titlebar-centered($title) {
+  display: grid;
+  grid-template-columns:
+    minmax(max-content, 1fr) minmax(0, auto)
+    minmax(max-content, 1fr);
+  justify-items: start;
+
+  #{$title} {
+    grid-column: 2;
+    text-align: center;
+  }
+
+  #{$title} ~ * {
+    justify-self: end;
+  }
+}
+
+/// Desk: the backdrop behind windows. A dot pattern in --color-desk-dot on
+/// --color-desk, drawn with a radial gradient, so a theme restyles it through
+/// the two colour tokens, --desk-dot-gap and --desk-dot-size (default: thin
+/// border width).
+///
+/// @param {String} $step ['md'] - spacing token used when --desk-dot-gap is not set
+@mixin desk($step: 'md') {
+  $gap: var(--desk-dot-gap, #{func.space($step)});
+  $dot: var(--desk-dot-size, #{func.border-width('thin')});
+
+  background-color: func.color('desk');
+  background-image: radial-gradient(
+    circle,
+    #{func.color('desk-dot')} #{$dot},
+    transparent #{$dot}
+  );
+  background-size: $gap $gap;
+}

@@ -84,6 +84,7 @@ The sidebar slot receives `collapsed` and `toggleCollapsed`. Persist the user's 
 | `collapsed` | `boolean` | `false` | Collapsed ↔ expanded (`v-model:collapsed`). Applies only at or above `breakpoint` |
 | `breakpoint` | `string` | `'48rem'` | Max-width below which the sidebar becomes a drawer |
 | `navLabel` | `string` | `'Hovednavigation'` | Accessible name for the sidebar `<nav>` and the mobile drawer |
+| `skipLinkLabel` | `string` | `'Spring til indhold'` | Text of the skip link that jumps to the main region |
 | `mainId` | `string` | `'main'` | `id` of the `<main>` region — the skip-link target |
 | `toasts` | `boolean` | `true` | Render a shared [Toast](/vue/toast) container inside the shell |
 

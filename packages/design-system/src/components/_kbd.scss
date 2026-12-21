@@ -1,0 +1,40 @@
+// Component: Kbd
+// Keycap for a key or a key combination. Markup:
+// <kbd class="kbd"><span class="kbd__keys" aria-hidden="true">
+//   <kbd class="kbd__key">Ctrl</kbd><kbd class="kbd__key">K</kbd>
+// </span><span class="sr-only">Ctrl K</span></kbd>
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  font: inherit;
+
+  &__keys {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  &__key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    padding: 0 var(--space-xs);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-normal);
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border: var(--border-width-thin) solid var(--color-border-medium);
+    border-bottom-width: var(--border-width-medium);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+
+  &--md &__key {
+    font-size: var(--font-size-sm);
+  }
+}

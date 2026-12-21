@@ -13,6 +13,11 @@ import {
   isDateInPast,
   isDateInFuture,
 } from './validation';
+import { people } from '../../../../fixtures/rockfaker';
+
+// Local parts from a fixture person: "first.last" in lower-case ASCII.
+const [first, last] = people[0].email.split('@')[0].split('.');
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 describe('isValidCPR', () => {
   it('accepts valid CPR with modulus 11 (pre-2007)', () => {
@@ -29,16 +34,47 @@ describe('isValidCPR', () => {
 });
 
 describe('isValidEmail', () => {
-  it('accepts valid email', () => {
-    expect(isValidEmail('test@example.com')).toBe(true);
+  it.each([
+    'test@example.com',
+    `${first}@example.org`,
+    `${capital(first)}.${capital(last)}@Example.ORG`,
+    `${first}+band@example.org`,
+    `${first}'${last}@example.org`,
+    'first_last-name%tag@sub.example.co.uk',
+    `${first}@blåbær.dk`,
+    `${first}@bücher.example`,
+    `${first}@xn--blbr-yoa6c.dk`,
+    'user@example.xn--p1ai',
+    'user@a-b.example.org',
+    'ø@example.dk',
+  ])('accepts %s', address => {
+    expect(isValidEmail(address)).toBe(true);
   });
 
-  it('rejects email without @', () => {
-    expect(isValidEmail('testexample.com')).toBe(false);
-  });
-
-  it('rejects email without domain dot', () => {
-    expect(isValidEmail('test@example')).toBe(false);
+  it.each([
+    ['empty string', ''],
+    ['no @', 'testexample.com'],
+    ['no domain dot', 'test@example'],
+    ['empty local part', '@example.org'],
+    ['empty domain', `${first}@`],
+    ['multiple @', `${first}@band@example.org`],
+    ['double @', `${first}@@example.org`],
+    ['space in local part', `${first} ${last}@example.org`],
+    ['space in domain', `${first}@exa mple.org`],
+    ['leading space', ` ${first}@example.org`],
+    ['trailing space', `${first}@example.org `],
+    ['newline', `${first}@example.org\n`],
+    ['leading dot in domain', `${first}@.example.org`],
+    ['trailing dot in domain', `${first}@example.org.`],
+    ['double dot in domain', `${first}@example..org`],
+    ['one-letter TLD', `${first}@example.o`],
+    ['numeric TLD', `${first}@example.123`],
+    ['label starting with hyphen', `${first}@-example.org`],
+    ['label ending with hyphen', `${first}@example-.org`],
+    ['underscore in domain', `${first}@exa_mple.org`],
+    ['too long', `${'a'.repeat(250)}@example.org`],
+  ])('rejects %s', (_name, address) => {
+    expect(isValidEmail(address)).toBe(false);
   });
 });
 

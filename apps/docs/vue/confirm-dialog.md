@@ -64,6 +64,24 @@ Confirm does **not** close the dialog. The parent closes it when the action is d
 
 ---
 
+### Window variant
+
+The dialog takes the same `variant`, `transition`, `close-position` and `title-align` as
+[Modal](/vue/modal#window-variant), and follows the same
+[defaults for every dialog](/vue/modal#dialog-defaults).
+
+```vue
+<GTConfirmDialog
+  v-model:open="open"
+  title="Delete project?"
+  variant="window"
+  close-position="start"
+  title-align="center"
+/>
+```
+
+---
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -75,6 +93,10 @@ Confirm does **not** close the dialog. The parent closes it when the action is d
 | `cancelLabel` | `string` | `'Annuller'` | Cancel button label |
 | `destructive` | `boolean` | `false` | Render the confirm button in the negative variant |
 | `loading` | `boolean` | `false` | Spinner on confirm; cancel is disabled while it runs |
+| `variant` | `'default' \| 'window'` | `'default'` | As on [Modal](/vue/modal#props) |
+| `transition` | `ModalTransition` | `'scale'` | As on [Modal](/vue/modal#transitions) |
+| `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
+| `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
 
 ## Events
 

@@ -19,7 +19,15 @@ export type {
   AutocompleteSize,
 } from './atoms/Autocomplete';
 export { GTFileUpload } from './atoms/FileUpload';
-export type { FileUploadProps } from './atoms/FileUpload';
+export type { FileUploadProgress, FileUploadProps } from './atoms/FileUpload';
+export { GTDropZone } from './atoms/DropZone';
+export type { DropZoneProps } from './atoms/DropZone';
+export {
+  GTFocusPoint,
+  focusToObjectPosition,
+  pointFromEvent,
+} from './atoms/FocusPoint';
+export type { FocusPointProps, FocusPointValue } from './atoms/FocusPoint';
 export { GTAvatar } from './atoms/Avatar';
 export type { AvatarProps, AvatarSize, AvatarShape } from './atoms/Avatar';
 export { GTBadge } from './atoms/Badge';
@@ -52,6 +60,20 @@ export type {
   DateInputSize,
 } from './atoms/DateInput';
 export { GTInput } from './atoms/Input';
+export {
+  GTKbd,
+  describeKey,
+  isApplePlatform,
+  matchesKeys,
+  parseKeys,
+} from './atoms/Kbd';
+export type {
+  KbdProps,
+  KbdSize,
+  KbdKeys,
+  KbdKeyNames,
+  KbdPlatform,
+} from './atoms/Kbd';
 export { GTOtpInput } from './atoms/OtpInput';
 export type { OtpInputProps } from './atoms/OtpInput';
 export { GTPasswordInput } from './atoms/PasswordInput';
@@ -91,16 +113,32 @@ export type {
   InputWidth,
   InputCharWidth,
 } from './atoms/Input';
+export { GTCluster } from './atoms/Cluster';
+export type {
+  ClusterAlign,
+  ClusterJustify,
+  ClusterProps,
+} from './atoms/Cluster';
+export { GTStack } from './atoms/Stack';
+export type { LayoutGap, StackProps } from './atoms/Stack';
+export { GTStatusLamp } from './atoms/StatusLamp';
+export type {
+  StatusLampProps,
+  StatusLampSize,
+  StatusLampState,
+} from './atoms/StatusLamp';
 export { GTToggle } from './atoms/Toggle';
 export type { ToggleProps, ToggleSize } from './atoms/Toggle';
 
 // Theme
 export { default as GrundtoneThemeProvider } from './ThemeProvider.vue';
-export { applyThemeToDOM } from './applyThemeToDOM';
+export { applyThemeToDOM, applyThemeTokens } from './applyThemeToDOM';
+export type { PartialThemeTokens } from './applyThemeToDOM';
 export { getSystemThemeMode } from '@grundtone/utils';
 
 // Composables
 export { useTheme } from './composables/useTheme';
+export { useDebouncedRef } from './composables/useDebouncedRef';
 export { useDawaAutocomplete } from './composables/useDawaAutocomplete';
 export type {
   DawaType,
@@ -117,7 +155,14 @@ export type {
 } from './composables/useDateField';
 export { useFormValidation } from './composables/useFormValidation';
 export type { UseFormValidationReturn } from './composables/useFormValidation';
+export { useDownload } from './composables/useDownload';
+export type { UseDownloadReturn } from './composables/useDownload';
 export { useToast } from './composables/useToast';
+export { useFileDrop, isFileDrag } from './composables/useFileDrop';
+export type {
+  UseFileDropOptions,
+  UseFileDropReturn,
+} from './composables/useFileDrop';
 export type { UseToastReturn } from './composables/useToast';
 
 // Validators (re-exported from @grundtone/utils)
@@ -178,10 +223,19 @@ export type {
   BulkActionBarProps,
   BulkActionState,
 } from './molecules/BulkActionBar';
+export { GTEmptyState } from './molecules/EmptyState';
+export type {
+  EmptyStateProps,
+  EmptyStateHeadingLevel,
+} from './molecules/EmptyState';
 export { GTDrawer } from './molecules/Drawer';
 export type { DrawerProps, DrawerSide } from './molecules/Drawer';
 export { GTConfirmDialog } from './molecules/ConfirmDialog';
 export type { ConfirmDialogProps } from './molecules/ConfirmDialog';
+export { GTPageHeader } from './molecules/PageHeader';
+export type { PageHeaderProps } from './molecules/PageHeader';
+export { GTPagination, paginationItems } from './molecules/Pagination';
+export type { PaginationItem, PaginationProps } from './molecules/Pagination';
 export { GTRichText } from './molecules/RichText';
 export { fromHTML } from './molecules/RichText';
 export type { RichTextProps, RichTextFeature } from './molecules/RichText';
@@ -206,15 +260,70 @@ export type {
   CheckboxGroupProps,
   CheckboxOption,
 } from './molecules/CheckboxGroup';
-export { GTModal } from './molecules/Modal';
-export type { ModalProps, ModalTransition } from './molecules/Modal';
+export { GTFolderList } from './molecules/FolderList';
+export type {
+  FolderDropDetail,
+  FolderItem,
+  FolderListProps,
+} from './molecules/FolderList';
+export {
+  GTMediaGrid,
+  GTMediaTile,
+  MEDIA_DRAG_MIME,
+  hasMediaDragPayload,
+  readMediaDragPayload,
+  writeMediaDragPayload,
+} from './molecules/MediaGrid';
+export type {
+  MediaDragPayload,
+  MediaDragStartDetail,
+  MediaGridProps,
+  MediaId,
+  MediaItem,
+  MediaTileProps,
+} from './molecules/MediaGrid';
+export {
+  GTModal,
+  GT_DIALOG_DEFAULTS_KEY,
+  provideDialogDefaults,
+} from './molecules/Modal';
+export type {
+  DialogDefaults,
+  ModalClosePosition,
+  ModalProps,
+  ModalSize,
+  ModalTitleAlign,
+  ModalTransition,
+  ModalVariant,
+} from './molecules/Modal';
+export {
+  GTCommandPalette,
+  useCommandPaletteShortcut,
+} from './molecules/CommandPalette';
+export type {
+  CommandPaletteGroup,
+  CommandPaletteItem,
+  CommandPaletteItemSlotProps,
+  CommandPaletteProps,
+} from './molecules/CommandPalette';
 export { GTNavLink, GTNavList } from './molecules/NavLink';
 export type { NavLinkProps, NavLinkItem } from './molecules/NavLink';
+export { GTMenuBar } from './molecules/MenuBar';
+export type {
+  MenuBarEntry,
+  MenuBarItem,
+  MenuBarLabelSlotProps,
+  MenuBarMenu,
+  MenuBarProps,
+  MenuBarSeparator,
+} from './molecules/MenuBar';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
 export type {
   OverflowMenuProps,
   OverflowMenuItem,
   OverflowMenuItemAvatar,
+  OverflowMenuGroup,
+  OverflowMenuTriggerSlotProps,
 } from './molecules/OverflowMenu';
 export { GTSearchField } from './molecules/SearchField';
 export type {
@@ -257,6 +366,8 @@ export type {
   TableDensity,
   SortDirection,
   TableStackBreakpoint,
+  TableEditEvent,
+  TableEditSlotProps,
 } from './molecules/Table';
 
 // Organisms

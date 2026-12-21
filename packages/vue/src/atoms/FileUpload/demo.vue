@@ -1,8 +1,27 @@
 <script setup lang="ts">
+  import { ref } from 'vue';
   import GTFileUpload from './FileUpload.vue';
+  import type { FileUploadProgress } from './types';
   import { useToast } from '../../composables/useToast';
 
   const toast = useToast();
+
+  const uploads = ref<FileUploadProgress[]>([
+    { id: 1, name: 'harbour.jpg', progress: 0.45 },
+    { id: 2, name: 'report.pdf', progress: 1 },
+    {
+      id: 3,
+      name: 'video.mov',
+      progress: 0.2,
+      error: 'Forbindelsen blev afbrudt',
+    },
+  ]);
+
+  function onRetry(id: string | number) {
+    uploads.value = uploads.value.map(u =>
+      u.id === id ? { ...u, error: undefined, progress: 0.6 } : u,
+    );
+  }
 
   function onError(msg: string) {
     toast.error(msg, { icon: 'alert-circle' });
@@ -33,6 +52,18 @@
           multiple
           :max-size="10 * 1024 * 1024"
           @error="onError"
+        />
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Upload progress</h3>
+      <div class="gt-demo__stack">
+        <GTFileUpload
+          label="Billeder"
+          multiple
+          :uploads="uploads"
+          @retry="onRetry"
         />
       </div>
     </section>

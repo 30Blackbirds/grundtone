@@ -1,6 +1,7 @@
 // Design System Utilities
 // Import all utility classes
 
+@forward 'list';
 @forward 'spacing';
 @forward 'display';
 @forward 'alignment';
@@ -25,6 +26,8 @@
 @forward 'opacity';
 @forward 'shadow';
 @forward 'transition';
+@forward 'animation';
+@forward 'window';
 @forward 'interactivity';
 @forward 'accessibility';
 @forward 'aspect-ratio';

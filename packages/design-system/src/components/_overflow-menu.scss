@@ -7,6 +7,7 @@
   display: inline-block;
 
   &__trigger {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -183,11 +184,69 @@
     height: 0.5rem;
     border-radius: var(--radius-full);
     background: var(--color-primary);
+
+    // On the closed trigger: in the corner, so the trigger keeps its size.
+    &--trigger {
+      position: absolute;
+      top: 0.125rem;
+      right: 0.125rem;
+    }
   }
 
   &__check {
     width: 1rem;
     height: 1rem;
     color: var(--color-primary);
+  }
+}
+
+// Groups, separators, icons, hints and a footer. Groups are role="group"
+// with a visible label (aria-labelledby); separators are role="separator".
+// Keyboard navigation only visits role="menuitem", so labels and separators
+// are skipped. The footer sits outside role="menu".
+.overflow-menu {
+  &__separator {
+    height: 0;
+    margin: 0;
+    border-top: var(--border-width-thin) solid var(--color-border-medium);
+  }
+
+  // Text colour, not text-secondary (under 4.5:1 on the panel in light mode).
+  &__group-label {
+    padding: var(--space-sm) 1rem 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  // Check column for role="menuitemcheckbox" items; put it, empty, on the other
+  // items of the menu too so the labels line up.
+  &__checkmark {
+    flex-shrink: 0;
+    width: 1em;
+  }
+
+  &__hint {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-left: var(--space-md);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__footer {
+    padding: var(--space-sm) 1rem;
+    border-top: var(--border-width-thin) solid var(--color-border-medium);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+    user-select: text;
+    cursor: auto;
   }
 }

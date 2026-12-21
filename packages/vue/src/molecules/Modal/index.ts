@@ -1,2 +1,14 @@
 export { default as GTModal } from './Modal.vue';
-export type { ModalProps, ModalTransition } from './types';
+export {
+  GT_DIALOG_DEFAULTS_KEY,
+  provideDialogDefaults,
+} from './dialogDefaults';
+export type { DialogDefaults } from './dialogDefaults';
+export type {
+  ModalClosePosition,
+  ModalProps,
+  ModalSize,
+  ModalTitleAlign,
+  ModalTransition,
+  ModalVariant,
+} from './types';

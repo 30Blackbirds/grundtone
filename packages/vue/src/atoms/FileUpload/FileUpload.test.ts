@@ -78,6 +78,207 @@ describe('FileUpload', () => {
 
   it('shows max size hint', () => {
     const wrapper = mountUpload({ maxSize: 2 * 1024 * 1024 });
-    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2.0 MB');
+    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2,0 MB');
+  });
+
+  it('formats sizes with the locale prop', async () => {
+    const wrapper = mountUpload({ maxSize: 1536, locale: 'en-GB' });
+    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('1.5 KB');
+
+    const input = wrapper.find('input[type="file"]');
+    const pick = async (size: number) => {
+      Object.defineProperty(input.element, 'files', {
+        value: [new File([new Uint8Array(size)], 'a.bin')],
+        configurable: true,
+      });
+      await input.trigger('change');
+    };
+    await pick(1126);
+    expect(wrapper.find(`.${BASE}__filesize`).text()).toBe('1.1 KB');
+    await pick(2048);
+    expect(wrapper.emitted('error')?.[0]?.[0]).toContain('1.5 KB');
+  });
+});
+
+describe('FileUpload per-file progress', () => {
+  const UPLOADS = [
+    { id: 1, name: 'a.jpg', progress: 0.456 },
+    { id: 'b', name: 'b.pdf', progress: 1 },
+    { id: 3, name: 'c.png', progress: 0.2, error: 'Netværksfejl' },
+  ];
+
+  it('renders nothing new without uploads (backward compatible)', () => {
+    const wrapper = mountUpload();
+    expect(wrapper.find(`.${BASE}__uploads`).exists()).toBe(false);
+    expect(wrapper.find('[role="progressbar"]').exists()).toBe(false);
+  });
+
+  it('renders one row per upload with a named progressbar', () => {
+    const wrapper = mountUpload({ uploads: UPLOADS });
+    const rows = wrapper.findAll(`.${BASE}__upload`);
+    expect(rows).toHaveLength(3);
+    const bar = rows[0]!.find('[role="progressbar"]');
+    expect(bar.attributes('aria-valuenow')).toBe('46');
+    expect(bar.attributes('aria-valuemin')).toBe('0');
+    expect(bar.attributes('aria-valuemax')).toBe('100');
+    expect(bar.attributes('aria-label')).toBe('Upload af a.jpg');
+    const status = rows[0]!.find(`.${BASE}__upload-status`);
+    expect(status.text()).toBe('46 %');
+    expect(status.attributes('aria-hidden')).toBe('true');
+  });
+
+  it('shows the done text at 100 %', () => {
+    const wrapper = mountUpload({ uploads: UPLOADS });
+    const row = wrapper.findAll(`.${BASE}__upload`)[1]!;
+    expect(row.find(`.${BASE}__upload-status`).text()).toBe('Færdig');
+    expect(row.find('.gt-meter__fill').attributes('style')).toContain(
+      'var(--color-success)',
+    );
+  });
+
+  it('clamps progress outside 0..1 and survives NaN', () => {
+    const wrapper = mountUpload({
+      uploads: [
+        { id: 1, name: 'x', progress: 3 },
+        { id: 2, name: 'y', progress: -1 },
+        { id: 3, name: 'z', progress: Number.NaN },
+      ],
+    });
+    const now = wrapper
+      .findAll('[role="progressbar"]')
+      .map(b => b.attributes('aria-valuenow'));
+    expect(now).toEqual(['100', '0', '0']);
+  });
+
+  it('shows the error as an alert with a retry button that emits the id', async () => {
+    const wrapper = mountUpload({ uploads: UPLOADS });
+    const row = wrapper.findAll(`.${BASE}__upload`)[2]!;
+    expect(row.classes()).toContain(`${BASE}__upload--error`);
+    const err = row.find(`.${BASE}__upload-error`);
+    expect(err.text()).toBe('Netværksfejl');
+    expect(err.attributes('role')).toBe('alert');
+    expect(row.find(`.${BASE}__upload-status`).exists()).toBe(false);
+    const retry = row.find(`.${BASE}__retry`);
+    expect(retry.attributes('type')).toBe('button');
+    expect(retry.text()).toBe('Prøv igen: c.png');
+    expect(retry.find('.sr-only').text()).toBe(': c.png');
+    await retry.trigger('click');
+    expect(wrapper.emitted('retry')).toEqual([[3]]);
+    expect(wrapper.findAll(`.${BASE}__retry`)).toHaveLength(1);
+  });
+
+  it('takes overridden labels', () => {
+    const wrapper = mountUpload({
+      uploads: UPLOADS,
+      uploadProgressLabel: (n: string) => `Uploading ${n}`,
+      uploadDoneLabel: 'Done',
+      retryLabel: 'Retry',
+    });
+    const rows = wrapper.findAll(`.${BASE}__upload`);
+    expect(rows[0]!.find('[role="progressbar"]').attributes('aria-label')).toBe(
+      'Uploading a.jpg',
+    );
+    expect(rows[1]!.find(`.${BASE}__upload-status`).text()).toBe('Done');
+    expect(rows[2]!.find(`.${BASE}__retry`).text()).toBe('Retry: c.png');
+  });
+});
+
+describe('FileUpload drag and drop', () => {
+  const fileDrag = { types: ['Files'], files: [], dropEffect: 'none' };
+
+  it('highlights for a file drag and keeps it over child elements', async () => {
+    const wrapper = mountUpload();
+    const zone = wrapper.find(`.${BASE}__dropzone`);
+    await zone.trigger('dragenter', { dataTransfer: fileDrag });
+    await zone.trigger('dragenter', { dataTransfer: fileDrag });
+    await zone.trigger('dragleave');
+    expect(zone.classes()).toContain(`${BASE}__dropzone--dragover`);
+    await zone.trigger('dragleave');
+    expect(zone.classes()).not.toContain(`${BASE}__dropzone--dragover`);
+  });
+
+  it('ignores drags without files, such as media tiles', async () => {
+    const wrapper = mountUpload();
+    const zone = wrapper.find(`.${BASE}__dropzone`);
+    await zone.trigger('dragenter', {
+      dataTransfer: { types: ['application/x-grundtone-media'] },
+    });
+    expect(zone.classes()).not.toContain(`${BASE}__dropzone--dragover`);
+  });
+
+  it('lists dropped files with their size in Danish format', async () => {
+    const wrapper = mountUpload();
+    const file = new File([new Uint8Array(1536)], 'a.pdf');
+    await wrapper
+      .find(`.${BASE}__dropzone`)
+      .trigger('drop', { dataTransfer: { files: [file] } });
+    expect(wrapper.find(`.${BASE}__filesize`).text()).toBe('1,5 KB');
+    expect(wrapper.emitted('change')![0]![0]).toEqual([file]);
+  });
+
+  it('formats the max-size error with the shared byte formatter', async () => {
+    const wrapper = mountUpload({ maxSize: 1024 });
+    const file = new File([new Uint8Array(2048)], 'big.png');
+    await wrapper
+      .find(`.${BASE}__dropzone`)
+      .trigger('drop', { dataTransfer: { files: [file] } });
+    expect(wrapper.emitted('error')![0]![0]).toBe(
+      'big.png er for stor (maks 1,0 KB)',
+    );
+  });
+
+  describe('texts', () => {
+    it('keeps the Danish drop text and size line by default', () => {
+      const wrapper = mountUpload({ maxSize: 1024 });
+      expect(wrapper.find(`.${BASE}__text`).text()).toBe(
+        'Træk filer hertil eller klik for at vælge',
+      );
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Maks 1,0 KB');
+    });
+
+    it('takes the drop text and browse action as props', () => {
+      const wrapper = mountUpload({
+        dropText: 'Drop files here or',
+        browseText: 'click to choose',
+      });
+      const text = wrapper.find(`.${BASE}__text`);
+      expect(text.text()).toBe('Drop files here or click to choose');
+      expect(text.find('span').text()).toBe('click to choose');
+    });
+
+    it('replaces the drop text with the drop-text slot', () => {
+      const wrapper = mount(FileUpload, {
+        global: { stubs },
+        slots: { 'drop-text': '<b class="own">Own text</b>' },
+      });
+      expect(wrapper.find(`.${BASE}__text .own`).text()).toBe('Own text');
+      expect(wrapper.find(`.${BASE}__text span`).exists()).toBe(false);
+    });
+
+    it('formats the size line with maxSizeLabel', () => {
+      const wrapper = mountUpload({
+        maxSize: 2048,
+        accept: 'image/*',
+        maxSizeLabel: (size: string) => `Max ${size}`,
+      });
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe(
+        'Max 2,0 KB · image/*',
+      );
+    });
+
+    it('builds the too-large error with tooLargeMessage', async () => {
+      const wrapper = mountUpload({
+        maxSize: 1024,
+        tooLargeMessage: (name: string, size: string) =>
+          `${name} is too large (max ${size})`,
+      });
+      const file = new File([new Uint8Array(2048)], 'big.png');
+      await wrapper
+        .find(`.${BASE}__dropzone`)
+        .trigger('drop', { dataTransfer: { files: [file] } });
+      expect(wrapper.emitted('error')![0]![0]).toBe(
+        'big.png is too large (max 1,0 KB)',
+      );
+    });
   });
 });

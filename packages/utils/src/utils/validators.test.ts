@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { isValidEmail } from './validation';
 import {
   required,
   email,
@@ -14,6 +15,10 @@ import {
   url,
   composeValidators,
 } from './validators';
+import { people } from '../../../../fixtures/rockfaker';
+
+// Local parts from a fixture person: "first.last" in lower-case ASCII.
+const [first, last] = people[0].email.split('@')[0].split('.');
 
 describe('required', () => {
   const v = required();
@@ -48,6 +53,19 @@ describe('email', () => {
 
   it('passes on empty (optional)', () => {
     expect(v('').isValid).toBe(true);
+  });
+
+  it('stays consistent with isValidEmail', () => {
+    for (const address of [
+      `${first}+band@example.org`,
+      `${first}'${last}@example.org`,
+      `${first}@blåbær.dk`,
+      `${first}@band@example.org`,
+      `${first}@example..org`,
+      `${first} ${last}@example.org`,
+    ]) {
+      expect(v(address).isValid).toBe(isValidEmail(address));
+    }
   });
 });
 

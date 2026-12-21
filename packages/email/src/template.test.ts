@@ -6,6 +6,9 @@ import {
   renderEmail,
   type CompiledTemplate,
 } from './template';
+import { people } from '../../../fixtures/rockfaker';
+
+const person = people[0];
 
 const demo = defineTemplate({
   key: 'demo',
@@ -49,11 +52,13 @@ describe('renderTemplate', () => {
 
   it('fills placeholders and HTML-escapes recipient data in the body', () => {
     const r = renderTemplate(compiled, {
-      name: "O'Brien & Co",
+      name: `${person.lastName}'s & Co`,
       url: 'https://x/a',
     });
     expect(r.html).not.toContain('{{');
-    expect(r.html).toMatch(/O(&#x27;|&#39;)Brien &amp; Co/);
+    expect(r.html).toMatch(
+      new RegExp(`${person.lastName}(&#x27;|&#39;)s &amp; Co`),
+    );
   });
 
   it('does not HTML-escape the subject', () => {
@@ -65,11 +70,11 @@ describe('renderTemplate', () => {
 describe('renderEmail', () => {
   it('compiles and renders in one step', async () => {
     const r = await renderEmail(demo, 'en', {
-      name: 'Allan',
+      name: person.firstName,
       url: 'https://x/a',
     });
-    expect(r.subject).toBe('Hi Allan');
-    expect(r.html).toContain('Allan');
-    expect(r.text).toContain('Allan');
+    expect(r.subject).toBe(`Hi ${person.firstName}`);
+    expect(r.html).toContain(person.firstName);
+    expect(r.text).toContain(person.firstName);
   });
 });

@@ -34,6 +34,9 @@ pub struct Colors {
     pub surface_raised: &'static str,
     pub surface_overlay: &'static str,
     pub modal_backdrop: &'static str,
+    pub desk: &'static str,
+    pub desk_dot: &'static str,
+    pub titlebar_stripe: &'static str,
     pub text: &'static str,
     pub text_secondary: &'static str,
     pub text_tertiary: &'static str,
@@ -51,7 +54,7 @@ pub struct Colors {
 
 impl Colors {
     /// Every slot's camelCase name, matching grundtone's TypeScript/JSON keys.
-    pub const SLOT_NAMES: [&'static str; 39] = [
+    pub const SLOT_NAMES: [&'static str; 42] = [
         "primary",
         "primaryLight",
         "primaryDark",
@@ -78,6 +81,9 @@ impl Colors {
         "surfaceRaised",
         "surfaceOverlay",
         "modalBackdrop",
+        "desk",
+        "deskDot",
+        "titlebarStripe",
         "text",
         "textSecondary",
         "textTertiary",
@@ -122,6 +128,9 @@ impl Colors {
             "surfaceRaised" => Some(self.surface_raised),
             "surfaceOverlay" => Some(self.surface_overlay),
             "modalBackdrop" => Some(self.modal_backdrop),
+            "desk" => Some(self.desk),
+            "deskDot" => Some(self.desk_dot),
+            "titlebarStripe" => Some(self.titlebar_stripe),
             "text" => Some(self.text),
             "textSecondary" => Some(self.text_secondary),
             "textTertiary" => Some(self.text_tertiary),
@@ -168,6 +177,9 @@ pub const LIGHT: Colors = Colors {
     surface_raised: "#ffffff",
     surface_overlay: "rgba(255,255,255,0.95)",
     modal_backdrop: "rgba(0,0,0,0.5)",
+    desk: "#e9ecef",
+    desk_dot: "#ced4da",
+    titlebar_stripe: "#dee2e6",
     text: "#212529",
     text_secondary: "#6c757d",
     text_tertiary: "#adb5bd",
@@ -211,6 +223,9 @@ pub const DARK: Colors = Colors {
     surface_raised: "#2a2a2a",
     surface_overlay: "rgba(30,30,30,0.95)",
     modal_backdrop: "rgba(0,0,0,0.7)",
+    desk: "#161616",
+    desk_dot: "#2c2c2c",
+    titlebar_stripe: "#3a3a3a",
     text: "#ffffff",
     text_secondary: "#b0b0b0",
     text_tertiary: "#808080",

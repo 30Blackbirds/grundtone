@@ -1,0 +1,66 @@
+// Component: .cluster
+// Wrapping row with an even gap (spacing tokens), for toolbars, tags and buttons.
+// <div class="cluster cluster--gap-sm cluster--justify-between">…</div>
+
+@use '../mixins/list' as mx;
+
+$_cluster-sizes: ('xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl');
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+// As a list: no markers, no indent, and the gap instead of the base item margin.
+// Element specificity, so utilities on the list or its items win.
+:is(ul, ol):where(.cluster) {
+  @include mx.unstyled-list($reset-items: true);
+}
+
+.cluster--gap-none {
+  gap: 0;
+}
+
+@each $size in $_cluster-sizes {
+  .cluster--gap-#{$size} {
+    gap: var(--space-#{$size});
+  }
+}
+
+.cluster--align-start {
+  align-items: flex-start;
+}
+
+.cluster--align-center {
+  align-items: center;
+}
+
+.cluster--align-end {
+  align-items: flex-end;
+}
+
+.cluster--align-baseline {
+  align-items: baseline;
+}
+
+.cluster--align-stretch {
+  align-items: stretch;
+}
+
+.cluster--justify-start {
+  justify-content: flex-start;
+}
+
+.cluster--justify-center {
+  justify-content: center;
+}
+
+.cluster--justify-end {
+  justify-content: flex-end;
+}
+
+.cluster--justify-between {
+  justify-content: space-between;
+}

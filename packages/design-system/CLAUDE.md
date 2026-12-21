@@ -49,24 +49,33 @@ tokens.duration('fast')          // fast | base | slow
 tokens.ease('ease-out')          // ease | ease-in | ease-out | ease-in-out | linear
 ```
 
+Optional CSS tokens (set them on `:root` or any element; each has a default where it is used):
+`--desk-dot-gap`, `--desk-dot-size`, `--titlebar-stripe-width`, `--titlebar-gap-width`,
+`--titlebar-stripe-offset`, `--titlebar-height`, `--rise-distance`, `--rise-duration`.
+
+Dark mode follows the system. `data-theme="dark"` or `"light"` on `<html>` picks one mode for every
+colour token.
+
 ## Component CSS Classes
 
 All components use BEM naming. Classes are unprefixed in SCSS source but some use configurable
 prefix in Vue.
 
-| Component  | Base Class    | Modifiers                                                                  |
-| ---------- | ------------- | -------------------------------------------------------------------------- |
-| Accordion  | `.accordion`  | `--bordered`, `--card`                                                     |
-| Alert      | `.alert`      | `--info`, `--success`, `--warning`, `--error`                              |
-| Badge      | `.badge`      | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--sm`, `--md` |
-| Card       | `.card`       | `--bordered`, `--flat`, `--window`, `--nav`, `--horizontal`, `__titlebar`  |
-| Date Input | `.date-input` | `__field`, `__label`, `__input--day`, `__input--month`, `__input--year`    |
-| Details    | `.details`    | `--default`, `--subtle`, `--card`                                          |
-| Input      | `.input`      | `--sm`, `--md`, `--lg`, `--error`, `--disabled`, `--readonly`              |
-| Select     | `.select`     | `--sm`, `--md`, `--lg`, `--error`                                          |
-| Skip Link  | `.skip-link`  | (visible on `:focus` only)                                                 |
-| Tabs       | `.tabs`       | `--underline`, `--segment`, `--pill`                                       |
-| Toggle     | `.toggle`     | `--sm`, `--md`, `--lg`, `--checked`                                        |
+| Component   | Base Class     | Modifiers                                                                     |
+| ----------- | -------------- | ----------------------------------------------------------------------------- |
+| Accordion   | `.accordion`   | `--bordered`, `--card`                                                        |
+| Alert       | `.alert`       | `--info`, `--success`, `--warning`, `--error`                                 |
+| Badge       | `.badge`       | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--sm`, `--md`    |
+| Card        | `.card`        | `--bordered`, `--flat`, `--window`, `--nav`, `--horizontal`, `__titlebar`     |
+| Date Input  | `.date-input`  | `__field`, `__label`, `__input--day`, `__input--month`, `__input--year`       |
+| Details     | `.details`     | `--default`, `--subtle`, `--card`                                             |
+| Input       | `.input`       | `--sm`, `--md`, `--lg`, `--error`, `--disabled`, `--readonly`                 |
+| Menu Bar    | `.menu-bar`    | `__start`, `__menus`, `__end` (holds `.overflow-menu`)                        |
+| Select      | `.select`      | `--sm`, `--md`, `--lg`, `--error`                                             |
+| Skip Link   | `.skip-link`   | (visible on `:focus` only)                                                    |
+| Status Lamp | `.status-lamp` | `--ok`, `--warning`, `--error`, `--idle`, `--busy`, `--pulse`, `--sm`, `--md` |
+| Tabs        | `.tabs`        | `--underline`, `--segment`, `--pill`                                          |
+| Toggle      | `.toggle`      | `--sm`, `--md`, `--lg`, `--checked`                                           |
 
 ### Form field pattern
 
@@ -115,7 +124,8 @@ Responsive variants via breakpoint prefixes (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`)
 
 Categories: spacing, display, flex, grid, text alignment, text color, background, border, radius,
 shadow, opacity, sizing, position, z-index, transitions, aspect-ratio, interactivity, typography,
-containers, container queries.
+containers, container queries, lists (`list-none`: no markers, indent or item margin; add
+`role="list"` for Safari).
 
 ## Build
 

@@ -1,6 +1,6 @@
 # Colors (React Native)
 
-React Native uses the same **38 semantic color tokens** as Web, but accessed via the theme object
+React Native uses the same **42 semantic color tokens** as Web, but accessed via the theme object
 instead of CSS custom properties. All values come from `@grundtone/core` — the single source of
 truth for both platforms.
 

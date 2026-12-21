@@ -1,7 +1,7 @@
 # @grundtone/nuxt
 
-Nuxt 3 module for the [Grundtone](https://grundtone.com) design system. Auto-imports components from
-`@grundtone/vue`, including components and composables.
+Nuxt 3 module for the [Grundtone](https://docs.grundtone.dev) design system. Auto-imports components
+from `@grundtone/vue`, including components and composables.
 
 ## Installation
 
@@ -35,15 +35,20 @@ Components and composables are available globally without imports:
 
 ## Options
 
-| Option        | Type      | Default       | Description             |
-| ------------- | --------- | ------------- | ----------------------- |
-| `components`  | `boolean` | `true`        | Auto-import components  |
-| `composables` | `boolean` | `true`        | Auto-import composables |
-| `prefix`      | `string`  | `'Grundtone'` | Component name prefix   |
+| Option           | Type             | Default       | Description                  |
+| ---------------- | ---------------- | ------------- | ---------------------------- |
+| `components`     | `boolean`        | `true`        | Auto-import components       |
+| `composables`    | `boolean`        | `true`        | Auto-import composables      |
+| `prefix`         | `string`         | `'Grundtone'` | Component name prefix        |
+| `dialogDefaults` | `DialogDefaults` | —             | Default look of every dialog |
+| `themeMode`      | `object`         | system        | Options for `useThemeMode()` |
+
+`useThemeMode()` is a writable ref with the person's choice, `'system'`, `'light'` or `'dark'`. It
+is kept in a cookie, so the server renders the right theme at once.
 
 ## Documentation
 
-See [grundtone.com](https://grundtone.com) for full setup guide and configuration options.
+See [docs.grundtone.dev](https://docs.grundtone.dev) for full setup guide and configuration options.
 
 ## License
 

@@ -1,5 +1,6 @@
 import { ref, computed } from 'vue';
-import type { Ref } from 'vue';
+import type { ComputedRef, Ref } from 'vue';
+import { toIsoDate } from '@grundtone/utils';
 import type { Validator, ValidationResult } from '@grundtone/utils';
 import type { DateInputValue } from '../atoms/DateInput/types';
 import type { UseFieldReturn } from './useField';
@@ -13,6 +14,8 @@ export interface UseDateFieldOptions {
 export interface UseDateFieldReturn extends UseFieldReturn {
   /** The reactive DateInputValue — bind with v-model on GTDateInput */
   dateValue: Ref<DateInputValue>;
+  /** 'YYYY-MM-DD' for a valid date, otherwise null */
+  isoValue: ComputedRef<string | null>;
 }
 
 const emptyDate: DateInputValue = { day: '', month: '', year: '' };
@@ -69,6 +72,8 @@ export function useDateField(
     },
   });
 
+  const isoValue = computed(() => toIsoDate(dateValue.value));
+
   function validate(): ValidationResult {
     for (const validator of validators) {
       const result = validator(value.value);
@@ -115,6 +120,7 @@ export function useDateField(
 
   return {
     dateValue,
+    isoValue,
     value: value as Ref<string>,
     errorText,
     touched,

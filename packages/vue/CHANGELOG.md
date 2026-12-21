@@ -1,5 +1,317 @@
 # @grundtone/vue
 
+## 3.9.0 - 2026-12-21
+
+### Minor Changes
+
+- [#422](https://github.com/30Blackbirds/grundtone/pull/422)
+  [`0f2a16b`](https://github.com/30Blackbirds/grundtone/commit/0f2a16ba998e8e827a855e315d9f724e2ab0301a)
+  Thanks [@allanasp](https://github.com/allanasp)! - Menu bar, status lamp, controlled menus and
+  three icons:
+
+  - `GTMenuBar`: application menu bar following the WAI-ARIA menubar pattern. Arrow keys move across
+    the menus, one menu is open at a time, pointing switches menus once one is open, and letters
+    jump to items. Data-driven items with shortcut text, separators, `checked`, `disabled` and
+    `onSelect`; slots `start`, `label` and `end`.
+  - `GTStatusLamp`: status dot with a label (`ok`, `warning`, `error`, `idle`, `busy`), sizes `sm`
+    and `md`, optional pulse while busy (off under `prefers-reduced-motion`), the state in words for
+    screen readers.
+  - `GTOverflowMenu`: `v-model:open`; without `open` the menu keeps its own state as before. New
+    item field `checked` (`menuitemcheckbox`). Down and Up on the closed trigger open the menu, and
+    letters jump to items. A click outside that moves focus, e.g. into a text field, no longer gets
+    its focus taken back.
+  - Icons: `globe`, `send`, `file-text`.
+  - Design system: plain CSS for `.menu-bar`, `.status-lamp` and `.overflow-menu__checkmark`.
+  - Nuxt: the new components are auto-imported.
+  - MCP: republished so the catalog includes the new components.
+
+- [#420](https://github.com/30Blackbirds/grundtone/pull/420)
+  [`63338ea`](https://github.com/30Blackbirds/grundtone/commit/63338ea8498d733907f659400e5f0b301e704012)
+  Thanks [@allanasp](https://github.com/allanasp)! - Small options and fixes:
+
+  - `GTCommandPalette`: `searchIcon` adds a leading search icon; `keyNames` sets the screen-reader
+    names of the footer keys (default stays Danish). The `footer` slot is covered by a type test.
+  - `GTMediaTile` and `GTMediaGrid` items: `focus` (`{ x, y }`, 0..1) and `objectPosition` position
+    the cropped preview image. Default unchanged.
+  - `GTFileUpload`: `dropText`, `browseText`, `maxSizeLabel`, `tooLargeMessage` and a `drop-text`
+    slot replace the hard-coded texts, and `locale` sets the number format of file sizes; defaults
+    unchanged.
+  - `GTPageHeader` renders no heading element when there is neither a `title` nor a `title` slot.
+  - `slugify` also spells out letters that Unicode does not decompose (`ß` → `ss`, `ł`, `đ`, `œ`,
+    `ı`, `þ`, `ð` and others), so "Straße" gives `strasse`.
+  - `debounce` returns a function with `cancel()`. `useDebouncedRef`, `GTSearchField` and
+    `useDawaAutocomplete` drop pending calls when they are disposed or unmounted.
+
+- [#421](https://github.com/30Blackbirds/grundtone/pull/421)
+  [`7a7fbfe`](https://github.com/30Blackbirds/grundtone/commit/7a7fbfe76ca10971f6dbd1dc8fd1afb9603fa014)
+  Thanks [@allanasp](https://github.com/allanasp)! - Theme options for windowed apps. Nothing
+  changes unless you set them.
+
+  - `data-theme="dark"` or `"light"` on `<html>` now switches every colour token.
+  - New optional tokens: `--desk-dot-gap`, `--desk-dot-size`, `--titlebar-stripe-width`,
+    `--titlebar-gap-width`, `--titlebar-stripe-offset`, `--titlebar-height`, `--rise-distance` and
+    `--rise-duration`.
+  - GTModal: `closePosition` and `titleAlign` for the window variant, and `transition="rise"`.
+  - GTConfirmDialog takes the same `variant`, `transition`, `closePosition` and `titleAlign`.
+  - `provideDialogDefaults()`, `GT_DIALOG_DEFAULTS_KEY` and the Nuxt `dialogDefaults` option set the
+    look of every dialog in one place.
+
+### Patch Changes
+
+- [#426](https://github.com/30Blackbirds/grundtone/pull/426)
+  [`f397d70`](https://github.com/30Blackbirds/grundtone/commit/f397d704c136d6bc82f12f9afdd5664e986194b3)
+  Thanks [@allanasp](https://github.com/allanasp)! - Visual fixes and clean-up:
+
+  - `GTFileUpload` and `.file-upload`: the browse link keeps the text colour and the underline
+    carries the primary colour, so it no longer depends on primary passing 4.5:1 on
+    `--color-surface-alt`.
+  - `GTMediaTile` and `.media-tile`: the selected ring is drawn over the preview, so it shows all
+    the way round on light and dark images. The check mark gets a surface ring. No layout shift.
+  - `GTPagination` and `.pagination`: a disabled button is dimmed with opacity, like `GTButton`,
+    instead of `--color-text-tertiary`, which looked enabled in dark mode.
+  - `@grundtone/core`: removes the unused copy of the icon registry and its generator. Icons live in
+    `@grundtone/icons`; the `IconDefinition` and `IconRegistry` types are unchanged.
+
+- Updated dependencies
+  [[`f397d70`](https://github.com/30Blackbirds/grundtone/commit/f397d704c136d6bc82f12f9afdd5664e986194b3),
+  [`0f2a16b`](https://github.com/30Blackbirds/grundtone/commit/0f2a16ba998e8e827a855e315d9f724e2ab0301a),
+  [`63338ea`](https://github.com/30Blackbirds/grundtone/commit/63338ea8498d733907f659400e5f0b301e704012),
+  [`7a7fbfe`](https://github.com/30Blackbirds/grundtone/commit/7a7fbfe76ca10971f6dbd1dc8fd1afb9603fa014)]:
+  - @grundtone/design-system@3.9.0
+  - @grundtone/core@3.9.0
+  - @grundtone/icons@3.9.0
+  - @grundtone/utils@3.9.0
+
+## 3.8.1 - 2026-12-21
+
+### Patch Changes
+
+- [#417](https://github.com/30Blackbirds/grundtone/pull/417)
+  [`790e9e9`](https://github.com/30Blackbirds/grundtone/commit/790e9e99be526a4f38e502e34e07438ddb387f88)
+  Thanks [@allanasp](https://github.com/allanasp)! - Example names in the component demos and the
+  email README now come from one generated fixture
+  ([rockfaker](https://github.com/30Blackbirds/rockfaker), seed 42, Danish locale) instead of
+  hand-written names. No component behaviour or API changes.
+
+- [#416](https://github.com/30Blackbirds/grundtone/pull/416)
+  [`d7cb6c5`](https://github.com/30Blackbirds/grundtone/commit/d7cb6c5919334b1370d1352a96d7fc63b07f9c20)
+  Thanks [@allanasp](https://github.com/allanasp)! - One shared loading placeholder style. The new
+  `skeleton-pulse` mixin and `gt-skeleton-pulse` keyframes (off under `prefers-reduced-motion`)
+  replace the separate table and media grid pulses, and a `.skeleton` utility is added. Class names
+  are unchanged; the pulse is now 1.5s to 50% opacity for both components.
+- Updated dependencies
+  [[`d7cb6c5`](https://github.com/30Blackbirds/grundtone/commit/d7cb6c5919334b1370d1352a96d7fc63b07f9c20)]:
+  - @grundtone/design-system@3.8.1
+
+## 3.8.0 - 2026-12-21
+
+### Minor Changes
+
+- [#412](https://github.com/30Blackbirds/grundtone/pull/412)
+  [`69c1d91`](https://github.com/30Blackbirds/grundtone/commit/69c1d91396ff2359e9b486af4ee0d71d05d9ab39)
+  Thanks [@allanasp](https://github.com/allanasp)! - Layout primitives, a pager and small helpers:
+
+  - `GTPagination`: range text ("1–25 af 240", Danish defaults, overridable text and aria props),
+    previous / next buttons that disable at the ends, and an optional page-number list with ellipses
+    (`showPages`). `page` is a 1-based `v-model`; `paginationItems` is exported for custom lists.
+  - `GTStack`, `GTCluster` and `GTPageHeader`: a column and a wrapping row with a token gap (cluster
+    also `align` and `justify`), and a title with actions that wrap on narrow screens.
+  - Design system: plain CSS for `.pagination`, `.stack`, `.cluster` and `.page-header`.
+  - `slugify(label, sep = '-')` in `@grundtone/utils`: lowercases, spells `æ`/`ø`/`å` as
+    `ae`/`oe`/`aa`, strips other diacritics and collapses everything else into the separator.
+  - `downloadBlob(blob, filename)` in `@grundtone/utils` and `useDownload()` in `@grundtone/vue`:
+    save a Blob through a temporary anchor, revoke the object URL afterwards, do nothing during SSR.
+  - Nuxt: the new components and composable are auto-imported.
+  - MCP: `grundtone_list_tokens` now lists every token group generated from the same SCSS defaults
+    as the CSS custom properties (colors, space, radius, shadow, z-index, duration, easing, font
+    family, size, weight and line height, border width), with the CSS variable prefix for each.
+
+- [#411](https://github.com/30Blackbirds/grundtone/pull/411)
+  [`4cc54ab`](https://github.com/30Blackbirds/grundtone/commit/4cc54ab64b9dd27f3ff6dbe10989458cd253afbe)
+  Thanks [@allanasp](https://github.com/allanasp)! - Media components:
+
+  - `GTMediaGrid` and `GTMediaTile`: a responsive grid of file tiles as an APG listbox with 2D arrow
+    keys, roving tabindex, single or multiple selection (`v-model:selected`, Shift ranges, Cmd/Ctrl
+    toggles, Ctrl/Cmd+A), skeleton tiles with `aria-busy` while `loading`, `icon` and `badge` slots,
+    and draggable tiles that carry `{ ids }` as JSON under `application/x-grundtone-media`
+    (`MEDIA_DRAG_MIME`, with `hasMediaDragPayload` and `readMediaDragPayload` helpers).
+  - `GTFocusPoint`: an image with a focal point in `0..1` coordinates (`v-model`), placed by click
+    and moved with the arrow keys (0.01, Shift 0.1), cleared with Delete; one `role="slider"` with
+    both axes in `aria-valuetext`.
+  - `GTFolderList`: folders with "All" first, `aria-current`, counts, an `actions` slot and rows
+    that accept media drops (`drop` with `{ folderId, payload }`). Built on `GTNavList` /
+    `GTNavLink`.
+  - `GTFileUpload`: optional `uploads` prop with a `GTMeter` progress bar per file, error text and a
+    retry button (`retry` event). Without it the component renders as before.
+  - `GTDropZone`: makes any region a drop target for files from the desktop, with a dashed
+    `dragging` state, `accept` and `disabled`, `files` and `rejected` events. Ignores drags without
+    files (such as media tiles) and counts enter/leave so children do not flicker it. The logic is
+    exported as `useFileDrop`; GTFileUpload's drop area now uses it too.
+  - `focusToObjectPosition(point)` and `pointFromEvent(event, rect)`: helpers next to GTFocusPoint,
+    which uses them itself.
+  - `GTFileUpload` sizes use `formatBytes`: one decimal below 10 and a Danish decimal comma
+    (`1,5 MB`, previously `1.5 MB`; small sizes in KB now keep one decimal).
+  - Utils: `formatBytes(bytes, locale?)` (1024-based, Danish decimal comma by default) and
+    `fileMatchesAccept(file, accept)`.
+  - `GTNavLink`: `actions` slot beside the link, `currentType` for the `aria-current` value, and
+    `type="button"` when rendered as a button.
+  - Design system: plain CSS for `.media-grid` / `.media-tile`, `.focus-point`, `.folder-list`, the
+    upload rows, and `.nav-link__link` as a button or with `aria-current="true"`.
+  - Nuxt: the new components are auto-imported.
+  - MCP: republished so the catalog includes the new components.
+
+- [#413](https://github.com/30Blackbirds/grundtone/pull/413)
+  [`56f2ec4`](https://github.com/30Blackbirds/grundtone/commit/56f2ec43b367827be6d65a39e24d012134477e2b)
+  Thanks [@allanasp](https://github.com/allanasp)! - Tokens and helpers for windowed, desktop-like
+  app shells:
+
+  - Core: colour tokens `desk`, `deskDot` and `titlebarStripe` (`--color-desk`, `--color-desk-dot`,
+    `--color-titlebar-stripe`) with light and dark defaults, in the colour presets, `ThemeColors`,
+    the generated SCSS defaults and the Rust tokens. They are optional keys of `ThemeColors`, so a
+    hand-written full colour set without them still compiles; `createTheme()` fills them from the
+    presets. The backdrop colour for overlays is the existing `modalBackdrop`, which GTModal already
+    uses.
+  - Design system: `.desk` utility and `desk` mixin (dot pattern from the two desk tokens),
+    `.window-striped` and `window-titlebar($striped: true)` for a striped window title bar (the
+    default title bar is unchanged), and `.animate-rise` with the `gt-rise` keyframes, built from
+    the duration and easing tokens and off under `prefers-reduced-motion`.
+  - Hard shadow: new tokens `--shadow-hard-x`, `--shadow-hard-y` and `--shadow-hard-color` (defaults
+    `4px`, `4px`, `var(--color-border-strong)`); `--shadow-hard` is built from them, so the rendered
+    shadow is unchanged. `createTheme` takes an optional `shadowHard: { x, y, color }` per mode, and
+    `applyThemeToDOM` / `applyThemeTokens` write the parts. A theme can set only the colour.
+    `shadowDefinitions.hard` still wins when set.
+  - MCP: `grundtone_list_tokens` no longer cuts values at the first comma (`rgba(...)`,
+    `cubic-bezier(...)`), and lists the hard shadow parts.
+  - Utils: keyboard helpers `isApplePlatform`, `parseKeys`, `normaliseKey`, `describeKey`,
+    `keyLabel`, `matchesKeys` and the new `isTypingTarget`.
+  - Vue: the key helpers moved to `@grundtone/utils` and are still exported from `@grundtone/vue`;
+    `useCommandPaletteShortcut` skips its shortcut while focus is in a text field unless the
+    combination includes `mod`.
+  - React Native: `shadowToRN` falls back to the layer colour when a colour token is not set, which
+    the optional desk keys make possible in the types.
+
+- [#414](https://github.com/30Blackbirds/grundtone/pull/414)
+  [`a3c5d2f`](https://github.com/30Blackbirds/grundtone/commit/a3c5d2f3cf6f1271985378cd6fccb55f937518f8)
+  Thanks [@allanasp](https://github.com/allanasp)! - Empty states, table loading and in-place
+  editing, and a smaller, debounced search field:
+
+  - `GTEmptyState`: "nothing here yet" with `title`, `text`, a decorative `icon`, `headingLevel` and
+    a default slot for an action. `live` opts in to `role="status"` for states that appear after a
+    filter or a search.
+  - `GTTable` `loading` (+ `skeletonRows`, default 5, and `loadingLabel`, default `Indlæser…`):
+    placeholder rows with the same columns, headers kept, `aria-busy` on the table and a polite
+    announcement.
+  - `GTTable` `emptyText` and `#empty` slot: one row across all columns when `rows` is empty. Tables
+    without either render as before.
+  - `GTTable` editable cells: `editable: true` on a column opens a text input (or the `#edit-{key}`
+    slot) on click, Enter or F2. Enter saves and emits `edit` with
+    `{ row, rowIndex, column, value, previousValue, fail }`; `fail(message)` reopens the cell with
+    an accessible error. Escape cancels; focus returns to the cell. New labels `editHint` and
+    `editLabel` (Danish defaults).
+  - `GTSearchField` `size="sm"` and `debounce` (ms, default 0): `update:modelValue` waits for a
+    pause in typing; submitting and clearing emit at once.
+  - `useDebouncedRef(source, ms)`: a copy of a ref that follows it after a pause, built on
+    `debounce` from `@grundtone/utils`.
+  - Design system: plain CSS for `.empty-state`, table placeholder, empty and editing classes, and
+    `.search-field--sm`, all on existing tokens.
+  - Nuxt: `GTEmptyState` and `useDebouncedRef` are auto-imported.
+  - MCP: republished so the catalog includes the new component and props.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`69c1d91`](https://github.com/30Blackbirds/grundtone/commit/69c1d91396ff2359e9b486af4ee0d71d05d9ab39),
+  [`4cc54ab`](https://github.com/30Blackbirds/grundtone/commit/4cc54ab64b9dd27f3ff6dbe10989458cd253afbe),
+  [`56f2ec4`](https://github.com/30Blackbirds/grundtone/commit/56f2ec43b367827be6d65a39e24d012134477e2b),
+  [`a3c5d2f`](https://github.com/30Blackbirds/grundtone/commit/a3c5d2f3cf6f1271985378cd6fccb55f937518f8)]:
+  - @grundtone/design-system@3.8.0
+  - @grundtone/utils@3.8.0
+  - @grundtone/core@3.8.0
+
+## 3.7.0 - 2026-12-21
+
+### Minor Changes
+
+- [#407](https://github.com/30Blackbirds/grundtone/pull/407)
+  [`3e7fcf8`](https://github.com/30Blackbirds/grundtone/commit/3e7fcf88f44b36a461c9a757a296f006286de35d)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add 20 icons to `@grundtone/icons` (plus,
+  help-circle, activity, sliders-horizontal, log-out, user, keyboard, book-open, braces,
+  message-square, mail, copy, box, building-2, app-window, chevron-down, image, layout-grid, tag,
+  rocket) and a new `object` category. Add `applyThemeTokens()` to `@grundtone/vue`, which writes
+  only the CSS variables it is given; `applyThemeToDOM()` is unchanged.
+
+- [#410](https://github.com/30Blackbirds/grundtone/pull/410)
+  [`b4319f7`](https://github.com/30Blackbirds/grundtone/commit/b4319f70c05b4c5d726d4522af5debbc845447c4)
+  Thanks [@allanasp](https://github.com/allanasp)! - Building blocks for an application shell:
+
+  - `GTOverflowMenu`: `#trigger` slot (the trigger stays the menu button), `groups` with visible
+    labels (`role="group"`) and separators, per-item `icon`, `hint` and `hintLabel`, a `#footer`
+    slot outside the menu, and `href` items that are real links (`target`, `rel`, `mailto:`) while
+    still emitting `select`; `rel="noopener noreferrer"` is set for `target="_blank"`. An open menu
+    keeps Escape to itself. `items` works as before.
+  - `GTModal`: `variant="window"` (the window card's frame and title bar, from shared mixins),
+    `size` (`sm`, `md` default, `lg`, `full`), `#titlebar` slot, `initialFocus`. Escape stops at the
+    modal that handles it, so stacked layers close one at a time. A modal that mounts open now gets
+    its focus trap and scroll lock.
+  - `GTKbd`: keycaps for a key combination with platform labels (⌘ / Ctrl), SSR-safe, readable
+    accessible name.
+  - `GTCommandPalette`: combobox with a grouped listbox in a modal, built-in or caller filtering,
+    loading, error and empty states, key hints, `#item-trailing` slot; `useCommandPaletteShortcut`
+    for ⌘K / Ctrl+K.
+  - Design system: plain CSS for `.kbd`, `.command-palette`, the new overflow-menu parts and the
+    modal sizes and window variant; `window-frame`, `window-titlebar` and `window-title` mixins.
+  - Nuxt: the new components and composable are auto-imported.
+  - MCP: republished so the catalog includes the new components; tests guard the catalog.
+
+- [#406](https://github.com/30Blackbirds/grundtone/pull/406)
+  [`785c03d`](https://github.com/30Blackbirds/grundtone/commit/785c03df6cfa6ad96777b07a591dfa70182f2ea5)
+  Thanks [@allanasp](https://github.com/allanasp)! - Fix `isValidEmail` and `formatDate`, and add
+  `toIsoDate`.
+
+  - `isValidEmail` is now a deliberately loose client-side check. It accepts `+` tags, apostrophes
+    and internationalised domains (`kim+band@example.org`, `o'neil@example.org`, `kim@blåbær.dk`)
+    and still rejects whitespace, multiple `@`, empty domain labels and one-letter TLDs. The
+    `email()` validator delegates to it.
+  - `formatDate` formats a bare `YYYY-MM-DD` string as that calendar day in any time zone (it used
+    to show the previous day west of UTC). It takes an optional `{ timeZone }` for `Date` instances
+    and full ISO timestamps, defaulting to `Europe/Copenhagen`; output for those inputs no longer
+    depends on the process time zone.
+  - New `toIsoDate({ day, month, year })` returns `YYYY-MM-DD` for a valid date, otherwise `null`.
+    `useDateField` exposes it as `isoValue`.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`3e7fcf8`](https://github.com/30Blackbirds/grundtone/commit/3e7fcf88f44b36a461c9a757a296f006286de35d),
+  [`b4319f7`](https://github.com/30Blackbirds/grundtone/commit/b4319f70c05b4c5d726d4522af5debbc845447c4),
+  [`785c03d`](https://github.com/30Blackbirds/grundtone/commit/785c03df6cfa6ad96777b07a591dfa70182f2ea5)]:
+  - @grundtone/icons@3.7.0
+  - @grundtone/design-system@3.7.0
+  - @grundtone/utils@3.7.0
+
+## 3.6.1 - 2026-12-20
+
+### Patch Changes
+
+- [#401](https://github.com/30Blackbirds/grundtone/pull/401)
+  [`41601ef`](https://github.com/30Blackbirds/grundtone/commit/41601ef8a3f4b8187f97bb0bd5c194041d2041c4)
+  Thanks [@allanasp](https://github.com/allanasp)! - - GTCard `variant="window"` now renders its
+  body as normal body text (base font size and the `text` colour) instead of the small, muted
+  description style. Other variants are unchanged.
+  - GTAppShell's skip link now has visible-on-focus text, so it has an accessible name. The text
+    defaults to "Spring til indhold" and can be changed with the new `skipLinkLabel` prop.
+  - GTRadioGroup no longer puts `aria-required` on its `<fieldset>`, where it is not allowed.
+    `required` is now set on the radio inputs.
+  - GTCheckboxGroup no longer puts `aria-required` on its `<fieldset>` either. A required group now
+    shows a `*` in the legend and adds screen-reader text, set with the new `requiredLabel` prop
+    (default "mindst én skal vælges"). `required` is not set on each checkbox, since "at least one"
+    cannot be expressed that way.
+  - The `@grundtone/nuxt` `theme` module option is typed as `Theme`, so the result of
+    `createTheme()` can be passed without a cast.
+- Updated dependencies
+  [[`41601ef`](https://github.com/30Blackbirds/grundtone/commit/41601ef8a3f4b8187f97bb0bd5c194041d2041c4)]:
+  - @grundtone/design-system@3.6.1
+
 ## 3.6.0 - 2026-12-19
 
 ### Minor Changes

@@ -79,6 +79,47 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the app-shell icons, each in its category', () => {
+    const expected: Record<string, string> = {
+      plus: 'action',
+      copy: 'action',
+      'log-out': 'action',
+      'sliders-horizontal': 'action',
+      keyboard: 'action',
+      mail: 'action',
+      'message-square': 'action',
+      tag: 'action',
+      image: 'action',
+      'chevron-down': 'navigation',
+      'layout-grid': 'navigation',
+      'book-open': 'navigation',
+      'app-window': 'navigation',
+      'help-circle': 'status',
+      activity: 'status',
+      user: 'object',
+      box: 'object',
+      'building-2': 'object',
+      braces: 'object',
+      rocket: 'object',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
+  it('includes globe, send and file-text, each in its category', () => {
+    const expected: Record<string, string> = {
+      globe: 'navigation',
+      send: 'action',
+      'file-text': 'action',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
   it.each(Object.entries(iconRegistry))(
     '%s renders with the set look (24px grid, no overrides)',
     (_, icon) => {

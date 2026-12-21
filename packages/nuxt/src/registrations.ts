@@ -40,7 +40,9 @@ export const COMPONENT_NAMES = [
   'GTCheckList',
   'GTCheckbox',
   'GTCheckboxGroup',
+  'GTCluster',
   'GTCodeBlock',
+  'GTCommandPalette',
   'GTConfirmDialog',
   'GTCookieMessage',
   'GTCountdown',
@@ -49,17 +51,27 @@ export const COMPONENT_NAMES = [
   'GTDetails',
   'GTDivider',
   'GTDrawer',
+  'GTDropZone',
+  'GTEmptyState',
   'GTErrorPage',
   'GTFileUpload',
+  'GTFocusPoint',
+  'GTFolderList',
   'GTHero',
   'GTIcon',
   'GTInput',
+  'GTKbd',
+  'GTMediaGrid',
+  'GTMediaTile',
+  'GTMenuBar',
   'GTMeter',
   'GTModal',
   'GTNavLink',
   'GTNavList',
   'GTOtpInput',
   'GTOverflowMenu',
+  'GTPageHeader',
+  'GTPagination',
   'GTPasswordInput',
   'GTRadioGroup',
   'GTRichText',
@@ -68,6 +80,8 @@ export const COMPONENT_NAMES = [
   'GTSkipLink',
   'GTSlider',
   'GTSpinner',
+  'GTStack',
+  'GTStatusLamp',
   'GTStepper',
   'GTSummaryItem',
   'GTSummaryList',
@@ -84,13 +98,21 @@ export const COMPONENT_NAMES = [
 
 /** Composables exported by @grundtone/vue (auto-imported for consumers). */
 export const COMPOSABLE_NAMES = [
+  'useCommandPaletteShortcut',
   'useDateField',
   'useDawaAutocomplete',
+  'useDebouncedRef',
+  'useDownload',
   'useField',
+  'useFileDrop',
   'useFormValidation',
   'useTheme',
   'useToast',
 ] as const;
 
-/** Non-component values the module has always auto-imported from the entry. */
-export const VALUE_NAMES = ['GT_ICON_REGISTRY_KEY'] as const;
+/** Values that are neither components nor composables, auto-imported from the entry. */
+export const VALUE_NAMES = [
+  'GT_DIALOG_DEFAULTS_KEY',
+  'GT_ICON_REGISTRY_KEY',
+  'provideDialogDefaults',
+] as const;

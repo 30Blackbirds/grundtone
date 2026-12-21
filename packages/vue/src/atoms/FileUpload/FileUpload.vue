@@ -1,12 +1,24 @@
 <script setup lang="ts">
   import { computed, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { generateId } from '@grundtone/utils';
+  import { formatBytes, generateId } from '@grundtone/utils';
+  import { useFileDrop } from '../../composables/useFileDrop';
   import { GTIcon } from '../Icon';
-  import type { FileUploadProps, SelectedFile } from './types';
+  import { GTMeter } from '../Meter';
+  import type {
+    FileUploadProgress,
+    FileUploadProps,
+    SelectedFile,
+  } from './types';
 
   const props = withDefaults(defineProps<FileUploadProps>(), {
     removeFileLabel: (fileName: string) => `Fjern ${fileName}`,
+    dropText: 'Træk filer hertil eller',
+    browseText: 'klik for at vælge',
+    locale: 'da-DK',
+    maxSizeLabel: (size: string) => `Maks ${size}`,
+    tooLargeMessage: (fileName: string, size: string) =>
+      `${fileName} er for stor (maks ${size})`,
     label: undefined,
     helpText: undefined,
     errorText: undefined,
@@ -16,12 +28,37 @@
     disabled: false,
     required: false,
     id: undefined,
+    uploads: () => [],
+    uploadProgressLabel: (fileName: string) => `Upload af ${fileName}`,
+    uploadDoneLabel: 'Færdig',
+    retryLabel: 'Prøv igen',
   });
 
   const emit = defineEmits<{
     change: [files: File[]];
     error: [message: string];
+    retry: [id: string | number];
   }>();
+
+  defineSlots<{
+    /** Replaces the drop zone text (`dropText` and `browseText`) */
+    'drop-text'?: () => unknown;
+  }>();
+
+  function fileSize(bytes: number): string {
+    return formatBytes(bytes, props.locale);
+  }
+
+  /** Progress as a whole percent, clamped to 0..100. */
+  function percent(u: FileUploadProgress): number {
+    const v = Number.isFinite(u.progress) ? u.progress : 0;
+    return Math.round(Math.min(1, Math.max(0, v)) * 100);
+  }
+
+  function uploadTone(u: FileUploadProgress) {
+    if (u.error) return 'error' as const;
+    return percent(u) >= 100 ? ('success' as const) : ('primary' as const);
+  }
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-file-upload`);
@@ -33,23 +70,16 @@
   );
 
   const files = ref<SelectedFile[]>([]);
-  const dragover = ref(false);
   const inputRef = ref<HTMLInputElement | null>(null);
 
-  function formatSize(bytes: number): string {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  }
-
-  function addFiles(fileList: FileList | null) {
+  function addFiles(fileList: FileList | File[] | null) {
     if (!fileList) return;
 
     for (const file of Array.from(fileList)) {
       if (props.maxSize && file.size > props.maxSize) {
         emit(
           'error',
-          `${file.name} er for stor (maks ${formatSize(props.maxSize)})`,
+          props.tooLargeMessage(file.name, fileSize(props.maxSize)),
         );
         continue;
       }
@@ -74,22 +104,12 @@
     );
   }
 
-  function onDrop(e: Event) {
-    const de = e as DragEvent;
-    de.preventDefault();
-    dragover.value = false;
-    if (props.disabled) return;
-    addFiles(de.dataTransfer?.files ?? null);
-  }
-
-  function onDragOver(e: Event) {
-    e.preventDefault();
-    if (!props.disabled) dragover.value = true;
-  }
-
-  function onDragLeave() {
-    dragover.value = false;
-  }
+  // Shared with GTDropZone: only file drags count, enter/leave are counted.
+  // No accept filter here: a dropped file is listed like a picked one.
+  const { dragging: dragover, handlers: dropHandlers } = useFileDrop({
+    disabled: () => props.disabled,
+    onFiles: files => addFiles(files),
+  });
 
   function onClick() {
     if (!props.disabled) inputRef.value?.click();
@@ -124,16 +144,18 @@
         },
       ]"
       @click="onClick"
-      @drop="onDrop"
-      @dragover="onDragOver"
-      @dragleave="onDragLeave"
+      v-on="dropHandlers"
     >
       <GTIcon name="upload" size="xl" :class="`${base}__icon`" />
       <p :class="`${base}__text`">
-        Træk filer hertil eller <span>klik for at vælge</span>
+        <slot name="drop-text">
+          {{ dropText }} <span>{{ browseText }}</span>
+        </slot>
       </p>
       <p v-if="accept || maxSize" :class="`${base}__hint`">
-        <template v-if="maxSize">Maks {{ formatSize(maxSize) }}</template>
+        <template v-if="maxSize">{{
+          maxSizeLabel(fileSize(maxSize))
+        }}</template>
         <template v-if="accept && maxSize"> · </template>
         <template v-if="accept">{{ accept }}</template>
       </p>
@@ -156,7 +178,7 @@
       <li v-for="f in files" :key="f.id" :class="`${base}__file`">
         <GTIcon name="file" size="sm" :class="`${base}__file-icon`" />
         <span :class="`${base}__filename`">{{ f.file.name }}</span>
-        <span :class="`${base}__filesize`">{{ formatSize(f.file.size) }}</span>
+        <span :class="`${base}__filesize`">{{ fileSize(f.file.size) }}</span>
         <button
           type="button"
           :class="`${base}__remove`"
@@ -165,6 +187,46 @@
         >
           &times;
         </button>
+      </li>
+    </ul>
+
+    <ul v-if="uploads.length > 0" :class="`${base}__uploads`" role="list">
+      <li
+        v-for="u in uploads"
+        :key="u.id"
+        :class="[`${base}__upload`, { [`${base}__upload--error`]: !!u.error }]"
+      >
+        <div :class="`${base}__upload-head`">
+          <span :class="`${base}__filename`">{{ u.name }}</span>
+          <span
+            v-if="!u.error && percent(u) >= 100"
+            :class="`${base}__upload-status`"
+          >
+            {{ uploadDoneLabel }}
+          </span>
+          <span
+            v-else-if="!u.error"
+            :class="`${base}__upload-status`"
+            aria-hidden="true"
+          >
+            {{ percent(u) }} %
+          </span>
+        </div>
+        <GTMeter
+          :value="percent(u)"
+          :tone="uploadTone(u)"
+          :label="uploadProgressLabel(u.name)"
+        />
+        <div v-if="u.error" :class="`${base}__upload-error-row`">
+          <p :class="`${base}__upload-error`" role="alert">{{ u.error }}</p>
+          <button
+            type="button"
+            :class="`${base}__retry`"
+            @click="emit('retry', u.id)"
+          >
+            {{ retryLabel }}<span class="sr-only">: {{ u.name }}</span>
+          </button>
+        </div>
       </li>
     </ul>
   </div>
@@ -230,9 +292,14 @@
       font-weight: tokens.font-weight('medium');
       color: tokens.color('text');
 
+      // The drop zone sits on surface-alt, where a theme's primary may fall
+      // below 4.5:1 although it passes on surface. The link text keeps the
+      // text colour; the underline carries the primary colour.
       span {
-        color: tokens.color('primary');
         text-decoration: underline;
+        text-decoration-color: tokens.color('primary');
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
       }
     }
 
@@ -300,6 +367,79 @@
       color: tokens.color('text-secondary');
       font-size: tokens.font-size('xs');
       white-space: nowrap;
+    }
+
+    &__uploads {
+      display: flex;
+      flex-direction: column;
+      gap: tokens.space('xs');
+      margin: tokens.space('sm') 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__upload {
+      display: flex;
+      flex-direction: column;
+      gap: tokens.space('xs');
+      margin: 0;
+      padding: tokens.space('sm') tokens.space('md');
+      background: tokens.color('surface');
+      border: 1px solid tokens.color('border-medium');
+      border-radius: tokens.radius('md');
+      font-size: tokens.font-size('sm');
+      list-style: none;
+
+      &::before,
+      &::marker {
+        content: none;
+      }
+
+      &--error {
+        border-color: tokens.color('error');
+      }
+    }
+
+    &__upload-head,
+    &__upload-error-row {
+      display: flex;
+      align-items: center;
+      gap: tokens.space('sm');
+    }
+
+    &__upload-status {
+      color: tokens.color('text-secondary');
+      font-size: tokens.font-size('xs');
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    &__upload-error {
+      flex: 1;
+      margin: 0;
+      color: tokens.color('error');
+      font-size: tokens.font-size('xs');
+    }
+
+    &__retry {
+      flex-shrink: 0;
+      padding: tokens.space('xs') tokens.space('sm');
+      border: 1px solid tokens.color('border-medium');
+      border-radius: tokens.radius('sm');
+      background: tokens.color('surface');
+      color: tokens.color('text');
+      font: inherit;
+      font-size: tokens.font-size('xs');
+      cursor: pointer;
+
+      &:hover {
+        border-color: tokens.color('primary');
+      }
+
+      &:focus-visible {
+        outline: 2px solid tokens.color('focus-ring');
+        outline-offset: 2px;
+      }
     }
 
     &__remove {

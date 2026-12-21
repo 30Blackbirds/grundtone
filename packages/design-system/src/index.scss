@@ -39,6 +39,7 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
 @use 'utilities/display';
 @use 'utilities/alignment';
 @use 'utilities/order';
+@use 'utilities/list';
 @use 'utilities/spacing';
 @use 'utilities/containers';
 @use 'utilities/container-queries';
@@ -60,6 +61,8 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
 @use 'utilities/opacity';
 @use 'utilities/interactivity';
 @use 'utilities/transition';
+@use 'utilities/animation';
+@use 'utilities/window';
 @use 'utilities/shadow';
 @use 'utilities/accessibility';
 
@@ -144,4 +147,14 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
 // Set color scheme for automatic light-dark() function
 :root {
   color-scheme: light dark;
+}
+
+// Opt-in mode: data-theme on <html> picks one side of every light-dark()
+// token instead of the system setting.
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
 }

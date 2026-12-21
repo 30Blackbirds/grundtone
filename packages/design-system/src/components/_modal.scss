@@ -1,3 +1,5 @@
+@use '../mixins/window' as mx;
+
 // Component: Modal
 // Overlay dialog that forces focus on specific content.
 
@@ -27,6 +29,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--space-sm);
     padding: var(--space-lg) var(--space-lg) 0;
   }
 
@@ -69,6 +72,57 @@
     justify-content: flex-end;
     gap: var(--space-sm);
     padding: 0 var(--space-lg) var(--space-lg);
+  }
+
+  // Sizes: md is the default width above. full fills the backdrop, whose
+  // padding (--space-lg) is the margin to the viewport edge.
+  &__dialog--sm {
+    max-width: 24rem;
+  }
+
+  &__dialog--lg {
+    max-width: 48rem;
+  }
+
+  &__dialog--full {
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+  }
+
+  // Extra title-bar content (e.g. a key hint) between title and close button
+  &__titlebar-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--font-size-sm);
+  }
+
+  // Window: the same frame and title bar as .card--window (shared mixins),
+  // with the close button in the title bar.
+  &__dialog--window {
+    @include mx.window-frame;
+
+    border-radius: var(--radius-lg);
+    overflow: hidden auto;
+  }
+
+  &__dialog--window &__header {
+    @include mx.window-titlebar;
+  }
+
+  &__dialog--window &__title {
+    @include mx.window-title;
+  }
+
+  &__dialog--window &__close {
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+  }
+
+  &__dialog--title-center &__header {
+    @include mx.window-titlebar-centered('.modal__title');
   }
 
   // Persistent: hide close button

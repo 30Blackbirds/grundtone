@@ -27,7 +27,7 @@ step:
 
 ```ts
 const artifact = compileTemplate(welcome, 'en'); // { subject, html, text, variables, errors }
-const { subject, html, text } = renderEmail(welcome, 'en', { name: 'Allan', url: 'https://…' });
+const { subject, html, text } = renderEmail(welcome, 'en', { name: 'Jesper', url: 'https://…' });
 ```
 
 The built-in templates — `magic-link`, `verify-email`, `org-invite`, `invoice` — are exported from
@@ -44,7 +44,7 @@ The compiled artifact carries **Handlebars** syntax that survives MJML compilati
 
 `renderTemplate(artifact, data)` performs the substitution in JS — for previews, tests, and
 TypeScript consumers. The Go notifications service performs the equivalent (Handlebars-compatible)
-substitution on the published artifact before sending via Resend.
+substitution on the published artifact before sending the email.
 
 ::: warning URL placeholders
 HTML escaping makes recipient data safe in HTML text and quoted-attribute contexts, but it does

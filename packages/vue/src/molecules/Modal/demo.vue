@@ -2,12 +2,19 @@
   import { ref } from 'vue';
   import GTModal from './Modal.vue';
   import { GTButton } from '../../atoms/Button';
+  import { GTKbd } from '../../atoms/Kbd';
+  import type { ModalSize } from './types';
 
   const showStandard = ref(false);
   const showPersistent = ref(false);
   const showSlideUp = ref(false);
   const showFade = ref(false);
   const showSlideDown = ref(false);
+  const showWindow = ref(false);
+  const showNested = ref(false);
+  const showOptions = ref(false);
+  const sizeOpen = ref<ModalSize | null>(null);
+  const sizes: ModalSize[] = ['sm', 'md', 'lg', 'full'];
 </script>
 
 <template>
@@ -51,6 +58,64 @@
             >Slet konto</GTButton
           >
         </template>
+      </GTModal>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Window variant (title bar slot, nested modal)</h3>
+      <GTButton size="sm" @click="showWindow = true">Åbn vindue</GTButton>
+      <GTModal v-model:open="showWindow" title="Indstillinger" variant="window">
+        <template #titlebar>
+          <GTKbd keys="esc" size="sm" />
+        </template>
+        <p>
+          Samme ramme og titellinje som et kort med variant="window". Escape
+          lukker det øverste lag først.
+        </p>
+        <GTButton size="sm" @click="showNested = true">Åbn en til</GTButton>
+        <GTModal
+          v-model:open="showNested"
+          title="Bekræft"
+          variant="window"
+          size="sm"
+        >
+          <p>Escape lukker kun denne.</p>
+        </GTModal>
+      </GTModal>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Window options (close first, centred title, rise)</h3>
+      <GTButton size="sm" @click="showOptions = true">Open window</GTButton>
+      <GTModal
+        v-model:open="showOptions"
+        title="Settings"
+        variant="window"
+        close-position="start"
+        title-align="center"
+        transition="rise"
+      >
+        <template #titlebar>
+          <GTKbd keys="esc" size="sm" />
+        </template>
+        <p>The title is centred in the whole bar.</p>
+      </GTModal>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Sizes</h3>
+      <div class="gt-demo__stack--row">
+        <GTButton v-for="s in sizes" :key="s" size="sm" @click="sizeOpen = s">{{
+          s
+        }}</GTButton>
+      </div>
+      <GTModal
+        :open="sizeOpen !== null"
+        :title="`Størrelse ${sizeOpen}`"
+        :size="sizeOpen ?? 'md'"
+        @update:open="sizeOpen = null"
+      >
+        <p>Bredden følger size-prop'en.</p>
       </GTModal>
     </section>
 

@@ -12,3 +12,21 @@ export const notATheme: ModuleOptions = {
   // @ts-expect-error `light` must be a Theme
   theme: { light: { nope: 1 } },
 };
+
+export const withDialogDefaults: ModuleOptions = {
+  dialogDefaults: { variant: 'window', closePosition: 'start' },
+};
+
+export const notADialogDefault: ModuleOptions = {
+  // @ts-expect-error unknown variant
+  dialogDefaults: { variant: 'nope' },
+};
+
+export const withThemeMode: ModuleOptions = {
+  themeMode: { default: 'dark', cookieName: 'theme', inlineScript: true },
+};
+
+export const notAThemeMode: ModuleOptions = {
+  // @ts-expect-error the setting that follows the device is `system`
+  themeMode: { default: 'auto' },
+};

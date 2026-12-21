@@ -22,7 +22,7 @@ Use headings to create structure on your page and group your content into logica
 
 Use formatting other than headings if you want to highlight or change the styling of text that does not affect the page structure. For example, use:
 
-- [Callout](/web/c-callout) for information and messages
+- [Alert](/web/c-alert) for information and messages
 - Lists to highlight specific points with bullet points
 - [Display Text](/web/text-highlight#display-text) to mark selected parts of the text
 

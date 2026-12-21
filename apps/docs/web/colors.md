@@ -1,6 +1,6 @@
 # Colors
 
-Grundtone uses **38 semantic color tokens** defined in `@grundtone/core`. Every token maps to a CSS
+Grundtone uses **42 semantic color tokens** defined in `@grundtone/core`. Every token maps to a CSS
 custom property (`--color-{kebab-case}`). Core is the single source of truth — design-system and
 Vue/Nuxt derive their values from it.
 
@@ -48,6 +48,66 @@ Shorthand classes for applying surface/background tokens:
   <div class="z-modal">...</div>
 </div>
 ```
+
+`--color-modal-backdrop` (theme key `modalBackdrop`) is the scrim colour for every overlay: GTModal
+and GTDrawer draw their backdrop with it, and `.bg-backdrop` / `.bg-modal` apply it to your own
+overlays. Set it per mode like any other colour.
+
+### Desk and window title bar
+
+Three tokens serve windowed, desktop-like app shells:
+
+| Token (theme key)           | CSS custom property        | Light     | Dark      |
+| --------------------------- | -------------------------- | --------- | --------- |
+| `desk`                      | `--color-desk`             | `#e9ecef` | `#161616` |
+| `deskDot`                   | `--color-desk-dot`         | `#ced4da` | `#2c2c2c` |
+| `titlebarStripe`            | `--color-titlebar-stripe`  | `#dee2e6` | `#3a3a3a` |
+
+`.desk` paints the dot pattern (`--color-desk` with `--color-desk-dot` dots). In SCSS,
+`@include desk;` (or `desk('lg')` for wider default spacing) does the same.
+
+`.window-striped` switches the title bar of every window inside it, such as a window
+[card](/vue/card) or [modal](/vue/modal#window-variant), to horizontal stripes in
+`--color-titlebar-stripe`. Without it the title bar looks as before. In SCSS,
+`@include window-titlebar($striped: true);` stripes one title bar.
+
+```html
+<main class="desk min-h-screen">
+  <div class="window-striped">
+    <GTCard variant="window" title="Settings">...</GTCard>
+  </div>
+</main>
+```
+
+#### Pattern and size tokens
+
+These tokens are not emitted on `:root`; each one has a default where it is used. Set them on the
+element itself or on any ancestor.
+
+| Token                      | Default                    | Controls                                        |
+| -------------------------- | -------------------------- | ----------------------------------------------- |
+| `--desk-dot-gap`           | `var(--space-md)`          | Distance between the dots of `.desk`            |
+| `--desk-dot-size`          | `var(--border-width-thin)` | Radius of each dot                              |
+| `--titlebar-stripe-width`  | `var(--border-width-thin)` | Height of one stripe line                       |
+| `--titlebar-gap-width`     | `var(--border-width-thin)` | Height of the plain surface between two stripes |
+| `--titlebar-stripe-offset` | `0px`                      | Plain surface above the first stripe            |
+| `--titlebar-height`        | `2.5rem`                   | Minimum height of a window title bar            |
+
+Two lines of surface, then one line of stripe:
+
+```css
+:root {
+  --titlebar-gap-width: 2px;
+  --titlebar-stripe-offset: 2px;
+}
+```
+
+Set the stripe tokens on the `.window-striped` element or above it: the pattern is computed there
+and inherited by the title bars. Give `--titlebar-stripe-offset` a unit, also for zero.
+
+The title sits on a plain `--color-surface-alt` background so it stays readable on the stripes.
+Change it with `--window-title-background` and `--window-title-padding` on the window. For a
+completely different pattern, set `--window-titlebar-pattern` to any CSS image.
 
 ---
 
@@ -383,7 +443,7 @@ export default defineNuxtConfig({
 ```
 
 The Nuxt plugin applies the correct theme based on system preference (`prefers-color-scheme`) and
-reacts to changes.
+reacts to changes. To let people choose, use [`useThemeMode()`](/vue/nuxt#theme-mode).
 
 ---
 
@@ -418,21 +478,19 @@ With a bundler (Vite, webpack), import and override in your main CSS/SCSS:
 }
 ```
 
-There is no ThemeProvider for Plain Web, so no automatic light/dark switching. For dark mode, use
-media queries or a class:
+The colour tokens use `light-dark()`, so they follow the system setting by default. To choose the
+mode yourself, set `data-theme` on `<html>`; every colour token follows, with no overrides:
+
+```html
+<html data-theme="dark">
+```
+
+See [Choosing light or dark with data-theme](/guide/theme-configuration#data-theme). Give your own
+overrides both values with `light-dark()` too:
 
 ```css
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #4dabf7;
-    --color-background: #121212;
-  }
-}
-
-/* Or with a class */
-[data-theme='dark'] {
-  --color-primary: #4dabf7;
-  --color-background: #121212;
+:root {
+  --color-primary: light-dark(#e91e63, #f48fb1);
 }
 ```
 

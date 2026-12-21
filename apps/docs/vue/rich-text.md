@@ -88,6 +88,11 @@ It parses HTML against the editor's schema, so content with no place in the sche
 | `error` | `boolean \| string` | `false` | Invalid state, or the id of the message that describes it |
 | `ariaLabel` | `string` | — | Accessible label for the editor |
 | `features` | `RichTextFeature[]` | all | Subset of `bold`, `italic`, `code`, `heading`, `bulletList`, `orderedList`, `link` |
+| `toolbarLabel` | `string` | `'Formatering'` | Accessible label for the formatting toolbar |
+| `openLinkLabel` | `string` | `'Åbn link i nyt faneblad'` | Accessible label for the open-link button in the link popover |
+| `editLinkLabel` | `string` | `'Redigér link'` | Accessible label for the edit-link button in the link popover |
+| `removeLinkLabel` | `string` | `'Fjern link'` | Accessible label for the remove-link button in the link popover |
+| `linkInputLabel` | `string` | `'Link'` | Accessible label for the link editor |
 
 ## Events
 

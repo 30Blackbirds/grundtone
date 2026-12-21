@@ -1,0 +1,17 @@
+// Window Utilities
+// For windowed app shells: the desk behind the windows and striped title bars.
+// Colours: --color-desk, --color-desk-dot, --color-titlebar-stripe.
+// Optional: --desk-dot-gap, --desk-dot-size, --titlebar-stripe-width,
+// --titlebar-gap-width, --titlebar-stripe-offset.
+@use '../mixins/window' as mx;
+
+// Dot-pattern background for the area windows sit on.
+.desk {
+  @include mx.desk;
+}
+
+// Stripes the title bar of every window inside (card and modal windows read
+// the custom properties this sets). Put it on the window or any ancestor.
+.window-striped {
+  @include mx.window-stripes;
+}

@@ -1,0 +1,17 @@
+// Component: .drop-zone
+// Any region that accepts files dragged from the desktop. Add .drop-zone--dragging
+// while a file drag is over it (count dragenter/dragleave so children do not
+// flicker it). Drag and drop is an extra: keep a visible upload button inside.
+// Markup: <div class="drop-zone drop-zone--dragging">…<button>Choose files</button></div>
+
+.drop-zone {
+  position: relative;
+  border-radius: var(--radius-md);
+}
+
+// Dashed outline and a light tint, so the state is not colour alone.
+.drop-zone--dragging {
+  outline: 2px dashed var(--color-primary);
+  outline-offset: 2px;
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}

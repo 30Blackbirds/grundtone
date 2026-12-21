@@ -1,0 +1,29 @@
+// Component: .stack
+// Vertical layout: children in a column with an even gap (spacing tokens).
+// <div class="stack stack--gap-lg">…</div>
+
+@use '../mixins/list' as mx;
+
+$_stack-sizes: ('xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl');
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+// As a list: no markers, no indent, and the gap instead of the base item margin.
+// Element specificity, so utilities on the list or its items win.
+:is(ul, ol):where(.stack) {
+  @include mx.unstyled-list($reset-items: true);
+}
+
+.stack--gap-none {
+  gap: 0;
+}
+
+@each $size in $_stack-sizes {
+  .stack--gap-#{$size} {
+    gap: var(--space-#{$size});
+  }
+}

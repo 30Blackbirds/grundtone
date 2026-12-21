@@ -49,11 +49,22 @@
     outline-offset: 1px;
   }
 
-  &[aria-current='page'] {
+  &[aria-current='page'],
+  &[aria-current='true'] {
     background: color-mix(in srgb, var(--color-primary) 12%, transparent);
     box-shadow: inset 3px 0 0 var(--color-primary);
     font-weight: var(--font-weight-semibold);
   }
+}
+
+// An item that acts in place (e.g. a folder filter) is a <button>.
+button.nav-link__link {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
 }
 
 .nav-link__dot {

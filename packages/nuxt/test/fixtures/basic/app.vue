@@ -12,5 +12,6 @@
 <template>
   <div>
     <GTToastContainer />
+    <GTModal open title="Settings" />
   </div>
 </template>

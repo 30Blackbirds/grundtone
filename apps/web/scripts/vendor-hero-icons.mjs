@@ -22,7 +22,7 @@
  * Ingen PNG-fallback: enhver browser der kan rendere tile'n understøtter WebP.
  * WebP kom i Safari 14 (2020), `aspect-ratio` først i Safari 15 (2021) — så
  * kravet til layoutet er STRENGERE end kravet til formatet, og en fallback
- * ville være død kode. ([review] rettede mig: jeg havde byttet de to årstal.)
+ * ville være død kode.
  *
  *   node apps/web/scripts/vendor-hero-icons.mjs            # verificér
  *   node apps/web/scripts/vendor-hero-icons.mjs --write     # hent + skriv

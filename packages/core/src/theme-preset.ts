@@ -24,6 +24,7 @@ import type {
   ShadowLayer,
   Theme,
   ThemeBorderWidth,
+  ThemeShadowHard,
   ThemeShadows,
 } from './theme';
 
@@ -62,6 +63,9 @@ export const SEMANTIC_COLOR_KEYS = [
   'surfaceRaised',
   'surfaceOverlay',
   'modalBackdrop',
+  'desk',
+  'deskDot',
+  'titlebarStripe',
   // Text
   'text',
   'textSecondary',
@@ -115,6 +119,9 @@ export const defaultColorPreset: ColorPreset = {
   surfaceRaised: '#ffffff',
   surfaceOverlay: 'rgba(255,255,255,0.95)',
   modalBackdrop: 'rgba(0,0,0,0.5)',
+  desk: '#e9ecef',
+  deskDot: '#ced4da',
+  titlebarStripe: '#dee2e6',
   // Text
   text: '#212529',
   textSecondary: '#6c757d',
@@ -167,6 +174,9 @@ export const defaultColorPresetDark: ColorPreset = {
   surfaceRaised: '#2a2a2a',
   surfaceOverlay: 'rgba(30,30,30,0.95)',
   modalBackdrop: 'rgba(0,0,0,0.7)',
+  desk: '#161616',
+  deskDot: '#2c2c2c',
+  titlebarStripe: '#3a3a3a',
   // Text
   text: '#ffffff',
   textSecondary: '#b0b0b0',
@@ -292,6 +302,30 @@ export const defaultShadowDefinitions: Record<string, ShadowLayer[]> = {
   ],
 };
 
+/**
+ * Hard shadow parts, the defaults of `--shadow-hard-x`, `--shadow-hard-y` and
+ * `--shadow-hard-color`. The colour is a token reference, so by default the
+ * shadow follows light and dark exactly as before (`borderStrong`).
+ */
+export const defaultShadowHard: ThemeShadowHard = {
+  x: '4px',
+  y: '4px',
+  color: 'var(--color-border-strong)',
+};
+
+/** `--shadow-hard`, built from the three parts above. */
+export const HARD_SHADOW_CSS =
+  'var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color)';
+
+/** True when `layers` is the default hard shadow (not overridden). */
+export function isDefaultHardShadow(
+  layers: ShadowLayer[] | undefined,
+): boolean {
+  return (
+    JSON.stringify(layers) === JSON.stringify(defaultShadowDefinitions.hard)
+  );
+}
+
 /** Parse a hex color string (#RGB or #RRGGBB) to { r, g, b }. */
 export function hexToRgb(hex: string): { r: number; g: number; b: number } {
   const h = hex.replace('#', '');
@@ -333,7 +367,9 @@ function shadowsFromDefinitions(
     ...(Object.fromEntries(
       Object.entries(definitions).map(([k, layers]) => [
         k,
-        shadowLayersToCSS(layers),
+        k === 'hard' && isDefaultHardShadow(layers)
+          ? HARD_SHADOW_CSS
+          : shadowLayersToCSS(layers),
       ]),
     ) as Omit<ThemeShadows, 'none'>),
     none: 'none',
@@ -418,6 +454,12 @@ export interface CreateThemeOverrides {
    * (the CSS strings) is derived from the result.
    */
   shadowDefinitions?: Record<string, ShadowLayer[]>;
+  /**
+   * Offsets and colour of the hard shadow, merged with `defaultShadowHard`.
+   * Set only `color` to change the colour in this mode. Not used when
+   * `shadowDefinitions.hard` is overridden.
+   */
+  shadowHard?: Partial<ThemeShadowHard>;
 }
 
 const OVERRIDE_KEYS = [
@@ -428,6 +470,7 @@ const OVERRIDE_KEYS = [
   'spacing',
   'borderWidth',
   'shadowDefinitions',
+  'shadowHard',
 ] as const;
 
 /**
@@ -489,6 +532,7 @@ function buildTheme(
     typography: mergeTypography(defaultTypography, overrides.typography),
     shadows: shadowsFromDefinitions(shadowDefinitions),
     shadowDefinitions,
+    shadowHard: { ...defaultShadowHard, ...overrides.shadowHard },
     radius: { ...defaultRadius, ...overrides.radius },
     borderWidth: { ...defaultBorderWidth, ...overrides.borderWidth },
     transitions: mergeTransitions(defaultTransitions, overrides.transitions),
@@ -504,7 +548,7 @@ function buildTheme(
  * Override only what you need – the rest uses standard defaults.
  *
  * An object with any of `colors`, `typography`, `radius`, `spacing`,
- * `transitions`, `borderWidth` or `shadowDefinitions` as a key (even
+ * `transitions`, `borderWidth`, `shadowDefinitions` or `shadowHard` as a key (even
  * undefined) is read entirely as the override form, and colour keys at its
  * top level are ignored without an error, as in
  * 2.22.0: `{ light: { primary, radius } }` drops `primary`. Write

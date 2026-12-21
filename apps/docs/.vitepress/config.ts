@@ -27,6 +27,7 @@ import { opacityExamples } from './theme/opacity-examples';
 import { interactivityExamples } from './theme/interactivity-examples';
 import { elementExamples } from './theme/element-examples';
 import { componentExamples } from './theme/component-examples';
+import { writeMissingLeanChunks } from './lean-chunks';
 import { STUDIO_TOKENS_LINK_ID, resolveStudioTokensUrl } from './studio-tokens';
 
 /** All code examples merged */
@@ -105,7 +106,11 @@ export default defineConfig({
   title: 'Grundtone',
   description: 'Design system documentation for Grundtone - by 30 blackbirds',
 
-  ignoreDeadLinks: true,
+  // Fail the build on a dead link. Localhost links are examples, not pages.
+  ignoreDeadLinks: [/^https?:\/\/localhost/],
+  buildEnd({ outDir, assetsDir }) {
+    writeMissingLeanChunks(resolve(outDir, assetsDir));
+  },
 
   markdown: {
     config(md) {
@@ -224,6 +229,10 @@ export default defineConfig({
             link: '/core/package-architecture',
           },
           { text: 'Open Source & Self-Hosting', link: '/core/open-source' },
+          { text: 'Keyboard helpers', link: '/core/keyboard' },
+          { text: 'Theme and config', link: '/core/core-api' },
+          { text: 'Utilities', link: '/core/utils' },
+          { text: 'MCP server', link: '/core/mcp' },
           { text: 'Third-Party Acknowledgements', link: '/core/third-party' },
           { text: 'Changelog', link: '/changelog' },
         ],
@@ -283,20 +292,33 @@ export default defineConfig({
             { text: 'Chart', link: '/vue/chart' },
             { text: 'Check List', link: '/vue/check-list' },
             { text: 'Code Block', link: '/vue/code-block' },
+            { text: 'Cluster', link: '/vue/cluster' },
+            { text: 'Command Palette', link: '/vue/command-palette' },
             { text: 'Confirm Dialog', link: '/vue/confirm-dialog' },
             { text: 'Cookie Message', link: '/vue/cookie-message' },
             { text: 'Countdown', link: '/vue/countdown' },
             { text: 'Details', link: '/vue/details' },
             { text: 'Divider', link: '/vue/divider' },
             { text: 'Drawer', link: '/vue/drawer' },
+            { text: 'Drop Zone', link: '/vue/drop-zone' },
+            { text: 'Empty State', link: '/vue/empty-state' },
             { text: 'Error Page', link: '/vue/error-page' },
+            { text: 'Folder List', link: '/vue/folder-list' },
             { text: 'Hero', link: '/vue/hero' },
+            { text: 'Icon', link: '/vue/icon' },
+            { text: 'Kbd', link: '/vue/kbd' },
+            { text: 'Media Grid', link: '/vue/media-grid' },
+            { text: 'Menu Bar', link: '/vue/menu-bar' },
             { text: 'Meter', link: '/vue/meter' },
             { text: 'Modal', link: '/vue/modal' },
             { text: 'Nav Link', link: '/vue/nav-link' },
             { text: 'Overflow Menu', link: '/vue/overflow-menu' },
+            { text: 'Page Header', link: '/vue/page-header' },
+            { text: 'Pagination', link: '/vue/pagination' },
             { text: 'Skip Link', link: '/vue/skip-link' },
             { text: 'Spinner', link: '/vue/spinner' },
+            { text: 'Stack', link: '/vue/stack' },
+            { text: 'Status Lamp', link: '/vue/status-lamp' },
             { text: 'Stepper', link: '/vue/stepper' },
             { text: 'Summary List', link: '/vue/summary-list' },
             { text: 'Table', link: '/vue/table' },
@@ -317,6 +339,7 @@ export default defineConfig({
             { text: 'Date Input', link: '/vue/date-input' },
             { text: 'Date Picker', link: '/vue/date-picker' },
             { text: 'File Upload', link: '/vue/file-upload' },
+            { text: 'Focus Point', link: '/vue/focus-point' },
             { text: 'Input', link: '/vue/input' },
             { text: 'OTP Input', link: '/vue/otp-input' },
             { text: 'Password Input', link: '/vue/password-input' },
@@ -337,6 +360,11 @@ export default defineConfig({
             { text: 'useField', link: '/vue/use-field' },
             { text: 'useDateField', link: '/vue/use-date-field' },
             { text: 'useFormValidation', link: '/vue/use-form-validation' },
+            {
+              text: 'useDebouncedRef',
+              link: '/vue/composables#usedebouncedref',
+            },
+            { text: 'useDownload', link: '/vue/use-download' },
           ],
         },
       ],
@@ -371,6 +399,7 @@ export default defineConfig({
           items: [
             { text: 'Breakpoints', link: '/web/breakpoints' },
             { text: 'Containers', link: '/web/containers' },
+            { text: 'Layout', link: '/web/layout' },
             { text: 'Grid', link: '/web/grid-utility' },
             { text: 'Columns & Layout', link: '/web/columns' },
           ],
@@ -459,6 +488,7 @@ export default defineConfig({
             { text: 'Meta', link: '/web/c-meta' },
             { text: 'Modal', link: '/web/c-modal' },
             { text: 'Overflow Menu', link: '/web/c-overflow-menu' },
+            { text: 'Pagination', link: '/web/c-pagination' },
             { text: 'Prose', link: '/web/c-prose' },
             { text: 'Spinner', link: '/web/c-spinner' },
             { text: 'Stepper', link: '/web/c-stepper' },
@@ -574,11 +604,23 @@ export default defineConfig({
               text: 'Open Source & Self-Hosting',
               link: '/core/open-source',
             },
+            { text: 'Keyboard helpers', link: '/core/keyboard' },
             {
               text: 'Third-Party Acknowledgements',
               link: '/core/third-party',
             },
             { text: 'Changelog', link: '/changelog' },
+          ],
+        },
+        {
+          text: 'Packages',
+          items: [
+            { text: 'Theme and config', link: '/core/core-api' },
+            { text: 'Utilities', link: '/core/utils' },
+            { text: 'Validation', link: '/core/utils-validation' },
+            { text: 'Dates and calendar', link: '/core/utils-dates' },
+            { text: 'Theme mode', link: '/core/theme-mode' },
+            { text: 'MCP server', link: '/core/mcp' },
           ],
         },
       ],

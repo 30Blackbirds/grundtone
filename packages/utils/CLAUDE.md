@@ -12,7 +12,7 @@ import { isValidCPR, isValidEmail, isValidDate } from '@grundtone/utils';
 | Function                           | Args                            | Returns                                    |
 | ---------------------------------- | ------------------------------- | ------------------------------------------ |
 | `isValidCPR(cpr)`                  | string (with or without hyphen) | boolean — Danish CPR with modulus 11 check |
-| `isValidEmail(email)`              | string                          | boolean                                    |
+| `isValidEmail(email)`              | string                          | boolean — loose client-side check          |
 | `isValidPhoneNumber(phone)`        | string                          | boolean — Danish 8-digit                   |
 | `isValidCVR(cvr)`                  | string                          | boolean — Danish CVR with modulus 11       |
 | `isValidURL(url)`                  | string                          | boolean — HTTP(S) only                     |
@@ -58,6 +58,35 @@ All (except `required`) pass on empty string — they are optional by default.
 
 Date validators expect `"DD-MM-YYYY"` hyphen-separated format.
 
+## Debounce
+
+```typescript
+import { debounce } from '@grundtone/utils';
+
+const save = debounce(value => api.save(value), 300);
+save('a');
+save.cancel(); // drops the pending call, e.g. in onBeforeUnmount
+```
+
+## Slugs and downloads
+
+```typescript
+import { slugify, downloadBlob } from '@grundtone/utils';
+
+slugify('Blå Bjørn & Co.'); // → 'blaa-bjoern-co'
+slugify('Café Müller', '_'); // → 'cafe_muller'
+slugify('Straße'); // → 'strasse' (ß, ł, đ, œ, ı, þ, ð … are spelled out like æ ø å)
+downloadBlob(new Blob([csv], { type: 'text/csv' }), 'events.csv'); // → true (false on the server)
+```
+
+## Keyboard
+
+```typescript
+import { matchesKeys, isApplePlatform, isTypingTarget } from '@grundtone/utils';
+
+if (!isTypingTarget(e.target) && matchesKeys(e, 'mod+k', isApplePlatform())) open();
+```
+
 ## Other Utilities
 
 ```typescript
@@ -70,8 +99,19 @@ getSystemThemeMode(); // → 'light' | 'dark' (from prefers-color-scheme)
 ## Formatting
 
 ```typescript
-import { formatCPR, formatPhoneNumber } from '@grundtone/utils';
+import { formatDate, toIsoDate, formatPhoneNumber } from '@grundtone/utils';
 
-formatCPR('0101901234'); // → '010190-1234'
+formatDate('2027-06-30'); // → '30. juni 2027' (calendar day, no time-zone shift)
+formatDate(new Date('2027-03-01T23:30:00Z')); // → '2. marts 2027' (Europe/Copenhagen)
+formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // → '1. marts 2027'
+formatDate('2027-06-30T12:30:00Z', { time: true }); // → '30. juni 2027 kl. 14.30'
+formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // → '30 June 2027 at 14:30'
+toIsoDate({ day: '5', month: '3', year: '1990' }); // → '1990-03-05' (null if invalid)
 formatPhoneNumber('12345678'); // → '12 34 56 78'
+formatBytes(1536); // → '1,5 KB' (1024-based, one decimal below 10)
+fileMatchesAccept({ name: 'a.pdf', type: '' }, 'image/*,.pdf'); // → true
 ```
+
+`formatDate` reads `Date` instances and full ISO timestamps in `options.timeZone` (default
+`'Europe/Copenhagen'`). A bare `'YYYY-MM-DD'` string is a calendar day and ignores it, and `time`
+too. An invalid date throws a `RangeError`.

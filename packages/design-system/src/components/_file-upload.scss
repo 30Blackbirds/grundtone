@@ -59,9 +59,14 @@
     font-weight: var(--font-weight-medium);
     color: var(--color-text);
 
+    // The drop zone sits on surface-alt, where a theme's primary may fall
+    // below 4.5:1 although it passes on surface. The link text keeps the
+    // text colour; the underline carries the primary colour.
     span {
-      color: var(--color-primary);
       text-decoration: underline;
+      text-decoration-color: var(--color-primary);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
     }
   }
 
@@ -131,6 +136,80 @@
     color: var(--color-text-secondary);
     font-size: var(--font-size-xs);
     white-space: nowrap;
+  }
+
+  // Uploads in progress: one row per file with a role="progressbar" bar.
+  &__uploads {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__upload {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    list-style: none;
+
+    &::before,
+    &::marker {
+      content: none;
+    }
+
+    &--error {
+      border-color: var(--color-error);
+    }
+  }
+
+  &__upload-head,
+  &__upload-error-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__upload-status {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  &__upload-error {
+    flex: 1;
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--font-size-xs);
+  }
+
+  &__retry {
+    flex-shrink: 0;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
   }
 
   &__remove {

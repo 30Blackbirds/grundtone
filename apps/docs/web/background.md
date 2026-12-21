@@ -20,6 +20,14 @@ so they adapt to light/dark mode automatically.
 
 <CodePreview name="bg-surfaces" />
 
+`bg-backdrop` is the scrim colour for overlays (the `modalBackdrop` theme key, the same colour
+GTModal uses).
+
+## Desk
+
+`.desk` paints a dot pattern with `--color-desk` and `--color-desk-dot` for the area windows sit
+on. `--desk-dot-gap` and `--desk-dot-size` set the dot spacing and size. See [Colors](/web/colors#desk-and-window-title-bar).
+
 ## Brand & Status
 
 | Class             | CSS variable                  |

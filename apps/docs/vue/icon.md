@@ -1,6 +1,6 @@
 # Icon
 
-SVG icon component with size presets and accessibility support. Renders icons from the `@grundtone/core` icon registry. All styling is driven by `@grundtone/design-system` tokens.
+SVG icon component with size presets and accessibility support. Renders icons from a registry you provide, such as `iconRegistry` from `@grundtone/icons`; see [Icons for Vue](/icons/vue) for the setup. All styling is driven by `@grundtone/design-system` tokens.
 
 ## Demo
 
@@ -9,7 +9,7 @@ SVG icon component with size presets and accessibility support. Renders icons fr
 ## Installation
 
 ```bash
-npm install @grundtone/vue @grundtone/design-system @grundtone/core
+npm install @grundtone/vue @grundtone/icons
 ```
 
 ## Usage
@@ -28,7 +28,7 @@ import { GTIcon } from '@grundtone/vue';
 
 ## Available Icons
 
-All icons are defined as SVG files in `@grundtone/core` and auto-generated into a typed registry. Add a new SVG to `packages/core/src/icons/svg/` and run `pnpm generate:icons` — it's immediately available in `<GTIcon>`.
+All icons are defined as SVG files in `@grundtone/icons` and auto-generated into a typed registry. Add a new SVG to `packages/icons/src/icons/svg/` and run `pnpm --filter @grundtone/icons generate:icons` — it's immediately available in `<GTIcon>`.
 
 Click an icon to copy its name.
 
@@ -84,14 +84,14 @@ Icons work naturally inside `<GTButton>`:
 
 ## Adding custom icons
 
-1. Add a 24x24 SVG file to a category folder in `packages/core/src/icons/svg/{category}/`
-2. Run `pnpm generate:icons` to regenerate the typed registry
+1. Add a 24x24 SVG file to a category folder in `packages/icons/src/icons/svg/{category}/`
+2. Run `pnpm --filter @grundtone/icons generate:icons` to regenerate the typed registry
 3. Use it immediately: `<GTIcon name="your-icon" />`
 
 Icons are organized by category using subdirectories:
 
 ```
-packages/core/src/icons/svg/
+packages/icons/src/icons/svg/
   action/
     check.svg
     close.svg
@@ -116,8 +116,8 @@ SVG conventions:
 Browse the full set at [heroicons.com](https://heroicons.com), then drop the SVGs you need into the appropriate category folder:
 
 1. Download the outline variant SVG from [heroicons.com](https://heroicons.com)
-2. Save it to `packages/core/src/icons/svg/{category}/` (e.g. `action/heart.svg`)
-3. Run `pnpm generate:icons`
+2. Save it to `packages/icons/src/icons/svg/{category}/` (e.g. `action/heart.svg`)
+3. Run `pnpm --filter @grundtone/icons generate:icons`
 4. Use it: `<GTIcon name="heart" />`
 
 Heroicons use the same 24x24 grid with `currentColor` strokes, so they work out of the box with no modifications. Only the icons you add are included in your bundle.
@@ -126,9 +126,16 @@ Heroicons use the same 24x24 grid with `currentColor` strokes, so they work out 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | — | Icon name from the registry |
+| `name` | `string` | — | Icon name, looked up in the provided registry |
+| `icon` | `IconDefinition` | `undefined` | Icon definition used directly; takes precedence over `name` |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'lg'` | Size preset |
 | `label` | `string` | `undefined` | Accessible label |
+| `color` | `string` | `undefined` | Icon color. Falls back to the global `iconColor` config, then `currentColor` |
+
+::: warning Trust boundary
+`icon.body` is rendered as HTML and is not sanitised. Pass only static icon definitions you
+control, never user-controlled or remote data. Use `name` with a provided registry for anything else.
+:::
 
 ## Accessibility
 

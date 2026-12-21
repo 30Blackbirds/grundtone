@@ -117,6 +117,12 @@ Show extra fields when a specific option is selected:
 |-------|---------|-------------|
 | `update:modelValue` | `string` | Emitted on selection |
 
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `#content-{value}` | Content shown under the option with that `value` while it is selected; the option needs `content: true` |
+
 ## Accessibility
 
 - Native `<input type="radio">` (visually hidden) with custom indicator

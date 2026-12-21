@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SearchField from './SearchField.vue';
 
@@ -73,7 +73,7 @@ describe('SearchField', () => {
   });
 
   // Sizes
-  it.each(['md', 'lg'] as const)('renders %s size', size => {
+  it.each(['sm', 'md', 'lg'] as const)('renders %s size', size => {
     const wrapper = mount(SearchField, { props: { size } });
     expect(wrapper.find('form').classes()).toContain(
       `gt-search-field--${size}`,
@@ -118,5 +118,72 @@ describe('SearchField', () => {
       props: { modelValue: 'test' },
     });
     expect(wrapper.find('.gt-search-field__suggestions').exists()).toBe(false);
+  });
+
+  describe('debounce', () => {
+    afterEach(() => vi.useRealTimers());
+
+    it('emits update:modelValue only after a pause in typing', async () => {
+      vi.useFakeTimers();
+      const w = mount(SearchField, { props: { debounce: 300 } });
+      const input = w.find('input');
+      await input.setValue('r');
+      vi.advanceTimersByTime(200);
+      await input.setValue('ro');
+      vi.advanceTimersByTime(200);
+      expect(w.emitted('update:modelValue')).toBeUndefined();
+      // The field itself shows every keystroke.
+      expect((input.element as HTMLInputElement).value).toBe('ro');
+      vi.advanceTimersByTime(100);
+      expect(w.emitted('update:modelValue')).toEqual([['ro']]);
+    });
+
+    it('submits at once with the typed text and drops the pending update', async () => {
+      vi.useFakeTimers();
+      const w = mount(SearchField, { props: { debounce: 300 } });
+      await w.find('input').setValue('rock');
+      await w.find('form').trigger('submit');
+      expect(w.emitted('update:modelValue')).toEqual([['rock']]);
+      expect(w.emitted('submit')).toEqual([['rock']]);
+      vi.advanceTimersByTime(300);
+      expect(w.emitted('update:modelValue')).toHaveLength(1);
+    });
+
+    it('emits a cleared field at once, and no stale value later', async () => {
+      vi.useFakeTimers();
+      const w = mount(SearchField, {
+        props: { modelValue: 'a', debounce: 300 },
+      });
+      const input = w.find('input');
+      await input.setValue('ab');
+      await input.setValue('');
+      expect(w.emitted('update:modelValue')).toEqual([['']]);
+      vi.advanceTimersByTime(300);
+      expect(w.emitted('update:modelValue')).toEqual([['']]);
+    });
+
+    it('drops a pending update when the field unmounts', async () => {
+      vi.useFakeTimers();
+      const w = mount(SearchField, { props: { debounce: 300 } });
+      await w.find('input').setValue('rock');
+      w.unmount();
+      vi.advanceTimersByTime(300);
+      expect(w.emitted('update:modelValue')).toBeUndefined();
+    });
+
+    it('keeps emitting on every keystroke by default', async () => {
+      const w = mount(SearchField);
+      await w.find('input').setValue('a');
+      await w.find('input').setValue('ab');
+      expect(w.emitted('update:modelValue')).toEqual([['a'], ['ab']]);
+    });
+
+    it('shows a new modelValue from the parent', async () => {
+      const w = mount(SearchField, {
+        props: { modelValue: 'a', debounce: 300 },
+      });
+      await w.setProps({ modelValue: 'b' });
+      expect((w.find('input').element as HTMLInputElement).value).toBe('b');
+    });
   });
 });

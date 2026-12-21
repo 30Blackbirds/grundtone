@@ -11,6 +11,11 @@
     cancelLabel: 'Annuller',
     destructive: false,
     loading: false,
+    // Left unset so GTModal applies the dialog defaults.
+    variant: undefined,
+    transition: undefined,
+    closePosition: undefined,
+    titleAlign: undefined,
   });
 
   const emit = defineEmits<{
@@ -42,7 +47,10 @@
   <GTModal
     :open="open"
     :title="title"
-    transition="scale"
+    :variant="variant"
+    :transition="transition"
+    :close-position="closePosition"
+    :title-align="titleAlign"
     @update:open="(v: boolean) => emit('update:open', v)"
     @close="onCancel"
   >

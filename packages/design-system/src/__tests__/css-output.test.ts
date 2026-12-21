@@ -112,7 +112,13 @@ describe('border widths, hard shadow and the window card', () => {
     ['--border-width-thin', '1px'],
     ['--border-width-medium', '2px'],
     ['--border-width-thick', '4px'],
-    ['--shadow-hard', '4px 4px 0 0 var(--color-border-strong)'],
+    [
+      '--shadow-hard',
+      'var(--shadow-hard-x) var(--shadow-hard-y) 0 0 var(--shadow-hard-color)',
+    ],
+    ['--shadow-hard-x', '4px'],
+    ['--shadow-hard-y', '4px'],
+    ['--shadow-hard-color', 'var(--color-border-strong)'],
   ])('defines %s', (name, value) => {
     expect(css).toContain(`${name}: ${value};`);
   });
@@ -153,5 +159,342 @@ describe('border widths, hard shadow and the window card', () => {
 
   it('emits a shadow-hard utility', () => {
     expect(css).toMatch(/\.shadow-hard\s*\{/);
+  });
+});
+
+describe('media grid, focus point, folder list and upload progress', () => {
+  it.each([
+    '.media-grid',
+    '.media-tile',
+    '.media-tile__image',
+    '.media-tile__check',
+    '.media-grid__skeleton',
+    '.focus-point__control',
+    '.focus-point__marker',
+    '.folder-list__count',
+    '.folder-list__item--drop-target',
+    '.file-upload__upload',
+    '.file-upload__retry',
+    '.drop-zone--dragging',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,:{]`));
+  });
+
+  it('shows selection by aria-selected, not by a class only', () => {
+    expect(css).toMatch(/\.media-tile\[aria-selected=['"]?true['"]?\]/);
+  });
+
+  it('styles a folder that is current in place (aria-current="true")', () => {
+    expect(css).toMatch(/\.nav-link__link\[aria-current=['"]?true['"]?\]/);
+  });
+});
+
+describe('selected tile, upload link and disabled pagination', () => {
+  const block = (selector: string) => {
+    const escaped = selector.replace(/[.[\]=:-]/g, m => `\\${m}`);
+    const m = css.match(new RegExp(`${escaped} \\{([^}]*)\\}`));
+    expect(m, selector).not.toBeNull();
+    return m![1]!;
+  };
+
+  it('draws the selected ring as an overlay above the preview', () => {
+    const ring = block('.media-tile[aria-selected=true]::after');
+    expect(ring).toContain('position: absolute');
+    expect(ring).toContain('inset: 0');
+    expect(ring).toContain('pointer-events: none');
+    expect(ring).toContain('inset 0 0 0 2px var(--color-primary)');
+    expect(ring).toContain('inset 0 0 0 4px var(--color-surface)');
+    expect(block('.media-tile[aria-selected=true]')).not.toContain(
+      'box-shadow',
+    );
+  });
+
+  it('gives the check mark a surface ring', () => {
+    expect(block('.media-tile__check')).toContain(
+      'box-shadow: 0 0 0 2px var(--color-surface)',
+    );
+  });
+
+  it('keeps the browse link in the text colour with a primary underline', () => {
+    const link = block('.file-upload__text span');
+    expect(link).not.toMatch(/(?:^|\n)\s*color:/);
+    expect(link).toContain('text-decoration-color: var(--color-primary)');
+  });
+
+  it('dims a disabled pagination button instead of recolouring it', () => {
+    const disabled = block('.pagination__button:disabled');
+    expect(disabled).toContain('opacity: 0.5');
+    expect(disabled).not.toContain('color:');
+  });
+});
+
+describe('shell building blocks', () => {
+  it.each([
+    '.kbd',
+    '.kbd__key',
+    '.command-palette__option',
+    '.command-palette__group-label',
+    '.overflow-menu__separator',
+    '.overflow-menu__group-label',
+    '.overflow-menu__hint',
+    '.overflow-menu__footer',
+    '.modal__dialog--sm',
+    '.modal__dialog--lg',
+    '.modal__dialog--full',
+    '.modal__dialog--window',
+    '.modal__titlebar-actions',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('gives the window modal the same frame tokens as the window card', () => {
+    const block = (selector: string) => {
+      const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+      return css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+    };
+    for (const selector of ['.card--window', '.modal__dialog--window']) {
+      const rules = block(selector);
+      expect(rules, selector).toContain(
+        'border: var(--border-width-medium) solid var(--color-border-strong)',
+      );
+      expect(rules, selector).toContain('box-shadow: var(--shadow-hard)');
+    }
+  });
+});
+
+describe('desk, striped title bars and the rise animation', () => {
+  const rule = (selector: string) => {
+    const escaped = selector.replace(/[.\\-]/g, m => `\\${m}`);
+    return (
+      css.match(new RegExp(`(?:^|\\})\\s*${escaped}\\s*\\{([^}]*)\\}`))?.[1] ??
+      ''
+    );
+  };
+
+  it.each([
+    ['--color-desk', 'light-dark(#e9ecef, #161616)'],
+    ['--color-desk-dot', 'light-dark(#ced4da, #2c2c2c)'],
+    ['--color-titlebar-stripe', 'light-dark(#dee2e6, #3a3a3a)'],
+  ])('defines %s for light and dark', (name, value) => {
+    expect(css).toContain(`${name}: ${value};`);
+  });
+
+  it('paints the desk as a dot pattern from tokens only', () => {
+    const desk = rule('.desk');
+    expect(desk).toContain('background-color: var(--color-desk)');
+    expect(desk).toMatch(/radial-gradient\([^;]*var\(--color-desk-dot\)/);
+    expect(desk).toContain(
+      'background-size: var(--desk-dot-gap, var(--space-md)) var(--desk-dot-gap, var(--space-md))',
+    );
+    expect(desk).toContain(
+      'var(--color-desk-dot) var(--desk-dot-size, var(--border-width-thin))',
+    );
+    expect(desk).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|\d+px/i);
+  });
+
+  it('keeps the window title bar plain unless a pattern is set', () => {
+    const bar = rule('.card--window .card__titlebar');
+    expect(bar).toContain('var(--window-titlebar-pattern, none)');
+    expect(bar).toContain('var(--color-surface-alt)');
+    expect(rule('.card--window .card__titlebar .card__title')).toContain(
+      'var(--window-title-background, transparent)',
+    );
+  });
+
+  it('stripes every title bar below .window-striped, from the stripe token', () => {
+    const striped = rule('.window-striped');
+    expect(striped).toContain(
+      '--window-titlebar-pattern: repeating-linear-gradient',
+    );
+    expect(striped).toContain('var(--color-titlebar-stripe)');
+    expect(striped).toContain(
+      '--window-title-background: var(--color-surface-alt)',
+    );
+    expect(css).toMatch(
+      /\.modal__dialog--window \.modal__header \{[^}]*var\(--window-titlebar-pattern, none\)/,
+    );
+  });
+
+  it('takes the stripe rhythm from optional tokens, one thin line each by default', () => {
+    const start = 'var(--titlebar-stripe-offset, 0px)';
+    const stripe = 'var(--titlebar-stripe-width, var(--border-width-thin))';
+    const gap = 'var(--titlebar-gap-width, var(--border-width-thin))';
+    const color = 'var(--color-titlebar-stripe)';
+    expect(rule('.window-striped').replace(/\s+/g, ' ')).toContain(
+      `repeating-linear-gradient( to bottom, ${color} ${start}, ` +
+        `${color} calc(${start} + ${stripe}), ` +
+        `transparent calc(${start} + ${stripe}), ` +
+        `transparent calc(${start} + ${stripe} + ${gap}) )`,
+    );
+  });
+
+  it.each([
+    '.card--window .card__titlebar',
+    '.modal__dialog--window .modal__header',
+  ])('takes the height of %s from --titlebar-height', selector => {
+    expect(rule(selector)).toContain(
+      'min-height: var(--titlebar-height, 2.5rem)',
+    );
+  });
+
+  it('centres a modal title between two equal side columns', () => {
+    const header = rule('.modal__dialog--title-center .modal__header');
+    expect(header).toContain('display: grid');
+    expect(header.replace(/\s+/g, ' ')).toContain(
+      'grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr)',
+    );
+    expect(
+      rule('.modal__dialog--title-center .modal__header .modal__title'),
+    ).toContain('grid-column: 2');
+  });
+
+  it('draws the modal backdrop with the backdrop colour token', () => {
+    expect(rule('.modal')).toContain('background: var(--color-modal-backdrop)');
+  });
+
+  it('emits .animate-rise from the motion tokens and turns it off for reduced motion', () => {
+    expect(css).toMatch(/@keyframes gt-rise \{/);
+    expect(rule('.animate-rise')).toContain(
+      'animation: gt-rise var(--rise-duration, var(--duration-base)) var(--ease-out) both',
+    );
+    expect(css).toMatch(
+      /@keyframes gt-rise \{\s*from \{[^}]*translateY\(var\(--rise-distance, var\(--space-sm\)\)\)/,
+    );
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: reduce\) \{\s*\.animate-rise \{\s*animation: none;/,
+    );
+  });
+});
+
+describe('data-theme', () => {
+  it.each(['light', 'dark'])('switches every token to %s', mode => {
+    expect(css).toMatch(
+      new RegExp(
+        `\\[data-theme=['"]?${mode}['"]?\\] \\{\\s*color-scheme: ${mode};`,
+      ),
+    );
+  });
+
+  it('comes after the :root rule, which has the same specificity', () => {
+    const root = css.indexOf('color-scheme: light dark;');
+    expect(root).toBeGreaterThan(-1);
+    expect(css.indexOf('color-scheme: light;')).toBeGreaterThan(root);
+    expect(css.indexOf('color-scheme: dark;')).toBeGreaterThan(root);
+  });
+});
+
+describe('empty state, table loading and editing, small search field', () => {
+  it.each([
+    '.empty-state',
+    '.empty-state__title',
+    '.empty-state__actions',
+    '.table__skeleton',
+    '.table__empty',
+    '.table__cell--editable',
+    '.table__editor',
+    '.table__edit-error',
+    '.search-field--sm',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('stops the skeleton pulse for reduced motion', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*\.table__skeleton\s*\{\s*animation: none/,
+    );
+  });
+});
+
+describe('shared skeleton placeholder', () => {
+  it('defines the pulse keyframes once and drops the per-component ones', () => {
+    expect(css.match(/@keyframes gt-skeleton-pulse/g)).toHaveLength(1);
+    expect(css).not.toContain('table-skeleton-pulse');
+    expect(css).not.toContain('media-grid-pulse');
+  });
+
+  it.each(['.table__skeleton', '.media-grid__skeleton-preview', '.skeleton'])(
+    'animates %s with the shared keyframes',
+    selector => {
+      expect(css).toMatch(
+        new RegExp(
+          `${selector.replace(/[.-]/g, m => `\\${m}`)}[^{]*\\{[^}]*animation: gt-skeleton-pulse 1\\.5s ease-in-out infinite`,
+        ),
+      );
+    },
+  );
+
+  it.each(['.table__skeleton', '.media-grid__skeleton-line', '.skeleton'])(
+    'turns the pulse off for reduced motion on %s',
+    selector => {
+      expect(css).toMatch(
+        new RegExp(
+          `prefers-reduced-motion: reduce\\)\\s*\\{[^}]*${selector.replace(/[.-]/g, m => `\\${m}`)}[^{]*\\{\\s*animation: none`,
+        ),
+      );
+    },
+  );
+});
+
+describe('menu bar and status lamp', () => {
+  it.each([
+    '.menu-bar',
+    '.menu-bar__menus',
+    '.menu-bar__end',
+    '.overflow-menu__checkmark',
+    '.status-lamp',
+    '.status-lamp__dot',
+    '.status-lamp--sm .status-lamp__dot',
+    '.status-lamp--pulse .status-lamp__dot',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it.each([
+    ['ok', 'success'],
+    ['warning', 'warning'],
+    ['error', 'error'],
+    ['busy', 'info'],
+  ])('colours the %s lamp with the %s token', (state, token) => {
+    expect(css).toMatch(
+      new RegExp(
+        `\\.status-lamp--${state}\\s*\\{\\s*--gt-status-lamp-color: var\\(--color-${token}\\)`,
+      ),
+    );
+  });
+
+  it('turns the lamp pulse off for reduced motion', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*\.status-lamp--pulse \.status-lamp__dot\s*\{\s*animation: none/,
+    );
+  });
+});
+
+describe('layout primitives and pagination', () => {
+  it.each([
+    '.stack',
+    '.stack--gap-none',
+    '.stack--gap-lg',
+    '.cluster',
+    '.cluster--gap-sm',
+    '.cluster--align-baseline',
+    '.cluster--justify-between',
+    '.page-header',
+    '.page-header__actions',
+    '.pagination',
+    '.pagination__range',
+    '.pagination__button',
+    '.pagination__page--current',
+    '.pagination__ellipsis',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('takes the gap from the spacing tokens', () => {
+    expect(css).toMatch(/\.stack--gap-lg\s*\{\s*gap:\s*var\(--space-lg\)/);
   });
 });

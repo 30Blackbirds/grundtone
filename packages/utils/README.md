@@ -11,10 +11,10 @@ npm install @grundtone/utils
 ## Usage
 
 ```typescript
-import { formatCurrency, formatDanishDate, isValidCPR } from '@grundtone/utils';
+import { formatCurrency, formatDate, isValidCPR } from '@grundtone/utils';
 
 formatCurrency(1234.56); // '1.234,56 kr.'
-formatDanishDate(new Date()); // 'DD/MM/YYYY'
+formatDate('2027-06-30'); // '30. juni 2027'
 isValidCPR('123456-7890'); // true
 ```
 
@@ -23,13 +23,42 @@ isValidCPR('123456-7890'); // true
 ### Formatting
 
 - `formatCurrency(amount, currency?)` - Format as Danish currency
-- `formatDanishDate(date)` - Format date in Danish locale
+- `formatDate(date, options?)` - Format a date in long format (`30. juni 2027`). A bare `YYYY-MM-DD`
+  string is a calendar day and is never time-zone shifted. `Date` instances and full ISO timestamps
+  are read in `options.timeZone` (default `Europe/Copenhagen`). `locale` picks the language (default
+  `da-DK`) and `time: true` adds the time of day (`30. juni 2027 kl. 14.30`). Throws a `RangeError`
+  for a date that cannot be parsed
+- `toIsoDate({ day, month, year })` - Convert date parts to `YYYY-MM-DD`, or `null` if not a valid
+  date
 - `formatPhoneNumber(phone)` - Format Danish phone number
+- `slugify(label, sep = '-')` - URL- and filename-safe slug: lowercase, Danish letters spelled out
+  (`æ` → `ae`, `ø` → `oe`, `å` → `aa`) and letters Unicode does not decompose too (`ß` → `ss`, `ł` →
+  `l`, `đ` → `d`, `œ` → `oe`, `ı` → `i`, `þ` → `th`, `ð` → `d`), other diacritics stripped, runs of
+  other characters become `sep`
+- `debounce(fn, delay)` - Delay `fn` until `delay` ms after the last call; the returned function has
+  `cancel()` to drop a pending call (call it on unmount)
+- `formatBytes(bytes, locale?)` - File size with 1024-based units (B, KB, MB, GB), one decimal below
+  10, Danish decimal comma by default (`1,5 MB`)
+
+### Files
+
+- `downloadBlob(blob, filename)` - Save a Blob as a file (object URL, temporary anchor click, URL
+  revoked afterwards). Returns `false` and does nothing without a DOM (SSR)
+- `fileMatchesAccept(file, accept)` - True when `{ name, type }` matches a file input's `accept`
+  list (`.pdf`, `image/png`, `image/*`); an empty `accept` matches everything
+
+### Keyboard
+
+- `parseKeys`, `normaliseKey`, `describeKey`, `keyLabel`, `matchesKeys(event, keys, apple)`,
+  `isApplePlatform()` - Key combinations (`'mod+k'`) and platform labels
+- `isTypingTarget(target)` - True for text inputs, textarea, select, contenteditable and
+  `role="textbox"` / `"combobox"` targets
 
 ### Validation
 
 - `isValidCPR(cpr)` - Validate Danish CPR number
-- `isValidEmail(email)` - Validate email address
+- `isValidEmail(email)` - Loose client-side email check (one `@`, dotted domain, Unicode domains
+  allowed); the server decides
 - `isValidPhoneNumber(phone)` - Validate Danish phone number
 - `isValidCVR(cvr)` - Validate Danish CVR number (modulus 11)
 - `isValidURL(url)` - Validate HTTP(S) URL

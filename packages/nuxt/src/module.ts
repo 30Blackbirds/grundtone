@@ -10,8 +10,10 @@ import {
 } from '@nuxt/kit';
 import type { NuxtModule } from '@nuxt/schema';
 import type { Theme } from '@grundtone/core';
+import type { DialogDefaults } from '@grundtone/vue';
 
 import { composeAdditionalData } from './scss-options';
+import { themeModeScript, type ThemeModeConfig } from './runtime/theme-mode';
 import {
   COMPONENT_NAMES,
   COMPOSABLE_NAMES,
@@ -49,6 +51,31 @@ export interface ModuleOptions {
    * @default 'GT'
    */
   prefix?: string;
+
+  /**
+   * Default look of every GTModal and GTConfirmDialog. Props on a dialog win.
+   *
+   * @example
+   * dialogDefaults: { variant: 'window', closePosition: 'start' }
+   */
+  dialogDefaults?: DialogDefaults;
+
+  /**
+   * The light, dark or system choice behind `useThemeMode()`. The choice is
+   * kept in a cookie, so the server renders the right theme at once.
+   *
+   * @example
+   * themeMode: { default: 'dark', cookieName: 'theme' }
+   */
+  themeMode?: Partial<ThemeModeConfig> & {
+    /**
+     * Add a small inline script to `<head>` that applies the cookie before the
+     * first paint. For prerendered, cached or client-only pages: they are
+     * rendered without the visitor's cookie. Needs a CSP that allows it.
+     * @default false
+     */
+    inlineScript?: boolean;
+  };
 }
 
 export default defineNuxtModule<ModuleOptions>({
@@ -64,6 +91,11 @@ export default defineNuxtModule<ModuleOptions>({
     components: true,
     composables: true,
     prefix: 'GT',
+    themeMode: {
+      cookieName: 'grundtone-theme-mode',
+      default: 'system',
+      inlineScript: false,
+    },
   },
   setup(options, nuxt) {
     const resolver = createResolver(import.meta.url);
@@ -177,7 +209,17 @@ export default defineNuxtModule<ModuleOptions>({
           from: '@grundtone/utils',
         })),
       );
+
+      // Needs Nuxt's cookie and state, so it is this module's own.
+      addImports({
+        name: 'useThemeMode',
+        from: resolver.resolve('./runtime/use-theme-mode'),
+      });
     }
+
+    const { inlineScript, ...themeMode } =
+      options.themeMode as Required<ModuleOptions>['themeMode'] &
+        ThemeModeConfig;
 
     // Expose module options to runtime
     nuxt.options.runtimeConfig.public.grundtone = {
@@ -185,11 +227,27 @@ export default defineNuxtModule<ModuleOptions>({
       components: options.components ?? true,
       composables: options.composables ?? true,
       prefix: options.prefix ?? 'GT',
+      dialogDefaults: options.dialogDefaults,
+      themeMode,
     };
 
-    // Apply the configured theme at runtime (system light/dark mode, followed
-    // live). Without this registration runtime/plugin.ts never runs and the
-    // `theme` option has no effect.
+    // Both sides: the server renders data-theme, the browser keeps it.
+    addPlugin(resolver.resolve('./runtime/theme-mode-plugin'));
+    if (inlineScript) {
+      nuxt.options.app.head.script ??= [];
+      nuxt.options.app.head.script.push({
+        innerHTML: themeModeScript(themeMode),
+        tagPriority: 'critical',
+      });
+    }
+
+    if (options.dialogDefaults) {
+      addPlugin(resolver.resolve('./runtime/dialog-defaults'));
+    }
+
+    // Apply the configured theme at runtime (the chosen or system light/dark
+    // mode, followed live). Without this registration runtime/plugin.ts never
+    // runs and the `theme` option has no effect.
     //
     // CLIENT-ONLY on purpose: applyThemeToDOM and getSystemThemeMode need
     // document / matchMedia and do nothing on the server, and there is no

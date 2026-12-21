@@ -18,14 +18,14 @@ For SCSS accessor functions that wrap these vars, see [SCSS Functions](/web/func
 
 ## Colors
 
-38 semantic color tokens with automatic `light-dark()` switching. See [Colors & Theming](/web/colors)
+42 semantic color tokens with automatic `light-dark()` switching. See [Colors & Theming](/web/colors)
 for the full list, swatches, and override instructions.
 
 ```css
 var(--color-primary)
 var(--color-text)
 var(--color-background)
-/* etc. — 38 tokens */
+/* etc. — 42 tokens */
 ```
 
 ---
@@ -131,7 +131,7 @@ var(--color-background)
 | `--shadow-xl`    | High elevation     |
 | `--shadow-2xl`   | Maximum elevation  |
 | `--shadow-inner` | Inset shadow       |
-| `--shadow-hard`  | Offset, no blur, in `--color-border-strong` |
+| `--shadow-hard`  | Built from `--shadow-hard-x`, `--shadow-hard-y` (`4px`) and `--shadow-hard-color` (`var(--color-border-strong)`) |
 | `--shadow-none`  | No shadow          |
 
 ```css
@@ -183,6 +183,27 @@ var(--color-background)
 | Custom property       | Default |
 | --------------------- | ------- |
 | `--grid-auto-fit-min` | 250px   |
+
+---
+
+## Optional Tokens
+
+Not emitted on `:root`. Each has a default where it is used, and takes effect when you set it on the
+element or an ancestor.
+
+| Custom property            | Default                    | Used by                                   |
+| -------------------------- | -------------------------- | ----------------------------------------- |
+| `--desk-dot-gap`           | `var(--space-md)`          | `.desk`                                   |
+| `--desk-dot-size`          | `var(--border-width-thin)` | `.desk`                                   |
+| `--titlebar-stripe-width`  | `var(--border-width-thin)` | `.window-striped`                         |
+| `--titlebar-gap-width`     | `var(--border-width-thin)` | `.window-striped`                         |
+| `--titlebar-stripe-offset` | `0px`                      | `.window-striped`                         |
+| `--titlebar-height`        | `2.5rem`                   | Window cards and modals                   |
+| `--rise-distance`          | `var(--space-sm)`          | `.animate-rise`, GTModal rise transition  |
+| `--rise-duration`          | `var(--duration-base)`     | `.animate-rise`, GTModal rise transition  |
+
+See [Desk and window title bar](/web/colors#desk-and-window-title-bar) and
+[Enter animation](/web/transitions#enter-animation).
 
 ---
 
