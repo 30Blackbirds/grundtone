@@ -155,9 +155,7 @@
 
     &__frame {
       position: relative;
-      display: inline-block;
-      align-self: flex-start;
-      max-width: 100%;
+      display: block;
       line-height: 0;
       border-radius: tokens.radius('md');
       overflow: hidden;
@@ -166,7 +164,7 @@
 
     &__image {
       display: block;
-      max-width: 100%;
+      width: 100%;
       height: auto;
       user-select: none;
     }
