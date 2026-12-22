@@ -326,6 +326,7 @@ export default defineConfig({
             { text: 'Tag', link: '/vue/tag' },
             { text: 'Toast', link: '/vue/toast' },
             { text: 'Tooltip', link: '/vue/tooltip' },
+            { text: 'Week Calendar', link: '/vue/week-calendar' },
           ],
         },
         {

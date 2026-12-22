@@ -360,6 +360,19 @@ export type {
   SummaryItemProps,
 } from './molecules/SummaryList';
 export { GTTable } from './molecules/Table';
+export { GTWeekCalendar } from './molecules/WeekCalendar';
+export type {
+  WeekCalendarEvent,
+  WeekCalendarEventState,
+  WeekCalendarHeadingContext,
+  WeekCalendarLabels,
+  WeekCalendarLabelsInput,
+  WeekCalendarNavigateAction,
+  WeekCalendarNavigateDetail,
+  WeekCalendarProps,
+  WeekCalendarSlot,
+  WeekCalendarView,
+} from './molecules/WeekCalendar';
 export type {
   TableProps,
   TableColumn,

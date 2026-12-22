@@ -69,6 +69,7 @@ import FocusPointDemo from '../../../../packages/vue/src/atoms/FocusPoint/demo.v
 import FolderListDemo from '../../../../packages/vue/src/molecules/FolderList/demo.vue';
 import MediaGridDemo from '../../../../packages/vue/src/molecules/MediaGrid/demo.vue';
 import MenuBarDemo from '../../../../packages/vue/src/molecules/MenuBar/demo.vue';
+import WeekCalendarDemo from '../../../../packages/vue/src/molecules/WeekCalendar/demo.vue';
 import StatusLampDemo from '../../../../packages/vue/src/atoms/StatusLamp/demo.vue';
 import KbdDemo from '../../../../packages/vue/src/atoms/Kbd/demo.vue';
 import CommandPaletteDemo from '../../../../packages/vue/src/molecules/CommandPalette/demo.vue';
@@ -158,6 +159,7 @@ export default {
     app.component('FolderListDemo', FolderListDemo);
     app.component('MediaGridDemo', MediaGridDemo);
     app.component('MenuBarDemo', MenuBarDemo);
+    app.component('WeekCalendarDemo', WeekCalendarDemo);
     app.component('StatusLampDemo', StatusLampDemo);
     app.component('KbdDemo', KbdDemo);
     app.component('CommandPaletteDemo', CommandPaletteDemo);

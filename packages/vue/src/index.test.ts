@@ -61,6 +61,7 @@ describe('package entry', () => {
     'GTFolderList',
     'GTMediaGrid',
     'GTMediaTile',
+    'GTWeekCalendar',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });

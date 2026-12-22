@@ -94,6 +94,7 @@ export const COMPONENT_NAMES = [
   'GTToastContainer',
   'GTToggle',
   'GTTooltip',
+  'GTWeekCalendar',
 ] as const;
 
 /** Composables exported by @grundtone/vue (auto-imported for consumers). */

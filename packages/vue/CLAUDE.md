@@ -68,6 +68,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTSearchField`                   | `string`          | `size` (sm/md/lg), `debounce` (ms), `suggestions`, `label`, `buttonLabel`. Emits `submit`                                                                                                                                                               |
 | `GTTable`                         | `number[]`        | `columns` (`editable`), `rows`, `loading`, `skeletonRows`, `emptyText`, `selectable`, `sortBy`. Emits `edit` (`fail(message)`). Slots `cell-{key}`, `edit-{key}`, `empty`                                                                               |
 | `GTTabs` + `GTTabPanel`           | `string`          | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                                                                                                                                           |
+| `GTWeekCalendar`                  | `date`, `view`    | `events` (`{ id, start, end, title, subtitle, tag, state, disabled }`), `startHour`, `endHour`, `slotMinutes`, `locale`, `weekStartsOn`, `timeZone`, `now`, `dayMarker`, `selectable`, `labels`. Emits `navigate`, `event-click`, `select-slot`         |
 
 ## Composables
 
