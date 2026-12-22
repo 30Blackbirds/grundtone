@@ -139,6 +139,13 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the list icons, each in its category', () => {
+    for (const name of ['grip-vertical', 'more-horizontal']) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe('action');
+    }
+  });
+
   it.each(Object.entries(iconRegistry))(
     '%s renders with the set look (24px grid, no overrides)',
     (_, icon) => {

@@ -58,6 +58,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  'grip-vertical': {
+    body: '<circle cx="9" cy="12" r="1"/> <circle cx="9" cy="5" r="1"/> <circle cx="9" cy="19" r="1"/> <circle cx="15" cy="12" r="1"/> <circle cx="15" cy="5" r="1"/> <circle cx="15" cy="19" r="1"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   image: {
     body: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/> <circle cx="8.5" cy="8.5" r="1.5"/> <polyline points="21 15 16 10 5 21"/>',
     viewBox: '0 0 24 24',
@@ -95,6 +100,11 @@ export const iconRegistry = {
   },
   minimize: {
     body: '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
+  'more-horizontal': {
+    body: '<circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/>',
     viewBox: '0 0 24 24',
     category: 'action',
   },
