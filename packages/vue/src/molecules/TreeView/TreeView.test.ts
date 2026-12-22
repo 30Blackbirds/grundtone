@@ -126,11 +126,13 @@ describe('TreeView', () => {
     expect(wrapper.find('[role="group"]').exists()).toBe(false);
   });
 
-  it('names each treeitem by its own row, not its children', () => {
+  it('keeps the name on the row: no labelledby, children in their group', () => {
     mountTree({ expanded: ['b0'] });
     const first = item(b0!);
-    const label = document.getElementById(first.attributes('aria-labelledby')!);
-    expect(label?.textContent?.trim()).toBe(b0);
+    expect(first.attributes('aria-labelledby')).toBeUndefined();
+    // Name from content: the row's text; the group's items are not in it.
+    expect(first.find('.gt-tree-view__row').text()).toBe(b0);
+    expect(first.find('[role="group"]').text()).toContain('setlist.md');
   });
 
   it('reads markers and badges as part of the name', () => {
@@ -141,10 +143,7 @@ describe('TreeView', () => {
       favouriteLabel: 'starred',
     });
     const name = (label: string) =>
-      document
-        .getElementById(item(label).attributes('aria-labelledby')!)!
-        .textContent!.replace(/\s+/g, ' ')
-        .trim();
+      item(label).find('.gt-tree-view__row').text().replace(/\s+/g, ' ').trim();
     expect(name('setlist.md')).toBe('setlist.md, unsaved');
     expect(name(`${v2}.md`)).toBe(`${v2}.md, starred`);
     expect(name(`${v0}.md`)).toBe(`${v0}.md, 3`);

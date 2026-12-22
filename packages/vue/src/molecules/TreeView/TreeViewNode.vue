@@ -38,7 +38,6 @@
     :aria-posinset="entry.posinset"
     :aria-expanded="parent ? (expanded ? 'true' : 'false') : undefined"
     :aria-selected="ctx.isSelected(node.id) ? 'true' : 'false'"
-    :aria-labelledby="ctx.labelId(entry)"
     :tabindex="ctx.currentId.value === node.id ? 0 : -1"
     :data-tree-key="entry.key"
     @focus.self="ctx.onFocus(node.id)"
@@ -70,7 +69,7 @@
         size="sm"
         :class="`${base}__icon`"
       />
-      <span :id="ctx.labelId(entry)" :class="`${base}__text`">
+      <span :class="`${base}__text`">
         <span :class="`${base}__label`">{{ node.label }}</span>
         <template v-if="node.modified">
           <span :class="`${base}__modified`" aria-hidden="true" />

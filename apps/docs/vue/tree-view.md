@@ -158,8 +158,8 @@ The tree is one tab stop: the selected node, or the first one.
 
 - `role="tree"` with `treeitem` and `group`; every treeitem has `aria-level`, `aria-setsize`,
   `aria-posinset`, `aria-selected` and, on parents, `aria-expanded`.
-- A treeitem is named by its own row (`aria-labelledby`), so a parent's name does not include its
-  children. Markers and the badge are part of that name.
+- A treeitem is named by the content of its row; browsers leave its nested group out of the name.
+  Markers and the badge are part of that name.
 - The selected row has a tint, bold text and an inset bar, not colour alone. The chevron turns
   without motion under `prefers-reduced-motion`.
 - Row actions are a separate `role="group"` named by `actionsLabel`, outside the tree.

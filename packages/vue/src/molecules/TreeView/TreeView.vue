@@ -1,18 +1,10 @@
 <script setup lang="ts">
-  import {
-    computed,
-    nextTick,
-    provide,
-    ref,
-    useId,
-    useSlots,
-    watch,
-  } from 'vue';
+  import { computed, nextTick, provide, ref, useSlots, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { typeaheadIndex } from '../OverflowMenu/typeahead';
   import TreeViewNode from './TreeViewNode.vue';
   import { TREE_VIEW_KEY } from './context';
-  import { indexTree, isParent, visibleIds, type TreeEntry } from './tree';
+  import { indexTree, isParent, visibleIds } from './tree';
   import type {
     TreeId,
     TreeNode,
@@ -47,7 +39,6 @@
   const slots = useSlots();
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-tree-view`);
-  const uid = useId();
   const rootRef = ref<HTMLElement | null>(null);
   const panelRef = ref<HTMLElement | null>(null);
 
@@ -114,8 +105,6 @@
     }
     return ids[0] ?? null;
   });
-
-  const labelId = (entry: TreeEntry) => `tree-${uid}-${entry.key}`;
 
   function focusNode(id: TreeId) {
     activeId.value = id;
@@ -252,7 +241,6 @@
     hasActions,
     isExpanded,
     isSelected,
-    labelId,
     onRowClick,
     onChevronClick,
     onFocus: id => (activeId.value = id),

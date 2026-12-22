@@ -14,7 +14,6 @@ export interface TreeViewContext {
   hasActions: ComputedRef<boolean>;
   isExpanded: (id: TreeId) => boolean;
   isSelected: (id: TreeId) => boolean;
-  labelId: (entry: TreeEntry) => string;
   onRowClick: (node: TreeNode) => void;
   onChevronClick: (node: TreeNode) => void;
   onFocus: (id: TreeId) => void;
