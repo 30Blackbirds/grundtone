@@ -1,5 +1,12 @@
 import type { KbdKeyNames } from '@grundtone/utils';
-import type { ModalSize, ModalVariant } from '../Modal/types';
+import type {
+  ModalCloseIcon,
+  ModalClosePosition,
+  ModalSize,
+  ModalTitleAlign,
+  ModalTransition,
+  ModalVariant,
+} from '../Modal/types';
 
 /** One command in the palette. */
 export interface CommandPaletteItem {
@@ -64,8 +71,16 @@ export interface CommandPaletteProps {
   closeOnSelect?: boolean;
   /** Clear the search text when the palette closes */
   clearOnClose?: boolean;
-  /** Dialog look, passed to GTModal */
+  /** Dialog look, as on GTModal */
   variant?: ModalVariant;
+  /** Enter/exit animation, as on GTModal */
+  transition?: ModalTransition;
+  /** Window variant: side of the title bar the close button sits on, as on GTModal */
+  closePosition?: ModalClosePosition;
+  /** Window variant: what the close button shows, as on GTModal */
+  closeIcon?: ModalCloseIcon;
+  /** Window variant: title alignment in the title bar, as on GTModal */
+  titleAlign?: ModalTitleAlign;
   /** Dialog width, passed to GTModal */
   size?: ModalSize;
 }

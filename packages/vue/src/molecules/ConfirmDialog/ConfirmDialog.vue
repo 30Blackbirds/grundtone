@@ -15,6 +15,7 @@
     variant: undefined,
     transition: undefined,
     closePosition: undefined,
+    closeIcon: undefined,
     titleAlign: undefined,
   });
 
@@ -50,6 +51,7 @@
     :variant="variant"
     :transition="transition"
     :close-position="closePosition"
+    :close-icon="closeIcon"
     :title-align="titleAlign"
     @update:open="(v: boolean) => emit('update:open', v)"
     @close="onCancel"

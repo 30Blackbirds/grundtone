@@ -11,8 +11,10 @@ export interface FileUploadProgress {
   name: string;
   /** Progress from 0 to 1 */
   progress: number;
-  /** Error message; shows the retry button */
+  /** Error message; shows the retry button unless `retryable` is `false` */
   error?: string;
+  /** Whether a retry can help. `false` leaves the retry button out, e.g. for a file over the size limit. Default `true` */
+  retryable?: boolean;
 }
 
 export interface FileUploadProps {
@@ -44,6 +46,8 @@ export interface FileUploadProps {
   locale?: string;
   /** Size limit line in the drop zone; receives the formatted size, e.g. "5 MB" */
   maxSizeLabel?: (size: string) => string;
+  /** Accepted types line in the drop zone; receives `accept`. Default `formatAccept`, e.g. "PNG, JPEG" */
+  acceptLabel?: (accept: string) => string;
   /** Message emitted by `error` for a file over `maxSize`; receives the file name and the formatted limit */
   tooLargeMessage?: (fileName: string, size: string) => string;
   /** Uploads in progress (or failed), one row each with a progress bar */

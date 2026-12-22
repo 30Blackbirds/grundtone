@@ -13,6 +13,7 @@
   const showWindow = ref(false);
   const showNested = ref(false);
   const showOptions = ref(false);
+  const showBox = ref(false);
   const sizeOpen = ref<ModalSize | null>(null);
   const sizes: ModalSize[] = ['sm', 'md', 'lg', 'full'];
 </script>
@@ -99,6 +100,17 @@
           <GTKbd keys="esc" size="sm" />
         </template>
         <p>The title is centred in the whole bar.</p>
+      </GTModal>
+      <GTButton size="sm" @click="showBox = true">Open with a box</GTButton>
+      <GTModal
+        v-model:open="showBox"
+        title="Settings"
+        variant="window"
+        close-position="start"
+        close-icon="box"
+        title-align="center"
+      >
+        <p>The close button is an empty square box.</p>
       </GTModal>
     </section>
 

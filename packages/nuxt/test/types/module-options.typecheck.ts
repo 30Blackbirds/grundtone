@@ -14,7 +14,11 @@ export const notATheme: ModuleOptions = {
 };
 
 export const withDialogDefaults: ModuleOptions = {
-  dialogDefaults: { variant: 'window', closePosition: 'start' },
+  dialogDefaults: {
+    variant: 'window',
+    closePosition: 'start',
+    closeIcon: 'box',
+  },
 };
 
 export const notADialogDefault: ModuleOptions = {

@@ -39,6 +39,9 @@ Use only when file upload is strictly necessary for your solution. Clearly state
 | `.file-upload__filename` | File name (truncated) |
 | `.file-upload__filesize` | File size |
 | `.file-upload__remove` | Remove button |
+| `.file-upload__upload` | Upload row; `--error` when it failed |
+| `.file-upload__upload-error-row` | Error text and retry button |
+| `.file-upload__retry` | Retry button. Leave it out when a retry cannot help |
 
 ---
 

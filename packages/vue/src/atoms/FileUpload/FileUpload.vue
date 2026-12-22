@@ -1,7 +1,7 @@
 <script setup lang="ts">
-  import { computed, ref, useId } from 'vue';
+  import { computed, onBeforeUpdate, onUpdated, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { formatBytes, generateId } from '@grundtone/utils';
+  import { formatAccept, formatBytes, generateId } from '@grundtone/utils';
   import { useFileDrop } from '../../composables/useFileDrop';
   import { GTIcon } from '../Icon';
   import { GTMeter } from '../Meter';
@@ -17,6 +17,7 @@
     browseText: 'klik for at vælge',
     locale: 'da-DK',
     maxSizeLabel: (size: string) => `Maks ${size}`,
+    acceptLabel: (accept: string) => formatAccept(accept),
     tooLargeMessage: (fileName: string, size: string) =>
       `${fileName} er for stor (maks ${size})`,
     label: undefined,
@@ -59,6 +60,18 @@
     if (u.error) return 'error' as const;
     return percent(u) >= 100 ? ('success' as const) : ('primary' as const);
   }
+
+  // A retry button can disappear while it has focus: the retry starts, or it
+  // fails for good. Focus then moves to the upload's row, not to <body>.
+  const uploadsRef = ref<HTMLElement | null>(null);
+  let focusedRow: HTMLElement | null | undefined;
+  onBeforeUpdate(() => {
+    focusedRow =
+      uploadsRef.value?.querySelector<HTMLElement>('li:focus-within');
+  });
+  onUpdated(() => {
+    if (!focusedRow?.matches(':focus-within')) focusedRow?.focus();
+  });
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-file-upload`);
@@ -157,7 +170,7 @@
           maxSizeLabel(fileSize(maxSize))
         }}</template>
         <template v-if="accept && maxSize"> · </template>
-        <template v-if="accept">{{ accept }}</template>
+        <template v-if="accept">{{ acceptLabel(accept) }}</template>
       </p>
 
       <input
@@ -190,11 +203,17 @@
       </li>
     </ul>
 
-    <ul v-if="uploads.length > 0" :class="`${base}__uploads`" role="list">
+    <ul
+      v-if="uploads.length > 0"
+      ref="uploadsRef"
+      :class="`${base}__uploads`"
+      role="list"
+    >
       <li
         v-for="u in uploads"
         :key="u.id"
         :class="[`${base}__upload`, { [`${base}__upload--error`]: !!u.error }]"
+        tabindex="-1"
       >
         <div :class="`${base}__upload-head`">
           <span :class="`${base}__filename`">{{ u.name }}</span>
@@ -220,6 +239,7 @@
         <div v-if="u.error" :class="`${base}__upload-error-row`">
           <p :class="`${base}__upload-error`" role="alert">{{ u.error }}</p>
           <button
+            v-if="u.retryable !== false"
             type="button"
             :class="`${base}__retry`"
             @click="emit('retry', u.id)"
@@ -397,6 +417,12 @@
 
       &--error {
         border-color: tokens.color('error');
+      }
+
+      // Takes over the focus of a retry button that disappears.
+      &:focus-visible {
+        outline: 2px solid tokens.color('focus-ring');
+        outline-offset: 2px;
       }
     }
 

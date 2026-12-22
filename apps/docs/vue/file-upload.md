@@ -63,6 +63,24 @@ update `progress` and `error` as your requests report, and handle `retry`.
 />
 ```
 
+The accepted types are written as `PNG, JPEG, PDF`. For other words than the Danish ones for
+`image/*` and the like, set `accept-label`:
+
+```ts
+import { formatAccept } from '@grundtone/utils';
+
+const acceptLabel = (accept: string) => formatAccept(accept, { image: 'Images' });
+```
+
+Set `retryable: false` on an upload that a retry cannot help, such as a file the server finds too
+large. It shows the error without a retry button:
+
+```ts
+{ id: 3, name: 'concert.mov', progress: 0, error: 'Filen er for stor', retryable: false }
+```
+
+If a retry button disappears while it has keyboard focus, focus moves to that upload's row.
+
 Sizes (the max-size hint, the error and the file list) are written with `formatBytes` from
 `@grundtone/utils`: 1024-based, one decimal below 10, Danish decimal comma (`1,5 MB`). Dropping uses
 the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags highlight the area.
@@ -85,8 +103,9 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 | `browseText` | `string` | `'klik for at vælge'` | Emphasised browse action text after `dropText` |
 | `locale` | `string` | `'da-DK'` | Locale for the formatted file sizes |
 | `maxSizeLabel` | `(size) => string` | `'Maks …'` | Size limit line; receives the formatted size |
+| `acceptLabel` | `(accept) => string` | `'PNG, JPEG'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Billeder` |
 | `tooLargeMessage` | `(fileName, size) => string` | `'… er for stor (maks …)'` | Message of the `error` event for a file over `maxSize` |
-| `uploads` | `{ id, name, progress, error? }[]` | `[]` | Uploads in progress; `progress` is `0..1` |
+| `uploads` | `{ id, name, progress, error?, retryable? }[]` | `[]` | Uploads in progress; `progress` is `0..1`, `retryable` defaults to `true` |
 | `uploadProgressLabel` | `(fileName) => string` | `'Upload af …'` | Accessible name of an upload's progress bar |
 | `uploadDoneLabel` | `string` | `'Færdig'` | Text at 100 % |
 | `retryLabel` | `string` | `'Prøv igen'` | Retry button text (the file name is added for screen readers) |
@@ -114,5 +133,6 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 - **Icons** — upload icon in drop zone, file icon per file
 - **Upload progress** — `GTMeter` progress bars (`role="progressbar"`, `aria-valuenow` in percent,
   named per file), errors as alerts, a retry button per failed file
+  (unless `retryable` is `false`)
 
 See [File Upload (Design System)](/web/c-file-upload) for full CSS reference.

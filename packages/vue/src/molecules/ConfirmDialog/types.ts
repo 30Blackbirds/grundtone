@@ -1,4 +1,5 @@
 import type {
+  ModalCloseIcon,
   ModalClosePosition,
   ModalTitleAlign,
   ModalTransition,
@@ -29,6 +30,8 @@ export interface ConfirmDialogProps {
   transition?: ModalTransition;
   /** Window variant: side of the title bar the close button sits on, as on GTModal. */
   closePosition?: ModalClosePosition;
+  /** Window variant: what the close button shows, as on GTModal. */
+  closeIcon?: ModalCloseIcon;
   /** Window variant: title alignment in the title bar, as on GTModal. */
   titleAlign?: ModalTitleAlign;
 }

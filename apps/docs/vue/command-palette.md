@@ -97,8 +97,15 @@ from the [Kbd helpers](/vue/kbd#helpers) in your own listener.
 | `keyNames` | `Record<string, string>` | Danish arrow names | Accessible names of the footer keys, e.g. `{ up: 'Arrow up', down: 'Arrow down' }` (the [`GTKbd`](/vue/kbd) `keyNames` prop) |
 | `closeOnSelect` | `boolean` | `true` | Close after a command is chosen |
 | `clearOnClose` | `boolean` | `true` | Clear the search text on close |
-| `variant` | `'default' \| 'window'` | `'default'` | Dialog look (GTModal) |
+| `variant` | `'default' \| 'window'` | `'default'` | As on [Modal](/vue/modal#props) |
+| `transition` | `ModalTransition` | `'scale'` | As on [Modal](/vue/modal#transitions) |
+| `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
+| `closeIcon` | `'cross' \| 'box'` | `'cross'` | Icon of the close button (window variant) |
+| `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | Dialog width (GTModal) |
+
+`variant`, `transition`, `closePosition`, `closeIcon` and `titleAlign` follow the
+[defaults for every dialog](/vue/modal#dialog-defaults) when they are not set.
 
 ## Slots
 

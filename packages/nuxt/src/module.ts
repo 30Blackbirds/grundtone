@@ -53,7 +53,8 @@ export interface ModuleOptions {
   prefix?: string;
 
   /**
-   * Default look of every GTModal and GTConfirmDialog. Props on a dialog win.
+   * Default look of every GTModal, GTConfirmDialog and GTCommandPalette. Props
+   * on a dialog win.
    *
    * @example
    * dialogDefaults: { variant: 'window', closePosition: 'start' }

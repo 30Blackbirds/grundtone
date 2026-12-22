@@ -134,6 +134,8 @@ goes in `.modal__titlebar-actions` between the title and the close button.
 - **Close button first:** put `.modal__close` before the title in the markup.
 - **Centred title:** add `.modal__dialog--title-center`. What comes before the title sits at the
   start of the bar and what comes after it at the end, so use at most one element on each side.
+- **Box instead of a cross:** add `.modal__close--box` and leave the button empty. Keep its
+  `aria-label`. `--titlebar-close-size` (default `0.75rem`) sets the side of the box.
 - **Height:** set `--titlebar-height` (default `2.5rem`) on the dialog or an ancestor.
 
 ```html

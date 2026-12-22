@@ -13,7 +13,7 @@ Worker-ejer: **[grundtone]** (prompt: `klanghaus/.orchestration/prompts/grundton
 - **Issue-first (Beslutning M):** PR-body skal indeholde `Closes #N`. Branch-navn:
   `<type>/<issue#>-<slug>`. Soft-block-grace ind til 2026-06-26 derefter required-check.
 - **No `--no-verify`.** Pre-commit/pre-push hooks må IKKE bypasses.
-- **Secrets:** ingen `.env`-filer committet. Brug 1Password vault `ops` + `op run -- <kommando>`.
+- **Secrets:** no `.env` files committed; secrets come from the environment.
 - **Merge-gate:** grøn CI + Bugbot-verdict + [review]-verdict + Allan merger. Workers åbner PRs, men
   merger IKKE selv.
 

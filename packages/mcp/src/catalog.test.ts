@@ -28,7 +28,9 @@ describe('mcp catalog', () => {
       'molecule',
       ['open', 'groups', 'query', 'filter', 'loading', 'error', 'emptyText'],
     ],
-    ['GTModal', 'molecule', ['variant', 'size', 'initialFocus']],
+    ['GTCommandPalette', 'molecule', ['transition', 'closeIcon']],
+    ['GTConfirmDialog', 'molecule', ['variant', 'closeIcon']],
+    ['GTModal', 'molecule', ['variant', 'closeIcon', 'size', 'initialFocus']],
     ['GTOverflowMenu', 'molecule', ['open', 'items', 'groups']],
     ['GTMenuBar', 'molecule', ['menus', 'ariaLabel']],
     [
