@@ -1,5 +1,14 @@
 # @grundtone/email
 
+## 0.3.12 - 2026-12-22
+
+### Patch Changes
+
+- [#434](https://github.com/30Blackbirds/grundtone/pull/434)
+  [`3ff40bb`](https://github.com/30Blackbirds/grundtone/commit/3ff40bb32c362c0859019f9a49ef6f51811d7c84)
+  Thanks [@allanasp](https://github.com/allanasp)! - Package READMEs point to the current docs site,
+  and the email README no longer names a mail provider.
+
 ## 0.3.11 - 2026-12-21
 
 ### Patch Changes
