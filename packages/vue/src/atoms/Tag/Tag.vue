@@ -9,7 +9,7 @@
     value: undefined,
     icon: undefined,
     dismissible: false,
-    selected: false,
+    selected: undefined,
     size: 'md',
     disabled: false,
   });
@@ -22,6 +22,31 @@
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-tag`);
+
+  // A tag given `selected` is a toggle button. A button cannot hold the remove
+  // button, so a dismissible one keeps a span root with the toggle inside it.
+  const selectable = computed(() => props.selected !== undefined);
+  const rootIsButton = computed(() => selectable.value && !props.dismissible);
+  const bodyIsButton = computed(() => selectable.value && props.dismissible);
+  const toggleAttrs = computed(() => ({
+    type: 'button' as const,
+    'aria-pressed': props.selected,
+    disabled: props.disabled,
+  }));
+  const rootAttrs = computed(() => {
+    if (rootIsButton.value) return toggleAttrs.value;
+    return {
+      tabindex: selectable.value ? undefined : 0,
+      'aria-disabled': props.disabled || undefined,
+    };
+  });
+
+  /** Enter and Space on a tag without a button; buttons click by themselves. */
+  function handleKey(e: Event) {
+    if (selectable.value) return;
+    e.preventDefault();
+    handleClick();
+  }
 
   function handleClick() {
     if (props.disabled) return;
@@ -37,7 +62,8 @@
 </script>
 
 <template>
-  <span
+  <component
+    :is="rootIsButton ? 'button' : 'span'"
     :class="[
       base,
       `${base}--${size}`,
@@ -46,16 +72,19 @@
         [`${base}--disabled`]: disabled,
       },
     ]"
-    :role="selected !== undefined ? 'option' : undefined"
-    :aria-selected="selected !== undefined ? selected : undefined"
-    :aria-disabled="disabled || undefined"
-    tabindex="0"
+    v-bind="rootAttrs"
     @click="handleClick"
-    @keydown.enter.prevent="handleClick"
-    @keydown.space.prevent="handleClick"
+    @keydown.enter.self="handleKey"
+    @keydown.space.self="handleKey"
   >
-    <GTIcon v-if="icon" :name="icon" size="xs" :class="`${base}__icon`" />
-    <span :class="`${base}__label`">{{ label }}</span>
+    <component
+      :is="bodyIsButton ? 'button' : 'span'"
+      :class="`${base}__body`"
+      v-bind="bodyIsButton ? toggleAttrs : {}"
+    >
+      <GTIcon v-if="icon" :name="icon" size="xs" :class="`${base}__icon`" />
+      <span :class="`${base}__label`">{{ label }}</span>
+    </component>
     <button
       v-if="dismissible"
       type="button"
@@ -66,7 +95,7 @@
     >
       &times;
     </button>
-  </span>
+  </component>
 </template>
 
 <style lang="scss">
@@ -83,6 +112,8 @@
     cursor: pointer;
     white-space: nowrap;
     vertical-align: middle;
+    margin: 0;
+    font-family: inherit;
     transition:
       background-color tokens.duration('fast') tokens.ease('ease'),
       border-color tokens.duration('fast') tokens.ease('ease'),
@@ -123,6 +154,27 @@
       opacity: 0.5;
       cursor: not-allowed;
       pointer-events: none;
+    }
+
+    &__body {
+      display: inline-flex;
+      align-items: center;
+      gap: tokens.space('xs');
+    }
+
+    button#{&}__body {
+      background: none;
+      border: none;
+      border-radius: tokens.radius('full');
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+
+      &:focus-visible {
+        outline: 2px solid tokens.color('focus-ring');
+        outline-offset: 2px;
+      }
     }
 
     &__icon {

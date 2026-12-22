@@ -101,6 +101,10 @@ A pending debounced update is dropped when the field unmounts. To debounce a val
 
 - `<form role="search">` wrapper
 - Visually hidden label
+- Without `suggestions` the input is a plain search input
+- With `suggestions` (also an empty list) it is a `combobox` with `aria-autocomplete="list"` and
+  `aria-expanded`; while the list is open, `aria-controls` points at it and `aria-activedescendant`
+  at the highlighted option
 - `type="search"` + `inputmode="search"`
 - Arrow keys navigate suggestions
 - Enter selects highlighted suggestion or submits

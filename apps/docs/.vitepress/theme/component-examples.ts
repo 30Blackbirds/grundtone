@@ -633,9 +633,9 @@ export const componentExamples: Record<string, string> = {
     <span class="tag__label">Vue 3</span>
     <button class="tag__dismiss" aria-label="Fjern Vue 3">&times;</button>
   </span>
-  <span class="tag tag--md tag--selected" tabindex="0" role="option" aria-selected="true">
+  <button type="button" class="tag tag--md tag--selected" aria-pressed="true">
     <span class="tag__label">Aktiv filter</span>
-  </span>
+  </button>
 </div>`,
 
   'c-overflow-menu': `<div class="overflow-menu overflow-menu--open" style="min-height: 10rem">

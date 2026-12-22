@@ -9,7 +9,10 @@ export interface TagProps {
   icon?: string;
   /** Show dismiss (×) button */
   dismissible?: boolean;
-  /** Selected/active state (for filter tags) */
+  /**
+   * Makes the tag a toggle button (`aria-pressed`) for filters, and says
+   * whether it is on. Leave it out for a tag that is not a toggle.
+   */
   selected?: boolean;
   /** Size preset */
   size?: TagSize;

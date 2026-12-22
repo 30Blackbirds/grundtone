@@ -1,6 +1,8 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import SearchField from './SearchField.vue';
+import { violations } from '../../../test/axe';
+import { bands } from '../../../../../fixtures/rockfaker';
 
 describe('SearchField', () => {
   it('renders input and submit button', () => {
@@ -184,6 +186,70 @@ describe('SearchField', () => {
       });
       await w.setProps({ modelValue: 'b' });
       expect((w.find('input').element as HTMLInputElement).value).toBe('b');
+    });
+  });
+
+  describe('combobox', () => {
+    const suggestions = bands
+      .slice(0, 3)
+      .map(({ name }) => ({ value: name, label: name }));
+    const query = suggestions[0]!.value;
+    const comboboxAttrs = [
+      'role',
+      'aria-autocomplete',
+      'aria-expanded',
+      'aria-controls',
+      'aria-activedescendant',
+    ];
+
+    async function open(props: Record<string, unknown> = {}) {
+      const wrapper = mount(SearchField, {
+        props: { suggestions, ...props },
+        attachTo: document.body,
+      });
+      const input = wrapper.get('input');
+      await input.trigger('focus');
+      await input.setValue(query);
+      return { wrapper, input };
+    }
+
+    it('is a plain search input without suggestions', async () => {
+      const { wrapper, input } = await open({ suggestions: undefined });
+      for (const attr of comboboxAttrs) {
+        expect(input.attributes(attr), attr).toBeUndefined();
+      }
+      expect(await violations(wrapper.element)).toEqual([]);
+      wrapper.unmount();
+    });
+
+    it('is a closed combobox before anything is typed', () => {
+      const wrapper = mount(SearchField, { props: { suggestions } });
+      const input = wrapper.get('input');
+      expect(input.attributes('role')).toBe('combobox');
+      expect(input.attributes('aria-autocomplete')).toBe('list');
+      expect(input.attributes('aria-expanded')).toBe('false');
+      expect(input.attributes('aria-controls')).toBeUndefined();
+    });
+
+    it('points at the listbox and the highlighted option', async () => {
+      const { wrapper, input } = await open();
+      const listbox = wrapper.get('[role="listbox"]');
+      expect(input.attributes('aria-expanded')).toBe('true');
+      expect(input.attributes('aria-controls')).toBe(listbox.attributes('id'));
+      expect(input.attributes('aria-activedescendant')).toBeUndefined();
+
+      await input.trigger('keydown', { key: 'ArrowDown' });
+      const active = wrapper.get('[aria-selected="true"]');
+      expect(input.attributes('aria-activedescendant')).toBe(
+        active.attributes('id'),
+      );
+      expect(await violations(wrapper.element)).toEqual([]);
+
+      await input.trigger('keydown', { key: 'Escape' });
+      expect(input.attributes('aria-expanded')).toBe('false');
+      expect(input.attributes('aria-controls')).toBeUndefined();
+      expect(input.attributes('aria-activedescendant')).toBeUndefined();
+      wrapper.unmount();
     });
   });
 });
