@@ -28,6 +28,7 @@ and in-place cell editing.
 | `striped` | `boolean` | `false` | Shorthand for `variant="zebra"` |
 | `loading` | `boolean` | `false` | Placeholder rows instead of `rows`, `aria-busy` on the table |
 | `skeletonRows` | `number` | `5` | Number of placeholder rows while loading |
+| `locale` | `string` | `'en'` | Locale that text columns are sorted by |
 | `loadingLabel` | `string` | `'Loading…'` | Announced politely when loading starts |
 | `emptyText` | `string` | — | Text in one full-width row when `rows` is empty |
 | `editHint` | `string` | `'Press Enter to edit'` | Screen-reader hint on editable cells |

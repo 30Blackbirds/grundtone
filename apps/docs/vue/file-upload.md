@@ -82,7 +82,7 @@ large. It shows the error without a retry button:
 If a retry button disappears while it has keyboard focus, focus moves to that upload's row.
 
 Sizes (the max-size hint, the error and the file list) are written with `formatBytes` from
-`@grundtone/utils`: 1024-based, one decimal below 10, Danish decimal comma (`1,5 MB`). Dropping uses
+`@grundtone/utils`: 1024-based, one decimal below 10, written in `locale` (`1.5 MB`, with `da-DK` `1,5 MB`). Dropping uses
 the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags highlight the area.
 
 ## Props
@@ -101,7 +101,7 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 | `removeFileLabel` | `(fileName) => string` | `'Remove …'` | Accessible name of a file's remove button |
 | `dropText` | `string` | `'Drag files here or'` | Drop zone text before the browse action |
 | `browseText` | `string` | `'click to browse'` | Emphasised browse action text after `dropText` |
-| `locale` | `string` | `'da-DK'` | Locale for the formatted file sizes |
+| `locale` | `string` | `'en'` | Locale for the formatted file sizes |
 | `maxSizeLabel` | `(size) => string` | `'Max …'` | Size limit line; receives the formatted size |
 | `acceptLabel` | `(accept) => string` | `'PNG, JPEG'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Billeder` |
 | `tooLargeMessage` | `(fileName, size) => string` | `'… is too large (max …)'` | Message of the `error` event for a file over `maxSize` |

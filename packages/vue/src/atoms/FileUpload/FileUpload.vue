@@ -15,7 +15,7 @@
     removeFileLabel: (fileName: string) => `Remove ${fileName}`,
     dropText: 'Drag files here or',
     browseText: 'click to browse',
-    locale: 'da-DK',
+    locale: 'en',
     maxSizeLabel: (size: string) => `Max ${size}`,
     acceptLabel: (accept: string) =>
       formatAccept(accept, {

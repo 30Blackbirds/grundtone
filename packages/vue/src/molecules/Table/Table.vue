@@ -13,6 +13,7 @@
     selectAllLabel: 'Select all rows',
     selectRowLabel: (row: number) => `Select row ${row}`,
     variant: 'default',
+    locale: 'en',
     density: 'normal',
     responsive: false,
     stackBelow: 'sm',
@@ -101,7 +102,7 @@
       if (typeof aVal === 'number' && typeof bVal === 'number') {
         cmp = aVal - bVal;
       } else {
-        cmp = String(aVal).localeCompare(String(bVal), 'da');
+        cmp = String(aVal).localeCompare(String(bVal), props.locale);
       }
 
       return dir === 'asc' ? cmp : -cmp;

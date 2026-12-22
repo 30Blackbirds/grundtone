@@ -78,7 +78,7 @@ describe('FileUpload', () => {
 
   it('shows max size hint', () => {
     const wrapper = mountUpload({ maxSize: 2 * 1024 * 1024 });
-    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2,0 MB');
+    expect(wrapper.find(`.${BASE}__hint`).text()).toContain('2.0 MB');
   });
 
   it('formats sizes with the locale prop', async () => {
@@ -250,13 +250,13 @@ describe('FileUpload drag and drop', () => {
     expect(zone.classes()).not.toContain(`${BASE}__dropzone--dragover`);
   });
 
-  it('lists dropped files with their size in Danish format', async () => {
+  it('lists dropped files with their size in the default locale', async () => {
     const wrapper = mountUpload();
     const file = new File([new Uint8Array(1536)], 'a.pdf');
     await wrapper
       .find(`.${BASE}__dropzone`)
       .trigger('drop', { dataTransfer: { files: [file] } });
-    expect(wrapper.find(`.${BASE}__filesize`).text()).toBe('1,5 KB');
+    expect(wrapper.find(`.${BASE}__filesize`).text()).toBe('1.5 KB');
     expect(wrapper.emitted('change')![0]![0]).toEqual([file]);
   });
 
@@ -267,7 +267,7 @@ describe('FileUpload drag and drop', () => {
       .find(`.${BASE}__dropzone`)
       .trigger('drop', { dataTransfer: { files: [file] } });
     expect(wrapper.emitted('error')![0]![0]).toBe(
-      'big.png is too large (max 1,0 KB)',
+      'big.png is too large (max 1.0 KB)',
     );
   });
 
@@ -277,7 +277,7 @@ describe('FileUpload drag and drop', () => {
       expect(wrapper.find(`.${BASE}__text`).text()).toBe(
         'Drag files here or click to browse',
       );
-      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Max 1,0 KB');
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Max 1.0 KB');
     });
 
     it('takes the drop text and browse action as props', () => {
@@ -305,7 +305,7 @@ describe('FileUpload drag and drop', () => {
         accept: 'image/*',
         maxSizeLabel: (size: string) => `Max ${size}`,
       });
-      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Max 2,0 KB · Images');
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Max 2.0 KB · Images');
     });
 
     it('names the accepted types, or uses acceptLabel', async () => {
@@ -329,7 +329,7 @@ describe('FileUpload drag and drop', () => {
         .find(`.${BASE}__dropzone`)
         .trigger('drop', { dataTransfer: { files: [file] } });
       expect(wrapper.emitted('error')![0]![0]).toBe(
-        'big.png is too large (max 1,0 KB)',
+        'big.png is too large (max 1.0 KB)',
       );
     });
   });

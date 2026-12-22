@@ -49,7 +49,7 @@ import { GTDatePicker } from '@grundtone/vue';
 | `initialDate` | `string` | — | Calendar starts at this month |
 | `disabled` | `boolean` | `false` | Disabled |
 | `required` | `boolean` | `false` | Required |
-| `locale` | `string` | `'da'` | Locale for names |
+| `locale` | `string` | `'en'` | Language of month and weekday names (`en` or `da`) |
 | `id` | `string` | auto | HTML `id` of the input |
 | `previousMonthLabel` | `string` | `'Previous month'` | Accessible label for the previous-month button |
 | `nextMonthLabel` | `string` | `'Next month'` | Accessible label for the next-month button |

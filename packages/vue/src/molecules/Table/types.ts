@@ -110,6 +110,8 @@ export interface TableProps {
    * Leave unset (and no `#empty` slot) to render an empty body, as before.
    */
   emptyText?: string;
+  /** BCP 47 locale that text columns are sorted by. Defaults to `'en'`. */
+  locale?: string;
   /** Screen-reader hint on editable cells */
   editHint?: string;
   /**

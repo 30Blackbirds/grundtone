@@ -21,7 +21,7 @@
     modelValue: '',
     placeholder: 'DD/MM/YYYY',
     format: 'DD/MM/YYYY',
-    locale: 'da',
+    locale: 'en',
     disabled: false,
     required: false,
   });
