@@ -11,6 +11,10 @@
     required: false,
     block: false,
     maxChars: undefined,
+    counterText: (remaining: number) =>
+      `${remaining} ${remaining === 1 ? 'character' : 'characters'} remaining`,
+    overLimitText: (over: number) =>
+      `${over} ${over === 1 ? 'character' : 'characters'} over the limit`,
   });
 
   const emit = defineEmits<{
@@ -101,12 +105,11 @@
       :class="[`${ta}-count`, { [`${ta}-count--over`]: isOverLimit }]"
       aria-live="polite"
     >
-      <template v-if="charsRemaining! >= 0">
-        Du har {{ charsRemaining }} tegn tilbage
-      </template>
-      <template v-else>
-        Du har overskredet med {{ Math.abs(charsRemaining!) }} tegn
-      </template>
+      {{
+        isOverLimit
+          ? overLimitText(-charsRemaining!, maxChars)
+          : counterText(charsRemaining!, maxChars)
+      }}
     </p>
   </div>
 </template>

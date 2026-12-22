@@ -19,6 +19,10 @@ export interface TextareaProps {
   rows?: number;
   /** Maximum character count (shows counter) */
   maxChars?: number;
+  /** Counter text; receives the characters left and `maxChars` */
+  counterText?: (remaining: number, max: number) => string;
+  /** Counter text over the limit; receives the characters too many and `maxChars` */
+  overLimitText?: (over: number, max: number) => string;
   /** HTML name attribute */
   name?: string;
   /** HTML id (auto-generated if not provided) */

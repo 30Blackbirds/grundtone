@@ -38,6 +38,12 @@ Do not use for structured data or single-line input (use GTInput).
 
 Shows remaining characters. When over limit, counter turns red but input is NOT blocked.
 
+The counter is English by default; `counterText` and `overLimitText` set it in your language:
+
+```vue
+<GTTextarea v-model="text" :max-chars="200" :counter-text="n => `${n} tegn tilbage`" />
+```
+
 ### Error state
 
 ```vue
@@ -64,6 +70,8 @@ Shows remaining characters. When over limit, counter turns red but input is NOT 
 | `readonly` | `boolean` | `false` | Readonly state |
 | `rows` | `number` | `4` | Visible rows |
 | `maxChars` | `number` | — | Max characters (shows counter) |
+| `counterText` | `(remaining, max) => string` | `'N characters remaining'` | Counter text |
+| `overLimitText` | `(over, max) => string` | `'N characters over the limit'` | Counter text over the limit |
 | `name` | `string` | — | HTML name |
 | `id` | `string` | auto | HTML id |
 | `block` | `boolean` | `false` | Full-width |
