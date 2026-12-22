@@ -46,6 +46,8 @@ isValidCPR('123456-7890'); // true
   revoked afterwards). Returns `false` and does nothing without a DOM (SSR)
 - `fileMatchesAccept(file, accept)` - True when `{ name, type }` matches a file input's `accept`
   list (`.pdf`, `image/png`, `image/*`); an empty `accept` matches everything
+- `formatAccept(accept, wildcardNames?)` - An `accept` list as text: `PNG, JPEG, PDF`. `image/*` and
+  the like get a word, Danish by default
 
 ### Keyboard
 

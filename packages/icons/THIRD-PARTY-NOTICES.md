@@ -5,7 +5,8 @@
 These icons are taken from Feather `4.29.2` (`feather-icons` on npm), with the stroke width set to
 1.5 to match the rest of the set: `home`, `folder`, `users`, `list`, `key`, `credit-card`,
 `settings` (`src/icons/svg/navigation/`), and `plus`, `copy`, `log-out`, `mail`, `message-square`,
-`tag`, `image`, `send`, `file-text` (`action/`), `chevron-down`, `book-open`, `globe`
+`tag`, `image`, `send`, `file-text`, `trash`, `refresh` (`refresh-cw` in Feather), `link`,
+`maximize`, `minimize`, `play`, `download` (`action/`), `chevron-down`, `book-open`, `globe`
 (`navigation/`), `help-circle`, `activity` (`status/`), `user`, `box` (`object/`).
 
 ```text
@@ -35,8 +36,9 @@ SOFTWARE.
 ## Lucide (ISC)
 
 These icons are taken from Lucide `1.94.0` (`lucide-static` on npm), with the stroke width set to
-1.5 to match the rest of the set: `sliders-horizontal`, `keyboard` (`src/icons/svg/action/`),
-`layout-grid`, `app-window` (`navigation/`), `building-2`, `braces`, `rocket` (`object/`).
+1.5 to match the rest of the set: `sliders-horizontal`, `keyboard`, `pencil`, `remove-formatting`
+(`src/icons/svg/action/`), `layout-grid`, `app-window` (`navigation/`), `building-2`, `braces`,
+`rocket`, `graduation-cap` (`object/`).
 
 ```text
 ISC License

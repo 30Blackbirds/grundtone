@@ -30,7 +30,12 @@
     keyNames: () => ({}),
     closeOnSelect: true,
     clearOnClose: true,
-    variant: 'default',
+    // Left unset so GTModal applies the dialog defaults.
+    variant: undefined,
+    transition: undefined,
+    closePosition: undefined,
+    closeIcon: undefined,
+    titleAlign: undefined,
     size: 'md',
   });
 
@@ -203,6 +208,10 @@
     :open="open"
     :title="title"
     :variant="variant"
+    :transition="transition"
+    :close-position="closePosition"
+    :close-icon="closeIcon"
+    :title-align="titleAlign"
     :size="size"
     :close-label="closeLabel"
     :initial-focus="`#${inputId}`"

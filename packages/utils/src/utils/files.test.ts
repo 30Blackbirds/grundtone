@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileMatchesAccept } from './files';
+import { fileMatchesAccept, formatAccept } from './files';
 
 const file = (name: string, type: string) => ({ name, type });
 
@@ -27,5 +27,34 @@ describe('fileMatchesAccept', () => {
       true,
     );
     expect(fileMatchesAccept(file('x.txt', 'text/plain'), accept)).toBe(false);
+  });
+});
+
+describe('formatAccept', () => {
+  it.each([
+    ['image/png,image/jpeg,image/webp', 'PNG, JPEG, WebP'],
+    ['.pdf', 'PDF'],
+    [' .PDF , image/PNG ,', 'PDF, PNG'],
+    ['.jpg,.jpeg,image/jpeg', 'JPEG'],
+    ['image/svg+xml,video/quicktime,audio/mpeg', 'SVG, MOV, MP3'],
+    ['.docx,application/msword,application/x-tar', 'DOCX, DOC, TAR'],
+    [
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'XLSX',
+    ],
+    ['image/*,.pdf', 'Billeder, PDF'],
+    ['video/*,audio/*,text/*', 'Video, Lyd, Tekst'],
+    ['*/*', 'Alle filer'],
+    ['font/*', 'FONT'],
+    ['', ''],
+    [undefined, ''],
+  ])('writes %s as "%s"', (accept, text) => {
+    expect(formatAccept(accept)).toBe(text);
+  });
+
+  it('takes other words for the wildcards', () => {
+    expect(formatAccept('image/*,video/*', { image: 'Images' })).toBe(
+      'Images, Video',
+    );
   });
 });

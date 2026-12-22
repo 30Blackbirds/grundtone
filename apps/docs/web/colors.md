@@ -92,6 +92,7 @@ element itself or on any ancestor.
 | `--titlebar-gap-width`     | `var(--border-width-thin)` | Height of the plain surface between two stripes |
 | `--titlebar-stripe-offset` | `0px`                      | Plain surface above the first stripe            |
 | `--titlebar-height`        | `2.5rem`                   | Minimum height of a window title bar            |
+| `--titlebar-close-size`    | `0.75rem`                  | Side of the box when the close button is a box  |
 
 Two lines of surface, then one line of stripe:
 

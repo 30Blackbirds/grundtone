@@ -66,8 +66,8 @@ Confirm does **not** close the dialog. The parent closes it when the action is d
 
 ### Window variant
 
-The dialog takes the same `variant`, `transition`, `close-position` and `title-align` as
-[Modal](/vue/modal#window-variant), and follows the same
+The dialog takes the same `variant`, `transition`, `close-position`, `close-icon` and `title-align`
+as [Modal](/vue/modal#window-variant), and follows the same
 [defaults for every dialog](/vue/modal#dialog-defaults).
 
 ```vue
@@ -96,6 +96,7 @@ The dialog takes the same `variant`, `transition`, `close-position` and `title-a
 | `variant` | `'default' \| 'window'` | `'default'` | As on [Modal](/vue/modal#props) |
 | `transition` | `ModalTransition` | `'scale'` | As on [Modal](/vue/modal#transitions) |
 | `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
+| `closeIcon` | `'cross' \| 'box'` | `'cross'` | Icon of the close button (window variant) |
 | `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
 
 ## Events

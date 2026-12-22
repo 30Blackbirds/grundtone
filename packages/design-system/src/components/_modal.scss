@@ -41,6 +41,8 @@
   }
 
   &__close {
+    min-width: 24px;
+    min-height: 24px;
     background: none;
     border: none;
     cursor: pointer;
@@ -119,6 +121,12 @@
   &__dialog--window &__close {
     font-size: var(--font-size-lg);
     color: var(--color-text);
+  }
+
+  // Empty square box instead of the &times;. Leave the button empty and keep
+  // its aria-label.
+  &__dialog--window &__close--box {
+    @include mx.window-close-box;
   }
 
   &__dialog--title-center &__header {

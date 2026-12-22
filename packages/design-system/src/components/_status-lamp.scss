@@ -5,7 +5,7 @@
 //   <span class="status-lamp__dot" aria-hidden="true"></span>
 //   <span class="status-lamp__label">Backup</span><span class="sr-only">, OK</span>
 // </span>
-// States: --ok, --warning, --error, --idle, --busy. Sizes: --sm, --md.
+// States: --ok, --warning, --error, --idle, --busy, --scheduled. Sizes: --sm, --md.
 @use '../mixins/skeleton' as sk;
 
 .status-lamp {
@@ -53,13 +53,33 @@
     --gt-status-lamp-color: var(--color-error);
   }
 
-  &--busy {
+  &--busy,
+  &--scheduled {
     --gt-status-lamp-color: var(--color-info);
   }
 
   // Off is hollow: a difference in shape, not only in colour.
-  &--idle &__dot {
+  &--idle &__dot,
+  &--scheduled &__dot {
     background: transparent;
+  }
+
+  // Scheduled: hollow with a dot in the middle. The dot is all border, as
+  // forced colours keep borders and drop backgrounds.
+  &--scheduled &__dot {
+    display: grid;
+    place-content: center;
+
+    &::after {
+      content: '';
+      border: 0.125rem solid;
+      border-color: inherit;
+      border-radius: var(--radius-full);
+    }
+  }
+
+  &--sm#{&}--scheduled &__dot::after {
+    border-width: 0.0625rem;
   }
 
   // Optional, for --busy. Off for reduced motion.

@@ -120,6 +120,25 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the editing icons, each in its category', () => {
+    const expected: Record<string, string> = {
+      trash: 'action',
+      refresh: 'action',
+      link: 'action',
+      maximize: 'action',
+      minimize: 'action',
+      pencil: 'action',
+      play: 'action',
+      download: 'action',
+      'remove-formatting': 'action',
+      'graduation-cap': 'object',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
   it.each(Object.entries(iconRegistry))(
     '%s renders with the set look (24px grid, no overrides)',
     (_, icon) => {

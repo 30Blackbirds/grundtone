@@ -167,6 +167,50 @@ describe('FileUpload per-file progress', () => {
     expect(wrapper.findAll(`.${BASE}__retry`)).toHaveLength(1);
   });
 
+  const failed = (retryable?: boolean) => [
+    { id: 3, name: 'c.png', progress: 0.2, error: 'Too large', retryable },
+  ];
+
+  it('leaves the retry button out only when retryable is false', async () => {
+    const wrapper = mountUpload({ uploads: failed(false) });
+    expect(wrapper.find(`.${BASE}__retry`).exists()).toBe(false);
+    expect(wrapper.find(`.${BASE}__upload-error`).text()).toBe('Too large');
+    await wrapper.setProps({ uploads: failed(true) });
+    expect(wrapper.find(`.${BASE}__retry`).exists()).toBe(true);
+    await wrapper.setProps({ uploads: failed() });
+    expect(wrapper.find(`.${BASE}__retry`).exists()).toBe(true);
+  });
+
+  it.each([
+    ['fails for good', failed(false)],
+    ['starts again', [{ id: 3, name: 'c.png', progress: 0.3 }]],
+  ])('moves focus from retry to the row when it %s', async (_, uploads) => {
+    const wrapper = mount(FileUpload, {
+      props: { uploads: failed() },
+      attachTo: document.body,
+    });
+    const retry = wrapper.find<HTMLElement>(`.${BASE}__retry`).element;
+    retry.focus();
+    await wrapper.setProps({ uploads });
+    expect(retry.isConnected).toBe(false);
+    expect(document.activeElement).toBe(
+      wrapper.find(`.${BASE}__upload`).element,
+    );
+    wrapper.unmount();
+  });
+
+  it('leaves focus alone while the retry button stays', async () => {
+    const wrapper = mount(FileUpload, {
+      props: { uploads: failed() },
+      attachTo: document.body,
+    });
+    const retry = wrapper.find<HTMLElement>(`.${BASE}__retry`).element;
+    retry.focus();
+    await wrapper.setProps({ uploads: failed(true) });
+    expect(document.activeElement).toBe(retry);
+    wrapper.unmount();
+  });
+
   it('takes overridden labels', () => {
     const wrapper = mountUpload({
       uploads: UPLOADS,
@@ -262,8 +306,18 @@ describe('FileUpload drag and drop', () => {
         maxSizeLabel: (size: string) => `Max ${size}`,
       });
       expect(wrapper.find(`.${BASE}__hint`).text()).toBe(
-        'Max 2,0 KB · image/*',
+        'Max 2,0 KB · Billeder',
       );
+    });
+
+    it('names the accepted types, or uses acceptLabel', async () => {
+      const accept = 'image/png,image/webp,.pdf';
+      const wrapper = mountUpload({ accept });
+      const hint = wrapper.find(`.${BASE}__hint`);
+      expect(hint.text()).toBe('PNG, WebP, PDF');
+      expect(wrapper.find('input').attributes('accept')).toBe(accept);
+      await wrapper.setProps({ acceptLabel: (a: string) => `Only ${a}` });
+      expect(hint.text()).toBe(`Only ${accept}`);
     });
 
     it('builds the too-large error with tooLargeMessage', async () => {

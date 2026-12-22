@@ -69,6 +69,7 @@ describe('ConfirmDialog', () => {
       variant: 'window',
       transition: 'rise',
       closePosition: 'start',
+      closeIcon: 'box',
       titleAlign: 'center',
     } as const;
     expect(mountDialog(look).findComponent(GTModal).props()).toMatchObject(

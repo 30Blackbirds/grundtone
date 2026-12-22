@@ -244,6 +244,7 @@ describe('shell building blocks', () => {
     '.modal__dialog--full',
     '.modal__dialog--window',
     '.modal__titlebar-actions',
+    '.modal__close--box',
   ])('emits %s', selector => {
     const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
     expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
@@ -458,12 +459,26 @@ describe('menu bar and status lamp', () => {
     ['warning', 'warning'],
     ['error', 'error'],
     ['busy', 'info'],
+    ['scheduled', 'info'],
   ])('colours the %s lamp with the %s token', (state, token) => {
     expect(css).toMatch(
       new RegExp(
-        `\\.status-lamp--${state}\\s*\\{\\s*--gt-status-lamp-color: var\\(--color-${token}\\)`,
+        `\\.status-lamp--${state}[^{}]*\\{\\s*--gt-status-lamp-color: var\\(--color-${token}\\)`,
       ),
     );
+  });
+
+  // Forced colours drop backgrounds and keep borders, so the dot is a border.
+  it('draws the scheduled lamp hollow with a dot made of border', () => {
+    expect(css).toMatch(
+      /\.status-lamp--idle \.status-lamp__dot,\s*\.status-lamp--scheduled \.status-lamp__dot\s*\{\s*background: transparent/,
+    );
+    const dot =
+      css.match(
+        /\.status-lamp--scheduled \.status-lamp__dot::after\s*\{([^}]*)\}/,
+      )?.[1] ?? '';
+    expect(dot).toContain('border: 0.125rem solid');
+    expect(dot).not.toContain('background');
   });
 
   it('turns the lamp pulse off for reduced motion', () => {
