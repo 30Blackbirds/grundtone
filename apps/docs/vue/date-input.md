@@ -97,6 +97,14 @@ Default labels are "Dag", "Måned", "År". Override for other languages:
 />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTDateInput day-label="Dag" month-label="Måned" year-label="År" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

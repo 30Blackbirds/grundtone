@@ -34,6 +34,14 @@ import { GTDatePicker } from '@grundtone/vue';
 <GTDatePicker v-model="date" label="Start" initial-date="2025-12-01" />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTDatePicker locale="da" placeholder="DD/MM/ÅÅÅÅ" previous-month-label="Forrige måned" next-month-label="Næste måned" open-calendar-label="Åbn kalender" close-calendar-label="Luk kalender" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

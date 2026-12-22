@@ -77,6 +77,14 @@ It parses HTML against the editor's schema, so content with no place in the sche
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTRichText toolbar-label="Formatering" :labels="{ bold: 'Fed', italic: 'Kursiv', cancel: 'Annuller' }" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

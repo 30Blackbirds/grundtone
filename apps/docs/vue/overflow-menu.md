@@ -214,6 +214,14 @@ Enter does.
 />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTOverflowMenu aria-label="Flere muligheder" dot-label="ny aktivitet" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

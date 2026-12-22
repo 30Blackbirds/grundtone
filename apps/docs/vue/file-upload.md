@@ -85,6 +85,14 @@ Sizes (the max-size hint, the error and the file list) are written with `formatB
 `@grundtone/utils`: 1024-based, one decimal below 10, written in `locale` (`1.5 MB`, with `da-DK` `1,5 MB`). Dropping uses
 the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags highlight the area.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTFileUpload locale="da-DK" drop-text="Træk filer hertil eller" browse-text="klik for at vælge" upload-done-label="Færdig" retry-label="Prøv igen" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

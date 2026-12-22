@@ -11,7 +11,7 @@ export interface StatusLampProps {
   /** Keep the label for screen readers only */
   labelHidden?: boolean;
   /**
-   * The state in words for screen readers, read after the label. Defaults to a
+   * The state in words for screen readers, read after the label. Defaults to an
    * English word per state; pass `''` when the label already says it
    */
   stateLabel?: string;

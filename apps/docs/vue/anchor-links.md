@@ -87,6 +87,14 @@ h2, h3, h4 {
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTAnchorLinks heading="På denne side" aria-label="Indholdsfortegnelse" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

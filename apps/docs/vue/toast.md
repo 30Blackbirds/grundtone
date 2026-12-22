@@ -129,3 +129,11 @@ toast.dismissAll();
 - **WCAG**: Correct aria-live per variant, timing adjustable
 
 See [Toast (Design System)](/web/c-toast) for full CSS reference.
+
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTToast message="Gemt" close-label="Luk" />
+```

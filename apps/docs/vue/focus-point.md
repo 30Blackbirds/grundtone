@@ -42,6 +42,14 @@ focusToObjectPosition({ x: 0.5, y: 0.3 }); // '50% 30%' (null gives '50% 50%')
 pointFromEvent(event, img.getBoundingClientRect()); // { x, y }, clamped to 0..1
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTFocusPoint label="Fokuspunkt" hint="Klik på billedet for at sætte fokuspunktet." />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -59,6 +59,14 @@ pnpm add @grundtone/vue
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTAutocomplete no-results-text="Ingen resultater" loading-text="Søger…" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -87,6 +87,14 @@ pnpm add @grundtone/vue
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTSelect placeholder="Vælg…" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

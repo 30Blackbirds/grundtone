@@ -68,6 +68,14 @@ const steps = [
 <!-- Renders: "Step 1 of 4" -->
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTStepper simple-label="Trin {current} af {total}" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

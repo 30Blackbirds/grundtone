@@ -50,6 +50,14 @@ count and an actions menu, and every row is a drop target for files dragged from
 </template>
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTFolderList label="Mapper" all-label="Alle filer" :count-label="n => (n === 1 ? '1 fil' : `${n} filer`)" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

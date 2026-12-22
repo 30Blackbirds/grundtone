@@ -66,6 +66,14 @@ A pending debounced update is dropped when the field unmounts. To debounce a val
 />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTSearchField label="Søg" button-label="Søg" placeholder="Søg…" no-results-text="Ingen resultater" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

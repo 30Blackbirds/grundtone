@@ -109,6 +109,14 @@ pnpm add @grundtone/vue
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTCookieMessage aria-label="Cookiebesked" accept-label="Accepter" close-label="Luk" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

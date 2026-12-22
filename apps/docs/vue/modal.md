@@ -180,6 +180,14 @@ the dialog, e.g. a search field:
 `--rise-distance` (default `var(--space-sm)`) and `--rise-duration` (default
 `var(--duration-base)`). All transitions are off under `prefers-reduced-motion: reduce`.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTModal title="Indstillinger" close-label="Luk" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

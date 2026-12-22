@@ -26,6 +26,14 @@ to show what a role can do, or what a plan includes.
 </template>
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTCheckList ok-label="Kan" not-ok-label="Kan ikke" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

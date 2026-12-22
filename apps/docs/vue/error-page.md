@@ -8,6 +8,14 @@ Full-page error display with musical illustrations. Auto-resolves title and desc
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTErrorPage :code="404" title="Siden findes ikke" description="Vi kunne ikke finde siden." home-label="Gå til forsiden" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

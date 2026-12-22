@@ -92,6 +92,14 @@ menus open on `--z-dropdown` inside it.
 }
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTMenuBar aria-label="Menulinje" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

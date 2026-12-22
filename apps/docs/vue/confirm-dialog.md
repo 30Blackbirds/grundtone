@@ -82,6 +82,14 @@ as [Modal](/vue/modal#window-variant), and follows the same
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTConfirmDialog confirm-label="Bekræft" cancel-label="Annuller" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -29,6 +29,14 @@ const page = ref(1);
 
 In Nuxt, `GTPagination` is auto-imported.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTPagination aria-label="Sideinddeling" previous-label="Forrige" next-label="Næste" of-label="af" page-aria-label="Side {page}" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

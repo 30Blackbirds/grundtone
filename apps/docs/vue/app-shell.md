@@ -75,6 +75,14 @@ The sidebar slot receives `collapsed` and `toggleCollapsed`. Persist the user's 
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTAppShell nav-label="Hovednavigation" skip-link-label="Gå til indhold" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

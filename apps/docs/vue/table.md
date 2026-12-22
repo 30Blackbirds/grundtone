@@ -9,6 +9,14 @@ and in-place cell editing.
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTTable locale="da" select-all-label="Vælg alle rækker" :select-row-label="row => `Vælg række ${row}`" loading-label="Indlæser…" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -46,6 +46,14 @@ pnpm add @grundtone/vue
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTCodeBlock copy-label="Kopiér kode" copied-label="Kopieret" copy-text="Kopiér" copied-text="Kopieret!" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -56,6 +56,14 @@ The counter is English by default; `counterText` and `overLimitText` set it in y
 <GTTextarea v-model="text" label="Detaljer" :rows="8" />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTTextarea :max-chars="200" :counter-text="n => `${n} tegn tilbage`" :over-limit-text="n => `${n} tegn for meget`" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

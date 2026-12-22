@@ -8,6 +8,14 @@ Slideshow component with slide/fade transitions, controls, indicators, and touch
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTCarousel aria-label="Karrusel" previous-slide-label="Forrige billede" next-slide-label="Næste billede" :go-to-slide-label="n => `Gå til billede ${n}`" />
+```
+
 ## Props — GTCarousel
 
 | Prop | Type | Default | Description |

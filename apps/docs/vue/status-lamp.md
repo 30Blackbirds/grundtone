@@ -39,6 +39,14 @@ message people must act on, use [`GTAlert`](/vue/alert).
 | `busy` | `--color-info` | Busy |
 | `scheduled` | `--color-info`, hollow with a dot in the middle | Scheduled |
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTStatusLamp state="busy" label="Prøvelokale" state-label="Optaget" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

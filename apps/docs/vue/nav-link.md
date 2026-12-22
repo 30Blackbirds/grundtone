@@ -78,6 +78,14 @@ In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless 
 
 Rendered with `as="button"`, the link gets `type="button"`, so it never submits a surrounding form.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTNavLink dot-label="ny aktivitet" toggle-label="Undermenu" />
+```
+
 ## Slots
 
 | Slot | Description |

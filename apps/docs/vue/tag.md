@@ -59,6 +59,14 @@ Pass `selected` (`true` or `false`) only to tags that toggle; a tag without it i
 <GTTag label="Verified" icon="check" />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTTag label="Rav Havn" dismissible :remove-label="name => `Fjern ${name}`" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
