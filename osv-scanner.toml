@@ -155,3 +155,62 @@ Re-checked 2026-11-27: OSV record unchanged (modified 2026-11-16T15:15Z), the 3.
 has no upper bound; GitHub's advisory unchanged; the lockfile holds only nuxt 4.6.4,
 the patched release. Renewed 30 days, to 2026-12-30.
 """
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2026-12-29T00:00:00Z
+reason = """
+domutils below 4.1.0: CPU exhaustion in removeSubsets() on large documents.
+Fixed only in 4.1.0, with no 2.x or 3.x backport. No override: css-select 5
+(under cheerio, so under mjml) uses the domutils module as its DOM adapter and
+throws "adapter.isTag is not a function" on domutils 4, so every email compile
+fails. Measured 2026-12-22 with domutils 4.1.2; mjml 5.4.1 and cheerio 1.2.0
+are the latest releases and stay on domutils 3.
+Reached through packages/email (mjml, html-to-text), the Expo playground
+(react-native-svg) and dev tooling (postcss-html). mjml parses template markup
+at compile time; a caller that passes untrusted markup to compileMjml is
+exposed.
+Exit: falls away when css-select and cheerio releases used by mjml and
+react-native-svg accept domutils >= 4.1.0. A renewal needs a new dated check.
+Accepted by the maintainer on 2026-12-22 until 2026-12-29.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2026-12-29T00:00:00Z
+reason = """
+Nested feed items multiply media objects in getFeed() (high). Same package, cause, reach and exit condition as GHSA-42h4-gpjh-8xhf.
+Accepted by the maintainer on 2026-12-22 until 2026-12-29.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2026-12-29T00:00:00Z
+reason = """
+Moderate severity domutils advisory. Same package, cause, reach and exit condition as GHSA-42h4-gpjh-8xhf.
+Accepted by the maintainer on 2026-12-22 until 2026-12-29.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2026-12-29T00:00:00Z
+reason = """
+Moderate severity domutils advisory. Same package, cause, reach and exit condition as GHSA-42h4-gpjh-8xhf.
+Accepted by the maintainer on 2026-12-22 until 2026-12-29.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2026-12-29T00:00:00Z
+reason = """
+Quadratic time comparing positions of deeply nested nodes (moderate). Same package, cause, reach and exit condition as GHSA-42h4-gpjh-8xhf.
+Accepted by the maintainer on 2026-12-22 until 2026-12-29.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2026-12-29T00:00:00Z
+reason = """
+Moderate severity domutils advisory. Same package, cause, reach and exit condition as GHSA-42h4-gpjh-8xhf.
+Accepted by the maintainer on 2026-12-22 until 2026-12-29.
+"""
