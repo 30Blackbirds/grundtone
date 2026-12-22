@@ -1,8 +1,8 @@
 <script setup lang="ts" generic="T extends SortableItem">
   import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { iconRegistry } from '@grundtone/icons';
   import { GTIcon } from '../../atoms/Icon';
+  import { sortableGlyphs as icons } from './glyphs';
   import { dropIndex, moveItem } from './reorder';
   import type {
     SortableAnnounceContext,
@@ -41,11 +41,6 @@
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-sortable-list`);
   const uid = `sortable-${useId()}`;
-  const icons = {
-    grip: iconRegistry['grip-vertical'],
-    up: iconRegistry['chevron-up'],
-    down: iconRegistry['chevron-down'],
-  };
 
   const source = computed(() => props.modelValue ?? props.items ?? []);
   const order = ref<T[]>([...source.value]) as { value: T[] };
