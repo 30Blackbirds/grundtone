@@ -76,20 +76,25 @@
 <style lang="scss">
   .gt-split-pane-demo {
     block-size: 14rem;
-    border: 1px solid tokens.color('border');
+    border: 1px solid tokens.color('border-medium');
     border-radius: tokens.radius('md');
 
     &--tall {
       block-size: 20rem;
     }
 
-    &__list,
-    &__body {
+    // Stacked on a narrow screen: let the panes flow instead of sharing 14rem.
+    &.gt-split-pane--stacked {
+      block-size: auto;
+    }
+
+    & &__list,
+    & &__body {
       margin: 0;
       padding: tokens.space('md');
     }
 
-    &__list {
+    & &__list {
       list-style: none;
     }
   }

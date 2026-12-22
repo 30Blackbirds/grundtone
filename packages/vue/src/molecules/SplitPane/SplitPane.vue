@@ -297,7 +297,7 @@
         inset-block: 0;
         inset-inline-start: 50%;
         width: 1px;
-        background: tokens.color('border');
+        background: tokens.color('border-strong');
         transform: translateX(-50%);
       }
 
@@ -339,11 +339,13 @@
       user-select: none;
     }
 
+    // Stacked panes share the container's height; with a height of auto they
+    // simply flow.
     &--stacked {
       flex-direction: column;
 
       > .#{$prefix}-split-pane__pane {
-        flex: 0 0 auto;
+        flex: 1 1 auto;
       }
     }
   }

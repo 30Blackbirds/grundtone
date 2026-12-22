@@ -60,8 +60,10 @@ const size = ref(25);
 - A double-click on the divider resets to `defaultSize`.
 - `persistKey` stores size and collapsed state in `localStorage`. It is read after mount, so the
   server render and hydration use `size` or `defaultSize`.
-- `stackBelow` stacks the panes without a divider when the container is narrower (in px). Without
-  it the split stays a split; the panes shrink and scroll, and nothing overflows the page.
+- `stackBelow` stacks the panes without a divider when the container is narrower (in px). Stacked
+  panes share the container's height; set `block-size: auto` on `.gt-split-pane--stacked` to let
+  them flow. Without `stackBelow` the split stays a split; the panes shrink and scroll, and nothing
+  overflows the page.
 
 ## Props
 
