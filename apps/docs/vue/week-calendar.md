@@ -113,13 +113,43 @@ The slot replaces the content of the event button; the button and its accessible
 | `labels` | `WeekCalendarLabelsInput` | English | Every visible and accessible text |
 | `heading` | `(context) => string` | week number and range | Toolbar heading |
 | `eventLabel` | `(event, time) => string` | time, title, subtitle, tag, state | Accessible name of an event |
+| `tagShape` | `'pill' \| 'square'` | `'pill'` | Shape of an event's tag chip, as [`GTTag`](/vue/tag)'s `shape` |
 
-`state` is `'confirmed'` (solid, the default), `'pending'` (dashed outline) or `'held'` (muted and
-striped). Times use a 24-hour clock: `10–18` on the hour, `10:30–12` otherwise.
+`state` is `'confirmed'` (solid bar, the default), `'pending'` (dashed outline) or `'held'` (muted
+and striped). Times use a 24-hour clock: `10–18` on the hour, `10:30–12` otherwise.
 
 Without `now`, the today mark and the current-time line appear after mount, so server and client
 render the same markup. Pass `timeZone` when rendering on a server, or the server's zone is used
 until the client takes over.
+
+## Themable tokens
+
+Events are neutral by default: a surface fill, a coloured bar on the inline-start edge and muted
+subtitle text. Each state reads its colours from custom properties, so a theme recolours events by
+setting them on `:root` or any ancestor of the calendar, without selector overrides. The dashed
+outline and the stripes stay, so states remain distinguishable without colour.
+
+| Custom property | Default | Used for |
+| --- | --- | --- |
+| `--gt-week-calendar-confirmed-background` | `--color-surface-alt` | Fill of a confirmed event |
+| `--gt-week-calendar-confirmed-bar` | `--color-primary` | Inline-start bar of a confirmed event |
+| `--gt-week-calendar-confirmed-text` | `--color-text` | Text of a confirmed event |
+| `--gt-week-calendar-pending-background` | `--color-surface` | Fill of a pending event |
+| `--gt-week-calendar-pending-bar` | `--color-primary` | Dashed outline and bar of a pending event |
+| `--gt-week-calendar-pending-text` | `--color-text` | Text of a pending event |
+| `--gt-week-calendar-held-background` | `--color-surface-alt` | Stripes of a held event |
+| `--gt-week-calendar-held-bar` | `--color-border-strong` | Inline-start bar of a held event |
+| `--gt-week-calendar-held-text` | `--color-text-secondary` | Text of a held event |
+| `--gt-week-calendar-subtitle` | `--color-text-secondary` | Subtitle of every event |
+
+```css
+:root {
+  --gt-week-calendar-confirmed-bar: var(--color-success);
+  --gt-week-calendar-held-text: var(--color-text);
+}
+```
+
+The same tokens colour the chips in the month view.
 
 ## Events
 

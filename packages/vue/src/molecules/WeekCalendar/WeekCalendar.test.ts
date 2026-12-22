@@ -157,6 +157,14 @@ describe('GTWeekCalendar week view', () => {
     expect(held.classes()).toContain('gt-week-calendar__event--held');
   });
 
+  it('draws the tag as a pill unless tagShape is square', () => {
+    const tag = (w: VueWrapper) => cell(w, 0, 2).get('.gt-tag');
+    expect(tag(render()).classes()).not.toContain('gt-tag--square');
+    expect(tag(render({ tagShape: 'square' })).classes()).toContain(
+      'gt-tag--square',
+    );
+  });
+
   it('emits event-click, but not for a disabled event', async () => {
     const w = render({ events: [events[0], { ...events[1], disabled: true }] });
     await cell(w, 0, 2).get('button').trigger('click');

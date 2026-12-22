@@ -1,3 +1,5 @@
+import type { TagShape } from '../../atoms/Tag/types';
+
 /** Which period the calendar shows. */
 export type WeekCalendarView = 'day' | 'week' | 'month';
 
@@ -124,4 +126,6 @@ export interface WeekCalendarProps {
   heading?: (context: WeekCalendarHeadingContext) => string;
   /** Accessible name of an event; default time, title, subtitle, tag, state */
   eventLabel?: (event: WeekCalendarEvent, time: string) => string;
+  /** Shape of the tag chip on an event, as GTTag's `shape` */
+  tagShape?: TagShape;
 }

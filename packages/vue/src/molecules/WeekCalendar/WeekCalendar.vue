@@ -54,6 +54,7 @@
     labels: () => ({}),
     heading: undefined,
     eventLabel: undefined,
+    tagShape: 'pill',
   });
 
   const emit = defineEmits<{
@@ -687,7 +688,12 @@
                 >
                 <span
                   v-if="placed.event.tag"
-                  :class="[`${p}-tag`, `${p}-tag--sm`, `${base}__tag`]"
+                  :class="[
+                    `${p}-tag`,
+                    `${p}-tag--sm`,
+                    { [`${p}-tag--square`]: tagShape === 'square' },
+                    `${base}__tag`,
+                  ]"
                   >{{ placed.event.tag }}</span
                 >
               </slot>
@@ -976,7 +982,7 @@
       overflow: hidden;
       padding: tokens.space('xs') tokens.space('sm');
       border: 1px solid transparent;
-      border-inline-start-width: 3px;
+      border-inline-start-width: 4px;
       border-radius: tokens.radius('sm');
       font: inherit;
       font-size: tokens.font-size('xs');
@@ -999,34 +1005,53 @@
     // Before the state rules, which set the border colour and style.
     &__chip {
       border: 1px solid transparent;
-      border-inline-start-width: 3px;
+      border-inline-start-width: 4px;
     }
 
     // State is shown by fill and border style and named in the accessible
-    // name; never by colour alone.
+    // name; never by colour alone: solid bar, dashed outline, stripes.
+    // Each colour is a --gt-week-calendar-<state>-<part> token with a
+    // fallback, so a theme sets it on :root or any ancestor.
     &__event--confirmed {
-      background: color-mix(
-        in srgb,
-        tokens.color('primary') 14%,
-        tokens.color('surface')
+      background: var(
+        --gt-week-calendar-confirmed-background,
+        #{tokens.color('surface-alt')}
       );
-      border-color: tokens.color('primary');
+      border-inline-start-color: var(
+        --gt-week-calendar-confirmed-bar,
+        #{tokens.color('primary')}
+      );
+      color: var(--gt-week-calendar-confirmed-text, #{tokens.color('text')});
     }
 
     &__event--pending {
-      background: tokens.color('surface');
+      background: var(
+        --gt-week-calendar-pending-background,
+        #{tokens.color('surface')}
+      );
       border-style: dashed;
-      border-color: tokens.color('primary');
+      border-color: var(
+        --gt-week-calendar-pending-bar,
+        #{tokens.color('primary')}
+      );
+      color: var(--gt-week-calendar-pending-text, #{tokens.color('text')});
     }
 
     &__event--held {
       background: repeating-linear-gradient(
         135deg,
-        tokens.color('surface-alt') 0 6px,
-        tokens.color('surface') 6px 12px
+        var(--gt-week-calendar-held-background, #{tokens.color('surface-alt')})
+          0 6px,
+        transparent 6px 12px
       );
-      border-color: tokens.color('border-medium');
-      color: tokens.color('text-secondary');
+      border-inline-start-color: var(
+        --gt-week-calendar-held-bar,
+        #{tokens.color('border-strong')}
+      );
+      color: var(
+        --gt-week-calendar-held-text,
+        #{tokens.color('text-secondary')}
+      );
     }
 
     &__event--disabled {
@@ -1053,7 +1078,10 @@
     }
 
     &__subtitle {
-      color: tokens.color('text-secondary');
+      color: var(
+        --gt-week-calendar-subtitle,
+        #{tokens.color('text-secondary')}
+      );
     }
 
     &__tag {
