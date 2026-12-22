@@ -42,7 +42,7 @@ import { GTDatePicker } from '@grundtone/vue';
 | `label` | `string` | — | Label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
-| `placeholder` | `string` | `'DD/MM/ÅÅÅÅ'` | Placeholder |
+| `placeholder` | `string` | `'DD/MM/YYYY'` | Placeholder |
 | `format` | `string` | `'DD/MM/YYYY'` | Display format |
 | `min` | `string` | — | Earliest date (ISO) |
 | `max` | `string` | — | Latest date (ISO) |
@@ -51,10 +51,10 @@ import { GTDatePicker } from '@grundtone/vue';
 | `required` | `boolean` | `false` | Required |
 | `locale` | `string` | `'da'` | Locale for names |
 | `id` | `string` | auto | HTML `id` of the input |
-| `previousMonthLabel` | `string` | `'Forrige måned'` | Accessible label for the previous-month button |
-| `nextMonthLabel` | `string` | `'Næste måned'` | Accessible label for the next-month button |
-| `openCalendarLabel` | `string` | `'Åbn kalender'` | Accessible label for the calendar toggle while the calendar is closed |
-| `closeCalendarLabel` | `string` | `'Luk kalender'` | Accessible label for the calendar toggle while the calendar is open |
+| `previousMonthLabel` | `string` | `'Previous month'` | Accessible label for the previous-month button |
+| `nextMonthLabel` | `string` | `'Next month'` | Accessible label for the next-month button |
+| `openCalendarLabel` | `string` | `'Open calendar'` | Accessible label for the calendar toggle while the calendar is closed |
+| `closeCalendarLabel` | `string` | `'Close calendar'` | Accessible label for the calendar toggle while the calendar is open |
 
 ## Events
 

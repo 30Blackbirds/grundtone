@@ -11,4 +11,8 @@ export interface CodeBlockProps {
   copyLabel?: string;
   /** Accessible label for the copy button after copying */
   copiedLabel?: string;
+  /** Visible text of the copy button */
+  copyText?: string;
+  /** Visible text of the copy button after copying */
+  copiedText?: string;
 }

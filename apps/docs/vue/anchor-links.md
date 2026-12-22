@@ -92,8 +92,8 @@ h2, h3, h4 {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `AnchorLinkItem[]` | **required** | List of anchor link items |
-| `heading` | `string` | `'Indhold på siden'` | Heading text above the links |
-| `ariaLabel` | `string` | `'Indholdsfortegnelse'` | Accessible label for the nav element |
+| `heading` | `string` | `'On this page'` | Heading text above the links |
+| `ariaLabel` | `string` | `'Table of contents'` | Accessible label for the nav element |
 | `activeHighlight` | `boolean` | `true` | Highlight the currently visible section |
 
 ### AnchorLinkItem

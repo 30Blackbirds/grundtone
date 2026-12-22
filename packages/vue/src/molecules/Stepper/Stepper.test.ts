@@ -79,7 +79,7 @@ describe('Stepper', () => {
   // Simple variant
   it('renders simple variant as text', () => {
     const wrapper = mountStepper({ simple: true, activeStep: 1 });
-    expect(wrapper.find(`.${BASE}--simple`).text()).toBe('Trin 2 af 3');
+    expect(wrapper.find(`.${BASE}--simple`).text()).toBe('Step 2 of 3');
   });
 
   it('custom simple label', () => {

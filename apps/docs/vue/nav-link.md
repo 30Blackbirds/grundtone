@@ -70,10 +70,10 @@ In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless 
 | `icon` | `string` | — | Icon name from the registry |
 | `current` | `boolean` | `false` | Current page: `aria-current="page"` and marker |
 | `dot` | `boolean` | `false` | Unread / new-activity dot |
-| `dotLabel` | `string` | `'ny aktivitet'` | Screen-reader text for the dot |
+| `dotLabel` | `string` | `'new activity'` | Screen-reader text for the dot |
 | `children` | `NavLinkItem[]` | — | Nested items |
 | `expanded` | `boolean` | open if a sub-item is current | Sub-items open (`v-model:expanded`) |
-| `toggleLabel` | `string` | `'Undermenu'` | Screen-reader text of the expand button, read before the label |
+| `toggleLabel` | `string` | `'Submenu'` | Screen-reader text of the expand button, read before the label |
 | `currentType` | `'page' \| 'location' \| 'true'` | `'page'` | `aria-current` value when `current`; `'true'` for items that filter in place |
 
 Rendered with `as="button"`, the link gets `type="button"`, so it never submits a surrounding form.

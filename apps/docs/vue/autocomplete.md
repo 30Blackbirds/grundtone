@@ -74,7 +74,8 @@ pnpm add @grundtone/vue
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Show loading indicator |
 | `minChars` | `number` | `2` | Min chars before showing suggestions |
-| `noResultsText` | `string` | `'Ingen resultater'` | Empty state text |
+| `noResultsText` | `string` | `'No results'` | Empty state text |
+| `loadingText` | `string` | `'Searching…'` | Text while loading |
 | `name` | `string` | — | HTML `name` attribute of the input |
 | `id` | `string` | auto | HTML `id` of the input |
 

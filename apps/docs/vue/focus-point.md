@@ -49,10 +49,10 @@ pointFromEvent(event, img.getBoundingClientRect()); // { x, y }, clamped to 0..1
 | `modelValue` | `{ x, y } \| null` | `null` | Focal point (`v-model`) |
 | `src` | `string` | — | Image URL |
 | `alt` | `string` | `''` | Alternative text for the image |
-| `label` | `string` | `'Fokuspunkt'` | Visible label and accessible name |
-| `hint` | `string` | Danish instructions | Visible hint, also the description; `''` hides it |
+| `label` | `string` | `'Focal point'` | Visible label and accessible name |
+| `hint` | `string` | English instructions | Visible hint, also the description; `''` hides it |
 | `disabled` | `boolean` | `false` | Read-only: shown and focusable, not changeable |
-| `valueText` | `(value) => string` | `'40 % fra venstre, 60 % fra toppen'` / `'Intet fokuspunkt'` | Spoken value |
+| `valueText` | `(value) => string` | `'40 % fra venstre, 60 % fra toppen'` / `'No focal point'` | Spoken value |
 | `id` | `string` | auto | Id of the control |
 
 ## Events

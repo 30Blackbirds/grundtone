@@ -36,9 +36,9 @@ describe('FolderList', () => {
     const w = mountList();
     const ul = w.find('ul');
     expect(ul.attributes('role')).toBe('list');
-    expect(ul.attributes('aria-label')).toBe('Mapper');
+    expect(ul.attributes('aria-label')).toBe('Folders');
     expect(rows(w)).toHaveLength(4);
-    expect(button(w, 0).text()).toContain('Alle filer');
+    expect(button(w, 0).text()).toContain('All files');
     expect(button(w, 1).text()).toContain('Photos');
   });
 
@@ -72,14 +72,14 @@ describe('FolderList', () => {
     expect(button(w, 0).attributes('aria-current')).toBe('true');
   });
 
-  it('shows counts with screen-reader text, Danish singular and plural', () => {
+  it('shows counts with screen-reader text, English singular and plural', () => {
     const w = mountList({ allCount: 13 });
     expect(button(w, 0).find('.gt-folder-list__count').text()).toBe('13');
     expect(
       button(w, 0).find('.gt-folder-list__count').attributes('aria-hidden'),
     ).toBe('true');
-    expect(button(w, 0).find('.sr-only').text()).toBe(', 13 filer');
-    expect(button(w, 2).find('.sr-only').text()).toBe(', 1 fil');
+    expect(button(w, 0).find('.sr-only').text()).toBe(', 13 files');
+    expect(button(w, 2).find('.sr-only').text()).toBe(', 1 file');
     expect(button(w, 3).find('.gt-folder-list__count').exists()).toBe(false);
   });
 

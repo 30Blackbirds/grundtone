@@ -36,7 +36,7 @@ describe('CodeBlock', () => {
     expect(btn.exists()).toBe(true);
     await btn.trigger('click');
     expect(writeText).toHaveBeenCalledWith('sk_live_x');
-    expect(btn.text()).toContain('Kopieret');
+    expect(btn.text()).toContain('Copied');
   });
 
   it('hides the copy button when copyable is false', () => {

@@ -26,12 +26,12 @@ describe('CheckList', () => {
   it('gives each state a Danish screen-reader prefix by default', () => {
     const w = mount(CheckList, { props: { items } });
     const sr = w.findAll('.sr-only').map(s => s.text());
-    expect(sr).toEqual(['Kan:', 'Kan ikke:']);
+    expect(sr).toEqual(['Can:', 'Cannot:']);
   });
 
   it('reads the state before the text', () => {
     const w = mount(CheckList, { props: { items } });
-    expect(w.findAll('li')[1].text()).toBe('Kan ikke: Ændre priser');
+    expect(w.findAll('li')[1].text()).toBe('Cannot: Ændre priser');
   });
 
   it('lets the state labels be overridden', () => {

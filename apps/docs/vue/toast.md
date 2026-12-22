@@ -115,7 +115,7 @@ toast.dismissAll();
 | `dismissible` | `boolean` | `true` | Show the close button |
 | `rich` | `boolean` | `false` | Filled variant background |
 | `index` | `number` | `0` | Position in the stack, used for the stacking transform |
-| `closeLabel` | `string` | `'Luk'` | Accessible label for the close button |
+| `closeLabel` | `string` | `'Close'` | Accessible label for the close button |
 
 | Event | Payload | Description |
 | --- | --- | --- |

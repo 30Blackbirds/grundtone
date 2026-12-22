@@ -62,7 +62,7 @@ const steps = [
 
 ```vue
 <GTStepper :steps="steps" :active-step="1" simple />
-<!-- Renders: "Trin 2 af 4" -->
+<!-- Renders: "Step 2 of 4" -->
 
 <GTStepper :steps="steps" :active-step="0" simple simple-label="Step {current} of {total}" />
 <!-- Renders: "Step 1 of 4" -->
@@ -76,7 +76,7 @@ const steps = [
 | `activeStep` | `number` | `0` | Active step index (v-model) |
 | `allClickable` | `boolean` | `false` | All steps navigable |
 | `simple` | `boolean` | `false` | Simple "Trin X af Y" text |
-| `simpleLabel` | `string` | `'Trin {current} af {total}'` | Template for simple variant |
+| `simpleLabel` | `string` | `'Step {current} of {total}'` | Template for simple variant |
 
 ### StepperStep
 

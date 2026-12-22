@@ -5,7 +5,7 @@
   import type { TagProps } from './types';
 
   const props = withDefaults(defineProps<TagProps>(), {
-    removeLabel: (label: string) => `Fjern ${label}`,
+    removeLabel: (label: string) => `Remove ${label}`,
     value: undefined,
     icon: undefined,
     dismissible: false,

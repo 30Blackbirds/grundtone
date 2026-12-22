@@ -78,7 +78,7 @@ Overlays existing content with 75% opacity background. Parent must have `positio
 | `variant` | `'light' \| 'dark'` | `'dark'` | Color variant for background contrast |
 | `text` | `string` | — | Optional loading message |
 | `backdrop` | `boolean` | `false` | Overlay on parent content |
-| `ariaLabel` | `string` | `'Indlæser…'` | Screen reader label (used when no `text`) |
+| `ariaLabel` | `string` | `'Loading…'` | Screen reader label (used when no `text`) |
 
 ## Accessibility
 

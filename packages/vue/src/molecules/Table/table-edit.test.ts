@@ -61,7 +61,7 @@ describe('GTTable inline editing', () => {
     expect(td.attributes('tabindex')).toBe('0');
     expect(td.classes()).toContain('table__cell--editable');
     const hint = document.getElementById(td.attributes('aria-describedby')!);
-    expect(hint?.textContent).toBe('Tryk Enter for at redigere');
+    expect(hint?.textContent).toBe('Press Enter to edit');
     // The numeric column is not editable.
     expect(
       w.find('tbody td.table__num').attributes('tabindex'),
@@ -75,7 +75,7 @@ describe('GTTable inline editing', () => {
       const input = await open(w, key);
       expect(input.exists()).toBe(true);
       expect((input.element as HTMLInputElement).value).toBe('Deep Purple');
-      expect(input.attributes('aria-label')).toBe('Rediger Band, række 1');
+      expect(input.attributes('aria-label')).toBe('Edit Band, row 1');
       expect(document.activeElement).toBe(input.element);
       expect(cell(w).attributes('tabindex')).toBeUndefined();
     },
@@ -200,7 +200,7 @@ describe('GTTable inline editing', () => {
 
     input = await open(w, 'Enter', 1);
     await input.setValue('Dio');
-    first!.fail('Fejl');
+    first!.fail('Error');
     await flushPromises();
     // The second editor keeps what was typed.
     expect((cell(w, 1).find('input').element as HTMLInputElement).value).toBe(
@@ -251,7 +251,7 @@ describe('GTTable inline editing', () => {
     );
     await open(w);
     const select = cell(w).find('select');
-    expect(select.attributes('aria-label')).toBe('Rediger Band, række 1');
+    expect(select.attributes('aria-label')).toBe('Edit Band, row 1');
     expect(document.activeElement).toBe(select.element);
     await select.setValue('Rainbow');
     await flushPromises();

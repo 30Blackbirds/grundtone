@@ -22,6 +22,8 @@ export interface AddressInputProps {
   errorText?: string;
   /** Placeholder */
   placeholder?: string;
+  /** Text when no address matches */
+  noResultsText?: string;
   /** Required field */
   required?: boolean;
   /** Disabled state */

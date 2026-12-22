@@ -31,8 +31,8 @@ to show what a role can do, or what a plan includes.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `{ text: string; ok: boolean }[]` | — | Items (required) |
-| `okLabel` | `string` | `'Kan'` | Screen-reader prefix for `ok: true` |
-| `notOkLabel` | `string` | `'Kan ikke'` | Screen-reader prefix for `ok: false` |
+| `okLabel` | `string` | `'Can'` | Screen-reader prefix for `ok: true` |
+| `notOkLabel` | `string` | `'Cannot'` | Screen-reader prefix for `ok: false` |
 | `size` | `'sm' \| 'md'` | `'md'` | Text size |
 
 ## Accessibility

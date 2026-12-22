@@ -6,14 +6,14 @@
   import type { CookieMessageProps } from './types';
 
   withDefaults(defineProps<CookieMessageProps>(), {
-    closeLabel: 'Luk',
+    closeLabel: 'Close',
     heading: undefined,
     icon: undefined,
-    acceptLabel: 'Acceptér',
+    acceptLabel: 'Accept',
     rejectLabel: undefined,
     settingsLabel: undefined,
     persistent: true,
-    ariaLabel: 'Cookiemeddelelse',
+    ariaLabel: 'Cookie message',
   });
 
   const emit = defineEmits<{

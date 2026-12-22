@@ -34,6 +34,8 @@ export interface AutocompleteProps {
   minChars?: number;
   /** Text shown when no results match */
   noResultsText?: string;
+  /** Text while loading */
+  loadingText?: string;
   /** HTML name attribute */
   name?: string;
   /** HTML id */

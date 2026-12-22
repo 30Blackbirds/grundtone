@@ -70,7 +70,7 @@ Pass `selected` (`true` or `false`) only to tags that toggle; a tag without it i
 | `selected` | `boolean` | — | Makes the tag a toggle button; on/off state (v-model:selected) |
 | `size` | `'sm' \| 'md'` | `'md'` | Size preset |
 | `disabled` | `boolean` | `false` | Disabled state |
-| `removeLabel` | `(label: string) => string` | `` `Fjern ${label}` `` | Accessible label for the × button; receives the tag label |
+| `removeLabel` | `(label: string) => string` | `` `Remove ${label}` `` | Accessible label for the × button; receives the tag label |
 
 ## Events
 

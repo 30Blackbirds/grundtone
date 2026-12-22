@@ -115,12 +115,12 @@ pnpm add @grundtone/vue
 | --- | --- | --- | --- |
 | `heading` | `string` | — | Optional heading above the body |
 | `icon` | `string` | — | Icon name from the registry (renders `GTIcon`) |
-| `acceptLabel` | `string` | `'Acceptér'` | Label for the accept button |
+| `acceptLabel` | `string` | `'Accept'` | Label for the accept button |
 | `rejectLabel` | `string` | — | Label for the reject button (hidden when omitted) |
 | `settingsLabel` | `string` | — | Label for the settings button (hidden when omitted) |
 | `persistent` | `boolean` | `true` | Keep bar fixed at bottom while scrolling |
-| `ariaLabel` | `string` | `'Cookiemeddelelse'` | Accessible label for the region |
-| `closeLabel` | `string` | `'Luk'` | Accessible label for the close button |
+| `ariaLabel` | `string` | `'Cookie message'` | Accessible label for the region |
+| `closeLabel` | `string` | `'Close'` | Accessible label for the close button |
 
 ## Events
 

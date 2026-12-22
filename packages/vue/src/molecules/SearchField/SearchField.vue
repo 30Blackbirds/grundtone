@@ -6,16 +6,16 @@
 
   const props = withDefaults(defineProps<SearchFieldProps>(), {
     modelValue: '',
-    placeholder: 'Søg...',
-    label: 'Søg',
-    buttonLabel: 'Søg',
+    placeholder: 'Search…',
+    label: 'Search',
+    buttonLabel: 'Search',
     size: 'md',
     disabled: false,
     id: undefined,
     suggestions: undefined,
     loading: false,
     minChars: 2,
-    noResultsText: 'Ingen resultater',
+    noResultsText: 'No results',
     debounce: 0,
   });
 

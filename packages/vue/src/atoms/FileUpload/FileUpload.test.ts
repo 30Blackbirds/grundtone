@@ -73,7 +73,7 @@ describe('FileUpload', () => {
 
   it('shows drop text', () => {
     const wrapper = mountUpload();
-    expect(wrapper.find(`.${BASE}__text`).text()).toContain('Træk filer');
+    expect(wrapper.find(`.${BASE}__text`).text()).toContain('Drag files');
   });
 
   it('shows max size hint', () => {
@@ -121,7 +121,7 @@ describe('FileUpload per-file progress', () => {
     expect(bar.attributes('aria-valuenow')).toBe('46');
     expect(bar.attributes('aria-valuemin')).toBe('0');
     expect(bar.attributes('aria-valuemax')).toBe('100');
-    expect(bar.attributes('aria-label')).toBe('Upload af a.jpg');
+    expect(bar.attributes('aria-label')).toBe('Uploading a.jpg');
     const status = rows[0]!.find(`.${BASE}__upload-status`);
     expect(status.text()).toBe('46 %');
     expect(status.attributes('aria-hidden')).toBe('true');
@@ -130,7 +130,7 @@ describe('FileUpload per-file progress', () => {
   it('shows the done text at 100 %', () => {
     const wrapper = mountUpload({ uploads: UPLOADS });
     const row = wrapper.findAll(`.${BASE}__upload`)[1]!;
-    expect(row.find(`.${BASE}__upload-status`).text()).toBe('Færdig');
+    expect(row.find(`.${BASE}__upload-status`).text()).toBe('Done');
     expect(row.find('.gt-meter__fill').attributes('style')).toContain(
       'var(--color-success)',
     );
@@ -160,7 +160,7 @@ describe('FileUpload per-file progress', () => {
     expect(row.find(`.${BASE}__upload-status`).exists()).toBe(false);
     const retry = row.find(`.${BASE}__retry`);
     expect(retry.attributes('type')).toBe('button');
-    expect(retry.text()).toBe('Prøv igen: c.png');
+    expect(retry.text()).toBe('Retry: c.png');
     expect(retry.find('.sr-only').text()).toBe(': c.png');
     await retry.trigger('click');
     expect(wrapper.emitted('retry')).toEqual([[3]]);
@@ -267,17 +267,17 @@ describe('FileUpload drag and drop', () => {
       .find(`.${BASE}__dropzone`)
       .trigger('drop', { dataTransfer: { files: [file] } });
     expect(wrapper.emitted('error')![0]![0]).toBe(
-      'big.png er for stor (maks 1,0 KB)',
+      'big.png is too large (max 1,0 KB)',
     );
   });
 
   describe('texts', () => {
-    it('keeps the Danish drop text and size line by default', () => {
+    it('keeps the English drop text and size line by default', () => {
       const wrapper = mountUpload({ maxSize: 1024 });
       expect(wrapper.find(`.${BASE}__text`).text()).toBe(
-        'Træk filer hertil eller klik for at vælge',
+        'Drag files here or click to browse',
       );
-      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Maks 1,0 KB');
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Max 1,0 KB');
     });
 
     it('takes the drop text and browse action as props', () => {
@@ -305,9 +305,7 @@ describe('FileUpload drag and drop', () => {
         accept: 'image/*',
         maxSizeLabel: (size: string) => `Max ${size}`,
       });
-      expect(wrapper.find(`.${BASE}__hint`).text()).toBe(
-        'Max 2,0 KB · Billeder',
-      );
+      expect(wrapper.find(`.${BASE}__hint`).text()).toBe('Max 2,0 KB · Images');
     });
 
     it('names the accepted types, or uses acceptLabel', async () => {

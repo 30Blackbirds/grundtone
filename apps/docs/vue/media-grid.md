@@ -71,7 +71,7 @@ screen-reader users.
 | `loading` | `boolean` | `false` | Skeleton tiles and `aria-busy` |
 | `skeletonCount` | `number` | `8` | Number of skeleton tiles |
 | `draggable` | `boolean` | `true` | Tiles can be dragged |
-| `label` | `string` | `'Filer'` | Accessible name of the listbox (or pass `aria-labelledby`) |
+| `label` | `string` | `'Files'` | Accessible name of the listbox (or pass `aria-labelledby`) |
 
 ## Focal point
 

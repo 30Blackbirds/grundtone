@@ -71,16 +71,16 @@ A pending debounced update is dropped when the field unmounts. To debounce a val
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string` | `''` | Search query (v-model) |
-| `placeholder` | `string` | `'Søg...'` | Placeholder text |
-| `label` | `string` | `'Søg'` | Accessible label (sr-only) |
-| `buttonLabel` | `string` | `'Søg'` | Submit button label |
+| `placeholder` | `string` | `'Search…'` | Placeholder text |
+| `label` | `string` | `'Search'` | Accessible label (sr-only) |
+| `buttonLabel` | `string` | `'Search'` | Submit button label |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | HTML id |
 | `suggestions` | `SearchSuggestion[]` | — | Autocomplete suggestions |
 | `loading` | `boolean` | `false` | Loading state |
 | `minChars` | `number` | `2` | Min chars before suggestions |
-| `noResultsText` | `string` | `'Ingen resultater'` | Empty state text |
+| `noResultsText` | `string` | `'No results'` | Empty state text |
 | `debounce` | `number` | `0` | Milliseconds to wait after typing before `update:modelValue` |
 
 ### SearchSuggestion

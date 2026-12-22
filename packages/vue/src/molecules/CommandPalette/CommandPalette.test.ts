@@ -82,7 +82,7 @@ describe('GTCommandPalette', () => {
     await render();
     const dialog = document.querySelector('[role="dialog"]')!;
     expect(dialog.getAttribute('aria-modal')).toBe('true');
-    expect(dialog.querySelector('h2')!.textContent).toBe('Kommandoer');
+    expect(dialog.querySelector('h2')!.textContent).toBe('Commands');
     expect(document.activeElement).toBe(input());
   });
 
@@ -92,8 +92,8 @@ describe('GTCommandPalette', () => {
     expect(input().getAttribute('aria-controls')).toBe(listbox.id);
     expect(input().getAttribute('aria-autocomplete')).toBe('list');
     expect(input().getAttribute('aria-expanded')).toBe('true');
-    expect(input().getAttribute('aria-label')).toBe('Søg efter en kommando');
-    expect(listbox.getAttribute('aria-label')).toBe('Kommandoer');
+    expect(input().getAttribute('aria-label')).toBe('Search for a command');
+    expect(listbox.getAttribute('aria-label')).toBe('Commands');
   });
 
   it('renders groups as labelled listbox groups with presentation headings', async () => {
@@ -225,7 +225,7 @@ describe('GTCommandPalette', () => {
       await render();
       await type('nothing matches this');
       const status = document.querySelector('[role="status"]')!;
-      expect(status.textContent!.trim()).toBe('Ingen resultater');
+      expect(status.textContent!.trim()).toBe('No results');
       expect(input().getAttribute('aria-expanded')).toBe('false');
       expect(input().hasAttribute('aria-activedescendant')).toBe(false);
     });
@@ -234,9 +234,9 @@ describe('GTCommandPalette', () => {
       const w = await render({ loading: true });
       const status = () =>
         document.querySelector('[role="status"]')!.textContent!.trim();
-      expect(status()).toBe('Henter …');
+      expect(status()).toBe('Loading …');
       await w.setProps({ loading: false, error: true });
-      expect(status()).toBe('Noget gik galt. Prøv igen.');
+      expect(status()).toBe('Something went wrong. Try again.');
       await w.setProps({ errorText: 'Failed' });
       expect(status()).toBe('Failed');
     });
@@ -253,9 +253,9 @@ describe('GTCommandPalette', () => {
       await render();
       const footer = document.querySelector('.gt-command-palette__footer')!;
       expect(footer.querySelectorAll('.gt-kbd')).toHaveLength(3);
-      expect(footer.textContent).toContain('for at flytte');
-      expect(footer.textContent).toContain('for at vælge');
-      expect(footer.textContent).toContain('for at lukke');
+      expect(footer.textContent).toContain('to move');
+      expect(footer.textContent).toContain('to select');
+      expect(footer.textContent).toContain('to close');
     });
 
     it('lets the hint texts and the footer be replaced', async () => {

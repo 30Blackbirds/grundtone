@@ -97,7 +97,7 @@ menus open on `--z-dropdown` inside it.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `menus` | `MenuBarMenu[]` | — | The menus, from left to right (required) |
-| `ariaLabel` | `string` | `'Menulinje'` | Accessible name of the bar |
+| `ariaLabel` | `string` | `'Menu bar'` | Accessible name of the bar |
 
 ### MenuBarMenu
 

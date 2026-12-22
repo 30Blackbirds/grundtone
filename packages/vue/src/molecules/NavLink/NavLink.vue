@@ -12,10 +12,10 @@
     icon: undefined,
     current: false,
     dot: false,
-    dotLabel: 'ny aktivitet',
+    dotLabel: 'new activity',
     children: undefined,
     expanded: undefined,
-    toggleLabel: 'Undermenu',
+    toggleLabel: 'Submenu',
     currentType: 'page',
   });
 

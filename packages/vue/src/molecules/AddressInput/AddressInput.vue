@@ -13,7 +13,8 @@
     label: undefined,
     helpText: undefined,
     errorText: undefined,
-    placeholder: 'Indtast adresse...',
+    placeholder: 'Enter an address…',
+    noResultsText: 'No addresses found',
     required: false,
     disabled: false,
     minChars: 2,
@@ -70,7 +71,7 @@
     :disabled="disabled"
     :loading="loading"
     :min-chars="minChars"
-    no-results-text="Ingen adresser fundet"
+    :no-results-text="noResultsText"
     @update:model-value="handleInput"
     @search="handleSearch"
     @select="handleSelect"

@@ -50,7 +50,7 @@ describe('SearchField', () => {
 
   it('defaults placeholder to Søg...', () => {
     const wrapper = mount(SearchField);
-    expect(wrapper.find('input').attributes('placeholder')).toBe('Søg...');
+    expect(wrapper.find('input').attributes('placeholder')).toBe('Search…');
   });
 
   it('applies disabled state', () => {

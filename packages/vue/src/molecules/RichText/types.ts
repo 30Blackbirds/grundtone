@@ -10,6 +10,26 @@ export type RichTextFeature =
   | 'orderedList'
   | 'link';
 
+/** The words of the toolbar buttons and the link editor. */
+export type RichTextLabels = Record<
+  | 'bold'
+  | 'italic'
+  | 'code'
+  | 'heading2'
+  | 'heading3'
+  | 'bulletList'
+  | 'orderedList'
+  | 'link'
+  | 'url'
+  | 'invalidUrl'
+  | 'linkText'
+  | 'newTab'
+  | 'cancel'
+  | 'saveLink'
+  | 'addLink',
+  string
+>;
+
 export interface RichTextProps {
   /**
    * v-model — the canonical ProseMirror document (JSON). Source of truth,
@@ -42,4 +62,6 @@ export interface RichTextProps {
   removeLinkLabel?: string;
   /** Accessible label for the link editor */
   linkInputLabel?: string;
+  /** Toolbar button and link editor texts; only the ones given replace the English ones */
+  labels?: Partial<RichTextLabels>;
 }

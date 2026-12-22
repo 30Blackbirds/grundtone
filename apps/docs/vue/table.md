@@ -28,12 +28,12 @@ and in-place cell editing.
 | `striped` | `boolean` | `false` | Shorthand for `variant="zebra"` |
 | `loading` | `boolean` | `false` | Placeholder rows instead of `rows`, `aria-busy` on the table |
 | `skeletonRows` | `number` | `5` | Number of placeholder rows while loading |
-| `loadingLabel` | `string` | `'Indlæser…'` | Announced politely when loading starts |
+| `loadingLabel` | `string` | `'Loading…'` | Announced politely when loading starts |
 | `emptyText` | `string` | — | Text in one full-width row when `rows` is empty |
-| `editHint` | `string` | `'Tryk Enter for at redigere'` | Screen-reader hint on editable cells |
-| `editLabel` | `(column: string, row: number) => string` | `` `Rediger ${column}, række ${row}` `` | Accessible name of the cell editor |
-| `selectAllLabel` | `string` | `'Vælg alle rækker'` | Accessible name of the select-all checkbox |
-| `selectRowLabel` | `(row: number) => string` | `` `Vælg række ${row}` `` | Accessible name of a row checkbox |
+| `editHint` | `string` | `'Press Enter to edit'` | Screen-reader hint on editable cells |
+| `editLabel` | `(column: string, row: number) => string` | `` `Edit ${column}, row ${row}` `` | Accessible name of the cell editor |
+| `selectAllLabel` | `string` | `'Select all rows'` | Accessible name of the select-all checkbox |
+| `selectRowLabel` | `(row: number) => string` | `` `Select row ${row}` `` | Accessible name of a row checkbox |
 
 ### TableColumn
 

@@ -109,9 +109,9 @@ Default labels are "Dag", "Måned", "År". Override for other languages:
 | `required` | `boolean` | `false` | Required field |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | ID prefix for sub-fields |
-| `dayLabel` | `string` | `'Dag'` | Label for day field |
-| `monthLabel` | `string` | `'Måned'` | Label for month field |
-| `yearLabel` | `string` | `'År'` | Label for year field |
+| `dayLabel` | `string` | `'Day'` | Label for day field |
+| `monthLabel` | `string` | `'Month'` | Label for month field |
+| `yearLabel` | `string` | `'Year'` | Label for year field |
 | `autocomplete` | `string` | — | Autocomplete prefix (e.g. `"bday"` → `bday-day`, `bday-month`, `bday-year`) |
 
 ## Events

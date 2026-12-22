@@ -4,7 +4,7 @@
   import type { BackToTopProps } from './types';
 
   const props = withDefaults(defineProps<BackToTopProps>(), {
-    label: 'Til toppen',
+    label: 'Back to top',
     smooth: true,
     threshold: 0,
   });

@@ -86,7 +86,7 @@ describe('MenuBar roles', () => {
   it('is a labelled menubar of menuitems that own a menu', async () => {
     mountBar();
     const bar = wrapper.find('[role="menubar"]');
-    expect(bar.attributes('aria-label')).toBe('Menulinje');
+    expect(bar.attributes('aria-label')).toBe('Menu bar');
     expect(triggers().map(t => t.attributes('role'))).toEqual([
       'menuitem',
       'menuitem',

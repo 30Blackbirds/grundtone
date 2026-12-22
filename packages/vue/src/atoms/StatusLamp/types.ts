@@ -12,7 +12,7 @@ export interface StatusLampProps {
   labelHidden?: boolean;
   /**
    * The state in words for screen readers, read after the label. Defaults to a
-   * Danish word per state; pass `''` when the label already says it
+   * English word per state; pass `''` when the label already says it
    */
   stateLabel?: string;
   /** Pulse while `busy` (off under prefers-reduced-motion) */

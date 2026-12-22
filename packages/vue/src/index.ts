@@ -238,7 +238,11 @@ export { GTPagination, paginationItems } from './molecules/Pagination';
 export type { PaginationItem, PaginationProps } from './molecules/Pagination';
 export { GTRichText } from './molecules/RichText';
 export { fromHTML } from './molecules/RichText';
-export type { RichTextProps, RichTextFeature } from './molecules/RichText';
+export type {
+  RichTextProps,
+  RichTextFeature,
+  RichTextLabels,
+} from './molecules/RichText';
 export { GTHero } from './molecules/Hero';
 export type { HeroProps, HeroAlign, HeroBackground } from './molecules/Hero';
 export { GTCodeBlock } from './atoms/CodeBlock';

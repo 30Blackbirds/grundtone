@@ -34,7 +34,7 @@ Place as the last element in your page template. It's fixed-position so it doesn
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `label` | `string` | `'Til toppen'` | Button text (hidden on mobile) |
+| `label` | `string` | `'Back to top'` | Button text (hidden on mobile) |
 | `threshold` | `number` | `0` (auto = 2× viewport) | Scroll pixels before visible |
 | `smooth` | `boolean` | `true` | Smooth scroll animation |
 

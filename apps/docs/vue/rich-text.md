@@ -88,11 +88,12 @@ It parses HTML against the editor's schema, so content with no place in the sche
 | `error` | `boolean \| string` | `false` | Invalid state, or the id of the message that describes it |
 | `ariaLabel` | `string` | — | Accessible label for the editor |
 | `features` | `RichTextFeature[]` | all | Subset of `bold`, `italic`, `code`, `heading`, `bulletList`, `orderedList`, `link` |
-| `toolbarLabel` | `string` | `'Formatering'` | Accessible label for the formatting toolbar |
-| `openLinkLabel` | `string` | `'Åbn link i nyt faneblad'` | Accessible label for the open-link button in the link popover |
-| `editLinkLabel` | `string` | `'Redigér link'` | Accessible label for the edit-link button in the link popover |
-| `removeLinkLabel` | `string` | `'Fjern link'` | Accessible label for the remove-link button in the link popover |
+| `toolbarLabel` | `string` | `'Formatting'` | Accessible label for the formatting toolbar |
+| `openLinkLabel` | `string` | `'Open link in new tab'` | Accessible label for the open-link button in the link popover |
+| `editLinkLabel` | `string` | `'Edit link'` | Accessible label for the edit-link button in the link popover |
+| `removeLinkLabel` | `string` | `'Remove link'` | Accessible label for the remove-link button in the link popover |
 | `linkInputLabel` | `string` | `'Link'` | Accessible label for the link editor |
+| `labels` | `Partial<RichTextLabels>` | English | Toolbar button and link editor texts: `bold`, `italic`, `code`, `heading2`, `heading3`, `bulletList`, `orderedList`, `link`, `url`, `invalidUrl`, `linkText`, `newTab`, `cancel`, `saveLink`, `addLink` |
 
 ## Events
 

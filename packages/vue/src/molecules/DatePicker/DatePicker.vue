@@ -14,12 +14,12 @@
   import type { DatePickerProps } from './types';
 
   const props = withDefaults(defineProps<DatePickerProps>(), {
-    previousMonthLabel: 'Forrige måned',
-    nextMonthLabel: 'Næste måned',
-    openCalendarLabel: 'Åbn kalender',
-    closeCalendarLabel: 'Luk kalender',
+    previousMonthLabel: 'Previous month',
+    nextMonthLabel: 'Next month',
+    openCalendarLabel: 'Open calendar',
+    closeCalendarLabel: 'Close calendar',
     modelValue: '',
-    placeholder: 'DD/MM/ÅÅÅÅ',
+    placeholder: 'DD/MM/YYYY',
     format: 'DD/MM/YYYY',
     locale: 'da',
     disabled: false,

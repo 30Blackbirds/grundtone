@@ -1,5 +1,5 @@
 /**
- * Pager for a list or table: "1–25 af 240" and previous / next buttons, with
+ * Pager for a list or table: "1–25 of 240" and previous / next buttons, with
  * an optional list of page numbers. Pages are 1-based.
  */
 export interface PaginationProps {
@@ -15,7 +15,7 @@ export interface PaginationProps {
   siblings?: number;
   /** Accessible name of the nav element */
   ariaLabel?: string;
-  /** Word between the range and the total ("1–25 af 240") */
+  /** Word between the range and the total ("1–25 of 240") */
   ofLabel?: string;
   /** Text of the previous button */
   previousLabel?: string;
