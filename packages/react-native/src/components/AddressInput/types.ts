@@ -7,6 +7,10 @@ export interface AddressInputProps {
   type?: DawaType;
   label?: string;
   placeholder?: string;
+  /** Shown when the search finds no address */
+  noResultsText?: string;
+  /** Shown while searching */
+  loadingText?: string;
   disabled?: boolean;
   minChars?: number;
   debounce?: number;

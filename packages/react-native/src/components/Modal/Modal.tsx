@@ -35,6 +35,7 @@ export function GTModal({
   transition = 'fade',
   onClose,
   accessibilityLabel,
+  closeLabel = 'Close',
   children,
   footer,
 }: ModalProps) {
@@ -122,7 +123,7 @@ export function GTModal({
             {!persistent && (
               <Pressable
                 onPress={handleClose}
-                accessibilityLabel="Luk"
+                accessibilityLabel={closeLabel}
                 accessibilityRole="button"
               >
                 <Text style={closeStyle}>&times;</Text>

@@ -9,4 +9,7 @@ export interface StepperProps {
   activeStep?: number;
   allClickable?: boolean;
   onStepPress?: (index: number) => void;
+  /** Words a screen reader adds after a finished or failed step */
+  completedLabel?: string;
+  errorLabel?: string;
 }

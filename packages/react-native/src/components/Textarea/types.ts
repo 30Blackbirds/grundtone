@@ -6,6 +6,10 @@ export interface TextareaProps {
   placeholder?: string;
   disabled?: boolean;
   maxChars?: number;
+  /** Counter text under the limit, from the characters left and the limit */
+  counterText?: (remaining: number, max: number) => string;
+  /** Counter text over the limit, from the characters over and the limit */
+  overLimitText?: (over: number, max: number) => string;
   numberOfLines?: number;
   onChangeText?: (text: string) => void;
   accessibilityLabel?: string;

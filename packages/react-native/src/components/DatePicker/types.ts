@@ -8,5 +8,8 @@ export interface DatePickerProps {
   max?: string;
   disabled?: boolean;
   locale?: string;
+  /** Accessible names of the month buttons */
+  previousMonthLabel?: string;
+  nextMonthLabel?: string;
   onValueChange?: (iso: string) => void;
 }

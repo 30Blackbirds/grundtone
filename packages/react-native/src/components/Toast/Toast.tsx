@@ -21,6 +21,7 @@ export function GTToast({
   duration = 5000,
   dismissible = true,
   onDismiss,
+  closeLabel = 'Close',
 }: ToastProps) {
   const { theme } = useGrundtoneTheme();
   const countdown = useRef(new Animated.Value(1)).current;
@@ -109,7 +110,7 @@ export function GTToast({
       {dismissible && (
         <Pressable
           onPress={onDismiss}
-          accessibilityLabel="Luk"
+          accessibilityLabel={closeLabel}
           accessibilityRole="button"
           hitSlop={8}
         >
