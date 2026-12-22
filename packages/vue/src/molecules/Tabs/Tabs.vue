@@ -2,13 +2,21 @@
   import { computed, ref, provide, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../../atoms/Icon';
-  import type { TabsProps } from './types';
+  import type { TabItem, TabsProps } from './types';
 
   const props = withDefaults(defineProps<TabsProps>(), {
     modelValue: undefined,
     variant: 'underline',
-    ariaLabel: 'Faner',
+    orientation: 'horizontal',
+    ariaLabel: 'Tabs',
   });
+
+  defineSlots<{
+    /** One `GTTabPanel` per tab */
+    default?: () => unknown;
+    /** Content at the end of every tab button, such as a status lamp */
+    trailing?: (scope: { tab: TabItem; active: boolean }) => unknown;
+  }>();
 
   const emit = defineEmits<{
     'update:modelValue': [id: string];
@@ -16,6 +24,7 @@
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-tabs`);
+  const vertical = computed(() => props.orientation === 'vertical');
 
   // Internal active state — syncs with v-model or defaults to first tab
   const activeTab = ref(props.modelValue ?? props.tabs[0]?.id ?? '');
@@ -46,12 +55,16 @@
     const currentIndex = ids.indexOf(activeTab.value);
     let nextIndex: number;
 
+    const [previousKey, nextKey] = vertical.value
+      ? ['ArrowUp', 'ArrowDown']
+      : ['ArrowLeft', 'ArrowRight'];
+
     switch (event.key) {
-      case 'ArrowRight':
+      case nextKey:
         event.preventDefault();
         nextIndex = (currentIndex + 1) % ids.length;
         break;
-      case 'ArrowLeft':
+      case previousKey:
         event.preventDefault();
         nextIndex = (currentIndex - 1 + ids.length) % ids.length;
         break;
@@ -76,11 +89,14 @@
 </script>
 
 <template>
-  <div :class="[base, `${base}--${variant}`]">
+  <div
+    :class="[base, `${base}--${variant}`, { [`${base}--vertical`]: vertical }]"
+  >
     <div
       :class="`${base}__list`"
       role="tablist"
       :aria-label="ariaLabel"
+      :aria-orientation="vertical ? 'vertical' : undefined"
       @keydown="handleKeydown"
     >
       <button
@@ -105,9 +121,15 @@
           :class="`${base}__icon`"
         />
         {{ tab.label }}
+        <span v-if="$slots.trailing" :class="`${base}__trailing`">
+          <slot name="trailing" :tab="tab" :active="activeTab === tab.id" />
+        </span>
       </button>
     </div>
-    <slot />
+    <!-- Takes no box when horizontal; the second column when vertical. -->
+    <div :class="`${base}__panels`">
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -118,9 +140,9 @@
     font-size: tokens.font-size('sm');
     line-height: tokens.line-height('normal');
 
-    // Uden denne kan komponenten ikke krympe som flex-/grid-barn: et
-    // min-content-bredt panel (fx en <pre> med lange linjer) presser i
-    // stedet hele siden bred.
+    // Without this the component cannot shrink as a flex or grid child: a
+    // min-content wide panel (such as a <pre> with long lines) would widen the
+    // whole page instead.
     min-width: 0;
 
     &__list {
@@ -130,11 +152,9 @@
       padding: 0;
       list-style: none;
 
-      // 🔴 Faner der ikke passer SKAL scrolle vandret, ikke skubbe siden
-      // bred. Målt på grundtone.com 2026-08-19 ved 375px: tre faner målte
-      // 378px og trak dokumentet 111px ud over kanten. En fane-række har
-      // ingen naturlig maksbredde — konsumenten kan altid have én label for
-      // meget — så håndteringen hører til her, ikke hos hver konsument.
+      // Tabs that do not fit must scroll sideways, not widen the page. A tab
+      // row has no natural maximum width (there can always be one label too
+      // many), so the component handles it, not each consumer.
       overflow-x: auto;
       overscroll-behavior-x: contain;
     }
@@ -143,7 +163,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      // Uden denne squasher flex fanerne i stedet for at scrolle.
+      // Without this flex squashes the tabs instead of scrolling.
       flex-shrink: 0;
       gap: tokens.space('xs');
       padding: tokens.space('sm') tokens.space('md');
@@ -177,9 +197,19 @@
       flex-shrink: 0;
     }
 
+    &__trailing {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    &__panels {
+      display: contents;
+    }
+
     &__panel {
-      // Bredt indhold (kodeblokke, tabeller) skal scrolle i SIT eget felt
-      // frem for at udvide panelet.
+      // Wide content (code blocks, tables) scrolls in its own box instead of
+      // widening the panel.
       min-width: 0;
       padding-top: tokens.space('lg');
     }
@@ -290,6 +320,77 @@
         &:hover:not(.#{$prefix}-tabs__tab--active) {
           background: tokens.color('surface-alt');
         }
+      }
+    }
+
+    // Vertical: the list in the first column, the panel in the second. Child
+    // selectors keep these rules away from tabs nested inside a panel.
+    &--vertical {
+      display: grid;
+      grid-template-columns: fit-content(40%) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      column-gap: tokens.space('md');
+
+      > .#{$prefix}-tabs__list {
+        flex-direction: column;
+        min-height: 0;
+        max-height: 100%;
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+      }
+
+      > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        text-align: start;
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        > .#{$prefix}-tabs__trailing {
+          margin-inline-start: auto;
+        }
+      }
+
+      > .#{$prefix}-tabs__panels {
+        display: block;
+        min-width: 0;
+      }
+
+      // The panel fades instead of sliding sideways.
+      > .#{$prefix}-tabs__panels > .#{$prefix}-tabs__panel {
+        padding-top: 0;
+        transform: none;
+      }
+    }
+
+    // The list may stretch to the height of the panel, so that the line runs
+    // along all of it; the filled variants keep their own height.
+    &--vertical#{&}--underline {
+      > .#{$prefix}-tabs__list {
+        border-bottom: 0;
+        border-inline-end: 1px solid tokens.color('border-light');
+      }
+
+      > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab {
+        padding-bottom: tokens.space('sm');
+        border-start-start-radius: tokens.radius('sm');
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+        border-end-start-radius: tokens.radius('sm');
+
+        &::after {
+          inset-block: 0;
+          inset-inline: auto 0;
+          width: 2px;
+          height: auto;
+        }
+      }
+    }
+
+    &--vertical#{&}--segment,
+    &--vertical#{&}--pill {
+      > .#{$prefix}-tabs__list {
+        align-self: start;
       }
     }
   }

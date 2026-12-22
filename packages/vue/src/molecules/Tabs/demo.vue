@@ -2,10 +2,32 @@
   import { ref } from 'vue';
   import GTTabs from './Tabs.vue';
   import GTTabPanel from './TabPanel.vue';
+  import GTStatusLamp from '../../atoms/StatusLamp/StatusLamp.vue';
+  import type { StatusLampState } from '../../atoms/StatusLamp/types';
+  import { bands } from '../../../../../fixtures/rockfaker';
 
   const activeUnderline = ref('overview');
   const activeSegment = ref('vue');
   const activePill = ref('all');
+
+  const icons = ['home', 'calendar', 'users'];
+  const lamps: { state: StatusLampState; text: string }[] = [
+    { state: 'ok', text: 'online' },
+    { state: 'busy', text: 'on stage' },
+    { state: 'idle', text: 'offline' },
+  ];
+  const verticalDemos = (['underline', 'segment', 'pill'] as const).map(
+    variant => ({
+      variant,
+      tabs: bands.slice(0, 3).map((band, i) => ({
+        id: `vertical-${variant}-${i}`,
+        label: band.name,
+        icon: icons[i],
+        band,
+        lamp: lamps[i],
+      })),
+    }),
+  );
 </script>
 
 <template>
@@ -95,6 +117,34 @@
         </GTTabPanel>
         <GTTabPanel id="close">
           <p>Lukkede sager.</p>
+        </GTTabPanel>
+      </GTTabs>
+    </section>
+
+    <section
+      v-for="{ variant, tabs } in verticalDemos"
+      :key="variant"
+      class="gt-demo__section"
+    >
+      <h3>Vertical, {{ variant }}</h3>
+      <GTTabs
+        orientation="vertical"
+        :variant="variant"
+        :tabs="tabs"
+        aria-label="Bands"
+      >
+        <template #trailing="{ tab }">
+          <GTStatusLamp
+            :state="tabs.find(t => t.id === tab.id)?.lamp.state"
+            :state-label="tabs.find(t => t.id === tab.id)?.lamp.text"
+            size="sm"
+          />
+        </template>
+        <GTTabPanel v-for="tab in tabs" :id="tab.id" :key="tab.id">
+          <p>
+            {{ tab.band.name }} play {{ tab.band.genre }} and formed in
+            {{ tab.band.formedYear }} in {{ tab.band.city }}.
+          </p>
         </GTTabPanel>
       </GTTabs>
     </section>
