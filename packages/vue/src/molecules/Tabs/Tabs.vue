@@ -346,8 +346,11 @@
         white-space: normal;
         overflow-wrap: anywhere;
 
+        // At the inline end, so that trailing content forms one column, and
+        // never against the label of the widest tab.
         > .#{$prefix}-tabs__trailing {
           margin-inline-start: auto;
+          padding-inline-start: tokens.space('sm');
         }
       }
 
