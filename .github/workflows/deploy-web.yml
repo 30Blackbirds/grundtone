@@ -45,7 +45,7 @@ jobs:
       packages: read
     environment:
       name: grundtone-com
-      url: https://grundtone.com
+      url: https://grundtone.dev
 
     steps:
       - name: Assertér at deploy-secrets findes (fail-loud)
@@ -111,14 +111,15 @@ jobs:
 
       # Deploy-effekt maales mod det OFFENTLIGE svar, ikke mod uploadens exit.
       # Et tekststykke fra DENNE commit skal kunne hentes tilbage.
-      - name: Smoke mod grundtone.com
+      - name: Smoke test grundtone.dev
         run: |
+          # grundtone.com now redirects to grundtone.dev, so check the canonical host.
+          # Check that this commit's build is served, not just any 200: the previous
+          # deploy also answers 200.
           for i in $(seq 1 12); do
-            # Ikke "svarer der noget" men "svarer DENNE commits build". Et site fra
-            # forrige deploy svarer også 200 med ordet grundtone i.
-            if curl -sf --max-time 10 https://grundtone.com/ | grep -q "build-sha\" content=\"${GITHUB_SHA}\""; then
-              echo "✓ grundtone.com serverer build ${GITHUB_SHA:0:7}"; exit 0
+            if curl -sf --max-time 10 https://grundtone.dev/ | grep -q "build-sha\" content=\"${GITHUB_SHA}\""; then
+              echo "grundtone.dev serves build ${GITHUB_SHA:0:7}"; exit 0
             fi
-            echo "venter på edge ($i/12)…"; sleep 10
+            echo "waiting for the edge ($i/12)"; sleep 10
           done
-          echo "::error::grundtone.com serverer ikke build ${GITHUB_SHA:0:7} inden for 2 min efter publish — edge-cache eller upload-fejl"; exit 1
+          echo "::error::grundtone.dev does not serve build ${GITHUB_SHA:0:7} within 2 min of publish"; exit 1
