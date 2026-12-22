@@ -17,13 +17,7 @@
     browseText: 'click to browse',
     locale: 'en',
     maxSizeLabel: (size: string) => `Max ${size}`,
-    acceptLabel: (accept: string) =>
-      formatAccept(accept, {
-        image: 'Images',
-        audio: 'Audio',
-        text: 'Text',
-        '*': 'All files',
-      }),
+    acceptLabel: (accept: string) => formatAccept(accept),
     tooLargeMessage: (fileName: string, size: string) =>
       `${fileName} is too large (max ${size})`,
     label: undefined,

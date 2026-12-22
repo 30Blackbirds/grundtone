@@ -42,9 +42,9 @@ describe('formatAccept', () => {
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       'XLSX',
     ],
-    ['image/*,.pdf', 'Billeder, PDF'],
-    ['video/*,audio/*,text/*', 'Video, Lyd, Tekst'],
-    ['*/*', 'Alle filer'],
+    ['image/*,.pdf', 'Images, PDF'],
+    ['video/*,audio/*,text/*', 'Video, Audio, Text'],
+    ['*/*', 'All files'],
     ['font/*', 'FONT'],
     ['', ''],
     [undefined, ''],
@@ -52,9 +52,15 @@ describe('formatAccept', () => {
     expect(formatAccept(accept)).toBe(text);
   });
 
+  it('names the wildcards in English', () => {
+    expect(formatAccept('image/*,video/*,audio/*,text/*,*/*')).toBe(
+      'Images, Video, Audio, Text, All files',
+    );
+  });
+
   it('takes other words for the wildcards', () => {
-    expect(formatAccept('image/*,video/*', { image: 'Images' })).toBe(
-      'Images, Video',
+    expect(formatAccept('image/*,video/*', { image: 'Billeder' })).toBe(
+      'Billeder, Video',
     );
   });
 });
