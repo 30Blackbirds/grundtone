@@ -1,5 +1,60 @@
 # @grundtone/nuxt
 
+## 3.10.0 - 2026-12-22
+
+### Minor Changes
+
+- [#435](https://github.com/30Blackbirds/grundtone/pull/435)
+  [`e9aa6e1`](https://github.com/30Blackbirds/grundtone/commit/e9aa6e1edbf19e747ae26d9f5d5362eddd1e40ad)
+  Thanks [@allanasp](https://github.com/allanasp)! - - Icons: `trash`, `refresh`, `link`,
+  `maximize`, `minimize`, `pencil`, `play`, `download`, `remove-formatting` and `graduation-cap`.
+  - GTFileUpload: `retryable: false` on an entry in `uploads` leaves out the retry button. When a
+    focused retry button disappears, focus moves to the row of that upload.
+  - GTFileUpload writes the accepted types as `PNG, JPEG, PDF` instead of the raw `accept` value.
+    The new `acceptLabel` prop replaces the text. `@grundtone/utils` has the helper, `formatAccept`.
+  - GTCommandPalette follows the dialog defaults (`provideDialogDefaults`, Nuxt `dialogDefaults`),
+    and takes `transition`, `closePosition` and `titleAlign`. Its own props win.
+  - GTModal, GTConfirmDialog and GTCommandPalette: `closeIcon="box"` draws the close button of the
+    window variant as an empty square box. `--titlebar-close-size` sets its size. It is also a
+    dialog default.
+  - The close button of a modal is now at least 24 by 24 px.
+  - GTStatusLamp: new state `scheduled`, a hollow lamp with a dot in the middle.
+
+- [#433](https://github.com/30Blackbirds/grundtone/pull/433)
+  [`93f18bb`](https://github.com/30Blackbirds/grundtone/commit/93f18bb0f2f4ac9df7199ecf2690d060420567e3)
+  Thanks [@allanasp](https://github.com/allanasp)! - Theme choice in Nuxt, dates with time, lists
+  without markers and two form and menu fixes:
+
+  - Nuxt: `useThemeMode()` is a writable ref with `'system'`, `'light'` or `'dark'`. The choice is
+    kept in a cookie, so the server renders `data-theme` at once. Module option `themeMode` sets the
+    `default`, the `cookieName` and an optional `inlineScript` for prerendered pages. The `theme`
+    option follows the choice. The type declarations of the module's runtime files are no longer
+    empty.
+  - `GTOverflowMenu`: `triggerDot` also shows the dot on the closed trigger while any item has one.
+  - `formatDate`: options `locale` and `time`. The defaults are unchanged.
+  - `list-none` utility: a list without markers, indent and item margin. `GTStack` and `GTCluster`
+    (and `.stack`, `.cluster`) do the same as `ul` or `ol`, and the components add `role="list"`.
+    The `unstyled-list` mixin takes `$reset-items`.
+  - `GTCheckbox`, `GTCheckboxGroup`, `GTRadioGroup` and `.choice`: the native input now lies on the
+    indicator instead of having no size, so browser tests and touch screen readers can reach it. The
+    look is unchanged.
+  - MCP: republished so the catalog includes the new prop.
+
+### Patch Changes
+
+- [#434](https://github.com/30Blackbirds/grundtone/pull/434)
+  [`3ff40bb`](https://github.com/30Blackbirds/grundtone/commit/3ff40bb32c362c0859019f9a49ef6f51811d7c84)
+  Thanks [@allanasp](https://github.com/allanasp)! - Package READMEs point to the current docs site,
+  and the email README no longer names a mail provider.
+- Updated dependencies
+  [[`3ff40bb`](https://github.com/30Blackbirds/grundtone/commit/3ff40bb32c362c0859019f9a49ef6f51811d7c84),
+  [`e9aa6e1`](https://github.com/30Blackbirds/grundtone/commit/e9aa6e1edbf19e747ae26d9f5d5362eddd1e40ad),
+  [`93f18bb`](https://github.com/30Blackbirds/grundtone/commit/93f18bb0f2f4ac9df7199ecf2690d060420567e3)]:
+  - @grundtone/design-system@3.10.0
+  - @grundtone/icons@3.10.0
+  - @grundtone/vue@3.10.0
+  - @grundtone/utils@3.10.0
+
 ## 3.9.0 - 2026-12-21
 
 ### Minor Changes
