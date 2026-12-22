@@ -1,0 +1,111 @@
+// Component: .split-pane
+// Two panes with a divider (WAI-ARIA window splitter). Dragging and the keys
+// need the Vue component or own JS; set --gt-split-pane-size on the first
+// pane. Markup:
+// <div class="split-pane split-pane--horizontal">
+//   <div class="split-pane__pane split-pane__pane--start" id="side"
+//     style="--gt-split-pane-size: 30%">…</div>
+//   <div class="split-pane__divider" role="separator" tabindex="0"
+//     aria-orientation="vertical" aria-controls="side" aria-label="Resize panes"
+//     aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+//   <div class="split-pane__pane split-pane__pane--end">…</div>
+// </div>
+// Modifiers: --vertical (one above the other), --stacked (no divider),
+// --dragging (while a pointer drags). Give a collapsed first pane `hidden`.
+
+.split-pane {
+  --gt-split-pane-divider: 0.5rem;
+
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.split-pane--vertical,
+.split-pane--stacked {
+  flex-direction: column;
+}
+
+.split-pane__pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.split-pane__pane--start {
+  flex: 0 0 var(--gt-split-pane-size, 50%);
+}
+
+.split-pane__pane--end {
+  flex: 1 1 0;
+}
+
+.split-pane--stacked > .split-pane__pane {
+  flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split-pane:not(.split-pane--dragging) > .split-pane__pane--start {
+    transition: flex-basis var(--duration-fast) var(--ease);
+  }
+}
+
+.split-pane__divider {
+  position: relative;
+  flex: 0 0 var(--gt-split-pane-divider);
+  touch-action: none;
+  cursor: col-resize;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 50%;
+    width: 1px;
+    background: var(--color-border);
+    transform: translateX(-50%);
+  }
+
+  &:hover::before,
+  .split-pane--dragging > &::before {
+    width: 3px;
+    background: var(--color-primary);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 1px;
+  }
+}
+
+.split-pane--vertical > .split-pane__divider {
+  cursor: row-resize;
+
+  &::before {
+    inset-block: auto;
+    inset-inline: 0;
+    top: 50%;
+    width: auto;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  &:hover::before {
+    width: auto;
+    height: 3px;
+  }
+}
+
+.split-pane--vertical.split-pane--dragging > .split-pane__divider::before {
+  width: auto;
+  height: 3px;
+}
+
+.split-pane--dragging {
+  user-select: none;
+}
