@@ -43,6 +43,7 @@
  * Usage: node scripts/assert-release-invariants.mjs   (efter build)
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -121,6 +122,7 @@ const nuxt = {
   _version: '4.5.1',
   options: {
     css: [],
+    plugins: [],
     vite: {},
     runtimeConfig: { public: {} },
     devtools: false,
@@ -129,7 +131,14 @@ const nuxt = {
   callHook: async () => {},
   hooks: { hook: () => {}, callHook: async () => {} },
 };
-await nuxtModule({ components: false, composables: false }, nuxt);
+// The module always registers its theme-mode plugin, and addPlugin needs the
+// active Nuxt instance, so the module runs inside a Nuxt context.
+const { runWithNuxtContext } = await import(
+  createRequire(join(root, 'packages/nuxt/package.json')).resolve('@nuxt/kit')
+);
+await runWithNuxtContext(nuxt, () =>
+  nuxtModule({ components: false, composables: false }, nuxt),
+);
 
 const scss = nuxt.options.vite?.css?.preprocessorOptions?.scss;
 const additionalData =
@@ -159,6 +168,14 @@ check(
   'nuxt: design-system-CSS injiceres',
   nuxt.options.css.some(p => String(p).endsWith('.css')),
   'uden den har komponenterne ingen custom properties at læse.',
+);
+
+check(
+  'nuxt: the theme-mode plugin is registered',
+  nuxt.options.plugins.some(p =>
+    String(p.src ?? p).includes('theme-mode-plugin'),
+  ),
+  'without it useThemeMode() never applies the stored light or dark choice.',
 );
 
 if (failures.length) {
