@@ -845,6 +845,9 @@
       border-radius: tokens.radius('md');
     }
 
+    // Values set inline per element have fallbacks so no declaration is
+    // ever dropped.
+
     // ── Time grid ─────────────────────────────────────────────────────────
     // Lines are inset shadows, so a cell's height is exactly one slot and
     // an event's height can be a multiple of it.
@@ -853,10 +856,10 @@
       display: grid;
       grid-template-columns:
         var(--gt-wc-axis)
-        repeat(var(--gt-wc-days), minmax(0, 1fr));
+        repeat(var(--gt-wc-days, 7), minmax(0, 1fr));
       grid-template-rows:
         auto
-        repeat(var(--gt-wc-slots), var(--gt-wc-slot-size));
+        repeat(var(--gt-wc-slots, 14), var(--gt-wc-slot-size));
     }
 
     &__row {
@@ -872,7 +875,7 @@
 
     &__day {
       grid-row: 1;
-      grid-column: calc(var(--gt-wc-col) + 2);
+      grid-column: calc(var(--gt-wc-col, 0) + 2);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -909,7 +912,7 @@
 
     &__hour {
       grid-column: 1;
-      grid-row: calc(var(--gt-wc-row) + 2);
+      grid-row: calc(var(--gt-wc-row, 0) + 2);
       padding: tokens.space('xs') tokens.space('sm') 0 0;
       color: tokens.color('text-secondary');
       font-family: tokens.font-family('mono');
@@ -920,8 +923,8 @@
 
     &__cell {
       position: relative;
-      grid-column: calc(var(--gt-wc-col) + 2);
-      grid-row: calc(var(--gt-wc-row) + 2);
+      grid-column: calc(var(--gt-wc-col, 0) + 2);
+      grid-row: calc(var(--gt-wc-row, 0) + 2);
       min-width: 0;
       box-shadow:
         inset -1px 0 var(--gt-wc-line),
@@ -962,10 +965,10 @@
     &__event {
       position: absolute;
       z-index: 1;
-      top: calc(var(--gt-wc-offset) * 100%);
-      left: calc(var(--gt-wc-lane) / var(--gt-wc-lanes) * 100% + 2px);
-      width: calc(100% / var(--gt-wc-lanes) - 4px);
-      height: calc(var(--gt-wc-span) * 100%);
+      top: calc(var(--gt-wc-offset, 0) * 100%);
+      left: calc(var(--gt-wc-lane, 0) / var(--gt-wc-lanes, 1) * 100% + 2px);
+      width: calc(100% / var(--gt-wc-lanes, 1) - 4px);
+      height: calc(var(--gt-wc-span, 1) * 100%);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -1060,7 +1063,7 @@
     &__now {
       position: absolute;
       z-index: 2;
-      top: calc(var(--gt-wc-offset) * 100%);
+      top: calc(var(--gt-wc-offset, 0) * 100%);
       left: 0;
       right: 0;
       height: 2px;
@@ -1191,14 +1194,14 @@
         min-width: 100%;
         grid-template-columns:
           var(--gt-wc-axis)
-          repeat(var(--gt-wc-slots), minmax(3.5rem, 1fr));
+          repeat(var(--gt-wc-slots, 14), minmax(3.5rem, 1fr));
         grid-template-rows:
           auto
-          repeat(var(--gt-wc-days), minmax(4rem, auto));
+          repeat(var(--gt-wc-days, 7), minmax(4rem, auto));
       }
 
       &__day {
-        grid-row: calc(var(--gt-wc-col) + 2);
+        grid-row: calc(var(--gt-wc-col, 0) + 2);
         grid-column: 1;
         align-items: flex-start;
         justify-content: center;
@@ -1213,15 +1216,15 @@
 
       &__hour {
         grid-row: 1;
-        grid-column: calc(var(--gt-wc-row) + 2);
+        grid-column: calc(var(--gt-wc-row, 0) + 2);
         padding: tokens.space('xs');
         text-align: start;
         box-shadow: inset 0 -1px tokens.color('border-medium');
       }
 
       &__cell {
-        grid-row: calc(var(--gt-wc-col) + 2);
-        grid-column: calc(var(--gt-wc-row) + 2);
+        grid-row: calc(var(--gt-wc-col, 0) + 2);
+        grid-column: calc(var(--gt-wc-row, 0) + 2);
       }
 
       &__marker {
@@ -1233,10 +1236,10 @@
       }
 
       &__event {
-        top: calc(var(--gt-wc-lane) / var(--gt-wc-lanes) * 100% + 2px);
-        left: calc(var(--gt-wc-offset) * 100%);
-        width: calc(var(--gt-wc-span) * 100%);
-        height: calc(100% / var(--gt-wc-lanes) - 4px);
+        top: calc(var(--gt-wc-lane, 0) / var(--gt-wc-lanes, 1) * 100% + 2px);
+        left: calc(var(--gt-wc-offset, 0) * 100%);
+        width: calc(var(--gt-wc-span, 1) * 100%);
+        height: calc(100% / var(--gt-wc-lanes, 1) - 4px);
         gap: 0;
       }
 
@@ -1253,7 +1256,7 @@
       &__now {
         top: 0;
         bottom: 0;
-        left: calc(var(--gt-wc-offset) * 100%);
+        left: calc(var(--gt-wc-offset, 0) * 100%);
         right: auto;
         width: 2px;
         height: auto;
