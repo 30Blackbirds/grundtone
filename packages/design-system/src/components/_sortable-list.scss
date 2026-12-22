@@ -19,13 +19,15 @@
 //   <div class="sr-only" aria-live="polite" aria-atomic="true"></div>
 // </div>
 
+@use '../mixins/list' as mx;
+
 .sortable-list {
   position: relative;
 
   &__list {
+    @include mx.unstyled-list($reset-items: true);
+
     margin: 0;
-    padding: 0;
-    list-style: none;
     border: var(--border-width-thin) solid var(--color-border-light);
     border-radius: var(--radius-md);
   }

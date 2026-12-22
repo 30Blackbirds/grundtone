@@ -265,9 +265,9 @@
     position: relative;
 
     &__list {
+      @include tokens.unstyled-list($reset-items: true);
+
       margin: 0;
-      padding: 0;
-      list-style: none;
       border: tokens.border-width('thin') solid tokens.color('border-light');
       border-radius: tokens.radius('md');
     }
