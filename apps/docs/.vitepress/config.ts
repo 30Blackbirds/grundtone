@@ -316,6 +316,7 @@ export default defineConfig({
             { text: 'Page Header', link: '/vue/page-header' },
             { text: 'Pagination', link: '/vue/pagination' },
             { text: 'Skip Link', link: '/vue/skip-link' },
+            { text: 'Sortable List', link: '/vue/sortable-list' },
             { text: 'Spinner', link: '/vue/spinner' },
             { text: 'Stack', link: '/vue/stack' },
             { text: 'Status Lamp', link: '/vue/status-lamp' },
