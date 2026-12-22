@@ -271,13 +271,13 @@ describe('GTCommandPalette', () => {
       ).toHaveLength(0);
     });
 
-    it('names the footer keys in Danish by default', async () => {
+    it('names the footer keys in English by default', async () => {
       await render();
       const names = document
         .querySelector('.gt-command-palette__footer')!
         .textContent!.replace(/\s+/g, ' ');
-      expect(names).toContain('Pil op');
-      expect(names).toContain('Pil ned');
+      expect(names).toContain('Up arrow');
+      expect(names).toContain('Down arrow');
     });
 
     it('passes keyNames to the footer keys', async () => {
@@ -286,7 +286,7 @@ describe('GTCommandPalette', () => {
         .querySelector('.gt-command-palette__footer')!
         .textContent!.replace(/\s+/g, ' ');
       expect(names).toContain('Arrow up Arrow down');
-      expect(names).not.toContain('Pil op');
+      expect(names).not.toContain('Up arrow');
     });
 
     it('renders #item-trailing per option with the item', async () => {

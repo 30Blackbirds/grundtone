@@ -65,7 +65,7 @@ export interface CommandPaletteProps {
   closeLabel?: string;
   /** Show a leading search icon in the field (decorative) */
   searchIcon?: boolean;
-  /** Accessible names of the footer keys, e.g. `{ up: 'Arrow up' }`. Danish defaults for arrows */
+  /** Accessible names of the footer keys, e.g. `{ up: 'Arrow up' }`. English defaults for arrows */
   keyNames?: KbdKeyNames;
   /** Close after a command is chosen */
   closeOnSelect?: boolean;

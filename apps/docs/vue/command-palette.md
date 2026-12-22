@@ -94,7 +94,7 @@ from the [Kbd helpers](/vue/kbd#helpers) in your own listener.
 | `moveHint` / `selectHint` / `closeHint` | `string` | `'to move'` / `'to select'` / `'to close'` | Footer hint texts |
 | `closeLabel` | `string` | `'Close'` | Close button label |
 | `searchIcon` | `boolean` | `false` | Leading search icon in the field (decorative; needs a `search` icon in the registry) |
-| `keyNames` | `Record<string, string>` | Danish arrow names | Accessible names of the footer keys, e.g. `{ up: 'Arrow up', down: 'Arrow down' }` (the [`GTKbd`](/vue/kbd) `keyNames` prop) |
+| `keyNames` | `Record<string, string>` | English arrow names | Accessible names of the footer keys, e.g. `{ up: 'Arrow up', down: 'Arrow down' }` (the [`GTKbd`](/vue/kbd) `keyNames` prop) |
 | `closeOnSelect` | `boolean` | `true` | Close after a command is chosen |
 | `clearOnClose` | `boolean` | `true` | Clear the search text on close |
 | `variant` | `'default' \| 'window'` | `'default'` | As on [Modal](/vue/modal#props) |
@@ -144,8 +144,9 @@ Follows the WAI-ARIA APG combobox pattern with a listbox popup:
   changes are announced.
 - The dialog is a `GTModal`: `role="dialog"`, `aria-modal`, focus trap, focus restored on close.
   The field gets focus on open.
-- All visible and screen-reader strings are props with English defaults (the arrow key names are still Danish). Pass `keyNames` for the
-  footer keys' screen-reader names, for example in English.
+- All visible and screen-reader strings are props with English defaults. Pass `keyNames` for the
+  footer keys' screen-reader names. In Danish:
+  `placeholder="Søg efter en kommando" empty-text="Ingen resultater" :key-names="{ up: 'Pil op', down: 'Pil ned' }"`.
 
 ## CSS Classes
 

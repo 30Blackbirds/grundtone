@@ -57,8 +57,8 @@ describe('describeKey', () => {
     });
   });
 
-  it('has Danish default names for arrows, overridable', () => {
-    expect(describeKey('up', false)).toEqual({ symbol: '↑', name: 'Pil op' });
+  it('has English default names for arrows, overridable', () => {
+    expect(describeKey('up', false)).toEqual({ symbol: '↑', name: 'Up arrow' });
     expect(describeKey('up', false, { up: 'Arrow up' }).name).toBe('Arrow up');
   });
 });
