@@ -993,6 +993,12 @@
       }
     }
 
+    // Before the state rules, which set the border colour and style.
+    &__chip {
+      border: 1px solid transparent;
+      border-inline-start-width: 3px;
+    }
+
     // State is shown by fill and border style and named in the accessible
     // name; never by colour alone.
     &__event--confirmed {
@@ -1146,8 +1152,6 @@
       width: 100%;
       overflow: hidden;
       padding: 1px tokens.space('xs');
-      border: 1px solid transparent;
-      border-inline-start-width: 3px;
       border-radius: tokens.radius('xs');
       font: inherit;
       font-size: tokens.font-size('xs');
