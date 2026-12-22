@@ -164,7 +164,8 @@ overrides:
   'brace-expansion@>=3.0.0 <3.0.6': '^3.0.6'
   'brace-expansion@>=4.0.0 <5.0.9': '^5.0.9'
   # Raised from <4.13.7 for GHSA-5r4p-p66f-jhc7 (fixed 4.13.11).
-  'hono@<4.13.11': '^4.13.11'
+  # Raised from <4.13.11 for GHSA-fchq-xxfc-3c5m (fixed 4.13.26).
+  'hono@<4.13.26': '^4.13.26'
   'lodash-es@<4.18.0': '^4.18.0'
   'js-yaml@>=4.0.0 <4.3.2': '^4.3.2'
   'nanoid@<3.3.17': '^3.3.17'
@@ -190,7 +191,8 @@ overrides:
   # express-rate-limit (a published dependency path).
   ip-address: '>=10.7.1 <11'
   # GHSA-rj75-hqrm-r3gf: dev-only, via stylelint.
-  postcss-selector-parser: '>=7.1.6 <8'
+  # Raised from '>=7.1.6' for GHSA-67xj-gfww-g738 (fixed 7.1.8).
+  postcss-selector-parser: '>=7.1.8 <8'
   # GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f:
   # via apps/playground/expo > expo > @expo/cli > @expo/spawn-async. Fixed
   # 7.1.1, bounded to 7.x.
@@ -272,3 +274,11 @@ auditConfig:
     - GHSA-hf59-9xwc-2g4p
     # GHSA-96x6-fvhx-49hg — OSV false positive on nuxt 4.6.4 (see osv-scanner.toml; ClickUp 1amk32fp42e).
     - GHSA-96x6-fvhx-49hg
+    # domutils 2.x/3.x: fixed only in 4.1.0, which css-select cannot load
+    # (see osv-scanner.toml for the reason, expiry and exit condition).
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
+    - GHSA-5pwf-qwq7-cwxj
+    - GHSA-f3vc-4w2g-4762
+    - GHSA-pvqx-4ghw-x6gp
+    - GHSA-qx47-vpjg-465w
