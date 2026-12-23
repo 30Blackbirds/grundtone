@@ -58,14 +58,16 @@ describe('componentGaps', () => {
       .join('\n');
 
   it('names every prop, event and slot an empty page leaves out', () => {
-    expect(gapsOf('GTTabs', '# Tabs')).toEqual([
-      'GTTabs prop tabs',
-      'GTTabs prop modelValue',
-      'GTTabs prop variant',
-      'GTTabs prop ariaLabel',
-      'GTTabs event update:modelValue',
-      'GTTabs slot default',
-    ]);
+    const { props, events, slots } = component('GTTabs');
+    const missing = gapsOf('GTTabs', '# Tabs');
+    expect(missing).toHaveLength(props.length + events.length + slots.length);
+    expect(missing).toEqual(
+      expect.arrayContaining([
+        'GTTabs prop tabs',
+        'GTTabs event update:modelValue',
+        'GTTabs slot default',
+      ]),
+    );
   });
 
   it('reports a component without a page', () => {

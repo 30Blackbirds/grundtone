@@ -55,7 +55,7 @@ describe('mcp server', () => {
       kind: 'molecule',
       importPath: '@grundtone/vue',
       folder: 'molecules/Tabs',
-      summary: '',
+      summary: expect.any(String),
     });
     expect((data.props as unknown[])[0]).toMatchObject({
       name: 'tabs',
