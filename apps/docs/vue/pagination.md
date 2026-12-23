@@ -1,6 +1,6 @@
 # Pagination
 
-Pager for a list or table: the visible range ("1–25 af 240") and previous / next buttons, with an
+Pager for a list or table: the visible range ("1–25 of 240") and previous / next buttons, with an
 optional list of page numbers. Pages are 1-based.
 
 ---
@@ -29,6 +29,14 @@ const page = ref(1);
 
 In Nuxt, `GTPagination` is auto-imported.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTPagination aria-label="Sideinddeling" previous-label="Forrige" next-label="Næste" of-label="af" page-aria-label="Side {page}" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -38,11 +46,11 @@ In Nuxt, `GTPagination` is auto-imported.
 | `total` | `number` | — | Total number of rows |
 | `showPages` | `boolean` | `false` | Show the page-number list with ellipses |
 | `siblings` | `number` | `1` | Page numbers on each side of the current page |
-| `ariaLabel` | `string` | `'Sidenavigation'` | Accessible name of the `<nav>` |
-| `ofLabel` | `string` | `'af'` | Word in "1–25 af 240" |
-| `previousLabel` | `string` | `'Forrige'` | Previous button text |
-| `nextLabel` | `string` | `'Næste'` | Next button text |
-| `pageAriaLabel` | `string` | `'Side {page}'` | Accessible name of a page button; `{page}` is the number |
+| `ariaLabel` | `string` | `'Pagination'` | Accessible name of the `<nav>` |
+| `ofLabel` | `string` | `'of'` | Word in "1–25 of 240" |
+| `previousLabel` | `string` | `'Previous'` | Previous button text |
+| `nextLabel` | `string` | `'Next'` | Next button text |
+| `pageAriaLabel` | `string` | `'Page {page}'` | Accessible name of a page button; `{page}` is the number |
 
 ## Events
 

@@ -8,11 +8,11 @@ export interface SearchSuggestion {
 export interface SearchFieldProps {
   /** Search query (v-model) */
   modelValue?: string;
-  /** Placeholder text */
+  /** Placeholder text. Default 'Search…' */
   placeholder?: string;
-  /** Accessible label (visually hidden) */
+  /** Accessible label (visually hidden). Default 'Search' */
   label?: string;
-  /** Submit button label */
+  /** Submit button label. Default 'Search' */
   buttonLabel?: string;
   /** Size preset; `sm` matches the small inputs (toolbars, table filters) */
   size?: 'sm' | 'md' | 'lg';
@@ -26,7 +26,7 @@ export interface SearchFieldProps {
   loading?: boolean;
   /** Minimum characters before showing suggestions */
   minChars?: number;
-  /** Text when no suggestions match */
+  /** Text when no suggestions match. Default 'No results' */
   noResultsText?: string;
   /**
    * Wait this many milliseconds after the last keystroke before emitting

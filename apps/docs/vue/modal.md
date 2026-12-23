@@ -180,6 +180,14 @@ the dialog, e.g. a search field:
 `--rise-distance` (default `var(--space-sm)`) and `--rise-duration` (default
 `var(--duration-base)`). All transitions are off under `prefers-reduced-motion: reduce`.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTModal title="Indstillinger" close-label="Luk" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -189,7 +197,7 @@ the dialog, e.g. a search field:
 | `persistent` | `boolean` | `false` | Only closeable via action buttons |
 | `transition` | `ModalTransition` | `'scale'` | Enter/exit animation |
 | `ariaLabel` | `string` | — | Screen reader label (defaults to title) |
-| `closeLabel` | `string` | `'Luk'` | Accessible label of the close button |
+| `closeLabel` | `string` | `'Close'` | Accessible label of the close button |
 | `variant` | `'default' \| 'window'` | `'default'` | `window`: title bar, strong border, hard shadow |
 | `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
 | `closeIcon` | `'cross' \| 'box'` | `'cross'` | Cross or empty square box in the close button (window variant) |

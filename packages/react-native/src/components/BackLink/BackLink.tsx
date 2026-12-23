@@ -11,7 +11,11 @@ function rem(value: string): number {
  * GTBackLink — back navigation with chevron icon.
  * On RN, label is optional (icon-only for Android-style).
  */
-export function GTBackLink({ label, onPress }: BackLinkProps) {
+export function GTBackLink({
+  label,
+  onPress,
+  accessibilityLabel,
+}: BackLinkProps) {
   const { theme } = useGrundtoneTheme();
 
   const textStyle: TextStyle = {
@@ -31,7 +35,7 @@ export function GTBackLink({ label, onPress }: BackLinkProps) {
       onPress={onPress}
       style={{ flexDirection: 'row', alignItems: 'center' }}
       accessibilityRole="link"
-      accessibilityLabel={label ?? 'Tilbage'}
+      accessibilityLabel={accessibilityLabel ?? label ?? 'Back'}
     >
       <Text style={chevronStyle}>‹</Text>
       {label && <Text style={textStyle}>{label}</Text>}

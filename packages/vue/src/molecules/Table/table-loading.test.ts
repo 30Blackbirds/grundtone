@@ -69,7 +69,7 @@ describe('GTTable loading', () => {
     expect(status.text()).toBe('');
     await w.setProps({ loading: true });
     await flushPromises();
-    expect(status.text()).toBe('Indlæser…');
+    expect(status.text()).toBe('Loading…');
     await w.setProps({ loading: false });
     expect(status.text()).toBe('');
   });

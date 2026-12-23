@@ -10,6 +10,6 @@ export interface SpinnerProps {
   text?: string;
   /** Show backdrop overlay (intended for size="lg") */
   backdrop?: boolean;
-  /** Accessible label for screen readers */
+  /** Accessible label for screen readers. Default 'Loading…' */
   ariaLabel?: string;
 }

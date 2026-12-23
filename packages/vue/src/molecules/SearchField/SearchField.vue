@@ -6,16 +6,16 @@
 
   const props = withDefaults(defineProps<SearchFieldProps>(), {
     modelValue: '',
-    placeholder: 'Søg...',
-    label: 'Søg',
-    buttonLabel: 'Søg',
+    placeholder: 'Search…',
+    label: 'Search',
+    buttonLabel: 'Search',
     size: 'md',
     disabled: false,
     id: undefined,
     suggestions: undefined,
     loading: false,
     minChars: 2,
-    noResultsText: 'Ingen resultater',
+    noResultsText: 'No results',
     debounce: 0,
   });
 
@@ -61,10 +61,20 @@
   onBeforeUnmount(() => emitDebounced.value.cancel());
 
   const hasSuggestions = computed(
-    () =>
-      props.suggestions &&
-      props.suggestions.length > 0 &&
-      text.value.length >= props.minChars,
+    () => !!props.suggestions?.length && text.value.length >= props.minChars,
+  );
+
+  // Without `suggestions` the input is a plain search input; with it, a combobox.
+  const combobox = computed(() => props.suggestions !== undefined);
+  const expanded = computed(
+    () => showSuggestions.value && hasSuggestions.value,
+  );
+  const listboxId = computed(() => `${inputId.value}-listbox`);
+  const optionId = (index: number) => `${listboxId.value}-${index}`;
+  const activeOptionId = computed(() =>
+    expanded.value && props.suggestions?.[highlightIndex.value]
+      ? optionId(highlightIndex.value)
+      : undefined,
   );
 
   function handleInput(e: Event) {
@@ -145,8 +155,11 @@
       :value="text"
       :disabled="disabled"
       autocomplete="off"
-      aria-autocomplete="list"
-      :aria-expanded="showSuggestions && hasSuggestions"
+      :role="combobox ? 'combobox' : undefined"
+      :aria-autocomplete="combobox ? 'list' : undefined"
+      :aria-expanded="combobox ? expanded : undefined"
+      :aria-controls="expanded ? listboxId : undefined"
+      :aria-activedescendant="activeOptionId"
       @input="handleInput"
       @keydown="handleKeydown"
       @blur="handleBlur"
@@ -163,12 +176,15 @@
 
     <!-- Suggestions dropdown -->
     <ul
-      v-if="showSuggestions && hasSuggestions && suggestions"
+      v-if="expanded"
+      :id="listboxId"
       :class="`${base}__suggestions`"
       role="listbox"
+      :aria-label="label"
     >
       <li
         v-for="(s, i) in suggestions"
+        :id="optionId(i)"
         :key="s.value"
         :class="[
           `${base}__suggestion`,

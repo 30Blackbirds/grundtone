@@ -23,7 +23,7 @@ export interface SelectProps {
   options: (SelectOption | SelectOptionGroup)[];
   /** Size preset — matches GTInput sizes */
   size?: SelectSize;
-  /** Placeholder text (shown as disabled first option) */
+  /** Placeholder text (shown as disabled first option). Default 'Select…' */
   placeholder?: string;
   /** Visible label above select */
   label?: string;

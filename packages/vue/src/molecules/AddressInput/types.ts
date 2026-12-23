@@ -20,8 +20,10 @@ export interface AddressInputProps {
   helpText?: string;
   /** Error message */
   errorText?: string;
-  /** Placeholder */
+  /** Placeholder. Default 'Enter an address…' */
   placeholder?: string;
+  /** Text when no address matches. Default 'No addresses found' */
+  noResultsText?: string;
   /** Required field */
   required?: boolean;
   /** Disabled state */

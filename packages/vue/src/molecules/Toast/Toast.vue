@@ -5,7 +5,7 @@
   import type { ToastProps } from './types';
 
   const props = withDefaults(defineProps<ToastProps>(), {
-    closeLabel: 'Luk',
+    closeLabel: 'Close',
     variant: 'default',
     description: undefined,
     icon: undefined,

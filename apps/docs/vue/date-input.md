@@ -101,6 +101,14 @@ Default labels are "Dag", "Måned", "År". Override for other languages:
 
 Each field is as wide as its digits (`2ch`, `2ch` and `4ch`) plus the padding and border of the chosen size, so it has the same height as `GTInput` of that size. The widths follow the font size. When the fields do not fit side by side, as in a narrow grid column, they wrap to the next line instead of overflowing. The `width` of the input class does not apply to these fields.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTDateInput day-label="Dag" month-label="Måned" year-label="År" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -113,9 +121,9 @@ Each field is as wide as its digits (`2ch`, `2ch` and `4ch`) plus the padding an
 | `required` | `boolean` | `false` | Required field |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | ID prefix for sub-fields |
-| `dayLabel` | `string` | `'Dag'` | Label for day field |
-| `monthLabel` | `string` | `'Måned'` | Label for month field |
-| `yearLabel` | `string` | `'År'` | Label for year field |
+| `dayLabel` | `string` | `'Day'` | Label for day field |
+| `monthLabel` | `string` | `'Month'` | Label for month field |
+| `yearLabel` | `string` | `'Year'` | Label for year field |
 | `autocomplete` | `string` | — | Autocomplete prefix (e.g. `"bday"` → `bday-day`, `bday-month`, `bday-year`) |
 
 ## Events

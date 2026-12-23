@@ -50,16 +50,24 @@ count and an actions menu, and every row is a drop target for files dragged from
 </template>
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTFolderList label="Mapper" all-label="Alle filer" :count-label="n => (n === 1 ? '1 fil' : `${n} filer`)" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `FolderItem[]` | — | `{ id, name, count?, icon? }` |
 | `current` | `MediaId \| null` | `null` | Current folder; `null` is "All" |
-| `allLabel` | `string` | `'Alle filer'` | Label of the first item |
+| `allLabel` | `string` | `'All files'` | Label of the first item |
 | `allCount` | `number` | — | Count on the first item |
-| `countLabel` | `(count: number) => string` | `'1 fil'` / `'N filer'` | Screen-reader text for a count |
-| `label` | `string` | `'Mapper'` | Accessible name of the list |
+| `countLabel` | `(count: number) => string` | `'1 file'` / `'N files'` | Screen-reader text for a count |
+| `label` | `string` | `'Folders'` | Accessible name of the list |
 | `droppable` | `boolean` | `true` | Rows accept media drags |
 
 ## Events
@@ -79,7 +87,7 @@ count and an actions menu, and every row is a drop target for files dragged from
 
 - A list (`role="list"`, named by `label`) of buttons. The current folder has
   `aria-current="true"`, not `"page"`: choosing a folder filters the view in place.
-- Counts are hidden as digits and read as words through `countLabel` ("Photos, 12 filer").
+- Counts are hidden as digits and read as words through `countLabel` ("Photos, 12 files").
 - The actions slot sits beside the folder button, not inside it, so the folder and its menu are two
   separate Tab stops and the menu keeps its own keys. A click in the slot does not select the
   folder.

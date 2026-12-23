@@ -7,8 +7,8 @@
 
   withDefaults(defineProps<ConfirmDialogProps>(), {
     message: undefined,
-    confirmLabel: 'Bekræft',
-    cancelLabel: 'Annuller',
+    confirmLabel: 'Confirm',
+    cancelLabel: 'Cancel',
     destructive: false,
     loading: false,
     // Left unset so GTModal applies the dialog defaults.

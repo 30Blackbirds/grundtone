@@ -28,18 +28,18 @@ describe('PasswordInput', () => {
     expect(wrapper.find('input').attributes('type')).toBe('password');
   });
 
-  it('toggle has aria-label "Vis" by default', () => {
+  it('toggle has aria-label "Show" by default', () => {
     const wrapper = mountPw();
     expect(wrapper.find(`.${BASE}__toggle`).attributes('aria-label')).toBe(
-      'Vis',
+      'Show',
     );
   });
 
-  it('toggle has aria-label "Skjul" when visible', async () => {
+  it('toggle has aria-label "Hide" when visible', async () => {
     const wrapper = mountPw();
     await wrapper.find(`.${BASE}__toggle`).trigger('click');
     expect(wrapper.find(`.${BASE}__toggle`).attributes('aria-label')).toBe(
-      'Skjul',
+      'Hide',
     );
   });
 

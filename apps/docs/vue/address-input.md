@@ -83,7 +83,8 @@ pnpm add @grundtone/vue
 | `label` | `string` | — | Visible label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
-| `placeholder` | `string` | `'Indtast adresse...'` | Placeholder |
+| `placeholder` | `string` | `'Enter an address…'` | Placeholder |
+| `noResultsText` | `string` | `'No addresses found'` | Text when no address matches |
 | `required` | `boolean` | `false` | Required field |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `minChars` | `number` | `2` | Min chars before searching |

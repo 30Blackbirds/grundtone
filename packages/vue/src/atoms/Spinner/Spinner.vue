@@ -8,7 +8,7 @@
     variant: 'dark',
     text: undefined,
     backdrop: false,
-    ariaLabel: 'Indlæser…',
+    ariaLabel: 'Loading…',
   });
 
   const p = computed(() => getClassPrefix());

@@ -170,13 +170,18 @@ const WEEKDAY_SHORT: Record<string, string[]> = {
   en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
 };
 
-/** Get month names for a locale. */
-export function getMonthNames(locale = 'da'): string[] {
-  return MONTH_NAMES[locale] ?? MONTH_NAMES.da;
+/** The names for the locale's language (`da-DK` reads `da`), else English. */
+function namesFor(table: Record<string, string[]>, locale: string): string[] {
+  const language = locale.split('-')[0]!.toLowerCase();
+  return table[language] ?? table.en!;
 }
 
-/** Get weekday names for a locale. */
-export function getWeekdayNames(locale = 'da', short = true): string[] {
-  if (short) return WEEKDAY_SHORT[locale] ?? WEEKDAY_SHORT.da;
-  return WEEKDAY_NAMES[locale] ?? WEEKDAY_NAMES.da;
+/** Get month names for a locale (`en` or `da`, English for any other). */
+export function getMonthNames(locale = 'en'): string[] {
+  return namesFor(MONTH_NAMES, locale);
+}
+
+/** Get weekday names for a locale, Monday first. */
+export function getWeekdayNames(locale = 'en', short = true): string[] {
+  return namesFor(short ? WEEKDAY_SHORT : WEEKDAY_NAMES, locale);
 }

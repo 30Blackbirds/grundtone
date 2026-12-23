@@ -19,8 +19,8 @@ describe('ConfirmDialog', () => {
     const wrapper = mountDialog({ message: 'Handlingen kan ikke fortrydes.' });
     expect(wrapper.text()).toContain('Slet nøgle?');
     expect(wrapper.text()).toContain('Handlingen kan ikke fortrydes.');
-    expect(buttonByText(wrapper, 'Bekræft')).toBeTruthy();
-    expect(buttonByText(wrapper, 'Annuller')).toBeTruthy();
+    expect(buttonByText(wrapper, 'Confirm')).toBeTruthy();
+    expect(buttonByText(wrapper, 'Cancel')).toBeTruthy();
   });
 
   it('uses custom labels', () => {
@@ -34,7 +34,7 @@ describe('ConfirmDialog', () => {
 
   it('emits confirm (and does NOT close) on confirm click', async () => {
     const wrapper = mountDialog();
-    await buttonByText(wrapper, 'Bekræft')!.trigger('click');
+    await buttonByText(wrapper, 'Confirm')!.trigger('click');
     expect(wrapper.emitted('confirm')).toBeTruthy();
     // Parent controls closing (e.g. after an async action) — no update:open here.
     expect(wrapper.emitted('update:open')).toBeFalsy();
@@ -42,7 +42,7 @@ describe('ConfirmDialog', () => {
 
   it('emits cancel + update:open(false) on cancel click', async () => {
     const wrapper = mountDialog();
-    await buttonByText(wrapper, 'Annuller')!.trigger('click');
+    await buttonByText(wrapper, 'Cancel')!.trigger('click');
     expect(wrapper.emitted('cancel')).toBeTruthy();
     expect(wrapper.emitted('update:open')![0]).toEqual([false]);
   });
@@ -50,13 +50,13 @@ describe('ConfirmDialog', () => {
   it('confirm button is negative variant when destructive', () => {
     const confirm = buttonByText(
       mountDialog({ destructive: true }),
-      'Bekræft',
+      'Confirm',
     )!;
     expect(confirm.classes()).toContain('gt-btn--negative');
   });
 
   it('confirm button is primary variant by default', () => {
-    const confirm = buttonByText(mountDialog(), 'Bekræft')!;
+    const confirm = buttonByText(mountDialog(), 'Confirm')!;
     expect(confirm.classes()).toContain('gt-btn--primary');
   });
 

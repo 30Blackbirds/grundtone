@@ -62,6 +62,14 @@ Do not use when only one value can be selected (use radio). Do not use when ther
 />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTCheckboxGroup required-label="vælg mindst én" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -73,7 +81,7 @@ Do not use when only one value can be selected (use radio). Do not use when ther
 | `helpText` | `string` | — | Group help text |
 | `errorText` | `string` | — | Group error message |
 | `required` | `boolean` | `false` | At least one must be selected |
-| `requiredLabel` | `string` | `'mindst én skal vælges'` | Screen-reader text added to the legend when `required` is set |
+| `requiredLabel` | `string` | `'at least one must be selected'` | Screen-reader text added to the legend when `required` is set |
 | `disabled` | `boolean` | `false` | Disable all options |
 | `id` | `string` | auto | ID prefix |
 

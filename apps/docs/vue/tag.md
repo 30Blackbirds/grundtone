@@ -51,6 +51,8 @@ Use for secondary metadata: categories, filters, keywords. Do not use for primar
 />
 ```
 
+Pass `selected` (`true` or `false`) only to tags that toggle; a tag without it is not a button.
+
 ### With icon
 
 ```vue
@@ -66,6 +68,14 @@ Set `--gt-tag-square-font` to use another font.
 <GTTag label="R-12" shape="square" size="sm" />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTTag label="Rav Havn" dismissible :remove-label="name => `Fjern ${name}`" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -74,11 +84,11 @@ Set `--gt-tag-square-font` to use another font.
 | `value` | `string` | — | Value emitted on events |
 | `icon` | `string` | — | Icon name |
 | `dismissible` | `boolean` | `false` | Show × button |
-| `selected` | `boolean` | `false` | Selected state (v-model:selected) |
+| `selected` | `boolean` | — | Makes the tag a toggle button; on/off state (v-model:selected) |
 | `size` | `'sm' \| 'md'` | `'md'` | Size preset |
 | `shape` | `'pill' \| 'square'` | `'pill'` | Round pill, or square corners with the mono font |
 | `disabled` | `boolean` | `false` | Disabled state |
-| `removeLabel` | `(label: string) => string` | `` `Fjern ${label}` `` | Accessible label for the × button; receives the tag label |
+| `removeLabel` | `(label: string) => string` | `` `Remove ${label}` `` | Accessible label for the × button; receives the tag label |
 
 ## Events
 
@@ -91,7 +101,9 @@ Set `--gt-tag-square-font` to use another font.
 ## Accessibility
 
 - Focusable, keyboard-activatable (Enter/Space)
-- `role="option"` + `aria-selected` for selectable tags
+- A tag given `selected` is a `<button type="button">` with `aria-pressed`. When it is also
+  `dismissible`, the toggle and the remove button are two buttons side by side
+- Put filter tags in a `role="group"` with a label
 - Dismiss button has descriptive `aria-label`
 
 See [Tag (Design System)](/web/c-tag) for full CSS reference.

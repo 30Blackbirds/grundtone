@@ -107,18 +107,18 @@ const OTHER_NAMES: Record<string, string> = {
   ctrl: 'Ctrl',
 };
 
-/** Default accessible names for keys whose symbol is not a word (Danish). */
+/** Default accessible names for keys whose symbol is not a word. */
 export const DEFAULT_KEY_NAMES: Record<string, string> = {
   enter: 'Enter',
   esc: 'Escape',
-  up: 'Pil op',
-  down: 'Pil ned',
-  left: 'Pil venstre',
-  right: 'Pil højre',
+  up: 'Up arrow',
+  down: 'Down arrow',
+  left: 'Left arrow',
+  right: 'Right arrow',
   tab: 'Tab',
   backspace: 'Backspace',
   delete: 'Delete',
-  space: 'Mellemrum',
+  space: 'Space',
 };
 
 function display(key: string): string {

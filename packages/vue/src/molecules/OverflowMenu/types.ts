@@ -76,9 +76,9 @@ export interface OverflowMenuProps {
   label?: string;
   /** Panel alignment relative to trigger */
   align?: 'left' | 'right';
-  /** Accessible label for the trigger */
+  /** Accessible label for the trigger. Default 'More options' */
   ariaLabel?: string;
-  /** Screen-reader text for the unread dot on an item and on the trigger */
+  /** Screen-reader text for the unread dot on an item and on the trigger. Default 'new activity' */
   dotLabel?: string;
   /** Also show the dot on the closed trigger while any item has one */
   triggerDot?: boolean;

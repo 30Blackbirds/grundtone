@@ -13,6 +13,8 @@
   cursor: pointer;
   white-space: nowrap;
   vertical-align: middle;
+  margin: 0;
+  font-family: inherit;
   transition:
     background-color var(--duration-fast) var(--ease),
     border-color var(--duration-fast) var(--ease),

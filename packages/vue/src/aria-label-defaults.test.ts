@@ -15,13 +15,12 @@ import Tag from './atoms/Tag/Tag.vue';
 import FileUpload from './atoms/FileUpload/FileUpload.vue';
 import Slider from './atoms/Slider/Slider.vue';
 import ErrorPage from './molecules/ErrorPage/ErrorPage.vue';
+import Autocomplete from './atoms/Autocomplete/Autocomplete.vue';
 
-// 🔴 The aria-labels that used to be template literals are props now
-// (ClickUp 869fbfz74), released as a minor: a consumer who passes nothing must
-// get exactly the text they got before. Each case renders the component with
-// its defaults and finds the OLD text, then renders it with the prop set and
-// finds the new text in its place. The old texts below are copied from the
-// templates as they were, not from the new defaults.
+// 🔴 The aria-labels that used to be template literals are props (ClickUp
+// 869fbfz74). Each case renders the component with its defaults and finds the
+// English text, then renders it with the prop set and finds the new text in its
+// place.
 
 const mounted: VueWrapper[] = [];
 afterEach(() => {
@@ -62,7 +61,7 @@ type Case = {
   slots?: Record<string, () => unknown>;
   /** Puts the component in the state where the labels render. */
   act?: (w: VueWrapper) => Promise<void>;
-  /** prop name -> [text before this change, override] */
+  /** prop name -> [default text, override, text the override gives] */
   labels: Record<string, [string, unknown, string]>;
 };
 
@@ -95,25 +94,25 @@ const CASES: Case[] = [
     name: 'GTCookieMessage',
     component: CookieMessage,
     props: {},
-    labels: { closeLabel: ['Luk', 'Close', 'Close'] },
+    labels: { closeLabel: ['Close', 'Luk', 'Luk'] },
   },
   {
     name: 'GTModal',
     component: Modal,
     props: { open: true, title: 'T' },
-    labels: { closeLabel: ['Luk', 'Close', 'Close'] },
+    labels: { closeLabel: ['Close', 'Luk', 'Luk'] },
   },
   {
     name: 'GTToast',
     component: Toast,
     props: { message: 'm', dismissible: true },
-    labels: { closeLabel: ['Luk', 'Close', 'Close'] },
+    labels: { closeLabel: ['Close', 'Luk', 'Luk'] },
   },
   {
     name: 'GTDatePicker',
     component: DatePicker,
     props: {},
-    labels: { openCalendarLabel: ['Åbn kalender', 'Open', 'Open'] },
+    labels: { openCalendarLabel: ['Open calendar', 'Åbn', 'Åbn'] },
   },
   {
     name: 'GTDatePicker (open)',
@@ -124,16 +123,16 @@ const CASES: Case[] = [
       await flushPromises();
     },
     labels: {
-      closeCalendarLabel: ['Luk kalender', 'Close', 'Close'],
-      previousMonthLabel: ['Forrige måned', 'Previous', 'Previous'],
-      nextMonthLabel: ['Næste måned', 'Next', 'Next'],
+      closeCalendarLabel: ['Close calendar', 'Luk', 'Luk'],
+      previousMonthLabel: ['Previous month', 'Forrige', 'Forrige'],
+      nextMonthLabel: ['Next month', 'Næste', 'Næste'],
     },
   },
   {
     name: 'GTRichText',
     component: RichText,
     props: {},
-    labels: { toolbarLabel: ['Formatering', 'Formatting', 'Formatting'] },
+    labels: { toolbarLabel: ['Formatting', 'Formatering', 'Formatering'] },
   },
   {
     name: 'GTRichText (caret in a link)',
@@ -141,13 +140,9 @@ const CASES: Case[] = [
     props: {},
     act: caretInLink,
     labels: {
-      openLinkLabel: [
-        'Åbn link i nyt faneblad',
-        'Open in new tab',
-        'Open in new tab',
-      ],
-      editLinkLabel: ['Redigér link', 'Edit link', 'Edit link'],
-      removeLinkLabel: ['Fjern link', 'Remove link', 'Remove link'],
+      openLinkLabel: ['Open link in new tab', 'Åbn link', 'Åbn link'],
+      editLinkLabel: ['Edit link', 'Redigér link', 'Redigér link'],
+      removeLinkLabel: ['Remove link', 'Fjern link', 'Fjern link'],
     },
   },
   {
@@ -167,7 +162,7 @@ const CASES: Case[] = [
     name: 'GTCodeBlock',
     component: CodeBlock,
     props: { code: 'x' },
-    labels: { copyLabel: ['Kopiér kode', 'Copy', 'Copy'] },
+    labels: { copyLabel: ['Copy code', 'Kopiér', 'Kopiér'] },
   },
   {
     name: 'GTCodeBlock (copied)',
@@ -177,7 +172,7 @@ const CASES: Case[] = [
       await w.find('button').trigger('click');
       await flushPromises();
     },
-    labels: { copiedLabel: ['Kopieret', 'Copied', 'Copied'] },
+    labels: { copiedLabel: ['Copied', 'Kopieret', 'Kopieret'] },
   },
   {
     name: 'GTCarousel',
@@ -185,13 +180,9 @@ const CASES: Case[] = [
     props: {},
     slots: { default: slides },
     labels: {
-      previousSlideLabel: ['Forrige slide', 'Previous', 'Previous'],
-      nextSlideLabel: ['Næste slide', 'Next', 'Next'],
-      goToSlideLabel: [
-        'Gå til slide 2',
-        (n: number) => `Slide ${n}`,
-        'Slide 2',
-      ],
+      previousSlideLabel: ['Previous slide', 'Forrige', 'Forrige'],
+      nextSlideLabel: ['Next slide', 'Næste', 'Næste'],
+      goToSlideLabel: ['Go to slide 2', (n: number) => `Slide ${n}`, 'Slide 2'],
     },
   },
   {
@@ -203,8 +194,8 @@ const CASES: Case[] = [
       selectable: true,
     },
     labels: {
-      selectAllLabel: ['Vælg alle rækker', 'Select all', 'Select all'],
-      selectRowLabel: ['Vælg række 2', (n: number) => `Row ${n}`, 'Row 2'],
+      selectAllLabel: ['Select all rows', 'Vælg alle', 'Vælg alle'],
+      selectRowLabel: ['Select row 2', (n: number) => `Række ${n}`, 'Række 2'],
     },
   },
   {
@@ -213,9 +204,9 @@ const CASES: Case[] = [
     props: { label: 'Design', dismissible: true },
     labels: {
       removeLabel: [
-        'Fjern Design',
-        (l: string) => `Remove ${l}`,
         'Remove Design',
+        (l: string) => `Fjern ${l}`,
+        'Fjern Design',
       ],
     },
   },
@@ -232,9 +223,9 @@ const CASES: Case[] = [
     },
     labels: {
       removeFileLabel: [
-        'Fjern a.pdf',
-        (n: string) => `Remove ${n}`,
         'Remove a.pdf',
+        (n: string) => `Fjern ${n}`,
+        'Fjern a.pdf',
       ],
     },
   },
@@ -265,16 +256,45 @@ const CASES: Case[] = [
     component: ErrorPage,
     props: { code: 404 },
     labels: {
-      illustrationLabel: [
-        'Fejl 404',
-        (c?: number) => `Error ${c}`,
-        'Error 404',
-      ],
+      illustrationLabel: ['Error 404', (c?: number) => `Fejl ${c}`, 'Fejl 404'],
     },
   },
 ];
 
-describe('🔴 aria-label props keep the old text as their default', () => {
+describe('visible texts that are props', () => {
+  it('writes the CodeBlock button text given', async () => {
+    const w = await render(CodeBlock, {
+      code: 'x',
+      copyText: 'Kopiér',
+      copiedText: 'Kopieret!',
+    });
+    expect(w.find('button').text()).toBe('Kopiér');
+    await w.find('button').trigger('click');
+    await flushPromises();
+    expect(w.find('button').text()).toBe('Kopieret!');
+  });
+
+  it('writes the RichText toolbar names given, English for the rest', async () => {
+    await render(RichText, { labels: { bold: 'Fed' } });
+    expect(labels()).toContain('Fed');
+    expect(labels()).toContain('Italic');
+    expect(labels()).not.toContain('Bold');
+  });
+
+  it('writes the Autocomplete loading text given', async () => {
+    const w = await render(Autocomplete, {
+      suggestions: [],
+      loading: true,
+      modelValue: 'ab',
+      loadingText: 'Søger...',
+    });
+    await w.find('input').trigger('focus');
+    await w.find('input').setValue('abc');
+    expect(document.body.textContent).toContain('Søger...');
+  });
+});
+
+describe('🔴 aria-label props replace the English default', () => {
   // Only clipboard: tiptap reads navigator.platform, so the object stays.
   Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: vi.fn(async () => {}) },
@@ -296,7 +316,7 @@ describe('🔴 aria-label props keep the old text as their default', () => {
   // the component (RichText's toolbar has its own "Link" button, an existing
   // overridable default), so the override must REMOVE an occurrence, not
   // leave none.
-  it.each(CASES)('$name: old text by default, the prop when set', async c => {
+  it.each(CASES)('$name: English by default, the prop when set', async c => {
     const count = (all: string[], text: string) =>
       all.filter(l => l === text).length;
 

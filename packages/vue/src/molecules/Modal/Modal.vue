@@ -15,7 +15,7 @@
   import type { ModalProps } from './types';
 
   const props = withDefaults(defineProps<ModalProps>(), {
-    closeLabel: 'Luk',
+    closeLabel: 'Close',
     persistent: false,
     transition: undefined,
     ariaLabel: undefined,

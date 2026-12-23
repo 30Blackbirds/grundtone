@@ -6,25 +6,27 @@ describe('GTErrorPage', () => {
   it('renders with default 404', () => {
     const w = mount(ErrorPage);
     expect(w.find('.error-page__code').text()).toBe('404');
-    expect(w.find('.error-page__title').text()).toBe('Denne side spiller ikke');
+    expect(w.find('.error-page__title').text()).toBe(
+      'This page is not playing',
+    );
   });
 
   it('renders 500 error', () => {
     const w = mount(ErrorPage, { props: { code: 500 } });
     expect(w.find('.error-page__code').text()).toBe('500');
-    expect(w.find('.error-page__title').text()).toContain('orkestret');
+    expect(w.find('.error-page__title').text()).toContain('orchestra');
   });
 
   it('renders 403 error', () => {
     const w = mount(ErrorPage, { props: { code: 403 } });
     expect(w.find('.error-page__code').text()).toBe('403');
-    expect(w.find('.error-page__title').text()).toContain('lukket');
+    expect(w.find('.error-page__title').text()).toContain('locked');
   });
 
   it('renders 503 error', () => {
     const w = mount(ErrorPage, { props: { code: 503 } });
     expect(w.find('.error-page__code').text()).toBe('503');
-    expect(w.find('.error-page__title').text()).toContain('stemmer');
+    expect(w.find('.error-page__title').text()).toContain('tuning');
   });
 
   it('uses custom title and description', () => {
@@ -41,7 +43,7 @@ describe('GTErrorPage', () => {
 
   it('falls back for unknown codes', () => {
     const w = mount(ErrorPage, { props: { code: 418 } });
-    expect(w.find('.error-page__title').text()).toBe('En uventet fejl');
+    expect(w.find('.error-page__title').text()).toBe('An unexpected error');
   });
 
   it('renders home link by default', () => {

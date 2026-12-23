@@ -29,6 +29,14 @@ import { GTPasswordInput } from '@grundtone/vue';
   help-text="Mindst 8 tegn" autocomplete="new-password" required />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTPasswordInput show-label="Vis" hide-label="Skjul" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -41,8 +49,8 @@ import { GTPasswordInput } from '@grundtone/vue';
 | `required` | `boolean` | `false` | Required |
 | `disabled` | `boolean` | `false` | Disabled |
 | `autocomplete` | `'new-password' \| 'current-password'` | `'current-password'` | Autocomplete hint |
-| `showLabel` | `string` | `'Vis'` | Show button text |
-| `hideLabel` | `string` | `'Skjul'` | Hide button text |
+| `showLabel` | `string` | `'Show'` | Show button text |
+| `hideLabel` | `string` | `'Hide'` | Hide button text |
 | `name` | `string` | — | HTML `name` attribute |
 | `id` | `string` | auto | HTML `id` of the input |
 

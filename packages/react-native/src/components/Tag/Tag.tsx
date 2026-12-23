@@ -16,6 +16,7 @@ export function GTTag({
   size = 'md',
   onPress,
   onDismiss,
+  removeLabel = name => `Remove ${name}`,
 }: TagProps) {
   const { theme } = useGrundtoneTheme();
 
@@ -65,7 +66,7 @@ export function GTTag({
       {dismissible && (
         <Pressable
           onPress={() => !disabled && onDismiss?.(value)}
-          accessibilityLabel={`Fjern ${label}`}
+          accessibilityLabel={removeLabel(label)}
           accessibilityRole="button"
           disabled={disabled}
           hitSlop={8}

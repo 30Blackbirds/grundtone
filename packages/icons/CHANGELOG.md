@@ -1,5 +1,32 @@
 # @grundtone/icons
 
+## 3.11.0 - 2026-12-23
+
+### Minor Changes
+
+- [#449](https://github.com/30Blackbirds/grundtone/pull/449)
+  [`58e7a57`](https://github.com/30Blackbirds/grundtone/commit/58e7a574dad4925976957e008db99df526a7f7fc)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add 21 icons from Lucide: `star`, `sun`,
+  `moon`, `save`, `printer`, `file-plus`, `folder-plus`, `more-vertical`, `minus`, `type`,
+  `history`, `languages`, `git-compare` (action), `columns`, `panel-left`, `panel-right`
+  (navigation), `git-branch`, `git-commit`, `hash`, `lock` and `target` (object).
+
+- [#447](https://github.com/30Blackbirds/grundtone/pull/447)
+  [`c52700b`](https://github.com/30Blackbirds/grundtone/commit/c52700ba5d68025f8de18ccedb5e8b6f4b66b391)
+  Thanks [@allanasp](https://github.com/allanasp)! - A sortable list and two icons:
+
+  - `GTSortableList`: a list people put in order. Drag a row by its grip with a mouse, finger or
+    pen; or use the Move up and Move down buttons, or Alt+Up and Alt+Down on the grip. Focus follows
+    the moved row and a polite live region reads the new position. `v-model` or `items`, `itemKey`,
+    `disabled`; every word is a prop (`moveUpLabel`, `moveDownLabel`, `handleLabel`, `itemText`,
+    `announce`), with English defaults. Emits `update:modelValue` and `reorder`
+    (`{ from, to, item, items }`). Slots `item` and `actions`. Rows slide into place, except under
+    `prefers-reduced-motion`.
+  - Icons: `grip-vertical` and `more-horizontal`, from Lucide.
+  - Design system: plain CSS for `.sortable-list`.
+  - Nuxt: `GTSortableList` is auto-imported.
+  - MCP: republished so the catalog includes the new component.
+
 ## 3.10.0 - 2026-12-22
 
 ### Minor Changes

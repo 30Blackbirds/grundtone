@@ -30,13 +30,13 @@ export interface FolderListProps {
   items: FolderItem[];
   /** Id of the current folder; null for "All" (aria-current) */
   current?: MediaId | null;
-  /** Label of the first item, which shows every file */
+  /** Label of the first item, which shows every file. Default 'All files' */
   allLabel?: string;
   /** Count shown on the "All" item */
   allCount?: number;
-  /** Screen-reader text for a count; receives the number */
+  /** Screen-reader text for a count; receives the number. Default '1 file' / '{n} files' */
   countLabel?: (count: number) => string;
-  /** Accessible name of the list */
+  /** Accessible name of the list. Default 'Folders' */
   label?: string;
   /** Folders accept media dropped from GTMediaGrid */
   droppable?: boolean;

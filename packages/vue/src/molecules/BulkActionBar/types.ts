@@ -61,7 +61,7 @@ export interface BulkActionBarProps {
    */
   selectionKey?: string | number;
 
-  /** Label for the clear control. */
+  /** Label for the clear control. Default 'Clear' */
   clearLabel?: string;
 
   /** Accessible label for the bar itself. */

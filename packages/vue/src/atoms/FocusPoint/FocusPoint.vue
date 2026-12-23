@@ -7,13 +7,13 @@
   const props = withDefaults(defineProps<FocusPointProps>(), {
     modelValue: null,
     alt: '',
-    label: 'Fokuspunkt',
-    hint: 'Klik på billedet for at sætte fokuspunktet. Flyt det med piletasterne (Skift for større skridt), og fjern det med Delete.',
+    label: 'Focal point',
+    hint: 'Click the image to set the focal point. Move it with the arrow keys (Shift for larger steps) and remove it with Delete.',
     disabled: false,
     valueText: (v: FocusPointValue | null) =>
       v
-        ? `${Math.round(v.x * 100)} % fra venstre, ${Math.round(v.y * 100)} % fra toppen`
-        : 'Intet fokuspunkt',
+        ? `${Math.round(v.x * 100)} % from the left, ${Math.round(v.y * 100)} % from the top`
+        : 'No focal point',
     id: undefined,
   });
 

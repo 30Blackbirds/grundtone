@@ -39,23 +39,23 @@ describe('paginationItems', () => {
 });
 
 describe('Pagination', () => {
-  it('shows the range in Danish by default', () => {
-    expect(mount(Pagination, { props: base }).text()).toContain('1–25 af 240');
+  it('shows the range in English by default', () => {
+    expect(mount(Pagination, { props: base }).text()).toContain('1–25 of 240');
     expect(
       mount(Pagination, { props: { ...base, page: 10 } }).text(),
-    ).toContain('226–240 af 240');
+    ).toContain('226–240 of 240');
   });
 
   it('shows 0–0 for no rows', () => {
     expect(
       mount(Pagination, { props: { ...base, total: 0 } }).text(),
-    ).toContain('0–0 af 0');
+    ).toContain('0–0 of 0');
   });
 
   it('is a labelled nav', () => {
     const w = mount(Pagination, { props: base });
     expect(w.element.tagName).toBe('NAV');
-    expect(w.attributes('aria-label')).toBe('Sidenavigation');
+    expect(w.attributes('aria-label')).toBe('Pagination');
   });
 
   it('overrides texts and labels', () => {
@@ -65,14 +65,14 @@ describe('Pagination', () => {
         page: 2,
         showPages: true,
         ariaLabel: 'Pages',
-        ofLabel: 'of',
+        ofLabel: 'ud af',
         previousLabel: 'Prev',
         nextLabel: 'Next',
         pageAriaLabel: 'Page {page}',
       },
     });
     expect(w.attributes('aria-label')).toBe('Pages');
-    expect(w.text()).toContain('26–50 of 240');
+    expect(w.text()).toContain('26–50 ud af 240');
     expect(buttons(w)[0].text()).toBe('Prev');
     expect(buttons(w).at(-1)!.text()).toBe('Next');
     expect(w.find('[aria-label="Page 3"]').exists()).toBe(true);
@@ -116,7 +116,7 @@ describe('Pagination', () => {
     expect(w.find('.gt-pagination__ellipsis').attributes('aria-hidden')).toBe(
       'true',
     );
-    await w.find('[aria-label="Side 6"]').trigger('click');
+    await w.find('[aria-label="Page 6"]').trigger('click');
     expect(w.emitted('update:page')).toEqual([[6]]);
   });
 
@@ -128,7 +128,7 @@ describe('Pagination', () => {
 
   it('clamps an out-of-range page', () => {
     const w = mount(Pagination, { props: { ...base, page: 99 } });
-    expect(w.text()).toContain('226–240 af 240');
+    expect(w.text()).toContain('226–240 of 240');
   });
 
   it('lets the range slot replace the text', () => {

@@ -15,7 +15,8 @@
     disabled: false,
     loading: false,
     minChars: 2,
-    noResultsText: 'Ingen resultater',
+    noResultsText: 'No results',
+    loadingText: 'Searching…',
     name: undefined,
     id: undefined,
   });
@@ -194,7 +195,7 @@
         role="listbox"
       >
         <li v-if="loading" :class="`${base}__loading`" role="presentation">
-          Søger...
+          {{ loadingText }}
         </li>
         <li
           v-else-if="suggestions.length === 0 && modelValue.length >= minChars"

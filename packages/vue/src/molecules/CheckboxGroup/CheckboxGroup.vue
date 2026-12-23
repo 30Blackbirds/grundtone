@@ -10,7 +10,7 @@
     helpText: undefined,
     errorText: undefined,
     required: false,
-    requiredLabel: 'mindst én skal vælges',
+    requiredLabel: 'at least one must be selected',
     disabled: false,
     id: undefined,
   });

@@ -11,9 +11,9 @@
   import type { CarouselProps } from './types';
 
   const props = withDefaults(defineProps<CarouselProps>(), {
-    goToSlideLabel: (slide: number) => `Gå til slide ${slide}`,
-    previousSlideLabel: 'Forrige slide',
-    nextSlideLabel: 'Næste slide',
+    goToSlideLabel: (slide: number) => `Go to slide ${slide}`,
+    previousSlideLabel: 'Previous slide',
+    nextSlideLabel: 'Next slide',
     modelValue: 0,
     autoplay: false,
     interval: 5000,
@@ -22,7 +22,7 @@
     showControls: true,
     showIndicators: true,
     pauseOnHover: true,
-    ariaLabel: 'Karrusel',
+    ariaLabel: 'Carousel',
   });
 
   const emit = defineEmits<{

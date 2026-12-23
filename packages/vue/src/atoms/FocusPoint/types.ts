@@ -15,13 +15,13 @@ export interface FocusPointProps {
   src: string;
   /** Alternative text for the image */
   alt?: string;
-  /** Visible label, also the accessible name of the control */
+  /** Visible label, also the accessible name of the control. Default 'Focal point' */
   label?: string;
-  /** Visible instructions under the image, also the control's description */
+  /** Visible instructions under the image, also the control's description. Default 'Click the image to set the focal point. Move it with the arrow keys (Shift for larger steps) and remove it with Delete.' */
   hint?: string;
   /** Read-only: the point is shown and can be focused but not changed */
   disabled?: boolean;
-  /** Spoken value: receives the point (or null) and returns the text */
+  /** Spoken value: receives the point (or null) and returns the text. Default '{x}% from the left, {y}% from the top', or 'No focal point' */
   valueText?: (value: FocusPointValue | null) => string;
   /** HTML id of the control */
   id?: string;

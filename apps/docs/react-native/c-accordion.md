@@ -8,6 +8,10 @@ Interactive preview of `GTAccordion` on iOS, Android, and Web.
   :code="code"
 />
 
+## Texts
+
+The built-in texts are English. In Danish: `<GTAccordion showToggleAll toggleAllLabelOpen="Vis alle" toggleAllLabelClose="Skjul alle">`.
+
 <script setup>
 const code = `import React from 'react';
 import { ScrollView, Text } from 'react-native';
