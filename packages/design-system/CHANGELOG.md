@@ -1,5 +1,33 @@
 # @grundtone/design-system
 
+## 3.11.1 - 2026-12-23
+
+### Patch Changes
+
+- [#455](https://github.com/30Blackbirds/grundtone/pull/455)
+  [`d33f9c8`](https://github.com/30Blackbirds/grundtone/commit/d33f9c86595d6047027543938df6895ef8d91a52)
+  Thanks [@allanasp](https://github.com/allanasp)! - Select: selects get taller and are now as high
+  as a text input of the same size. With the default line height that is 27 → 31px (sm), 36 → 42px
+  (md) and 55 → 61px (lg) in Chrome. Check layouts that depended on the old height.
+
+- [#456](https://github.com/30Blackbirds/grundtone/pull/456)
+  [`394f22d`](https://github.com/30Blackbirds/grundtone/commit/394f22d704bbb513a808fb5bc2471c0464026230)
+  Thanks [@allanasp](https://github.com/allanasp)! - Text contrast, with and without the `gt-`
+  prefix:
+
+  - Text that carries information no longer uses `--color-text-tertiary` (2.07:1 on white). The
+    token keeps its value and is now for decoration only, such as separators and decorative icons.
+  - `--color-text-secondary`: table headers, captions and footers, summary list labels, `.caption`
+    and figure captions, chart descriptions and footers, error page descriptions, breadcrumb text,
+    the pagination ellipsis and the rich text placeholder.
+  - `--color-text`, where the background is grey or tinted: accordion summaries, anchor links and
+    their heading, autocomplete descriptions, empty and loading lines, chart tooltip labels and the
+    labels of a stacked table.
+  - The danger item of the overflow menu uses `--color-error-dark` (6.16:1 in light mode, before:
+    4.30:1). If your theme sets `error`, set `errorDark` too.
+  - GTSelect, GTAutocomplete and GTAddressInput: the help line gets the same size, colour and margin
+    as on GTInput, and the required mark of GTSelect and GTAutocomplete is red.
+
 ## 3.11.0 - 2026-12-23
 
 ### Minor Changes
