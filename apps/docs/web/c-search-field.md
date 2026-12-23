@@ -59,6 +59,7 @@ Do not use on very small solutions or single-page sites where search is unnecess
 | `.search-field__button` | Submit button with magnifying glass icon |
 | `.search-field__suggestions` | Optional autocomplete dropdown |
 | `.search-field__suggestion` | Suggestion item |
+| `.search-field__no-results` | Line in the dropdown when nothing matches |
 
 ---
 

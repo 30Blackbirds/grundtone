@@ -105,7 +105,7 @@ export const defaultColorPreset: ColorPreset = {
   warning: '#ffc107',
   warningLight: '#fff3cd',
   warningDark: '#cc9a06',
-  error: '#dc3545',
+  error: '#c92a3a',
   errorLight: '#f8d7da',
   errorDark: '#b02a37',
   info: '#0dcaf0',
@@ -124,19 +124,19 @@ export const defaultColorPreset: ColorPreset = {
   titlebarStripe: '#dee2e6',
   // Text
   text: '#212529',
-  textSecondary: '#6c757d',
+  textSecondary: '#5f676e',
   textTertiary: '#adb5bd',
   textInverse: '#ffffff',
-  textPlaceholder: '#a3a3a3',
+  textPlaceholder: '#6b6b6b',
   textDisabled: '#d4d4d4',
   // Border
   borderLight: '#dee2e6',
-  borderMedium: '#ced4da',
-  borderStrong: '#adb5bd',
+  borderMedium: '#838a91',
+  borderStrong: '#6c757d',
   borderInverse: 'rgba(255,255,255,0.2)',
   // Focus
   focus: '#0059b3',
-  focusRing: 'rgba(0,89,179,0.25)',
+  focusRing: 'rgba(0,89,179,0.7)',
   // Neutral
   neutral: '#6c757d',
 };
@@ -182,16 +182,16 @@ export const defaultColorPresetDark: ColorPreset = {
   textSecondary: '#b0b0b0',
   textTertiary: '#808080',
   textInverse: '#121212',
-  textPlaceholder: '#666666',
+  textPlaceholder: '#949494',
   textDisabled: '#4a4a4a',
   // Border
   borderLight: '#404040',
-  borderMedium: '#505050',
-  borderStrong: '#606060',
+  borderMedium: '#777777',
+  borderStrong: '#8c8c8c',
   borderInverse: 'rgba(0,0,0,0.3)',
   // Focus
   focus: '#4dabf7',
-  focusRing: 'rgba(77,171,247,0.25)',
+  focusRing: 'rgba(77,171,247,0.7)',
   // Neutral
   neutral: '#9e9e9e',
 };

@@ -98,11 +98,11 @@
     textPlaceholder: 'Input placeholders',
     textDisabled: 'Disabled elements',
     borderLight: 'Subtle dividers',
-    borderMedium: 'Default inputs',
+    borderMedium: 'Edge of inputs and other controls',
     borderStrong: 'Focus, emphasized',
     borderInverse: 'On dark backgrounds',
     focus: 'Focus indicator',
-    focusRing: 'Focus ring shadow',
+    focusRing: 'Ring around a focused element',
     neutral: 'Neutral UI elements',
   };
 

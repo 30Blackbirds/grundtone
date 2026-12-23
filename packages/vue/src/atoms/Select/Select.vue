@@ -153,8 +153,7 @@
 
     // Placeholder state
     &--placeholder {
-      color: tokens.color('text-secondary');
-      opacity: 0.7;
+      color: tokens.color('text-placeholder');
     }
 
     // Sizes (match input)
@@ -183,7 +182,7 @@
       &:focus {
         border-color: tokens.color('error');
         box-shadow: 0 0 0 3px
-          color-mix(in srgb, tokens.color('error') 25%, transparent);
+          color-mix(in srgb, tokens.color('error') 70%, transparent);
       }
     }
 

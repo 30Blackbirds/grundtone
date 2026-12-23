@@ -54,10 +54,11 @@ Optional CSS tokens (set them on `:root` or any element; each has a default wher
 `--titlebar-stripe-offset`, `--titlebar-height`, `--titlebar-close-size`, `--rise-distance`,
 `--rise-duration`.
 
-Text colours: `text-secondary` for supporting text on `background` and `surface-raised`; `text` on
-`surface`, `surface-alt` and tints, where `text-secondary` is under 4.5:1 in light mode.
+Text colours: `text-secondary` for supporting text on every plain surface; `text` on tints.
 `text-tertiary` (2.07:1 on white) is for decoration only: separators and decorative icons, never
-labels, captions or placeholders. Red text on `surface` is `error-dark`, not `error`.
+labels, captions or placeholders. Red text on a tint is `error-dark`, not `error`. Control borders
+are `border-medium` (3:1 or more); `border-light` is for dividers. The default values are checked in
+`packages/core/src/theme-contrast.test.ts`.
 
 Dark mode follows the system. `data-theme="dark"` or `"light"` on `<html>` picks one mode for every
 colour token.

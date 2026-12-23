@@ -207,7 +207,7 @@
       "
       :class="`${base}__suggestions`"
     >
-      <li :class="`${base}__suggestion`" style="opacity: 0.6; cursor: default">
+      <li :class="`${base}__no-results`">
         {{ noResultsText }}
       </li>
     </ul>
@@ -237,8 +237,8 @@
         box-shadow tokens.duration('fast') tokens.ease('ease');
 
       &::placeholder {
-        color: tokens.color('text-secondary');
-        opacity: 0.7;
+        color: tokens.color('text-placeholder');
+        opacity: 1;
       }
 
       &:focus {
@@ -350,6 +350,18 @@
       &--highlighted {
         background: tokens.color('surface-alt');
       }
+
+      &::before,
+      &::marker {
+        content: none;
+      }
+    }
+
+    &__no-results {
+      padding: 0.375rem 1rem;
+      font-size: tokens.font-size('sm');
+      color: tokens.color('text-secondary');
+      list-style: none;
 
       &::before,
       &::marker {
