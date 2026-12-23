@@ -33,6 +33,9 @@ export default defineNuxtPlugin((nuxtApp) => {
 ```
 :::
 
+For the pixel look, provide `pixelIconRegistry` instead. It has the same names, see
+[Two sets](/icons/#two-sets-line-and-pixel).
+
 ### 2. Use the component
 
 ```vue
@@ -51,6 +54,25 @@ import { GTIcon } from '@grundtone/vue';
 ```
 
 In Nuxt, `GTIcon` is auto-imported — no explicit import needed.
+
+## Switching sets at runtime
+
+Provide a reactive copy and assign the other set into it. Every icon on the page follows:
+
+```ts
+import { shallowReactive } from 'vue';
+import { iconRegistry, pixelIconRegistry } from '@grundtone/icons';
+import { GT_ICON_REGISTRY_KEY } from '@grundtone/vue';
+
+const icons = shallowReactive({ ...iconRegistry });
+app.provide(GT_ICON_REGISTRY_KEY, icons);
+
+export function usePixelIcons(on: boolean) {
+  Object.assign(icons, on ? pixelIconRegistry : iconRegistry);
+}
+```
+
+This puts both sets in the bundle.
 
 ## Sizes
 

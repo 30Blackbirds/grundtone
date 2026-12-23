@@ -214,7 +214,7 @@ All packages are published to npm under the `@grundtone` scope.
 | [`@grundtone/core`](./packages/core)                   | Theme system, config, types (incl. icon types), branding       |
 | [`@grundtone/design-system`](./packages/design-system) | SCSS tokens, utilities, components, CSS + vanilla JS behaviors |
 | [`@grundtone/utils`](./packages/utils)                 | Validation, formatting, ID generation                          |
-| [`@grundtone/icons`](./packages/icons)                 | SVG icon registry (auto-generated)                             |
+| [`@grundtone/icons`](./packages/icons)                 | SVG icons in two looks, line and pixel (auto-generated)        |
 | [`@grundtone/vue`](./packages/vue)                     | Vue 3 component library and composables                        |
 | [`@grundtone/nuxt`](./packages/nuxt)                   | Nuxt module with auto-imports                                  |
 | [`@grundtone/react-native`](./packages/react-native)   | React Native theme provider and hooks                          |

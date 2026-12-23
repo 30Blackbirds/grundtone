@@ -3,8 +3,9 @@
 ## Adding to @grundtone/icons
 
 1. Add a 24×24 SVG file to a category folder in `packages/icons/src/icons/svg/{category}/`
-2. Run `pnpm generate:icons` to regenerate the typed registry
-3. Use it immediately: `<GTIcon name="your-icon" />`
+2. Add its pixel drawing as `packages/icons/src/icons/pixel/{name}.txt`, see [below](#pixel-drawings)
+3. Run `pnpm generate:icons` to regenerate the typed registries. It stops if one of the two is missing
+4. Use it immediately: `<GTIcon name="your-icon" />`
 
 Icons are organized by category using subdirectories:
 
@@ -30,13 +31,41 @@ SVG files placed directly in `svg/` (without a subdirectory) get the `general` c
 - Stroke-based: `fill="none" stroke="currentColor" stroke-width="1.5"`
 - Kebab-case filenames: `my-icon.svg` → `name="my-icon"`
 
+### Pixel drawings
+
+A pixel icon is a text file of 16 lines with 16 characters each: `#` is a pixel, `.` is empty. This
+is `menu.txt`:
+
+```text
+................
+................
+................
+.##############.
+.##############.
+................
+................
+.##############.
+.##############.
+................
+................
+.##############.
+.##############.
+................
+................
+................
+```
+
+- Lines are one pixel wide. Use two pixels for the strokes that carry the meaning, such as an arrow
+- Keep the outer row and column empty where the shape allows it
+- Prefer straight and 45 degree lines; round a corner by leaving out its pixel
+
 ### Using Heroicons
 
 Browse the full set at [heroicons.com](https://heroicons.com), then drop the SVGs you need into the appropriate category folder:
 
 1. Download the **outline** variant SVG from [heroicons.com](https://heroicons.com)
 2. Save it to `packages/icons/src/icons/svg/{category}/` (e.g. `action/heart.svg`)
-3. Run `pnpm generate:icons`
+3. Draw its [pixel version](#pixel-drawings) and run `pnpm generate:icons`
 4. Use it: `<GTIcon name="heart" />`
 
 Heroicons use the same 24×24 grid with `currentColor` strokes, so they work out of the box. Only the icons you add are included in your bundle.

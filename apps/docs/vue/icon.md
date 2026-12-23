@@ -28,7 +28,7 @@ import { GTIcon } from '@grundtone/vue';
 
 ## Available Icons
 
-All icons are defined as SVG files in `@grundtone/icons` and auto-generated into a typed registry. Add a new SVG to `packages/icons/src/icons/svg/` and run `pnpm --filter @grundtone/icons generate:icons` — it's immediately available in `<GTIcon>`.
+All icons are defined as SVG files in `@grundtone/icons` and auto-generated into a typed registry. The same names also exist as pixel drawings in `pixelIconRegistry`; provide that one to switch the look, see [Two sets](/icons/#two-sets-line-and-pixel).
 
 Click an icon to copy its name.
 
@@ -85,8 +85,9 @@ Icons work naturally inside `<GTButton>`:
 ## Adding custom icons
 
 1. Add a 24x24 SVG file to a category folder in `packages/icons/src/icons/svg/{category}/`
-2. Run `pnpm --filter @grundtone/icons generate:icons` to regenerate the typed registry
-3. Use it immediately: `<GTIcon name="your-icon" />`
+2. Add its [pixel drawing](/icons/custom-icons#pixel-drawings) in `packages/icons/src/icons/pixel/{name}.txt`
+3. Run `pnpm --filter @grundtone/icons generate:icons` to regenerate the typed registries
+4. Use it immediately: `<GTIcon name="your-icon" />`
 
 Icons are organized by category using subdirectories:
 
@@ -117,7 +118,7 @@ Browse the full set at [heroicons.com](https://heroicons.com), then drop the SVG
 
 1. Download the outline variant SVG from [heroicons.com](https://heroicons.com)
 2. Save it to `packages/icons/src/icons/svg/{category}/` (e.g. `action/heart.svg`)
-3. Run `pnpm --filter @grundtone/icons generate:icons`
+3. Draw its [pixel version](/icons/custom-icons#pixel-drawings) and run `pnpm --filter @grundtone/icons generate:icons`
 4. Use it: `<GTIcon name="heart" />`
 
 Heroicons use the same 24x24 grid with `currentColor` strokes, so they work out of the box with no modifications. Only the icons you add are included in your bundle.

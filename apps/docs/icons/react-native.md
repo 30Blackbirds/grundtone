@@ -21,6 +21,9 @@ function App() {
 }
 ```
 
+For the pixel look, pass `pixelIconRegistry` instead. It has the same names, see
+[Two sets](/icons/#two-sets-line-and-pixel). Keep the value in state to switch while the app runs.
+
 ### 2. Use the component
 
 ```tsx

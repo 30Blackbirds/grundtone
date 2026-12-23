@@ -1,19 +1,30 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue';
-  import { iconRegistry, iconCategories } from '@grundtone/icons';
+  import {
+    iconRegistry,
+    iconCategories,
+    pixelIconRegistry,
+    type IconName,
+  } from '@grundtone/icons';
   import { GTIcon } from '../../../../../packages/vue/src/atoms/Icon';
 
   const copied = ref<string | null>(null);
 
+  const sets = {
+    line: { label: 'Line', registry: iconRegistry },
+    pixel: { label: 'Pixel', registry: pixelIconRegistry },
+  };
+  const set = ref<keyof typeof sets>('line');
+
   const grouped = computed(() => {
-    const map: Record<string, string[]> = {};
+    const map: Record<string, IconName[]> = {};
     for (const cat of iconCategories) {
       map[cat] = [];
     }
     for (const [name, def] of Object.entries(iconRegistry)) {
       const cat = def.category;
       if (!map[cat]) map[cat] = [];
-      map[cat].push(name);
+      map[cat].push(name as IconName);
     }
     return map;
   });
@@ -30,6 +41,13 @@
 </script>
 
 <template>
+  <fieldset class="icon-gallery__sets">
+    <legend>Icon set</legend>
+    <label v-for="(option, key) in sets" :key="key">
+      <input v-model="set" type="radio" name="icon-set" :value="key" />
+      {{ option.label }}
+    </label>
+  </fieldset>
   <div
     v-for="(icons, category) in grouped"
     :key="category"
@@ -44,7 +62,7 @@
         :title="`Click to copy: ${name}`"
         @click="copyName(name)"
       >
-        <GTIcon :name="name" size="lg" />
+        <GTIcon :icon="sets[set].registry[name]" size="xl" />
         <span class="icon-gallery__name">{{ name }}</span>
         <span v-if="copied === name" class="icon-gallery__copied">copied!</span>
       </div>
@@ -56,6 +74,28 @@
 </template>
 
 <style scoped>
+  .icon-gallery__sets {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+  }
+
+  .icon-gallery__sets legend {
+    float: left;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .icon-gallery__sets label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    cursor: pointer;
+  }
+
   .icon-gallery__category {
     margin-bottom: 20px;
   }

@@ -56,7 +56,7 @@ export function iconsMarkdown(icons: IconDoc[], total: number): string {
   const categories = [...new Set(icons.map(i => i.category))];
   return [
     `# Icons in @grundtone/icons — ${icons.length} of ${total}`,
-    '\nUse: `<GTIcon name="…" />`\n',
+    '\nUse: `<GTIcon name="…" />`. Every name exists in both looks: provide `iconRegistry` (lines, the default) or `pixelIconRegistry` (pixels) as the registry.\n',
     ...categories.map(category => {
       const names = icons.filter(i => i.category === category);
       return `- **${category}**: ${names.map(i => i.name).join(', ')}`;

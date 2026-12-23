@@ -205,11 +205,11 @@ Without arguments it lists every icon by category.
 Arguments: `{ "query": "arrow left" }`
 
 ```text
-# Icons in @grundtone/icons — 3 of 60
+# Icons in @grundtone/icons — 5 of 112
 
-Use: `<GTIcon name="…" />`
+Use: `<GTIcon name="…" />`. Every name exists in both looks: provide `iconRegistry` (lines, the default) or `pixelIconRegistry` (pixels) as the registry.
 
-- **navigation**: arrow-left, arrow-right, chevron-left
+- **navigation**: arrow-left, arrow-down, arrow-right, arrow-up, chevron-left
 ```
 
 When nothing matches, the answer names the categories. Structured data: `{ count, categories, icons:
