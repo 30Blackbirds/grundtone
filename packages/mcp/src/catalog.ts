@@ -1,33 +1,34 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { basename, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { readCssVars, type CssVarDoc } from './css-vars.js';
+import { kebab } from './names.js';
+import { readVueApi, type VueApi } from './vue-api.js';
 
 // ── Catalog shape ──────────────────────────────────────────────────────────
-// The catalog is generated from the @grundtone/vue source (component prop
-// interfaces + exports), the design-system colour defaults, and the pending
-// changesets. It is the machine-readable API surface the MCP server serves so
+// The catalog is generated from the @grundtone/vue source (the API each `.vue`
+// file declares + exports), the docs pages, the design-system token defaults,
+// the icon registry, and the pending changesets. It is the machine-readable API surface the MCP server serves so
 // agents get accurate, version-locked knowledge without reading the repo.
 
-export interface PropDoc {
-  name: string;
-  type: string;
-  optional: boolean;
-  description: string;
-}
-
-export interface ComponentDoc {
+export interface ComponentDoc extends VueApi {
   /** Exported name, e.g. "GTDrawer". */
   name: string;
-  /** atom | molecule. */
+  /** atom | molecule | provider. */
   kind: string;
   /** Import path, e.g. "@grundtone/vue". */
   importPath: string;
   /** Source folder under packages/vue/src, e.g. "molecules/Accordion". */
   folder: string;
-  /** One-line summary derived from the leading file/interface comment. */
-  summary: string;
-  props: PropDoc[];
+  /** Page on the docs site; missing when the component has none. */
+  docsUrl?: string;
+  /** `--gt-*` custom properties a theme or page can set or read. */
+  cssVars: CssVarDoc[];
+}
+
+export interface IconDoc {
+  name: string;
+  category: string;
 }
 
 export interface TokenGroup {
@@ -48,109 +49,110 @@ export interface Catalog {
   vueVersion: string;
   components: ComponentDoc[];
   tokens: TokenGroup[];
+  icons: IconDoc[];
   changelog: ChangelogEntry[];
 }
 
-// ── Component extraction (TypeScript compiler API) ───────────────────────────
+// ── Components ───────────────────────────────────────────────────────────────
 
-function jsDocText(node: ts.Node): string {
-  const docs = (node as any).jsDoc as ts.JSDoc[] | undefined;
-  const comment = docs?.[0]?.comment;
-  if (!comment) return '';
-  return typeof comment === 'string'
-    ? comment.replace(/\s+/g, ' ').trim()
-    : comment
-        .map(c => c.text)
-        .join('')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
+export const DOCS_URL = 'https://docs.grundtone.dev';
 
-function extractProps(typesPath: string): {
-  props: PropDoc[];
-  summary: string;
-} {
-  if (!existsSync(typesPath)) return { props: [], summary: '' };
-  const text = readFileSync(typesPath, 'utf8');
-  const sf = ts.createSourceFile(typesPath, text, ts.ScriptTarget.Latest, true);
-  const props: PropDoc[] = [];
-  let summary = '';
-
-  for (const stmt of sf.statements) {
-    if (!ts.isInterfaceDeclaration(stmt)) continue;
-    // `FooSlotProps` types a slot's scope, not the component's props.
-    if (!/(?<!Slot)Props$/.test(stmt.name.text)) continue;
-    if (!summary) summary = jsDocText(stmt);
-    for (const member of stmt.members) {
-      if (!ts.isPropertySignature(member) || !member.name) continue;
-      props.push({
-        name: member.name.getText(sf),
-        type: member.type
-          ? member.type.getText(sf).replace(/\s+/g, ' ')
-          : 'unknown',
-        optional: !!member.questionToken,
-        description: jsDocText(member),
-      });
-    }
-  }
-  return { props, summary };
+interface VueExport {
+  name: string;
+  /** File name in the folder, e.g. "TabPanel.vue". */
+  file: string;
 }
 
 /**
- * ALLE komponenter en mappe eksporterer — ikke kun den første.
+ * EVERY component a folder exports, not only the first.
  *
- * 🔴 Målt 2026-08-23 ([backstage]s fund): `.match()` uden `/g` returnerer kun
- * første træf, og seks mapper eksporterer to komponenter hver — Accordion,
- * Carousel, Chart, SummaryList, Tabs, Toast. Kataloget tabte derfor
- * GTAccordionItem, GTCarouselSlide, GTChartLegend, GTSummaryItem, GTTabPanel og
+ * 🔴 Measured 2026-08-23: `.match()` without `/g` returns only the first hit,
+ * and six folders export two components each (Accordion, Carousel, Chart,
+ * SummaryList, Tabs, Toast). The catalog therefore lost GTAccordionItem,
+ * GTCarouselSlide, GTChartLegend, GTSummaryItem, GTTabPanel and
  * GTToastContainer.
  *
- * **Fraværet så ud som "komponenten findes ikke" frem for "værktøjet så den
- * ikke".** Backstage konkluderede først, at grundtone intet masonry havde —
- * på en komponent, der lå i pakken, de havde installeret. Et opslags-værktøj,
- * der udelader, er værre end et der fejler: fejlen kan ses.
+ * **The absence looked like "the component does not exist" rather than "the
+ * tool did not see it".** A lookup tool that leaves things out is worse than
+ * one that fails: a failure can be seen.
  *
- * Antagelsen bag fejlen var "én komponent pr. mappe", og den var aldrig sand.
+ * The assumption behind the bug was "one component per folder", and it was
+ * never true. For the same reason every component gets the API of its OWN
+ * `.vue` file: shared props made GTTabs look as if it needed an `id`.
  */
-function extractExportNames(indexPath: string): string[] {
+function extractVueExports(indexPath: string): VueExport[] {
   if (!existsSync(indexPath)) return [];
   const text = readFileSync(indexPath, 'utf8');
-  return [...text.matchAll(/export\s*\{\s*default\s+as\s+(GT\w+)/g)].map(
-    m => m[1],
-  );
+  return [
+    ...text.matchAll(
+      /export\s*\{\s*default\s+as\s+(\w+)\s*,?\s*\}\s*from\s*'\.\/(\w+\.vue)'/g,
+    ),
+  ].map(m => ({ name: m[1], file: m[2] }));
 }
 
-function scanComponents(vueSrc: string, importPath: string): ComponentDoc[] {
+/** Folder with its exports; the root folder holds the theme provider. */
+function componentFolders(vueSrc: string): { kind: string; folder: string }[] {
+  const folders = (['atoms', 'molecules'] as const).flatMap(group => {
+    const dir = join(vueSrc, group);
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true })
+      .filter(entry => entry.isDirectory())
+      .map(entry => ({
+        kind: group.slice(0, -1),
+        folder: `${group}/${entry.name}`,
+      }));
+  });
+  return [...folders, { kind: 'provider', folder: '.' }];
+}
+
+/** `molecules/MenuBar` is documented in apps/docs/vue/menu-bar.md. */
+function docsPage(root: string, folder: string, file: string) {
+  const name = folder === '.' ? file.replace('.vue', '') : basename(folder);
+  const page = `vue/${kebab(name)}`;
+  return existsSync(join(root, 'apps/docs', `${page}.md`))
+    ? `${DOCS_URL}/${page}.html`
+    : undefined;
+}
+
+function scanComponents(root: string, importPath: string): ComponentDoc[] {
+  const vueSrc = join(root, 'packages/vue/src');
   const out: ComponentDoc[] = [];
-  for (const kind of ['atoms', 'molecules'] as const) {
-    const dir = join(vueSrc, kind);
-    if (!existsSync(dir)) continue;
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const compDir = join(dir, entry.name);
-      const names = extractExportNames(join(compDir, 'index.ts'));
-      if (names.length === 0) continue; // not an exported component
-      const { props, summary } = extractProps(join(compDir, 'types.ts'));
-      // Props og summary er pr. MAPPE, ikke pr. komponent: en sekundaer
-      // eksport deler types.ts med sin primaere. At liste den med delte props
-      // er mindre forkert end at udelade den — fravaeret laeses som "findes
-      // ikke", en delt beskrivelse laeses som en beskrivelse.
-      for (const name of names) {
-        out.push({
-          name,
-          kind: kind.slice(0, -1),
-          importPath,
-          folder: `${kind}/${entry.name}`,
-          summary,
-          props,
-        });
-      }
+  for (const { kind, folder } of componentFolders(vueSrc)) {
+    const dir = join(vueSrc, folder);
+    const exports = extractVueExports(join(dir, 'index.ts'));
+    if (exports.length === 0) continue; // not an exported component
+    const cssVars = readCssVars(
+      dir,
+      exports.map(e => e.name),
+    );
+    for (const { name, file } of exports) {
+      out.push({
+        name,
+        kind,
+        importPath,
+        folder,
+        docsUrl: docsPage(root, folder, file),
+        ...readVueApi(join(dir, file)),
+        cssVars: cssVars.get(name) ?? [],
+      });
     }
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-// ── Token extraction (design-system colour defaults) ─────────────────────────
+// ── Icons ────────────────────────────────────────────────────────────────────
+
+/** Names and categories from the generated @grundtone/icons registry. */
+function extractIcons(root: string): IconDoc[] {
+  const path = join(root, 'packages/icons/src/icons/registry.generated.ts');
+  if (!existsSync(path)) return [];
+  const entries = readFileSync(path, 'utf8').matchAll(
+    /^ {2}'?([\w-]+)'?: \{\n[\s\S]*?^ {4}category: '([^']+)',\n {2}\},/gm,
+  );
+  return [...entries].map(m => ({ name: m[1], category: m[2] }));
+}
+
+// ── Token extraction (design-system defaults) ───────────────────────────────
 
 function extractScssMap(
   scssPath: string,
@@ -337,7 +339,6 @@ function extractChangelog(root: string): ChangelogEntry[] {
 // ── Build ────────────────────────────────────────────────────────────────────
 
 export function buildCatalog(root: string): Catalog {
-  const vueSrc = join(root, 'packages/vue/src');
   let vueVersion = 'unknown';
   try {
     vueVersion = JSON.parse(
@@ -349,8 +350,9 @@ export function buildCatalog(root: string): Catalog {
   return {
     generatedFrom: '@grundtone/vue source',
     vueVersion,
-    components: scanComponents(vueSrc, '@grundtone/vue'),
+    components: scanComponents(root, '@grundtone/vue'),
     tokens: extractTokens(root),
+    icons: extractIcons(root),
     changelog: extractChangelog(root),
   };
 }
@@ -367,6 +369,7 @@ if (isMain) {
   console.error(
     `catalog.json: ${catalog.components.length} components, ` +
       `${catalog.tokens.reduce((n, g) => n + Object.keys(g.tokens).length, 0)} tokens, ` +
+      `${catalog.icons.length} icons, ` +
       `${catalog.changelog.length} changelog entries (vue ${catalog.vueVersion})`,
   );
 }

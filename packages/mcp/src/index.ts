@@ -3,7 +3,8 @@
  * grundtone-mcp-server
  *
  * Serves a machine-readable catalog of the @grundtone/vue design system —
- * component APIs (props/types/docs), design tokens, and recent changes — so
+ * component APIs (props, slots, events, CSS custom properties, docs links),
+ * design tokens, icons, and recent changes — so
  * agents building UIs across projects get accurate, version-locked knowledge
  * without reading the grundtone source. The catalog is generated from source
  * (see catalog.ts) at build time and read here at runtime.
@@ -15,15 +16,17 @@ import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { buildCatalog, type Catalog, type ComponentDoc } from './catalog.js';
+import { buildCatalog, type Catalog } from './catalog.js';
+import { componentMarkdown, iconsMarkdown } from './markdown.js';
+import { rankByTerms, searchTerms } from './search.js';
 
 const CHARACTER_LIMIT = 25000;
+const here = dirname(fileURLToPath(import.meta.url));
 
 // Prefer the pre-generated catalog (ships with the package, version-locked to
 // the installed @grundtone/vue). Fall back to building live from a repo root
 // (GRUNDTONE_ROOT) for local dev inside the monorepo.
 function loadCatalog(): Catalog {
-  const here = dirname(fileURLToPath(import.meta.url));
   const bundled = join(here, '..', 'catalog.json');
   if (existsSync(bundled)) {
     return JSON.parse(readFileSync(bundled, 'utf8')) as Catalog;
@@ -35,20 +38,10 @@ function loadCatalog(): Catalog {
 const catalog = loadCatalog();
 const byName = new Map(catalog.components.map(c => [c.name.toLowerCase(), c]));
 
-function componentMarkdown(c: ComponentDoc): string {
-  const lines = [
-    `# ${c.name} (${c.kind})`,
-    c.summary ? `\n${c.summary}` : '',
-    `\n\`import { ${c.name} } from '${c.importPath}'\``,
-    '\n## Props',
-  ];
-  if (!c.props.length) lines.push('_No documented props._');
-  for (const p of c.props) {
-    lines.push(
-      `- **${p.name}**${p.optional ? '?' : ''}: \`${p.type}\`${p.description ? ` — ${p.description}` : ''}`,
-    );
-  }
-  return lines.filter(Boolean).join('\n');
+/** The version of this package; package.json is one level up from src and dist. */
+function ownVersion(): string {
+  const text = readFileSync(join(here, '..', 'package.json'), 'utf8');
+  return (JSON.parse(text) as { version: string }).version;
 }
 
 function capText(text: string): string {
@@ -58,7 +51,7 @@ function capText(text: string): string {
 
 const server = new McpServer({
   name: 'grundtone-mcp-server',
-  version: '0.1.0',
+  version: ownVersion(),
 });
 
 server.registerTool(
@@ -66,7 +59,7 @@ server.registerTool(
   {
     title: 'List Grundtone components',
     description:
-      'List every @grundtone/vue component (atoms + molecules) with its kind and one-line summary. Use this first to discover what the design system offers before building UI, so you reuse existing components instead of reinventing them.',
+      'List every @grundtone/vue component (atoms, molecules and the theme provider) with its kind and one-line summary. Use this first to discover what the design system offers before building UI, so you reuse existing components instead of reinventing them.',
     inputSchema: {},
     annotations: {
       readOnlyHint: true,
@@ -104,7 +97,7 @@ server.registerTool(
   {
     title: 'Get a Grundtone component API',
     description:
-      'Return the full API of one @grundtone/vue component: every prop with its TypeScript type, optionality, and doc description, plus the import path. Use before writing markup so you pass correct prop names/types. Case-insensitive; accepts "GTButton" or "button".',
+      'Return the full API of one @grundtone/vue component: every prop with its TypeScript type, optionality, default and description, its slots with their scope, its events with their payload, the --gt-* CSS custom properties it reads or sets, the import path and the docs page. Use before writing markup so you pass correct names and types. Case-insensitive; accepts "GTButton" or "button".',
     inputSchema: {
       name: z
         .string()
@@ -163,25 +156,11 @@ server.registerTool(
     },
   },
   async ({ query }: { query: string }) => {
-    // 🔴 Maalt 2026-08-23 ([backstage]s fund): hele forespoergslen blev matchet
-    // som ÉN sammenhaengende streng, saa "grid layout dashboard card panel" gav
-    // nul — mens "card" alene giver GTCard. Et nul fra et opslags-vaerktoej
-    // laeses som "findes ikke", ikke som "for mange ord", og backstage naaede
-    // at konkludere at grundtone intet masonry havde.
-    //
-    // Ord matches nu hver for sig og rangeres efter antal traeffere, saa flere
-    // ord goer svaret BEDRE frem for tomt.
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = (c: (typeof catalog.components)[number], t: string) =>
-      c.name.toLowerCase().includes(t) ||
-      c.summary.toLowerCase().includes(t) ||
-      c.props.some(p => p.name.toLowerCase().includes(t));
-
-    const hits = catalog.components
-      .map(c => ({ c, score: terms.filter(t => matches(c, t)).length }))
-      .filter(h => h.score > 0)
-      .sort((a, b) => b.score - a.score || a.c.name.localeCompare(b.c.name))
-      .map(h => h.c);
+    const hits = rankByTerms(catalog.components, query, c => [
+      c.name,
+      c.summary,
+      ...c.props.map(p => p.name),
+    ]);
     const output = {
       query,
       count: hits.length,
@@ -191,9 +170,11 @@ server.registerTool(
         summary: c.summary,
       })),
     };
-    // Bygget foer strengen: en indlejret template literal er svaerere at
-    // laese end den er kort (S4624).
-    const quoted = terms.map(t => '"' + t + '"').join(', ');
+    // Built before the string: a nested template literal is harder to read
+    // than it is short (S4624).
+    const quoted = searchTerms(query)
+      .map(t => '"' + t + '"')
+      .join(', ');
     const md = hits.length
       ? [
           `# Matches for "${query}" — ${hits.length}`,
@@ -255,6 +236,48 @@ server.registerTool(
     return {
       content: [{ type: 'text', text: capText(md) }],
       structuredContent: output,
+    };
+  },
+);
+
+server.registerTool(
+  'grundtone_search_icons',
+  {
+    title: 'Search Grundtone icons',
+    description:
+      'Search or list the icon names in @grundtone/icons, for `<GTIcon name="…" />` and every prop that takes an icon name. Words are matched SEPARATELY against name and category and ranked by how many hit. Without arguments it lists every icon by category. Use before naming an icon, so you pick one that exists.',
+    inputSchema: {
+      query: z
+        .string()
+        .optional()
+        .describe('Words to match, e.g. "arrow left". Omit to list all.'),
+      category: z
+        .string()
+        .optional()
+        .describe('Optional category filter, e.g. "navigation".'),
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  async ({ query, category }: { query?: string; category?: string }) => {
+    const inCategory = category
+      ? catalog.icons.filter(i => i.category === category)
+      : catalog.icons;
+    const icons = query?.trim()
+      ? rankByTerms(inCategory, query, i => [i.name, i.category])
+      : inCategory;
+    const categories = [...new Set(catalog.icons.map(i => i.category))];
+    const md = icons.length
+      ? iconsMarkdown(icons, catalog.icons.length)
+      : `No icon matches. Categories: ${categories.join(', ')}. ` +
+        `Call without arguments to list all ${catalog.icons.length} icons.`;
+    return {
+      content: [{ type: 'text', text: capText(md) }],
+      structuredContent: { count: icons.length, categories, icons },
     };
   },
 );
