@@ -75,15 +75,15 @@ Error messages appear between the label and the fields, replacing help text. All
 
 ### Custom field labels
 
-Default labels are "Dag", "Måned", "År". Override for other languages:
+The default labels are "Day", "Month" and "Year". Override them for other languages:
 
 ```vue
 <GTDateInput
   v-model="date"
-  label="Date of birth"
-  day-label="Day"
-  month-label="Month"
-  year-label="Year"
+  label="Fødselsdato"
+  day-label="Dag"
+  month-label="Måned"
+  year-label="År"
 />
 ```
 
@@ -141,7 +141,7 @@ The built-in texts are English. Pass Danish ones as props:
 ## Accessibility
 
 - `role="group"` on the date wrapper with `aria-labelledby`
-- Each field has its own `<label>` (Dag, Måned, År)
+- Each field has its own `<label>` (Day, Month, Year)
 - `aria-required` set on all fields when `required` is true
 - `aria-invalid` set on all fields when `errorText` is present
 - `aria-describedby` links the group to help or error text
