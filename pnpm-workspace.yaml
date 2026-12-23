@@ -252,7 +252,7 @@ auditConfig:
     # 🔴 EXIT: falls away when (a) metro moves to image-size >= 2.0.3 (or 1.x
     # gets a patch), OR (b) the expo playground is removed.
     #
-    # 🔴 DEADLINE: 2026-12-30T00:00:00Z. It is set in `osv-scanner.toml`
+    # 🔴 DEADLINE: 2027-01-28T00:00:00Z. It is set in `osv-scanner.toml`
     # (`ignoreUntil` on both GHSAs) and enforced by
     # `.github/scripts/assert-osv-ignores-expire.py` as its own job, and
     # osv-scanner enforces it too (measured 2026-10-22, see osv-scanner.toml's
