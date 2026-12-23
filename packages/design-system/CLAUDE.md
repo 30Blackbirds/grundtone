@@ -74,10 +74,12 @@ prefix in Vue.
 | Menu Bar      | `.menu-bar`      | `__start`, `__menus`, `__end` (holds `.overflow-menu`)                                                                            |
 | Select        | `.select`        | `--sm`, `--md`, `--lg`, `--error`                                                                                                 |
 | Skip Link     | `.skip-link`     | (visible on `:focus` only)                                                                                                        |
+| Split Pane    | `.split-pane`    | `--horizontal/vertical`, `--stacked`, `--dragging`, `__pane--start/end`, `__divider`                                              |
 | Sortable List | `.sortable-list` | `__item` (`--dragging`, `--move`), `__handle`, `__content`, `__moves` (`__up`, `__down`), `__actions`, `--dragging`, `--disabled` |
 | Status Lamp   | `.status-lamp`   | `--ok/warning/error/idle/busy/scheduled`, `--pulse` with busy, `--sm`, `--md`                                                     |
 | Tabs          | `.tabs`          | `--underline`, `--segment`, `--pill`                                                                                              |
 | Toggle        | `.toggle`        | `--sm`, `--md`, `--lg`, `--checked`                                                                                               |
+| Tree View     | `.tree-view`     | `__tree`, `__group`, `__item`, `__row` (`--actions`), `__toggle--open`, `__actions`                                               |
 
 ### Form field pattern
 

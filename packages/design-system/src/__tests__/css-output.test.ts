@@ -514,6 +514,55 @@ describe('menu bar and status lamp', () => {
   });
 });
 
+describe('tree view and split pane', () => {
+  it.each([
+    '.tree-view',
+    '.tree-view__tree',
+    '.tree-view__group',
+    '.tree-view__row',
+    '.tree-view__row--actions',
+    '.tree-view__chevron',
+    '.tree-view__toggle--open .tree-view__chevron',
+    '.tree-view__label',
+    '.tree-view__modified',
+    '.tree-view__badge',
+    '.tree-view__actions',
+    '.split-pane',
+    '.split-pane--vertical',
+    '.split-pane--stacked',
+    '.split-pane__pane--start',
+    '.split-pane__pane--end',
+    '.split-pane__divider',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('marks the selected and the focused tree row', () => {
+    expect(css).toMatch(
+      /\.tree-view__item\[aria-selected=["']?true["']?\] > \.tree-view__row\s*\{[^}]*inset 3px 0 0/,
+    );
+    expect(css).toMatch(
+      /\.tree-view__item:focus-visible > \.tree-view__row\s*\{[^}]*outline/,
+    );
+  });
+
+  it('sizes the first pane from --gt-split-pane-size', () => {
+    expect(css).toMatch(
+      /\.split-pane__pane--start\s*\{\s*flex: 0 0 var\(--gt-split-pane-size, 50%\)/,
+    );
+  });
+
+  it('animates only without reduced motion and never while dragging', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: no-preference\)\s*\{\s*\.split-pane:not\(\.split-pane--dragging\) > \.split-pane__pane--start\s*\{\s*transition: flex-basis/,
+    );
+    expect(css).toMatch(
+      /prefers-reduced-motion: no-preference\)\s*\{\s*\.tree-view__chevron\s*\{\s*transition: transform/,
+    );
+  });
+});
+
 describe('layout primitives and pagination', () => {
   it.each([
     '.stack',

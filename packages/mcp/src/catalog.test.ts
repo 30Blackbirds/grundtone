@@ -34,6 +34,16 @@ describe('mcp catalog', () => {
     ['GTOverflowMenu', 'molecule', ['open', 'items', 'groups']],
     ['GTMenuBar', 'molecule', ['menus', 'ariaLabel']],
     [
+      'GTTreeView',
+      'molecule',
+      ['items', 'expanded', 'selected', 'label', 'actionsLabel'],
+    ],
+    [
+      'GTSplitPane',
+      'molecule',
+      ['orientation', 'size', 'unit', 'min', 'endMin', 'collapsible'],
+    ],
+    [
       'GTSortableList',
       'molecule',
       [
