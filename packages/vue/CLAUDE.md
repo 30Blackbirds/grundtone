@@ -71,16 +71,17 @@ npm install @grundtone/vue @grundtone/design-system
 
 ## Composables
 
-| Composable                               | Purpose                                                      | Key Return                                                    |
-| ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
-| `useTheme()`                             | Theme context (requires `GrundtoneThemeProvider` ancestor)   | `isDark`, `mode`, `setMode`, `toggleMode`                     |
-| `useField(options?)`                     | Reactive field validation for GTInput                        | `value`, `errorText`, `handlers`, `validate()`, `reset()`     |
-| `useDateField(options?)`                 | Reactive date validation for GTDateInput                     | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
-| `useFormValidation(fields)`              | Aggregate multiple useField/useDateField instances           | `isValid`, `validateAll()`, `resetAll()`                      |
-| `useDawaAutocomplete(options?)`          | Danish address autocomplete (DAWA API)                       | `query`, `results`, `loading`, `search()`                     |
-| `useDebouncedRef(source, ms)`            | Copy of a ref that follows it after a pause                  | read-only `Ref`                                               |
-| `useDownload()`                          | Save a Blob as a file via `downloadBlob` (SSR no-op)         | `download(blob, filename)` → `boolean`                        |
-| `useCommandPaletteShortcut(open, keys?)` | Toggle `open` on ⌘K / Ctrl+K (document listener, mount only) | —                                                             |
+| Composable                                | Purpose                                                                                 | Key Return                                                    |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `useTheme()`                              | Theme context (requires `GrundtoneThemeProvider` ancestor)                              | `isDark`, `mode`, `setMode`, `toggleMode`                     |
+| `useField(options?)`                      | Reactive field validation for GTInput                                                   | `value`, `errorText`, `handlers`, `validate()`, `reset()`     |
+| `useDateField(options?)`                  | Reactive date validation for GTDateInput                                                | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
+| `useFormValidation(fields)`               | Aggregate multiple useField/useDateField instances                                      | `isValid`, `validateAll()`, `resetAll()`                      |
+| `useDawaAutocomplete(options?)`           | Danish address autocomplete (DAWA API)                                                  | `query`, `results`, `loading`, `search()`                     |
+| `useDebouncedRef(source, ms)`             | Copy of a ref that follows it after a pause                                             | read-only `Ref`                                               |
+| `useDownload()`                           | Save a Blob as a file via `downloadBlob` (SSR no-op)                                    | `download(blob, filename)` → `boolean`                        |
+| `useStore(storeOrFactory, { ssrValue? })` | Follow a `@grundtone/utils` store; a factory is owned (disposed, rebuilt on ref change) | read-only `ShallowRef`                                        |
+| `useCommandPaletteShortcut(open, keys?)`  | Toggle `open` on ⌘K / Ctrl+K (document listener, mount only)                            | —                                                             |
 
 ### Validation pattern
 

@@ -80,6 +80,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `useDawaAutocomplete`       | Danish address autocomplete                        |
 | `useDebouncedRef`           | Copy of a ref that follows it after a pause        |
 | `useDownload`               | Save a Blob as a file (SSR-safe no-op)             |
+| `useStore`                  | Follow a store from `@grundtone/utils` as a ref    |
 | `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
 `provideDialogDefaults` (or `app.provide(GT_DIALOG_DEFAULTS_KEY, …)`) sets the default `variant`,
