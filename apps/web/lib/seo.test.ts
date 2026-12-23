@@ -17,18 +17,18 @@ describe('pageSeo', () => {
     const { link, meta } = pageSeo({ path: '/studio' });
     expect(link[0]).toEqual({
       rel: 'canonical',
-      href: 'https://grundtone.com/studio',
+      href: 'https://grundtone.dev/studio',
     });
     expect(meta).toContainEqual({
       property: 'og:url',
-      content: 'https://grundtone.com/studio',
+      content: 'https://grundtone.dev/studio',
     });
   });
 
   // 🔴 Forsiden er '/' og må ikke blive '' eller '//' — en canonical der peger
   // på et andet URL end siden selv, beder om at blive afindekseret.
   it('holder forsidens canonical på præcis roden', () => {
-    expect(pageSeo({ path: '/' }).link[0].href).toBe('https://grundtone.com/');
+    expect(pageSeo({ path: '/' }).link[0].href).toBe('https://grundtone.dev/');
   });
 
   // 🔴 Kernen i den fejl artefakt-gaten fandt: sættes og:title uden
@@ -81,7 +81,7 @@ describe('site-wide constants are pinned verbatim', () => {
   });
 
   it('har ingen afsluttende skråstreg i SITE_URL', () => {
-    expect(SITE_URL).toBe('https://grundtone.com');
+    expect(SITE_URL).toBe('https://grundtone.dev');
     expect(SITE_URL.endsWith('/')).toBe(false);
   });
 });
