@@ -36,9 +36,7 @@ No external runtime dependencies. Produces standalone CSS/SCSS output.
 
 ### @grundtone/utils
 
-| Library | License | Purpose |
-|---|---|---|
-| [Vue](https://vuejs.org/) | MIT | Peer dependency — reactivity system |
+No third-party libraries at runtime.
 
 ---
 

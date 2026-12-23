@@ -118,7 +118,8 @@ Changelogs are created in each package's `CHANGELOG.md` file when running `pnpm 
 ### Package Structure and Dependencies
 
 - **@grundtone/core** - Foundation types, constants, base interfaces
-- **@grundtone/utils** - Utilities, formatters, validation (depends on core)
+- **@grundtone/utils** - Utilities, formatters, validation, framework-agnostic stores (no
+  dependencies)
 - **@grundtone/design-system** - SCSS functions, mixins, CSS utilities, grid system (web only)
 - **@grundtone/vue** - Vue 3 components + composables using atomic design (depends on core, utils)
 - **@grundtone/nuxt** - Nuxt module, built and tested against Nuxt 4 (depends on vue)
