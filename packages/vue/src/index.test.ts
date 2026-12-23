@@ -51,6 +51,9 @@ describe('package entry', () => {
     'GTStack',
     'GTMenuBar',
     'GTStatusLamp',
+    'GTSplitPane',
+    'GTTreeView',
+    'GTSortableList',
     'useDownload',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
@@ -62,6 +65,7 @@ describe('package entry', () => {
     'GTFolderList',
     'GTMediaGrid',
     'GTMediaTile',
+    'GTWeekCalendar',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });

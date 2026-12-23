@@ -57,6 +57,15 @@ Use for secondary metadata: categories, filters, keywords. Do not use for primar
 <GTTag label="Verified" icon="check" />
 ```
 
+### Square
+
+Square corners and the mono font, for codes and short labels in dense lists.
+Set `--gt-tag-square-font` to use another font.
+
+```vue
+<GTTag label="R-12" shape="square" size="sm" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -67,6 +76,7 @@ Use for secondary metadata: categories, filters, keywords. Do not use for primar
 | `dismissible` | `boolean` | `false` | Show × button |
 | `selected` | `boolean` | `false` | Selected state (v-model:selected) |
 | `size` | `'sm' \| 'md'` | `'md'` | Size preset |
+| `shape` | `'pill' \| 'square'` | `'pill'` | Round pill, or square corners with the mono font |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `removeLabel` | `(label: string) => string` | `` `Fjern ${label}` `` | Accessible label for the × button; receives the tag label |
 

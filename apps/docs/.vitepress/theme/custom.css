@@ -47,6 +47,19 @@
 }
 
 /*
+ * Neutralize VitePress .vp-doc list styles (indent, gap between items) for the
+ * sortable list, whose rows are an unstyled ul.
+ */
+.vp-doc .gt-sortable-list__list {
+  margin: 0;
+  padding-left: 0;
+}
+
+.vp-doc .gt-sortable-list__item + .gt-sortable-list__item {
+  margin-top: 0;
+}
+
+/*
  * Neutralize VitePress .vp-doc table styles for design-system components.
  * VitePress sets display:block, cell borders, and its own padding/font on all
  * tables inside .vp-doc — this clashes with .table and .structured-list.
