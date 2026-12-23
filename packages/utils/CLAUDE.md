@@ -3,6 +3,31 @@
 Shared validation, formatting, and utility functions for the Grundtone design system. Used by both
 `@grundtone/vue` and `@grundtone/react-native`.
 
+## Layout
+
+No runtime dependencies. One folder per area in `src/`, each a subpath (`@grundtone/utils/store`)
+and part of the root. A new area needs an entry in `tsup.config.ts` and in `exports`;
+`src/package-exports.test.ts` fails otherwise. `src/utils/` and `src/helpers/` hold older files that
+the areas re-export. `src/test/` has fakes and `testStoreContract` and is never published.
+
+## Stores
+
+```typescript
+import { createStore, derive, isClient, listen } from '@grundtone/utils';
+
+const width = createStore(0, set => listen(window, 'resize', () => set(window.innerWidth)), {
+  read: () => window.innerWidth, // get() is right while nothing subscribes
+  ssrValue: 1024, // on a server, where start and read never run
+  signal, // disposes the store when aborted
+});
+const isWide = derive([width], w => w > 800);
+```
+
+`subscribe` reports changes only (`Object.is`), not the current value. `start` runs on the first
+subscriber, its return value on the last unsubscribe. Every function that creates a store must pass
+`testStoreContract` (see `src/store/create-store.test.ts`), and nothing may touch `window` while a
+module loads. Adapters: `useStore` in `@grundtone/vue` and `@grundtone/react-native`.
+
 ## Validation Functions
 
 ```typescript

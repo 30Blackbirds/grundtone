@@ -67,20 +67,21 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTPagination`                    | `page`            | `page` (1-based), `pageSize`, `total`, `showPages`, `siblings`, `ariaLabel`, `ofLabel`, `previousLabel`, `nextLabel`, `pageAriaLabel` (`{page}`). Danish defaults (`1–25 af 240`). Emits `update:page`. Slot `default` `{ from, to, total }`            |
 | `GTSearchField`                   | `string`          | `size` (sm/md/lg), `debounce` (ms), `suggestions`, `label`, `buttonLabel`. Emits `submit`                                                                                                                                                               |
 | `GTTable`                         | `number[]`        | `columns` (`editable`), `rows`, `loading`, `skeletonRows`, `emptyText`, `selectable`, `sortBy`. Emits `edit` (`fail(message)`). Slots `cell-{key}`, `edit-{key}`, `empty`                                                                               |
-| `GTTabs` + `GTTabPanel`           | `string`          | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                                                                                                                                           |
+| `GTTabs` + `GTTabPanel`           | `string`          | `tabs` (required), `variant` (underline/segment/pill), `orientation`; slot `trailing`; panel: `id` (required)                                                                                                                                           |
 
 ## Composables
 
-| Composable                               | Purpose                                                      | Key Return                                                    |
-| ---------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
-| `useTheme()`                             | Theme context (requires `GrundtoneThemeProvider` ancestor)   | `isDark`, `mode`, `setMode`, `toggleMode`                     |
-| `useField(options?)`                     | Reactive field validation for GTInput                        | `value`, `errorText`, `handlers`, `validate()`, `reset()`     |
-| `useDateField(options?)`                 | Reactive date validation for GTDateInput                     | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
-| `useFormValidation(fields)`              | Aggregate multiple useField/useDateField instances           | `isValid`, `validateAll()`, `resetAll()`                      |
-| `useDawaAutocomplete(options?)`          | Danish address autocomplete (DAWA API)                       | `query`, `results`, `loading`, `search()`                     |
-| `useDebouncedRef(source, ms)`            | Copy of a ref that follows it after a pause                  | read-only `Ref`                                               |
-| `useDownload()`                          | Save a Blob as a file via `downloadBlob` (SSR no-op)         | `download(blob, filename)` → `boolean`                        |
-| `useCommandPaletteShortcut(open, keys?)` | Toggle `open` on ⌘K / Ctrl+K (document listener, mount only) | —                                                             |
+| Composable                                | Purpose                                                                                 | Key Return                                                    |
+| ----------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `useTheme()`                              | Theme context (requires `GrundtoneThemeProvider` ancestor)                              | `isDark`, `mode`, `setMode`, `toggleMode`                     |
+| `useField(options?)`                      | Reactive field validation for GTInput                                                   | `value`, `errorText`, `handlers`, `validate()`, `reset()`     |
+| `useDateField(options?)`                  | Reactive date validation for GTDateInput                                                | `dateValue`, `errorText`, `handlers`, `validate()`, `reset()` |
+| `useFormValidation(fields)`               | Aggregate multiple useField/useDateField instances                                      | `isValid`, `validateAll()`, `resetAll()`                      |
+| `useDawaAutocomplete(options?)`           | Danish address autocomplete (DAWA API)                                                  | `query`, `results`, `loading`, `search()`                     |
+| `useDebouncedRef(source, ms)`             | Copy of a ref that follows it after a pause                                             | read-only `Ref`                                               |
+| `useDownload()`                           | Save a Blob as a file via `downloadBlob` (SSR no-op)                                    | `download(blob, filename)` → `boolean`                        |
+| `useStore(storeOrFactory, { ssrValue? })` | Follow a `@grundtone/utils` store; a factory is owned (disposed, rebuilt on ref change) | read-only `ShallowRef`                                        |
+| `useCommandPaletteShortcut(open, keys?)`  | Toggle `open` on ⌘K / Ctrl+K (document listener, mount only)                            | —                                                             |
 
 ### Validation pattern
 

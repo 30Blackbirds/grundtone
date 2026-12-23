@@ -7,6 +7,109 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./browser": {
+      "import": {
+        "types": "./dist/browser.d.mts",
+        "default": "./dist/browser.mjs"
+      },
+      "require": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      }
+    },
+    "./date": {
+      "import": {
+        "types": "./dist/date.d.mts",
+        "default": "./dist/date.mjs"
+      },
+      "require": {
+        "types": "./dist/date.d.ts",
+        "default": "./dist/date.js"
+      }
+    },
+    "./dom": {
+      "import": {
+        "types": "./dist/dom.d.mts",
+        "default": "./dist/dom.mjs"
+      },
+      "require": {
+        "types": "./dist/dom.d.ts",
+        "default": "./dist/dom.js"
+      }
+    },
+    "./format": {
+      "import": {
+        "types": "./dist/format.d.mts",
+        "default": "./dist/format.mjs"
+      },
+      "require": {
+        "types": "./dist/format.d.ts",
+        "default": "./dist/format.js"
+      }
+    },
+    "./keyboard": {
+      "import": {
+        "types": "./dist/keyboard.d.mts",
+        "default": "./dist/keyboard.mjs"
+      },
+      "require": {
+        "types": "./dist/keyboard.d.ts",
+        "default": "./dist/keyboard.js"
+      }
+    },
+    "./store": {
+      "import": {
+        "types": "./dist/store.d.mts",
+        "default": "./dist/store.mjs"
+      },
+      "require": {
+        "types": "./dist/store.d.ts",
+        "default": "./dist/store.js"
+      }
+    },
+    "./text": {
+      "import": {
+        "types": "./dist/text.d.mts",
+        "default": "./dist/text.mjs"
+      },
+      "require": {
+        "types": "./dist/text.d.ts",
+        "default": "./dist/text.js"
+      }
+    },
+    "./timing": {
+      "import": {
+        "types": "./dist/timing.d.mts",
+        "default": "./dist/timing.mjs"
+      },
+      "require": {
+        "types": "./dist/timing.d.ts",
+        "default": "./dist/timing.js"
+      }
+    },
+    "./validation": {
+      "import": {
+        "types": "./dist/validation.d.mts",
+        "default": "./dist/validation.mjs"
+      },
+      "require": {
+        "types": "./dist/validation.d.ts",
+        "default": "./dist/validation.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
   "sideEffects": false,
   "files": [
     "dist/**"
@@ -26,9 +129,6 @@
     "test": "vitest --passWithNoTests",
     "clean": "rimraf .turbo node_modules dist",
     "prepublishOnly": "test -d dist || pnpm run build"
-  },
-  "dependencies": {
-    "@grundtone/core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
