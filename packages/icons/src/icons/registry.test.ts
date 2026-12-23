@@ -139,6 +139,43 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the list icons, each in its category', () => {
+    for (const name of ['grip-vertical', 'more-horizontal']) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe('action');
+    }
+  });
+
+  it('includes the editor, theme, git and layout icons, each in its category', () => {
+    const expected: Record<string, string> = {
+      star: 'action',
+      sun: 'action',
+      moon: 'action',
+      save: 'action',
+      printer: 'action',
+      'file-plus': 'action',
+      'folder-plus': 'action',
+      'more-vertical': 'action',
+      minus: 'action',
+      type: 'action',
+      history: 'action',
+      languages: 'action',
+      'git-compare': 'action',
+      columns: 'navigation',
+      'panel-left': 'navigation',
+      'panel-right': 'navigation',
+      'git-branch': 'object',
+      'git-commit': 'object',
+      hash: 'object',
+      lock: 'object',
+      target: 'object',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
   it.each(Object.entries(iconRegistry))(
     '%s renders with the set look (24px grid, no overrides)',
     (_, icon) => {
