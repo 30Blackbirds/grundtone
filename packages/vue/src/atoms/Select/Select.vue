@@ -131,6 +131,9 @@
     background-color: tokens.color('background');
     color: tokens.color('text');
     font-family: tokens.font-family('base');
+
+    // As the input element does, or the select is shorter than an input of its size
+    line-height: inherit;
     cursor: pointer;
     transition:
       border-color tokens.duration('fast') tokens.ease('ease-out'),

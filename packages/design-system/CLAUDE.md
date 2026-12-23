@@ -78,6 +78,9 @@ prefix in Vue.
 | Tabs        | `.tabs`        | `--underline`, `--segment`, `--pill`                                          |
 | Toggle      | `.toggle`      | `--sm`, `--md`, `--lg`, `--checked`                                           |
 
+`.select` inherits `line-height` like the `input` element reset, so `--sm/md/lg` are as high as
+`.input`. Keep the two in step when either changes.
+
 ### Form field pattern
 
 ```html

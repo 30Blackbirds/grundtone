@@ -6,6 +6,8 @@ import { renderToString } from 'vue/server-renderer';
 import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { GTCheckbox } from './atoms/Checkbox';
+import { GTInput } from './atoms/Input';
+import { GTSelect } from './atoms/Select';
 import { GTToggle } from './atoms/Toggle';
 import { GTCheckboxGroup } from './molecules/CheckboxGroup';
 import { GTRadioGroup } from './molecules/RadioGroup';
@@ -79,6 +81,28 @@ describe.skipIf(!hasChromium)('built CSS in chromium', () => {
     );
     await page.close();
   });
+
+  // The select was 4 to 6px shorter: `input` inherits line-height, `select`
+  // kept `normal`.
+  it.each(['sm', 'md', 'lg'] as const)(
+    'size %s: a select is as high as an input, in both sets of classes',
+    async size => {
+      const page = await open(
+        (await render(GTInput, { size, label: first })) +
+          (await render(GTSelect, { size, label: second, options })) +
+          `<input class="input input--${size}">` +
+          `<select class="select select--${size}"><option>${first}</option></select>`,
+      );
+      const [gtInput, gtSelect, input, select] = await page
+        .locator('input, select')
+        .evaluateAll(controls =>
+          controls.map(c => c.getBoundingClientRect().height),
+        );
+      expect(gtSelect).toBe(gtInput);
+      expect(select).toBe(input);
+      await page.close();
+    },
+  );
 
   describe('lists without markers', () => {
     const items = `<li>${first}</li><li class="second">${second}</li>`;

@@ -33,6 +33,8 @@ Reuses `.input-field`, `.input-label`, `.input-help`, `.input-error` for form la
 
 <CodePreview name="c-select-sizes" />
 
+A select is as high as an `.input` of the same size. Both take their line height from the surrounding text, so they also match with larger or custom fonts.
+
 ---
 
 ## Usage

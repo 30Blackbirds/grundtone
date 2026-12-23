@@ -10,6 +10,9 @@
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-family-base);
+
+  // As the input element does, or the select is shorter than an input of its size
+  line-height: inherit;
   cursor: pointer;
   transition:
     border-color var(--duration-fast) var(--ease-out),
