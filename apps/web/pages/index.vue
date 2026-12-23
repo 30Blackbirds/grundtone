@@ -130,7 +130,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
         </GTButton>
         <GTButton
           as="a"
-          href="https://docs.grundtone.com"
+          href="https://docs.grundtone.dev"
           variant="outlined"
           size="lg"
         >

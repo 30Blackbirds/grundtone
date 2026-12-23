@@ -30,8 +30,8 @@
       </NuxtLink>
 
       <div class="site-header__links">
-        <a href="https://docs.grundtone.com">Docs</a>
-        <a href="https://docs.grundtone.com/vue/installation.html"
+        <a href="https://docs.grundtone.dev">Docs</a>
+        <a href="https://docs.grundtone.dev/vue/installation.html"
           >Components</a
         >
         <a href="https://github.com/30Blackbirds/grundtone">GitHub</a>

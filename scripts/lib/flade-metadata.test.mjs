@@ -7,8 +7,8 @@ import { checkFladeMetadata } from './flade-metadata.mjs';
 // kunne reglerne kun prøves i flok.
 
 const OK = (over = '') => `
-<link rel="canonical" href="https://grundtone.com/x">
-<meta property="og:url" content="https://grundtone.com/x">
+<link rel="canonical" href="https://grundtone.dev/x">
+<meta property="og:url" content="https://grundtone.dev/x">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="grundtone">
 <meta property="og:locale" content="en_US">
@@ -40,23 +40,24 @@ describe('checkFladeMetadata', () => {
   });
 
   it('kræver præcis én canonical', () => {
-    const dobbelt = OK('<link rel="canonical" href="https://grundtone.com/x">');
+    const dobbelt = OK('<link rel="canonical" href="https://grundtone.dev/x">');
     expect(run(two(dobbelt)).errors.join()).toMatch(/2 canonical-tags/);
   });
 
   it.each([
-    ['look-alike domæne', 'https://grundtone.com.angriber.dk/x'],
-    ['praefiks-naboskab', 'https://grundtone.comfoo/x'],
+    ['the old domain, which redirects', 'https://grundtone.com/x'],
+    ['look-alike domæne', 'https://grundtone.dev.angriber.dk/x'],
+    ['praefiks-naboskab', 'https://grundtone.devfoo/x'],
     ['fremmed vaert', 'https://example.com/x'],
   ])('afviser canonical mod %s', (_n, href) => {
-    const html = OK().replace('https://grundtone.com/x"', `${href}"`);
+    const html = OK().replace('https://grundtone.dev/x"', `${href}"`);
     expect(run(two(html)).errors.join()).toMatch(/peger uden for/);
   });
 
   it('kræver at og:url og canonical er enige', () => {
     const html = OK().replace(
-      '<meta property="og:url" content="https://grundtone.com/x">',
-      '<meta property="og:url" content="https://grundtone.com/y">',
+      '<meta property="og:url" content="https://grundtone.dev/x">',
+      '<meta property="og:url" content="https://grundtone.dev/y">',
     );
     expect(run(two(html)).errors.join()).toMatch(/er uenige/);
   });
@@ -80,14 +81,14 @@ describe('checkFladeMetadata', () => {
 
   it('afviser og:image paa et fremmed domæne', () => {
     const html = OK(
-      '<meta property="og:image" content="https://grundtone.com.angriber.dk/k.png">',
+      '<meta property="og:image" content="https://grundtone.dev.angriber.dk/k.png">',
     );
     expect(run(two(html)).errors.join()).toMatch(/ligger uden for/);
   });
 
   it('afviser og:image hvis filen ikke findes i outputtet', () => {
     const html = OK(
-      '<meta property="og:image" content="https://grundtone.com/k.png">',
+      '<meta property="og:image" content="https://grundtone.dev/k.png">',
     );
     expect(run(two(html), () => false).errors.join()).toMatch(
       /ikke findes i outputtet/,
@@ -96,7 +97,7 @@ describe('checkFladeMetadata', () => {
 
   it('accepterer og:image naar filen findes', () => {
     const html = OK(
-      '<meta property="og:image" content="https://grundtone.com/k.png">',
+      '<meta property="og:image" content="https://grundtone.dev/k.png">',
     );
     expect(run(two(html), alwaysThere).errors).toEqual([]);
   });
@@ -107,7 +108,7 @@ describe('checkFladeMetadata', () => {
       ...two(OK()),
       {
         rel: '404.html',
-        html: '<link rel="canonical" href="https://grundtone.com/">',
+        html: '<link rel="canonical" href="https://grundtone.dev/">',
       },
     ];
     expect(run(files).errors.join()).toMatch(/fallback-siden har en canonical/);
