@@ -588,3 +588,47 @@ describe('layout primitives and pagination', () => {
     expect(css).toMatch(/\.stack--gap-lg\s*\{\s*gap:\s*var\(--space-lg\)/);
   });
 });
+
+describe('date input field widths', () => {
+  // Each field also carries the input class (.input, or .{prefix}-input in
+  // Vue), which sets width: 100% with one class. jsdom does no layout, so this
+  // checks that the field rules outrank it whatever order the CSS ships in.
+  const rules = [
+    ...css.matchAll(/([^{}]*date-input__input--[^{}]*)\{([^}]*)\}/g),
+  ].map(([, selectors, body]) => ({
+    selectors: selectors!.split(',').map(s => s.trim()),
+    body: body!,
+  }));
+  const declared = (field: string, property: string) =>
+    rules
+      .filter(r =>
+        r.selectors.some(s => s.endsWith(`.date-input__input--${field}`)),
+      )
+      .flatMap(r => [
+        ...r.body.matchAll(new RegExp(`(?<![-\\w])${property}: ([^;]+);`, 'g')),
+      ])
+      .map(m => m[1]);
+
+  it('outranks a single-class rule with every selector', () => {
+    expect(rules.length).toBeGreaterThan(0);
+    for (const selector of rules.flatMap(r => r.selectors)) {
+      expect(selector.match(/\./g)!.length, selector).toBeGreaterThan(1);
+    }
+  });
+
+  it.each([
+    ['day', '2ch'],
+    ['month', '2ch'],
+    ['year', '4ch'],
+  ])(
+    'sizes the %s field to its digits, padding added on top',
+    (field, width) => {
+      expect(declared(field, 'width')).toEqual([width]);
+      expect(declared(field, 'box-sizing')).toEqual(['content-box']);
+    },
+  );
+
+  it('wraps instead of overflowing a narrow column', () => {
+    expect(css).toMatch(/\.date-input \{[^}]*flex-wrap: wrap;/);
+  });
+});
