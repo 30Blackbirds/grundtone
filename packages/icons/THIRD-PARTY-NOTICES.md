@@ -1,5 +1,8 @@
 # Third-party notices
 
+The pixel set (`src/icons/pixel/`, exported as `pixelIconRegistry`) and the `amplifier` line icon
+are drawn for this package and covered by its own license. The notices below are for the line set.
+
 ## Feather (MIT)
 
 These icons are taken from Feather `4.29.2` (`feather-icons` on npm), with the stroke width set to
@@ -42,8 +45,12 @@ These icons are taken from Lucide `1.94.0` (`lucide-static` on npm), with the st
 `folder-plus`, `more-vertical` (`ellipsis-vertical` in Lucide), `minus`, `type`, `history`,
 `languages`, `git-compare` (`action/`), `columns` (`columns-2` in Lucide), `panel-left`,
 `panel-right` (`navigation/`), `git-branch`, `git-commit` (`git-commit-horizontal` in Lucide),
-`hash`, `lock`, `target` (`object/`), and `grip-vertical`, `more-horizontal` (`ellipsis` in Lucide)
-(`action/`).
+`hash`, `lock`, `target` (`object/`), `grip-vertical`, `more-horizontal` (`ellipsis` in Lucide),
+`undo` (`undo-2`), `redo` (`redo-2`), `filter` (`funnel`), `heart`, `bookmark`, `bell`, `camera`,
+`video`, `mic` (`action/`), `arrow-up`, `arrow-down`, `map-pin` (`navigation/`), `clock`, `code`,
+`music`, `layers`, `monitor`, `tablet`, `smartphone`, `headphones`, `speaker`, `receipt`
+(`receipt-text`), `guitar`, `drum`, `plug`, `door` (`door-closed`), `parking` (`square-parking`)
+(`object/`), and `wifi` (`status/`).
 
 ```text
 ISC License

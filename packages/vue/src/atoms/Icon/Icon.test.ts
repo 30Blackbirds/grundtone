@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
-import { reactive } from 'vue';
-import { iconRegistry } from '@grundtone/icons';
+import { reactive, shallowReactive } from 'vue';
+import { iconRegistry, pixelIconRegistry } from '@grundtone/icons';
+import type { IconDefinition } from '@grundtone/core';
 import Icon from './Icon.vue';
 import { GT_ICON_REGISTRY_KEY } from './types';
 
@@ -32,6 +33,22 @@ describe('Icon', () => {
   it('renders correct SVG body for known icon', () => {
     const wrapper = mountIcon({ name: 'close' });
     expect(wrapper.html()).toContain('M18 6L6 18');
+  });
+
+  it('switches every icon when another set is assigned into a reactive registry', async () => {
+    const registry = shallowReactive<Record<string, IconDefinition>>({
+      ...iconRegistry,
+    });
+    const wrapper = mount(Icon, {
+      props: { name: 'home' },
+      global: { provide: { [GT_ICON_REGISTRY_KEY as symbol]: registry } },
+    });
+    expect(wrapper.attributes('viewBox')).toBe('0 0 24 24');
+
+    Object.assign(registry, pixelIconRegistry);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.attributes('viewBox')).toBe('0 0 16 16');
+    expect(wrapper.html()).toContain('stroke-linecap="butt"');
   });
 
   it('sets correct viewBox', () => {

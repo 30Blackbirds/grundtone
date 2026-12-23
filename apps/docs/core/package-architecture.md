@@ -44,7 +44,7 @@ Install when: You use themes, ThemeProvider, or GrundtoneThemeProvider
 
 **Platform:** All
 
-**What it provides:** Typed SVG icon registry with category grouping. Icons are generated from SVG source files into a TypeScript registry. See [Icons](/icons/) for the full reference.
+**What it provides:** Typed SVG icons with category grouping, in two looks with the same names: `iconRegistry` (lines) and `pixelIconRegistry` (pixels). Both are generated from source files. See [Icons](/icons/) for the full reference.
 
 - No Grundtone dependencies
 - Opt-in — only adds bundle weight when installed

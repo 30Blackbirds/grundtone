@@ -79,6 +79,7 @@ describe('mcp server', () => {
     });
     expect((data.icons as { name: string }[])[0].name).toBe('arrow-left');
     expect(text).toContain('- **navigation**: arrow-left');
+    expect(text).toContain('`pixelIconRegistry`');
   });
 
   it('lists every icon, or one category', async () => {

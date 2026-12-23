@@ -15,9 +15,46 @@ pnpm add @grundtone/icons
 
 ## Icon Gallery
 
-Click an icon to copy its name.
+Click an icon to copy its name. Switch between the two sets above the grid.
 
 <IconGallery />
+
+## Two sets: line and pixel
+
+The package has every icon in two looks, under the same names:
+
+| Export | Look | Grid |
+| --- | --- | --- |
+| `iconRegistry` | Thin rounded lines. The default. | 24 by 24 |
+| `pixelIconRegistry` | Pixels, like the icons of early desktop computers | 16 by 16 |
+
+Provide the set you want once, and every `<GTIcon name="…">` follows. No other code changes:
+
+::: code-group
+```ts [Vue / Nuxt]
+import { pixelIconRegistry } from '@grundtone/icons';
+import { GT_ICON_REGISTRY_KEY } from '@grundtone/vue';
+
+app.provide(GT_ICON_REGISTRY_KEY, pixelIconRegistry);
+```
+```tsx [React Native]
+import { pixelIconRegistry } from '@grundtone/icons';
+import { IconRegistryProvider } from '@grundtone/react-native';
+
+<IconRegistryProvider registry={pixelIconRegistry}>
+  <App />
+</IconRegistryProvider>
+```
+:::
+
+- Import only the set you use, and a bundler leaves the other one out.
+- Pixel icons are sharpest where the size is a whole number of screen pixels per grid pixel: `sm`
+  (16px) and `xl` (32px) on every screen, and also `lg` (24px) and `2xl` (40px) on a 2x screen. At
+  `xs` and `md` some lines come out thicker than others.
+- Marks a component draws itself, such as the chevron in a select or the grip in a sortable list, do
+  not come from the registry and look the same with both sets.
+
+To let people switch while the app runs, see [Switching sets at runtime](/icons/vue#switching-sets-at-runtime).
 
 ## IconDefinition Contract
 
@@ -34,7 +71,7 @@ interface IconDefinition {
 }
 ```
 
-The `@grundtone/icons` package exports a typed registry of these definitions. You can also build your own registry or pass icon definitions directly.
+The `@grundtone/icons` package exports typed registries of these definitions. You can also build your own registry or pass icon definitions directly.
 
 ## Size Presets
 

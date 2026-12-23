@@ -139,6 +139,44 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the music, device and place icons, each in its category', () => {
+    const expected: Record<string, string> = {
+      undo: 'action',
+      redo: 'action',
+      filter: 'action',
+      heart: 'action',
+      bookmark: 'action',
+      bell: 'action',
+      camera: 'action',
+      video: 'action',
+      mic: 'action',
+      'arrow-up': 'navigation',
+      'arrow-down': 'navigation',
+      'map-pin': 'navigation',
+      clock: 'object',
+      code: 'object',
+      music: 'object',
+      layers: 'object',
+      monitor: 'object',
+      tablet: 'object',
+      smartphone: 'object',
+      headphones: 'object',
+      speaker: 'object',
+      receipt: 'object',
+      guitar: 'object',
+      drum: 'object',
+      amplifier: 'object',
+      plug: 'object',
+      door: 'object',
+      parking: 'object',
+      wifi: 'status',
+    };
+    for (const [name, category] of Object.entries(expected)) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe(category);
+    }
+  });
+
   it('includes the list icons, each in its category', () => {
     for (const name of ['grip-vertical', 'more-horizontal']) {
       const icon = (iconRegistry as Record<string, IconDefinition>)[name];
