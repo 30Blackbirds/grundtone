@@ -72,6 +72,7 @@ Do not use for primary functionality (use Button). Do not mix with buttons — i
 | `.tag--sm` | Small size |
 | `.tag--md` | Medium size |
 | `.tag--selected` | Active/selected state (filled primary) |
+| `.tag--square` | Square corners and the mono font (`--gt-tag-square-font`) |
 | `.tag--disabled` | Disabled state |
 | `.tag__icon` | Optional icon |
 | `.tag__label` | Text |

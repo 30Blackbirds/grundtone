@@ -67,12 +67,16 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |
 | `GTOverflowMenu`                  | Action menu; groups, icons, hints, checks, slots, v-model:open  |
 | `GTSearchField`                   | Search input and button, sm/md/lg, optional debounce            |
+| `GTSplitPane`                     | Two panes, draggable divider, collapse, remembered size         |
 | `GTSelect`                        | Dropdown select with option groups                              |
+| `GTSortableList`                  | Reorder rows by grip drag, move buttons or Alt+Arrow; v-model   |
 | `GTTable`                         | Sortable, selectable data table; loading, empty, editable cells |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
+| `GTTreeView`                      | File / outline tree (tree pattern), markers, row actions        |
 | `GTStack`                         | Column with a token gap between children                        |
 | `GTStatusLamp`                    | Status dot with label: ok, warning, error, idle, busy           |
 | `GTToggle`                        | On/off switch                                                   |
+| `GTWeekCalendar`                  | Day, week and month calendar with time zones and slot picking   |
 
 ### Composables
 
@@ -85,6 +89,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `useDawaAutocomplete`       | Danish address autocomplete                        |
 | `useDebouncedRef`           | Copy of a ref that follows it after a pause        |
 | `useDownload`               | Save a Blob as a file (SSR-safe no-op)             |
+| `useStore`                  | Follow a store from `@grundtone/utils` as a ref    |
 | `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
 `provideDialogDefaults` (or `app.provide(GT_DIALOG_DEFAULTS_KEY, …)`) sets the default `variant`,

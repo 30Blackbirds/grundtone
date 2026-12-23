@@ -11,6 +11,7 @@
     dismissible: false,
     selected: undefined,
     size: 'md',
+    shape: 'pill',
     disabled: false,
   });
 
@@ -70,6 +71,7 @@
       {
         [`${base}--selected`]: selected,
         [`${base}--disabled`]: disabled,
+        [`${base}--square`]: shape === 'square',
       },
     ]"
     v-bind="rootAttrs"
@@ -165,7 +167,7 @@
     button#{&}__body {
       background: none;
       border: none;
-      border-radius: tokens.radius('full');
+      border-radius: inherit;
       padding: 0;
       cursor: pointer;
       color: inherit;
@@ -175,6 +177,12 @@
         outline: 2px solid tokens.color('focus-ring');
         outline-offset: 2px;
       }
+    }
+
+    // Square corners; the font is a token so a theme can keep its own.
+    &--square {
+      border-radius: tokens.radius('xs');
+      font-family: var(--gt-tag-square-font, #{tokens.font-family('mono')});
     }
 
     &__icon {

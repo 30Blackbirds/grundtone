@@ -44,12 +44,16 @@ describe('package entry', () => {
     'GT_DIALOG_DEFAULTS_KEY',
     'provideDialogDefaults',
     'useDebouncedRef',
+    'useStore',
     'GTCluster',
     'GTPageHeader',
     'GTPagination',
     'GTStack',
     'GTMenuBar',
     'GTStatusLamp',
+    'GTSplitPane',
+    'GTTreeView',
+    'GTSortableList',
     'useDownload',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
@@ -61,6 +65,7 @@ describe('package entry', () => {
     'GTFolderList',
     'GTMediaGrid',
     'GTMediaTile',
+    'GTWeekCalendar',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();
   });

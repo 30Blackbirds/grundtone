@@ -59,6 +59,15 @@ Pass `selected` (`true` or `false`) only to tags that toggle; a tag without it i
 <GTTag label="Verified" icon="check" />
 ```
 
+### Square
+
+Square corners and the mono font, for codes and short labels in dense lists.
+Set `--gt-tag-square-font` to use another font.
+
+```vue
+<GTTag label="R-12" shape="square" size="sm" />
+```
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:
@@ -77,6 +86,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `dismissible` | `boolean` | `false` | Show × button |
 | `selected` | `boolean` | — | Makes the tag a toggle button; on/off state (v-model:selected) |
 | `size` | `'sm' \| 'md'` | `'md'` | Size preset |
+| `shape` | `'pill' \| 'square'` | `'pill'` | Round pill, or square corners with the mono font |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `removeLabel` | `(label: string) => string` | `` `Remove ${label}` `` | Accessible label for the × button; receives the tag label |
 

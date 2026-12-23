@@ -38,9 +38,9 @@ Use in: Vue, Nuxt, React Native, or any platform that needs design tokens.
 
 ### @grundtone/utils
 
-Shared utilities, formatters, and validation helpers.
+Shared utilities, formatters, validation helpers and framework-agnostic stores.
 
-- Depends on: core
+- Depends on: nothing
 - CPR validation, phone formatting, currency formatting, date formatting
 
 ### @grundtone/vue

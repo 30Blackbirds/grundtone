@@ -18,7 +18,25 @@ formatDate('2027-06-30'); // '30. juni 2027'
 isValidCPR('123456-7890'); // true
 ```
 
+The root has everything. Each area is also a subpath that loads only that area: `browser`, `date`,
+`dom`, `format`, `keyboard`, `store`, `text`, `timing` and `validation`.
+
+```typescript
+import { formatDate } from '@grundtone/utils/format';
+```
+
 ## API
+
+### Stores
+
+A value that changes over time, for plain TypeScript, Vue (`useStore` in `@grundtone/vue`) and React
+Native (`useStore` in `@grundtone/react-native`):
+
+- `createStore(initial, start?, options?)` - `{ get, set, subscribe, dispose }`. `start` connects to
+  a source while there are subscribers
+- `derive(sources, compute, options?)` - A read-only store computed from others
+- `isClient`, `isReactNative` - Where the code runs
+- `listen(target, type, handler, options?)` - `addEventListener` that returns its own removal
 
 ### Formatting
 

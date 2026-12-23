@@ -32,6 +32,29 @@ describe('Tag', () => {
     expect(wrapper.find(`.${BASE}`).classes()).toContain(`${BASE}--${size}`);
   });
 
+  it('keeps the square shape on a toggle button, with and without ×', () => {
+    for (const dismissible of [false, true]) {
+      const wrapper = mount(Tag, {
+        props: { label: 'Tag', shape: 'square', selected: true, dismissible },
+        global: { stubs },
+      });
+      expect(wrapper.find(`.${BASE}`).classes()).toContain(`${BASE}--square`);
+      expect(wrapper.find('[aria-pressed="true"]').element.tagName).toBe(
+        'BUTTON',
+      );
+    }
+  });
+
+  it('is a pill unless shape is square', () => {
+    const pill = mount(Tag, { props: { label: 'Tag' }, global: { stubs } });
+    expect(pill.classes()).not.toContain(`${BASE}--square`);
+    const square = mount(Tag, {
+      props: { label: 'Tag', shape: 'square' },
+      global: { stubs },
+    });
+    expect(square.classes()).toContain(`${BASE}--square`);
+  });
+
   // Click
   it('emits click with value', async () => {
     const wrapper = mount(Tag, {

@@ -1,5 +1,8 @@
 export type TagSize = 'sm' | 'md';
 
+/** `pill` is round; `square` has small corners and the mono font. */
+export type TagShape = 'pill' | 'square';
+
 export interface TagProps {
   /** Display text */
   label: string;
@@ -16,6 +19,8 @@ export interface TagProps {
   selected?: boolean;
   /** Size preset */
   size?: TagSize;
+  /** Corner shape: round pill or square with the mono font */
+  shape?: TagShape;
   /** Disabled state */
   disabled?: boolean;
   /** Accessible label for the remove button; receives the tag label. Default 'Remove {label}' */

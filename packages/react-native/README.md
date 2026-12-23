@@ -90,6 +90,8 @@ Built-in texts and screen-reader names are English, and each is a prop. In Danis
 
 ## Utilities
 
+- `useStore(store)` - Follow a store from `@grundtone/utils`; pass a function and its dependencies
+  to create and own one
 - `shadowToRN(shadow)` - Convert web shadow values to React Native shadow styles
 - `createBranding()` - Create branding configuration
 - `getLogoSource()` - Get logo asset for current theme
