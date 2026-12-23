@@ -78,6 +78,9 @@ prefix in Vue.
 | Tabs        | `.tabs`        | `--underline`, `--segment`, `--pill`                                          |
 | Toggle      | `.toggle`      | `--sm`, `--md`, `--lg`, `--checked`                                           |
 
+Date Input fields are `2ch`/`4ch` wide plus the input padding and border, and wrap in narrow
+columns. Their rules are scoped under `.date-input`, so they beat the `width: 100%` of `.input`.
+
 ### Form field pattern
 
 ```html

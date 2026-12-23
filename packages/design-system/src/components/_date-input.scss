@@ -1,5 +1,7 @@
 .date-input {
   display: flex;
+  // A narrow column moves a field to the next line instead of overflowing
+  flex-wrap: wrap;
   gap: var(--space-sm);
 }
 
@@ -14,23 +16,25 @@
   color: var(--color-text-secondary);
 }
 
-// Override .input { width: 100% } — date fields size to their content
-.date-input__input--day,
-.date-input__input--month,
-.date-input__input--year {
-  width: auto;
-  // Prevent padding from eating all visible space:
-  // ch units set the content width, padding is added on top via box-sizing
-  box-sizing: content-box;
-}
+// The fields also carry the input class, whose `width: 100%` has single-class
+// specificity and comes later in the CSS. The parent class makes these rules
+// win in any order, and under any class prefix.
+.date-input {
+  .date-input__input--day,
+  .date-input__input--month,
+  .date-input__input--year {
+    // The width is the digits only: the padding and border of the input size
+    // are added on top
+    box-sizing: content-box;
+    font-variant-numeric: tabular-nums;
+  }
 
-// Dag og måned: 2 cifre
-.date-input__input--day,
-.date-input__input--month {
-  width: 2ch;
-}
+  .date-input__input--day,
+  .date-input__input--month {
+    width: 2ch;
+  }
 
-// År: 4 cifre
-.date-input__input--year {
-  width: 4ch;
+  .date-input__input--year {
+    width: 4ch;
+  }
 }
