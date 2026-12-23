@@ -47,6 +47,12 @@ Do not use date input for scheduling, booking, or selecting dates from a range �
 
 ---
 
+## Width and sizes
+
+Each field is as wide as its digits (`2ch`, `2ch` and `4ch`) plus the padding and border of `.input--sm`, `.input--md` or `.input--lg`, so it has the same height as `.input` of that size. The `width: 100%` of `.input` does not apply inside `.date-input`, so keep the fields inside that wrapper. When they do not fit side by side, as in a narrow grid column, they wrap to the next line instead of overflowing.
+
+---
+
 ## Error State
 
 <CodePreview name="c-date-input-error" />
@@ -105,9 +111,9 @@ Mark individual fields with `input--error` when only specific parts are invalid 
 | `.date-input` | Flex container for the three fields |
 | `.date-input__field` | Wrapper for a single field (label + input) |
 | `.date-input__label` | Small label for each field (Dag/Måned/År) |
-| `.date-input__input--day` | Day input width |
-| `.date-input__input--month` | Month input width |
-| `.date-input__input--year` | Year input width |
+| `.date-input__input--day` | Day input, `2ch` wide plus padding and border |
+| `.date-input__input--month` | Month input, `2ch` wide plus padding and border |
+| `.date-input__input--year` | Year input, `4ch` wide plus padding and border |
 | `.input` | Base input styling (reused from Input) |
 | `.input--sm/md/lg` | Size variants (reused from Input) |
 | `.input--error` | Error state (reused from Input) |
