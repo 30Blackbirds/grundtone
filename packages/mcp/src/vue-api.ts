@@ -352,10 +352,12 @@ const camel = (name: string) =>
 /** Slots from the `<slot>` tags; the keys they bind stand in for the scope type. */
 function templateSlots(template: string): SlotDoc[] {
   const slots = new Map<string, SlotDoc>();
-  const tags = template
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .matchAll(/<slot\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g);
+  // Comments are matched too, so that a slot tag inside one is passed over.
+  const tags = template.matchAll(
+    /<!--[\s\S]*?-->|<slot\b((?:"[^"]*"|'[^']*'|[^>"'])*)>/g,
+  );
   for (const [, attrs] of tags) {
+    if (attrs === undefined) continue;
     const values = new Map(
       [...attrs.matchAll(/([\w:@.-]+)(?:="([^"]*)")?/g)].map(m => [m[1], m[2]]),
     );
@@ -390,13 +392,23 @@ function readSlots(sf: ts.SourceFile, template: string): SlotDoc[] {
 
 // ── Component ────────────────────────────────────────────────────────────────
 
+/** Text of the script blocks; an attribute such as `generic` may hold a `>`. */
+function scriptText(source: string): string {
+  const openings = source.matchAll(/<script\b(?:"[^"]*"|[^>"])*>/g);
+  return [...openings]
+    .map(m => {
+      const start = m.index + m[0].length;
+      return source.slice(start, source.indexOf('</script>', start));
+    })
+    .join('\n');
+}
+
 /** Read the API of a `.vue` file. `source` replaces the file's text in tests. */
 export function readVueApi(
   path: string,
   source = readFileSync(path, 'utf8'),
 ): VueApi {
-  const scripts = [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];
-  const sf = parse(path, scripts.map(m => m[1]).join('\n'));
+  const sf = parse(path, scriptText(source));
   const template = /<template>[\s\S]*<\/template>/.exec(source)?.[0] ?? '';
   const { props, summary } = readProps(sf);
   const models = readModels(sf);

@@ -153,6 +153,17 @@ describe('readVueApi', () => {
     ]);
   });
 
+  it('reads a generic component, whose script tag holds a ">"', () => {
+    const api = readVueApi(
+      resolve(root, 'packages/vue/src/molecules/Tabs/Inline.vue'),
+      `<script setup lang="ts" generic="T extends Record<string, unknown>">
+        interface RowProps<T> { rows: T[] }
+        defineProps<RowProps<T>>();
+      </script>`,
+    );
+    expect(api.props.map(p => [p.name, p.type])).toEqual([['rows', 'T[]']]);
+  });
+
   it('reads slot tags with ">" in an attribute, and skips comments', () => {
     const api = read(
       '',
