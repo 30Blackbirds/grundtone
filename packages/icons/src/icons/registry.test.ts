@@ -139,6 +139,13 @@ describe('icon set', () => {
     }
   });
 
+  it('includes the list icons, each in its category', () => {
+    for (const name of ['grip-vertical', 'more-horizontal']) {
+      const icon = (iconRegistry as Record<string, IconDefinition>)[name];
+      expect(icon?.category, name).toBe('action');
+    }
+  });
+
   it('includes the editor, theme, git and layout icons, each in its category', () => {
     const expected: Record<string, string> = {
       star: 'action',

@@ -42,7 +42,8 @@ These icons are taken from Lucide `1.94.0` (`lucide-static` on npm), with the st
 `folder-plus`, `more-vertical` (`ellipsis-vertical` in Lucide), `minus`, `type`, `history`,
 `languages`, `git-compare` (`action/`), `columns` (`columns-2` in Lucide), `panel-left`,
 `panel-right` (`navigation/`), `git-branch`, `git-commit` (`git-commit-horizontal` in Lucide),
-`hash`, `lock`, `target` (`object/`).
+`hash`, `lock`, `target` (`object/`), and `grip-vertical`, `more-horizontal` (`ellipsis` in Lucide)
+(`action/`).
 
 ```text
 ISC License

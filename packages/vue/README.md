@@ -63,6 +63,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTOverflowMenu`                  | Action menu; groups, icons, hints, checks, slots, v-model:open  |
 | `GTSearchField`                   | Search input and button, sm/md/lg, optional debounce            |
 | `GTSelect`                        | Dropdown select with option groups                              |
+| `GTSortableList`                  | Reorder rows by grip drag, move buttons or Alt+Arrow; v-model   |
 | `GTTable`                         | Sortable, selectable data table; loading, empty, editable cells |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
 | `GTStack`                         | Column with a token gap between children                        |

@@ -320,6 +320,14 @@ export type {
   MenuBarProps,
   MenuBarSeparator,
 } from './molecules/MenuBar';
+export { GTSortableList } from './molecules/SortableList';
+export type {
+  SortableAnnounceContext,
+  SortableItem,
+  SortableListProps,
+  SortableReorderDetail,
+  SortableSlotProps,
+} from './molecules/SortableList';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
 export type {
   OverflowMenuProps,
