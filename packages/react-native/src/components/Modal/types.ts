@@ -15,7 +15,7 @@ export interface ModalProps {
   onClose?: () => void;
   /** Accessible label override */
   accessibilityLabel?: string;
-  /** Accessible name of the close button */
+  /** Accessible name of the close button. Default 'Close' */
   closeLabel?: string;
   /** Body content */
   children?: ReactNode;

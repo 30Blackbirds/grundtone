@@ -6,7 +6,7 @@ export interface ToastProps {
   description?: string;
   duration?: number;
   dismissible?: boolean;
-  /** Accessible name of the close button */
+  /** Accessible name of the close button. Default 'Close' */
   closeLabel?: string;
   onDismiss?: () => void;
 }

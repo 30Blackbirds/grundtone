@@ -11,8 +11,9 @@ export interface AutocompleteProps {
   label?: string;
   loading?: boolean;
   disabled?: boolean;
+  /** Built-in text. Default 'No results' */
   noResultsText?: string;
-  /** Shown while loading */
+  /** Shown while loading. Default 'Searching…' */
   loadingText?: string;
   minChars?: number;
   onChangeText?: (text: string) => void;

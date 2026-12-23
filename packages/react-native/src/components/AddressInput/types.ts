@@ -6,8 +6,9 @@ export interface AddressInputProps {
   value?: string;
   type?: DawaType;
   label?: string;
+  /** Placeholder text. Default 'Enter an address…' */
   placeholder?: string;
-  /** Shown when the search finds no address */
+  /** Shown when the search finds no address. Default 'No addresses found' */
   noResultsText?: string;
   /** Shown while searching */
   loadingText?: string;
