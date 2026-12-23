@@ -79,7 +79,7 @@ describe('CookieMessage', () => {
       },
     });
     const actions = wrapper.find(`.${BASE}__actions`);
-    expect(actions.text()).toContain('Acceptér');
+    expect(actions.text()).toContain('Accept');
   });
 
   it('renders accept button with custom label', () => {
@@ -183,7 +183,7 @@ describe('CookieMessage', () => {
       },
     });
     expect(wrapper.find(`.${BASE}__close`).attributes('aria-label')).toBe(
-      'Luk',
+      'Close',
     );
   });
 
@@ -198,7 +198,7 @@ describe('CookieMessage', () => {
     const wrapper = mount(CookieMessage, {
       slots: { default: 'Body' },
     });
-    expect(wrapper.attributes('aria-label')).toBe('Cookiemeddelelse');
+    expect(wrapper.attributes('aria-label')).toBe('Cookie message');
   });
 
   it('uses custom aria-label', () => {

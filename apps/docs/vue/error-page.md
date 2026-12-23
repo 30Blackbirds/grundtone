@@ -8,6 +8,14 @@ Full-page error display with musical illustrations. Auto-resolves title and desc
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTErrorPage :code="404" title="Siden findes ikke" description="Vi kunne ikke finde siden." home-label="Gå til forsiden" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -17,8 +25,8 @@ Full-page error display with musical illustrations. Auto-resolves title and desc
 | `description` | `string` | auto | Error description (auto-generated) |
 | `showHomeLink` | `boolean` | `true` | Show home button |
 | `homeHref` | `string` | `'/'` | Home link URL |
-| `homeLabel` | `string` | `'Gå til forsiden'` | Home button text |
-| `illustrationLabel` | `(code: number \| undefined) => string` | `` `Fejl ${code}` `` | Accessible label for the illustration; receives `code` |
+| `homeLabel` | `string` | `'Go to the front page'` | Home button text |
+| `illustrationLabel` | `(code: number \| undefined) => string` | `` `Error ${code}` `` | Accessible label for the illustration; receives `code` |
 | `debug` | `object` | — | Debug info (`{ url, statusCode, message, stack }`) |
 
 ## Slots

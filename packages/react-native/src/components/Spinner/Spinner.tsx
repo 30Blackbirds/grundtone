@@ -28,7 +28,7 @@ export function GTSpinner({
   size = 'sm',
   variant = 'dark',
   text,
-  accessibilityLabel = 'Indlæser…',
+  accessibilityLabel = 'Loading…',
 }: SpinnerProps) {
   const { theme } = useGrundtoneTheme();
   const rotation = useRef(new Animated.Value(0)).current;

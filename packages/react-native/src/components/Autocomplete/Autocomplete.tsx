@@ -22,7 +22,8 @@ export function GTAutocomplete({
   label,
   loading = false,
   disabled = false,
-  noResultsText = 'Ingen resultater',
+  noResultsText = 'No results',
+  loadingText = 'Searching…',
   minChars = 2,
   onChangeText,
   onSearch,
@@ -141,7 +142,7 @@ export function GTAutocomplete({
       {showDropdown ? (
         <View style={dropdownStyle}>
           {loading ? (
-            <Text style={emptyStyle}>Søger...</Text>
+            <Text style={emptyStyle}>{loadingText}</Text>
           ) : suggestions.length === 0 ? (
             <Text style={emptyStyle}>{noResultsText}</Text>
           ) : (

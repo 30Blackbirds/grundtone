@@ -60,6 +60,14 @@ a multiple selection, the whole selection is dragged; otherwise only that tile.
 Dragging is a pointer shortcut. Offer the same move as a button or menu action for keyboard and
 screen-reader users.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTMediaGrid label="Filer" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -71,7 +79,7 @@ screen-reader users.
 | `loading` | `boolean` | `false` | Skeleton tiles and `aria-busy` |
 | `skeletonCount` | `number` | `8` | Number of skeleton tiles |
 | `draggable` | `boolean` | `true` | Tiles can be dragged |
-| `label` | `string` | `'Filer'` | Accessible name of the listbox (or pass `aria-labelledby`) |
+| `label` | `string` | `'Files'` | Accessible name of the listbox (or pass `aria-labelledby`) |
 
 ## Focal point
 

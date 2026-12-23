@@ -13,7 +13,9 @@ export function GTAddressInput({
   value = '',
   type = 'adresse',
   label,
-  placeholder = 'Indtast adresse...',
+  placeholder = 'Enter an address…',
+  noResultsText = 'No addresses found',
+  loadingText,
   disabled = false,
   minChars = 2,
   debounce = 250,
@@ -60,7 +62,8 @@ export function GTAddressInput({
       disabled={disabled}
       loading={loading}
       minChars={minChars}
-      noResultsText="Ingen adresser fundet"
+      noResultsText={noResultsText}
+      loadingText={loadingText}
       onChangeText={handleChangeText}
       onSearch={handleSearch}
       onSelect={handleSelect}

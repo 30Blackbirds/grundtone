@@ -19,7 +19,7 @@ export function GTOverflowMenu({
   items,
   label,
   onSelect,
-  accessibilityLabel = 'Flere muligheder',
+  accessibilityLabel = 'More options',
 }: OverflowMenuProps) {
   const { theme } = useGrundtoneTheme();
   const [isOpen, setIsOpen] = useState(false);

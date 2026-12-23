@@ -13,9 +13,9 @@ export interface ConfirmDialogProps {
   title: string;
   /** Optional supporting message below the title (or use the default slot). */
   message?: string;
-  /** Confirm button label. */
+  /** Confirm button label. Default 'Confirm' */
   confirmLabel?: string;
-  /** Cancel button label. */
+  /** Cancel button label. Default 'Cancel' */
   cancelLabel?: string;
   /**
    * Destructive actions (delete, revoke) render the confirm button in the

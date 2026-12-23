@@ -101,7 +101,7 @@ describe('Textarea', () => {
       props: { modelValue: '', maxChars: 100 },
     });
     expect(wrapper.find('.gt-textarea-count').text()).toContain(
-      '100 tegn tilbage',
+      '100 characters remaining',
     );
   });
 
@@ -110,7 +110,7 @@ describe('Textarea', () => {
       props: { modelValue: 'hello', maxChars: 10 },
     });
     expect(wrapper.find('.gt-textarea-count').text()).toContain(
-      '5 tegn tilbage',
+      '5 characters remaining',
     );
   });
 
@@ -120,7 +120,32 @@ describe('Textarea', () => {
     });
     const count = wrapper.find('.gt-textarea-count');
     expect(count.classes()).toContain('gt-textarea-count--over');
-    expect(count.text()).toContain('overskredet med 7 tegn');
+    expect(count.text()).toContain('7 characters over the limit');
+  });
+
+  it.each([
+    [4, '1 character remaining'],
+    [6, '1 character over the limit'],
+  ])('writes one character in the singular (%i typed)', (length, text) => {
+    const wrapper = mount(Textarea, {
+      props: { modelValue: 'x'.repeat(length), maxChars: 5 },
+    });
+    expect(wrapper.find('.gt-textarea-count').text()).toBe(text);
+  });
+
+  it.each([
+    ['abc', '2 left of 5'],
+    ['abcdefg', '2 past 5'],
+  ])('uses the counter texts given (%s)', (modelValue, text) => {
+    const wrapper = mount(Textarea, {
+      props: {
+        modelValue,
+        maxChars: 5,
+        counterText: (n: number, max: number) => `${n} left of ${max}`,
+        overLimitText: (n: number, max: number) => `${n} past ${max}`,
+      },
+    });
+    expect(wrapper.find('.gt-textarea-count').text()).toBe(text);
   });
 
   it('applies error styling when over limit', () => {

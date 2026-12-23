@@ -16,9 +16,9 @@ describe('DateInput', () => {
     const wrapper = mount(DateInput);
     const labels = wrapper.findAll('.date-input__label');
     expect(labels).toHaveLength(3);
-    expect(labels[0].text()).toBe('Dag');
-    expect(labels[1].text()).toBe('Måned');
-    expect(labels[2].text()).toBe('År');
+    expect(labels[0].text()).toBe('Day');
+    expect(labels[1].text()).toBe('Month');
+    expect(labels[2].text()).toBe('Year');
   });
 
   // Custom labels

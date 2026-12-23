@@ -30,11 +30,19 @@ Use on long pages (4+ screen heights). Do not use on short pages or for other na
 
 Place as the last element in your page template. It's fixed-position so it doesn't affect layout.
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTBackToTop label="Til toppen" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `label` | `string` | `'Til toppen'` | Button text (hidden on mobile) |
+| `label` | `string` | `'Back to top'` | Button text (hidden on mobile) |
 | `threshold` | `number` | `0` (auto = 2× viewport) | Scroll pixels before visible |
 | `smooth` | `boolean` | `true` | Smooth scroll animation |
 

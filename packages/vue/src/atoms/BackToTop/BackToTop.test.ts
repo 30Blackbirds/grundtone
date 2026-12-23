@@ -20,7 +20,7 @@ describe('BackToTop', () => {
 
   it('renders default label', () => {
     const wrapper = mount(BackToTop);
-    expect(wrapper.find('.gt-back-to-top__label').text()).toBe('Til toppen');
+    expect(wrapper.find('.gt-back-to-top__label').text()).toBe('Back to top');
   });
 
   it('renders custom label', () => {

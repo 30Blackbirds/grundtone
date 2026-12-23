@@ -87,6 +87,14 @@ pnpm add @grundtone/vue
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTSelect placeholder="Vælg…" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -94,7 +102,7 @@ pnpm add @grundtone/vue
 | `options` | `(SelectOption \| SelectOptionGroup)[]` | **required** | Flat or grouped options |
 | `modelValue` | `string` | — | Bound value (v-model) |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset (matches GTInput) |
-| `placeholder` | `string` | `'Vælg...'` | Disabled first option text |
+| `placeholder` | `string` | `'Select…'` | Disabled first option text |
 | `label` | `string` | — | Visible label above select |
 | `helpText` | `string` | — | Help text below label |
 | `errorText` | `string` | — | Error message (replaces helpText) |

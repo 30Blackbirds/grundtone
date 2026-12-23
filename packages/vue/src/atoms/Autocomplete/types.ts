@@ -32,8 +32,10 @@ export interface AutocompleteProps {
   loading?: boolean;
   /** Minimum characters before showing suggestions */
   minChars?: number;
-  /** Text shown when no results match */
+  /** Text shown when no results match. Default 'No results' */
   noResultsText?: string;
+  /** Text while loading. Default 'Searching…' */
+  loadingText?: string;
   /** HTML name attribute */
   name?: string;
   /** HTML id */

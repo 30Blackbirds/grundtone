@@ -12,9 +12,9 @@ export interface CheckListItem {
 export interface CheckListProps {
   /** Items to list */
   items: CheckListItem[];
-  /** Screen-reader prefix for items with `ok: true` */
+  /** Screen-reader prefix for items with `ok: true`. Default 'Can' */
   okLabel?: string;
-  /** Screen-reader prefix for items with `ok: false` */
+  /** Screen-reader prefix for items with `ok: false`. Default 'Cannot' */
   notOkLabel?: string;
   /** Size preset */
   size?: 'sm' | 'md';

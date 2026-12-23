@@ -7,15 +7,16 @@
   import type { AnyExtension } from '@tiptap/core';
   import { buildExtensions } from './extensions';
   import { isSafeLinkUrl } from './link';
-  import type { RichTextProps, RichTextFeature } from './types';
+  import type { RichTextFeature, RichTextLabels, RichTextProps } from './types';
 
   const props = withDefaults(defineProps<RichTextProps>(), {
-    toolbarLabel: 'Formatering',
-    openLinkLabel: 'Åbn link i nyt faneblad',
-    editLinkLabel: 'Redigér link',
-    removeLinkLabel: 'Fjern link',
+    toolbarLabel: 'Formatting',
+    openLinkLabel: 'Open link in new tab',
+    editLinkLabel: 'Edit link',
+    removeLinkLabel: 'Remove link',
     linkInputLabel: 'Link',
     modelValue: null,
+    labels: () => ({}),
     placeholder: '',
     readonly: false,
     disabled: false,
@@ -38,6 +39,25 @@
     focus: [];
     blur: [];
   }>();
+
+  const DEFAULT_LABELS: RichTextLabels = {
+    bold: 'Bold',
+    italic: 'Italic',
+    code: 'Code',
+    heading2: 'Heading 2',
+    heading3: 'Heading 3',
+    bulletList: 'Bulleted list',
+    orderedList: 'Numbered list',
+    link: 'Link',
+    url: 'URL',
+    invalidUrl: 'Invalid URL — it must start with https:// or /',
+    linkText: 'Text (optional — defaults to the selection)',
+    newTab: 'Open in new tab',
+    cancel: 'Cancel',
+    saveLink: 'Save link',
+    addLink: 'Add link',
+  };
+  const text = computed(() => ({ ...DEFAULT_LABELS, ...props.labels }));
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-rich-text`);
@@ -318,7 +338,7 @@
     if (has('bold'))
       items.push({
         feature: 'bold',
-        label: 'Fed',
+        label: text.value.bold,
         text: 'B',
         isActive: () => !!e?.isActive('bold'),
         run: () => e?.chain().focus().toggleBold().run(),
@@ -326,7 +346,7 @@
     if (has('italic'))
       items.push({
         feature: 'italic',
-        label: 'Kursiv',
+        label: text.value.italic,
         text: 'I',
         isActive: () => !!e?.isActive('italic'),
         run: () => e?.chain().focus().toggleItalic().run(),
@@ -334,7 +354,7 @@
     if (has('code'))
       items.push({
         feature: 'code',
-        label: 'Kode',
+        label: text.value.code,
         text: '<>',
         isActive: () => !!e?.isActive('code'),
         run: () => e?.chain().focus().toggleCode().run(),
@@ -342,14 +362,14 @@
     if (has('heading')) {
       items.push({
         feature: 'heading',
-        label: 'Overskrift 2',
+        label: text.value.heading2,
         text: 'H2',
         isActive: () => !!e?.isActive('heading', { level: 2 }),
         run: () => e?.chain().focus().toggleHeading({ level: 2 }).run(),
       });
       items.push({
         feature: 'heading',
-        label: 'Overskrift 3',
+        label: text.value.heading3,
         text: 'H3',
         isActive: () => !!e?.isActive('heading', { level: 3 }),
         run: () => e?.chain().focus().toggleHeading({ level: 3 }).run(),
@@ -358,7 +378,7 @@
     if (has('bulletList'))
       items.push({
         feature: 'bulletList',
-        label: 'Punktliste',
+        label: text.value.bulletList,
         text: '•',
         isActive: () => !!e?.isActive('bulletList'),
         run: () => e?.chain().focus().toggleBulletList().run(),
@@ -366,7 +386,7 @@
     if (has('orderedList'))
       items.push({
         feature: 'orderedList',
-        label: 'Nummereret liste',
+        label: text.value.orderedList,
         text: '1.',
         isActive: () => !!e?.isActive('orderedList'),
         run: () => e?.chain().focus().toggleOrderedList().run(),
@@ -374,7 +394,7 @@
     if (has('link'))
       items.push({
         feature: 'link',
-        label: 'Link',
+        label: text.value.link,
         text: '🔗',
         isActive: () => !!e?.isActive('link'),
         isDisabled: () => !canLink.value,
@@ -508,7 +528,7 @@
         @keydown="onPopoverKeydown"
       >
         <label :class="`${base}__popover-field`">
-          <span>URL</span>
+          <span>{{ text.url }}</span>
           <input
             ref="urlInputEl"
             v-model="linkPopover.url"
@@ -525,13 +545,13 @@
           :class="`${base}__popover-error`"
           role="alert"
         >
-          ⚠ Ugyldig URL — skal starte med https:// eller /
+          ⚠ {{ text.invalidUrl }}
         </p>
         <label
           v-if="linkPopover.mode === 'add'"
           :class="`${base}__popover-field`"
         >
-          <span>Tekst (valgfri — bruger selektionen)</span>
+          <span>{{ text.linkText }}</span>
           <input
             v-model="linkPopover.text"
             type="text"
@@ -540,7 +560,7 @@
         </label>
         <label :class="`${base}__popover-check`">
           <input v-model="linkPopover.newTab" type="checkbox" />
-          <span>Åbn i nyt faneblad <small>(rel=noopener)</small></span>
+          <span>{{ text.newTab }} <small>(rel=noopener)</small></span>
         </label>
         <div :class="`${base}__popover-actions`">
           <button
@@ -548,14 +568,14 @@
             :class="`${base}__popover-btn`"
             @click="closeLinkPopover"
           >
-            Annullér
+            {{ text.cancel }}
           </button>
           <button
             type="button"
             :class="[`${base}__popover-btn`, `${base}__popover-btn--primary`]"
             @click="applyLink"
           >
-            {{ linkPopover.mode === 'edit' ? 'Gem link' : 'Tilføj link' }}
+            {{ linkPopover.mode === 'edit' ? text.saveLink : text.addLink }}
           </button>
         </div>
       </div>

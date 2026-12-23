@@ -8,10 +8,10 @@
 
   const props = withDefaults(defineProps<FolderListProps>(), {
     current: null,
-    allLabel: 'Alle filer',
+    allLabel: 'All files',
     allCount: undefined,
-    countLabel: (count: number) => (count === 1 ? '1 fil' : `${count} filer`),
-    label: 'Mapper',
+    countLabel: (count: number) => (count === 1 ? '1 file' : `${count} files`),
+    label: 'Folders',
     droppable: true,
   });
 

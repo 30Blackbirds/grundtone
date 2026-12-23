@@ -7,11 +7,11 @@
   const props = withDefaults(defineProps<PaginationProps>(), {
     showPages: false,
     siblings: 1,
-    ariaLabel: 'Sidenavigation',
-    ofLabel: 'af',
-    previousLabel: 'Forrige',
-    nextLabel: 'Næste',
-    pageAriaLabel: 'Side {page}',
+    ariaLabel: 'Pagination',
+    ofLabel: 'of',
+    previousLabel: 'Previous',
+    nextLabel: 'Next',
+    pageAriaLabel: 'Page {page}',
   });
 
   const emit = defineEmits<{

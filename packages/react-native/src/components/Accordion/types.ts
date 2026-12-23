@@ -7,9 +7,9 @@ export interface AccordionProps {
   variant?: AccordionVariant;
   /** Show "Show all / Hide all" toggle button */
   showToggleAll?: boolean;
-  /** Label for "show all" state */
+  /** Label for "show all" state. Default 'Show all' */
   toggleAllLabelOpen?: string;
-  /** Label for "hide all" state */
+  /** Label for "hide all" state. Default 'Hide all' */
   toggleAllLabelClose?: string;
   /** Accessible label */
   accessibilityLabel?: string;

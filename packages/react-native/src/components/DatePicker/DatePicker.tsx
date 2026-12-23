@@ -28,11 +28,13 @@ export function GTDatePicker({
   label,
   helpText,
   errorText,
-  placeholder = 'DD/MM/ÅÅÅÅ',
+  placeholder = 'DD/MM/YYYY',
+  previousMonthLabel = 'Previous month',
+  nextMonthLabel = 'Next month',
   min,
   max,
   disabled = false,
-  locale = 'da',
+  locale = 'en',
   onValueChange,
 }: DatePickerProps) {
   const { theme } = useGrundtoneTheme();
@@ -196,7 +198,10 @@ export function GTDatePicker({
                 marginBottom: rem(theme.spacing.sm),
               }}
             >
-              <Pressable onPress={prevMonth} accessibilityLabel="Forrige måned">
+              <Pressable
+                onPress={prevMonth}
+                accessibilityLabel={previousMonthLabel}
+              >
                 <Text
                   style={{
                     fontSize: 20,
@@ -215,7 +220,10 @@ export function GTDatePicker({
               >
                 {monthNames[viewMonth - 1]} {viewYear}
               </Text>
-              <Pressable onPress={nextMonth} accessibilityLabel="Næste måned">
+              <Pressable
+                onPress={nextMonth}
+                accessibilityLabel={nextMonthLabel}
+              >
                 <Text
                   style={{
                     fontSize: 20,

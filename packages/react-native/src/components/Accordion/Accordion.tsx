@@ -25,8 +25,8 @@ export const AccordionContext = createContext<{
 export function GTAccordion({
   variant = 'default',
   showToggleAll = true,
-  toggleAllLabelOpen = 'Vis alle',
-  toggleAllLabelClose = 'Skjul alle',
+  toggleAllLabelOpen = 'Show all',
+  toggleAllLabelClose = 'Hide all',
   accessibilityLabel,
   children,
 }: AccordionProps) {

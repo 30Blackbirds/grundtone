@@ -70,6 +70,14 @@ Overlays existing content with 75% opacity background. Parent must have `positio
 </div>
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTSpinner aria-label="Indlæser…" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -78,7 +86,7 @@ Overlays existing content with 75% opacity background. Parent must have `positio
 | `variant` | `'light' \| 'dark'` | `'dark'` | Color variant for background contrast |
 | `text` | `string` | — | Optional loading message |
 | `backdrop` | `boolean` | `false` | Overlay on parent content |
-| `ariaLabel` | `string` | `'Indlæser…'` | Screen reader label (used when no `text`) |
+| `ariaLabel` | `string` | `'Loading…'` | Screen reader label (used when no `text`) |
 
 ## Accessibility
 

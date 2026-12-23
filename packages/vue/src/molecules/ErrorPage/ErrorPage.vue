@@ -3,49 +3,50 @@
   import type { ErrorPageProps } from './types';
 
   const props = withDefaults(defineProps<ErrorPageProps>(), {
-    illustrationLabel: (code: number | undefined) => `Fejl ${code}`,
+    illustrationLabel: (code: number | undefined) => `Error ${code}`,
     code: 404,
     title: undefined,
     description: undefined,
     showHomeLink: true,
     homeHref: '/',
-    homeLabel: 'Gå til forsiden',
+    homeLabel: 'Go to the front page',
     debug: undefined,
   });
 
   const defaults: Record<number, { title: string; description: string }> = {
     400: {
-      title: 'Forkert takt',
+      title: 'Wrong time signature',
       description:
-        'Forespørgslen kunne ikke forstås. Tjek at adressen er korrekt.',
+        'The request could not be understood. Check that the address is correct.',
     },
     403: {
-      title: 'Øverummet er lukket',
-      description: 'Du har ikke adgang til denne side.',
+      title: 'The rehearsal room is locked',
+      description: 'You do not have access to this page.',
     },
     404: {
-      title: 'Denne side spiller ikke',
+      title: 'This page is not playing',
       description:
-        'Vi kunne ikke finde den node, du ledte efter. Den er måske blevet flyttet eller slettet.',
+        'We could not find the note you were looking for. It may have been moved or deleted.',
     },
     500: {
-      title: 'Noget gik galt i orkestret',
+      title: 'Something went wrong in the orchestra',
       description:
-        'En uventet fejl opstod. Vi arbejder på at stemme instrumenterne.',
+        'An unexpected error occurred. We are tuning the instruments.',
     },
     502: {
-      title: 'Dirigenten svarer ikke',
-      description: 'Serveren modtog et ugyldigt svar. Prøv igen om et øjeblik.',
+      title: 'The conductor is not responding',
+      description:
+        'The server received an invalid response. Try again in a moment.',
     },
     503: {
-      title: 'Vi stemmer instrumenterne',
-      description: 'Siden er midlertidigt utilgængelig. Prøv igen om lidt.',
+      title: 'We are tuning the instruments',
+      description: 'The page is temporarily unavailable. Try again shortly.',
     },
   };
 
   const fallback = {
-    title: 'En uventet fejl',
-    description: 'Noget gik galt. Prøv igen eller gå til forsiden.',
+    title: 'An unexpected error',
+    description: 'Something went wrong. Try again or go to the front page.',
   };
 
   const resolvedTitle = computed(

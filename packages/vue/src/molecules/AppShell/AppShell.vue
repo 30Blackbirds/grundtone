@@ -11,8 +11,8 @@
     railWidth: '4rem',
     collapsed: false,
     breakpoint: '48rem',
-    navLabel: 'Hovednavigation',
-    skipLinkLabel: 'Spring til indhold',
+    navLabel: 'Main navigation',
+    skipLinkLabel: 'Skip to content',
     mainId: 'main',
     toasts: true,
   });

@@ -63,13 +63,13 @@ update `progress` and `error` as your requests report, and handle `retry`.
 />
 ```
 
-The accepted types are written as `PNG, JPEG, PDF`. For other words than the Danish ones for
-`image/*` and the like, set `accept-label`:
+The accepted types are written as `PNG, JPEG, PDF`. `image/*` and the like read as `Images`, `Audio`,
+`Video`, `Text` and `All files`; for other words, set `accept-label`:
 
 ```ts
 import { formatAccept } from '@grundtone/utils';
 
-const acceptLabel = (accept: string) => formatAccept(accept, { image: 'Images' });
+const acceptLabel = (accept: string) => formatAccept(accept, { image: 'Billeder' });
 ```
 
 Set `retryable: false` on an upload that a retry cannot help, such as a file the server finds too
@@ -82,8 +82,16 @@ large. It shows the error without a retry button:
 If a retry button disappears while it has keyboard focus, focus moves to that upload's row.
 
 Sizes (the max-size hint, the error and the file list) are written with `formatBytes` from
-`@grundtone/utils`: 1024-based, one decimal below 10, Danish decimal comma (`1,5 MB`). Dropping uses
+`@grundtone/utils`: 1024-based, one decimal below 10, written in `locale` (`1.5 MB`, with `da-DK` `1,5 MB`). Dropping uses
 the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags highlight the area.
+
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTFileUpload locale="da-DK" drop-text="Træk filer hertil eller" browse-text="klik for at vælge" upload-done-label="Færdig" retry-label="Prøv igen" />
+```
 
 ## Props
 
@@ -98,17 +106,17 @@ the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags 
 | `disabled` | `boolean` | `false` | Disabled state |
 | `required` | `boolean` | `false` | Required field |
 | `id` | `string` | auto | HTML id |
-| `removeFileLabel` | `(fileName) => string` | `'Fjern …'` | Accessible name of a file's remove button |
-| `dropText` | `string` | `'Træk filer hertil eller'` | Drop zone text before the browse action |
-| `browseText` | `string` | `'klik for at vælge'` | Emphasised browse action text after `dropText` |
-| `locale` | `string` | `'da-DK'` | Locale for the formatted file sizes |
-| `maxSizeLabel` | `(size) => string` | `'Maks …'` | Size limit line; receives the formatted size |
-| `acceptLabel` | `(accept) => string` | `'PNG, JPEG'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Billeder` |
-| `tooLargeMessage` | `(fileName, size) => string` | `'… er for stor (maks …)'` | Message of the `error` event for a file over `maxSize` |
+| `removeFileLabel` | `(fileName) => string` | `'Remove …'` | Accessible name of a file's remove button |
+| `dropText` | `string` | `'Drag files here or'` | Drop zone text before the browse action |
+| `browseText` | `string` | `'click to browse'` | Emphasised browse action text after `dropText` |
+| `locale` | `string` | `'en'` | Locale for the formatted file sizes |
+| `maxSizeLabel` | `(size) => string` | `'Max …'` | Size limit line; receives the formatted size |
+| `acceptLabel` | `(accept) => string` | `'PNG, JPEG'`, `'Images'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Images` |
+| `tooLargeMessage` | `(fileName, size) => string` | `'… is too large (max …)'` | Message of the `error` event for a file over `maxSize` |
 | `uploads` | `{ id, name, progress, error?, retryable? }[]` | `[]` | Uploads in progress; `progress` is `0..1`, `retryable` defaults to `true` |
-| `uploadProgressLabel` | `(fileName) => string` | `'Upload af …'` | Accessible name of an upload's progress bar |
-| `uploadDoneLabel` | `string` | `'Færdig'` | Text at 100 % |
-| `retryLabel` | `string` | `'Prøv igen'` | Retry button text (the file name is added for screen readers) |
+| `uploadProgressLabel` | `(fileName) => string` | `'Uploading …'` | Accessible name of an upload's progress bar |
+| `uploadDoneLabel` | `string` | `'Done'` | Text at 100 % |
+| `retryLabel` | `string` | `'Retry'` | Retry button text (the file name is added for screen readers) |
 
 ## Slots
 

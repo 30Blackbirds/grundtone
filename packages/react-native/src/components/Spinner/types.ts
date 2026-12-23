@@ -8,6 +8,6 @@ export interface SpinnerProps {
   variant?: SpinnerVariant;
   /** Optional descriptive loading text */
   text?: string;
-  /** Accessible label for screen readers */
+  /** Accessible label for screen readers. Default 'Loading…' */
   accessibilityLabel?: string;
 }

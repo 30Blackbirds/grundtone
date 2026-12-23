@@ -12,6 +12,6 @@ export interface BreadcrumbProps {
   items: BreadcrumbItem[];
   /** Separator character between items */
   separator?: string;
-  /** Accessible label for the nav element */
+  /** Accessible label for the nav element. Default 'Breadcrumb' */
   ariaLabel?: string;
 }

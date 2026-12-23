@@ -65,10 +65,10 @@ describe('NavLink', () => {
     expect(w.find(`.${BASE}__icon`).exists()).toBe(true);
   });
 
-  it('renders the dot hidden, with Danish screen-reader text', () => {
+  it('renders the dot hidden, with English screen-reader text', () => {
     const w = make({ dot: true });
     expect(w.find(`.${BASE}__dot`).attributes('aria-hidden')).toBe('true');
-    expect(w.find(`.${BASE}__link .sr-only`).text()).toBe(', ny aktivitet');
+    expect(w.find(`.${BASE}__link .sr-only`).text()).toBe(', new activity');
   });
 
   it('lets the dot text be overridden', () => {
@@ -118,7 +118,7 @@ describe('NavLink', () => {
       const w = make({ children });
       const btn = w.find(`.${BASE}__toggle`);
       const [textId, linkId] = btn.attributes('aria-labelledby')!.split(' ');
-      expect(w.find(`#${textId}`).text()).toBe('Undermenu');
+      expect(w.find(`#${textId}`).text()).toBe('Submenu');
       expect(w.find(`#${linkId}`).text()).toBe('Bookinger');
     });
 

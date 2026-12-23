@@ -40,13 +40,13 @@ export interface NavLinkProps {
   current?: boolean;
   /** Show an unread / new-activity dot */
   dot?: boolean;
-  /** Screen-reader text for the dot */
+  /** Screen-reader text for the dot. Default 'new activity' */
   dotLabel?: string;
   /** Nested items (or use the `children` slot with GTNavLink elements) */
   children?: NavLinkItem[];
   /** Expanded state of the sub-items (v-model:expanded). Defaults to open when a sub-item is current. */
   expanded?: boolean;
-  /** Screen-reader text for the expand/collapse button, read before the label */
+  /** Screen-reader text for the expand/collapse button, read before the label. Default 'Submenu' */
   toggleLabel?: string;
   /**
    * aria-current value when `current`. Default `'page'`; use `'true'` when the
