@@ -43,7 +43,7 @@ export const elementExamples: Record<string, string> = {
 </div>`,
 
   'el-filter-chip': `<div class="filter-bar">
-  <span style="font-size: var(--font-size-sm); color: var(--color-text-tertiary)">Filter:</span>
+  <span style="font-size: var(--font-size-sm); color: var(--color-text-secondary)">Filter:</span>
   <button class="filter-chip filter-chip--active">All</button>
   <button class="filter-chip">T-shirts</button>
   <button class="filter-chip">Posters</button>

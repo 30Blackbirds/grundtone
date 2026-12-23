@@ -164,7 +164,11 @@ All (except `required`) pass on empty string — combine with `required()` to ma
 ## Key Patterns
 
 - **Label + help text + error**: All form components support `label`, `helpText`, `errorText`. Error
-  replaces help text. Placed between label and input (designsystem.dk guideline).
+  replaces help text. Placed between label and input (designsystem.dk guideline). `Input.vue` styles
+  these lines for every field: `-input-hint` (GTSelect and GTAutocomplete: `-input-help`) and
+  `-input-error`.
+- **Text colours**: `text-tertiary` is for decoration only. `text-contrast.test.ts` measures the
+  built CSS and lists the rules that may use it.
 - **Sizes**: Most form components support `sm | md | lg`. Default is `md`.
 - **CSS prefix**: All generated classes use `gt-` prefix (configurable via `defineGrundtoneConfig`).
 - **Auto-generated IDs**: Components auto-generate `id` for label/input association. Override with

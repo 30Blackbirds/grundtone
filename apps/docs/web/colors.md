@@ -116,6 +116,27 @@ completely different pattern, set `--window-titlebar-pattern` to any CSS image.
 
 <ColorTokens category="text" mode="light" showCssVar />
 
+### Which text colour to use
+
+WCAG AA asks for 4.5:1 for normal text. With the default theme:
+
+| Token                    | Use it for                                                                              | Light, lowest to highest | Dark, lowest to highest |
+| ------------------------ | --------------------------------------------------------------------------------------- | ------------------------ | ----------------------- |
+| `--color-text`           | Body text, and any text on `surface`, `surface-alt` or a tinted background               | 13.64–15.43:1            | 14.35–18.73:1           |
+| `--color-text-secondary` | Supporting text on `background` and `surface-raised`                                     | 4.15–4.69:1              | 6.62–8.64:1             |
+| `--color-text-tertiary`  | Decoration only: separators and icons that repeat what the text says                     | 1.83–2.07:1              | 3.63–4.74:1             |
+
+The ranges cover `background`, `background-alt`, `surface`, `surface-alt` and `surface-raised`. In
+light mode `--color-text-secondary` passes on `background` and `surface-raised` (4.69:1) and falls
+just short on `background-alt` (4.49:1), `surface` (4.45:1) and `surface-alt` (4.15:1). Use
+`--color-text` there and let size and weight carry the hierarchy.
+
+Do not use `--color-text-tertiary` for text that a reader needs, such as labels, captions, table
+headers and placeholders.
+
+For red text on `surface`, use `--color-error-dark` (6.16:1 in light mode, 5.08:1 in dark mode).
+`--color-error` is 4.30:1 there in light mode.
+
 ---
 
 ## Border

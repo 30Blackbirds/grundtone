@@ -27,6 +27,10 @@ so they adapt to light/dark mode automatically.
 | `text-info`      | `var(--color-info)`            |
 | `text-inherit`   | `inherit`                      |
 
+`text-tertiary` is for decoration, such as separators. It is 2.07:1 on a white background, below the
+4.5:1 that WCAG AA asks for, so use `text-secondary` or `text-default` for text that carries
+information. See [Which text colour to use](/web/colors#which-text-colour-to-use).
+
 <CodePreview name="tc-semantic" />
 
 <CodePreview name="tc-status" />

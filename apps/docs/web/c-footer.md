@@ -19,7 +19,7 @@ Page-level footer with top border and spacing.
 ## Usage
 
 ```html
-<footer class="footer text-xs text-tertiary text-center" role="contentinfo">
+<footer class="footer text-xs text-secondary text-center" role="contentinfo">
   <p>&copy; 2026 Brand. All rights reserved.</p>
 </footer>
 ```
