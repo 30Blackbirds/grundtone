@@ -1,5 +1,36 @@
 # @grundtone/react-native
 
+## 3.2.1 - 2026-12-23
+
+### Patch Changes
+
+- [#462](https://github.com/30Blackbirds/grundtone/pull/462)
+  [`059fb85`](https://github.com/30Blackbirds/grundtone/commit/059fb85f69fd35f1af32470ffed710603a44d761)
+  Thanks [@allanasp](https://github.com/allanasp)! - The default colours are easier to see, in light
+  and dark mode. The names do not change, and a theme that sets its own values keeps them.
+
+  - `borderMedium`, the edge of inputs, checkboxes, toggles and menus, is at least 3:1 against every
+    surface: `#838a91` in light mode and
+    `[#777777](https://github.com/30Blackbirds/grundtone/issues/777777)` in dark mode. It was
+    1.32–2.32:1.
+  - `borderStrong` follows, so it is still the stronger of the two: `#6c757d` and `#8c8c8c`.
+  - `focusRing` is at least 3:1 against every surface. It was about 1.5:1. The ring around a field
+    with an error is stronger too.
+  - `textSecondary` (`#5f676e`), `error` (`#c92a3a`) and `textPlaceholder` (`#6b6b6b`, dark
+    `[#949494](https://github.com/30Blackbirds/grundtone/issues/949494)`) are at least 4.5:1 against
+    every surface.
+  - The placeholder in GTInput, GTTextarea, GTSearchField and GTSelect, and in the matching CSS
+    classes, uses `textPlaceholder` at full strength. It was faded, and an empty GTSelect faded its
+    border too.
+  - GTSearchField: the "no results" line uses the secondary text colour instead of faded text.
+  - GTAlert: text in the footer is no longer faded to 30 %. Only the line above it is.
+
+- Updated dependencies
+  [[`137818e`](https://github.com/30Blackbirds/grundtone/commit/137818e23c1c4986026a88b47a79ad7c51a3e73f),
+  [`059fb85`](https://github.com/30Blackbirds/grundtone/commit/059fb85f69fd35f1af32470ffed710603a44d761)]:
+  - @grundtone/icons@3.12.0
+  - @grundtone/core@3.12.0
+
 ## 3.2.0 - 2026-12-23
 
 ### Minor Changes
