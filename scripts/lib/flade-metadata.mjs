@@ -1,4 +1,4 @@
-// Kontrol af flade-metadata paa grundtone.com. Ren logik — intet filsystem,
+// Kontrol af flade-metadata paa grundtone.dev. Ren logik — intet filsystem,
 // ingen process.exit. CLI-skallen er `scripts/assert-flade-metadata.mjs`.
 //
 // 🔴 Hvorfor kontrollen maaler det BYGGEDE HTML og ikke kilden: da den blev
@@ -8,10 +8,10 @@
 // side. Den uoverensstemmelse findes ikke i nogen enkelt fil — kun i
 // resultatet af at flette nuxt.config og siden.
 
-const SITE = 'https://grundtone.com';
+const SITE = 'https://grundtone.dev';
 
 // 🔴 Sammenlign ORIGIN, ikke praefiks. `startsWith(SITE)` accepterer
-// `https://grundtone.com.andet-domaene.dk/` og `https://grundtone.comfoo/` —
+// `https://grundtone.dev.andet-domaene.dk/` og `https://grundtone.devfoo/` —
 // ANDRE domaener der bare deler de foerste tegn. Fundet af CodeQL
 // (js/incomplete-url-substring-sanitization) i foerste version; det er en
 // korrektheds-fejl, ikke kun en sikkerhedsnit.

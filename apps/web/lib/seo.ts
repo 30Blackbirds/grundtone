@@ -1,4 +1,4 @@
-// Page metadata for grundtone.com. ONE source, because the same strings would
+// Page metadata for grundtone.dev. ONE source, because the same strings would
 // otherwise live in nuxt.config, in two pages and in the GitHub repo fields,
 // and drift apart.
 //
@@ -16,7 +16,7 @@
  * fordi en manglende env-var ellers ville udgive canonicals mod localhost.
  */
 export const SITE_URL = (
-  process.env.NUXT_PUBLIC_SITE_URL ?? 'https://grundtone.com'
+  process.env.NUXT_PUBLIC_SITE_URL ?? 'https://grundtone.dev'
 ).replace(/\/$/, '');
 
 /** 43 characters, deliberately shorter than the page's own <title>. */
