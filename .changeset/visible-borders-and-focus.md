@@ -21,3 +21,4 @@ that sets its own values keeps them.
   classes, uses `textPlaceholder` at full strength. It was faded, and an empty GTSelect faded its
   border too.
 - GTSearchField: the "no results" line uses the secondary text colour instead of faded text.
+- GTAlert: text in the footer is no longer faded to 30 %. Only the line above it is.

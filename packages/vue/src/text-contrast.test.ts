@@ -162,6 +162,11 @@ describe('text contrast in the built CSS', () => {
     expect(failing).toEqual([]);
   });
 
+  it('the alert footer does not fade its content', () => {
+    for (const footer of both('alert__footer'))
+      expect(rules.get(footer)?.has('opacity')).toBe(false);
+  });
+
   it('positive control: the tertiary colour fails on the page in light mode', () => {
     const page = token('background', 'light');
     expect(contrast(token('text-tertiary', 'light'), page)).toBeCloseTo(
