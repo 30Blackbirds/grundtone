@@ -337,6 +337,7 @@ export { GTTabs, GTTabPanel } from './molecules/Tabs';
 export type {
   TabsProps,
   TabsVariant,
+  TabsOrientation,
   TabItem,
   TabPanelProps,
 } from './molecules/Tabs';
