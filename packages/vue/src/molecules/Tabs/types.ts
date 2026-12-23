@@ -1,4 +1,5 @@
 export type TabsVariant = 'underline' | 'segment' | 'pill';
+export type TabsOrientation = 'horizontal' | 'vertical';
 
 export interface TabItem {
   /** Unique identifier — used for panel matching and v-model */
@@ -16,7 +17,9 @@ export interface TabsProps {
   modelValue?: string;
   /** Visual variant */
   variant?: TabsVariant;
-  /** Accessible label for the tab list */
+  /** `vertical` puts the tab list to the left of the panel. Default `horizontal` */
+  orientation?: TabsOrientation;
+  /** Accessible label for the tab list. Default `Tabs` */
   ariaLabel?: string;
 }
 

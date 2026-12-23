@@ -4,6 +4,7 @@ import Tabs from './Tabs.vue';
 import TabPanel from './TabPanel.vue';
 import { GT_ICON_REGISTRY_KEY } from '../../atoms/Icon/types';
 import { iconRegistry } from '@grundtone/icons';
+import { bands } from '../../../../../fixtures/rockfaker';
 
 const BASE = 'gt-tabs';
 
@@ -89,7 +90,7 @@ describe('Tabs', () => {
   it('tablist has aria-label', () => {
     const wrapper = mountTabs();
     expect(wrapper.find(`[role="tablist"]`).attributes('aria-label')).toBe(
-      'Faner',
+      'Tabs',
     );
   });
 
@@ -118,6 +119,109 @@ describe('Tabs', () => {
       },
     });
     expect(wrapper.findAll(`.${BASE}__icon`)).toHaveLength(2);
+  });
+});
+
+describe('Tabs orientation', () => {
+  const bandTabs = bands
+    .slice(0, 3)
+    .map((band, i) => ({ id: `band-${i}`, label: band.name }));
+
+  function mountBands(props = {}, slots = {}) {
+    return mount(Tabs, {
+      props: { tabs: bandTabs, ...props },
+      slots,
+      attachTo: document.body,
+    });
+  }
+
+  function selected(wrapper: ReturnType<typeof mountBands>) {
+    return wrapper
+      .findAll('[role="tab"]')
+      .findIndex(tab => tab.attributes('aria-selected') === 'true');
+  }
+
+  async function press(wrapper: ReturnType<typeof mountBands>, keys: string[]) {
+    const seen: number[] = [];
+    for (const key of keys) {
+      await wrapper.find('[role="tablist"]').trigger('keydown', { key });
+      seen.push(selected(wrapper));
+    }
+    return seen;
+  }
+
+  it('is horizontal by default, without aria-orientation', () => {
+    const wrapper = mountBands();
+    expect(wrapper.classes()).not.toContain(`${BASE}--vertical`);
+    expect(
+      wrapper.find('[role="tablist"]').attributes('aria-orientation'),
+    ).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it('moves with Left and Right when horizontal, not Up and Down', async () => {
+    const wrapper = mountBands();
+    expect(
+      await press(wrapper, [
+        'ArrowDown',
+        'ArrowUp',
+        'ArrowRight',
+        'ArrowLeft',
+        'ArrowLeft',
+      ]),
+    ).toEqual([0, 0, 1, 0, 2]);
+    wrapper.unmount();
+  });
+
+  it('marks a vertical tab list', () => {
+    const wrapper = mountBands({ orientation: 'vertical' });
+    expect(wrapper.classes()).toContain(`${BASE}--vertical`);
+    expect(
+      wrapper.find('[role="tablist"]').attributes('aria-orientation'),
+    ).toBe('vertical');
+    wrapper.unmount();
+  });
+
+  it('moves with Up and Down when vertical, not Left and Right', async () => {
+    const wrapper = mountBands({ orientation: 'vertical' });
+    expect(
+      await press(wrapper, [
+        'ArrowRight',
+        'ArrowLeft',
+        'ArrowDown',
+        'ArrowUp',
+        'ArrowUp',
+        'Home',
+        'End',
+      ]),
+    ).toEqual([0, 0, 1, 0, 2, 0, 2]);
+    expect(document.activeElement?.id).toBe('tab-band-2');
+    wrapper.unmount();
+  });
+
+  it('renders the trailing slot at the end of each tab', async () => {
+    const wrapper = mountBands(
+      {},
+      {
+        trailing: `<template #trailing="{ tab, active }">
+          <em>{{ tab.id }} {{ active }}</em>
+        </template>`,
+      },
+    );
+    const texts = () =>
+      wrapper.findAll(`.${BASE}__trailing`).map(node => node.text());
+    expect(texts()).toEqual(['band-0 true', 'band-1 false', 'band-2 false']);
+    await wrapper.findAll('[role="tab"]')[1].trigger('click');
+    expect(texts()).toEqual(['band-0 false', 'band-1 true', 'band-2 false']);
+    const tab = wrapper.find('[role="tab"]').element;
+    expect(tab.lastElementChild?.className).toBe(`${BASE}__trailing`);
+    wrapper.unmount();
+  });
+
+  it('adds no trailing box without the slot', () => {
+    const wrapper = mountBands();
+    expect(wrapper.find(`.${BASE}__trailing`).exists()).toBe(false);
+    wrapper.unmount();
   });
 });
 

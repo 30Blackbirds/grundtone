@@ -1,6 +1,7 @@
 # Tabs
 
-Switch between related content sections. Three minimalist variants: underline, segment, and pill.
+Switch between related content sections. Three minimalist variants: underline, segment, and pill,
+horizontal or vertical.
 
 ---
 
@@ -83,6 +84,44 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+### Vertical
+
+`orientation="vertical"` puts the tabs to the left of the panel. The list takes at most 40 % of the
+width, and long labels wrap. Give the component a height to make a long list scroll on its own.
+
+The `trailing` slot adds content at the end of every tab button, here a
+[status lamp](/vue/status-lamp).
+
+```vue
+<script setup>
+const tabs = [
+  { id: 'rav', label: 'Rav Havn', icon: 'home' },
+  { id: 'neon', label: 'Neon Sølv', icon: 'calendar' },
+];
+const status = {
+  rav: { state: 'ok', text: 'online' },
+  neon: { state: 'idle', text: 'offline' },
+};
+</script>
+
+<template>
+  <GTTabs orientation="vertical" :tabs="tabs" aria-label="Bands">
+    <template #trailing="{ tab }">
+      <GTStatusLamp :state="status[tab.id].state" :state-label="status[tab.id].text" size="sm" />
+    </template>
+    <GTTabPanel id="rav"><p>Rav Havn play Viking Metal.</p></GTTabPanel>
+    <GTTabPanel id="neon"><p>Neon Sølv play Smørrebrød Soul.</p></GTTabPanel>
+  </GTTabs>
+</template>
+```
+
+The trailing content is part of the tab button, so its text is read as part of the tab's name
+("Rav Havn online"):
+
+- Give it words when it carries information (`state-label` on the lamp), in the language of the page.
+- Mark it `aria-hidden="true"` when it is decoration only.
+- Do not put links, buttons or other controls in it: a tab cannot contain another control.
+
 ---
 
 ## GTTabs Props
@@ -92,7 +131,8 @@ pnpm add @grundtone/vue
 | `tabs` | `TabItem[]` | **required** | Tab definitions |
 | `modelValue` | `string` | first tab ID | Active tab (v-model) |
 | `variant` | `'underline' \| 'segment' \| 'pill'` | `'underline'` | Visual variant |
-| `ariaLabel` | `string` | `'Faner'` | Accessible label for tab list |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` puts the list left of the panel |
+| `ariaLabel` | `string` | `'Tabs'` | Accessible label for tab list |
 
 ### TabItem
 
@@ -113,6 +153,7 @@ pnpm add @grundtone/vue
 | Slot | Description |
 | --- | --- |
 | `default` | `GTTabs`: one `GTTabPanel` per tab. `GTTabPanel`: the panel content |
+| `trailing` | `GTTabs`: end of every tab button, with `{ tab, active }` |
 
 ## Events
 
@@ -126,7 +167,8 @@ pnpm add @grundtone/vue
 
 - `role="tablist"` on tab bar, `role="tab"` on each button, `role="tabpanel"` on panels
 - `aria-selected`, `aria-controls`, `aria-labelledby` properly linked
-- Keyboard: Arrow left/right cycles tabs, Home/End jumps to first/last, Enter/Space activates
+- Keyboard: Arrow left/right cycles tabs (up/down when vertical, where the list also gets
+  `aria-orientation="vertical"`), Home/End jumps to first/last, Enter/Space activates
 - Active tab has `tabindex="0"`, inactive tabs have `tabindex="-1"` (roving tabindex)
 - No disabled tabs — all tabs are always visible and active
 - Icons must always be paired with text labels
@@ -141,10 +183,13 @@ pnpm add @grundtone/vue
 | `.gt-tabs--underline` | Underline variant |
 | `.gt-tabs--segment` | Segment variant |
 | `.gt-tabs--pill` | Pill variant |
-| `.gt-tabs__list` | Tab button row |
+| `.gt-tabs--vertical` | Vertical orientation |
+| `.gt-tabs__list` | Tab button row, a column when vertical |
 | `.gt-tabs__tab` | Single tab button |
 | `.gt-tabs__tab--active` | Active tab |
 | `.gt-tabs__icon` | Tab icon |
+| `.gt-tabs__trailing` | Box around the `trailing` slot |
+| `.gt-tabs__panels` | Box around the panels (no box when horizontal) |
 | `.gt-tabs__panel` | Content panel |
 
 ---
