@@ -334,6 +334,12 @@ Brief description of the component's purpose and use case.
 - Screen reader compatibility
 ```
 
+`apps/docs/.vitepress/docs-coverage.test.ts` reads the component source and fails when a component
+has no page, or when a page leaves out a prop, event, slot or exposed member. In a folder with
+several components, name the component in the heading above its table (`## GTTabPanel Props`). Known
+gaps are in `docs-gaps.json`, a list that only gets shorter. `@grundtone/mcp` serves the same data
+to agents, so a JSDoc comment on a prop, event or slot reaches them without extra work.
+
 **Utility Documentation (MANDATORY for all functions)** Every utility function must have
 comprehensive JSDoc:
 
