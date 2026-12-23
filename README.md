@@ -36,6 +36,7 @@ A self-hosted design system for Vue 3, Nuxt and React Native.
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Quick start](#quick-start)
+- [Texts and languages](#texts-and-languages)
 - [Configuration and theming](#configuration-and-theming)
 - [Packages](#packages)
 - [Architecture](#architecture)
@@ -163,6 +164,11 @@ export default function App() {
   );
 }
 ```
+
+## Texts and languages
+
+Built-in texts are English by default and passed per component: see
+[Texts and languages](apps/docs/guide/languages.md).
 
 ## Configuration and theming
 

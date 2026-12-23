@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Tag from './Tag.vue';
+import { violations } from '../../../test/axe';
+import { bands } from '../../../../../fixtures/rockfaker';
 
 const BASE = 'gt-tag';
 
@@ -28,6 +30,29 @@ describe('Tag', () => {
       global: { stubs },
     });
     expect(wrapper.find(`.${BASE}`).classes()).toContain(`${BASE}--${size}`);
+  });
+
+  it('keeps the square shape on a toggle button, with and without ×', () => {
+    for (const dismissible of [false, true]) {
+      const wrapper = mount(Tag, {
+        props: { label: 'Tag', shape: 'square', selected: true, dismissible },
+        global: { stubs },
+      });
+      expect(wrapper.find(`.${BASE}`).classes()).toContain(`${BASE}--square`);
+      expect(wrapper.find('[aria-pressed="true"]').element.tagName).toBe(
+        'BUTTON',
+      );
+    }
+  });
+
+  it('is a pill unless shape is square', () => {
+    const pill = mount(Tag, { props: { label: 'Tag' }, global: { stubs } });
+    expect(pill.classes()).not.toContain(`${BASE}--square`);
+    const square = mount(Tag, {
+      props: { label: 'Tag', shape: 'square' },
+      global: { stubs },
+    });
+    expect(square.classes()).toContain(`${BASE}--square`);
   });
 
   // Click
@@ -90,12 +115,83 @@ describe('Tag', () => {
     expect(wrapper.find(`.${BASE}`).classes()).toContain(`${BASE}--selected`);
   });
 
-  it('has aria-selected when selected prop given', () => {
+  // Toggle tags
+  it.each([true, false])('is a button with aria-pressed=%s', selected => {
+    const root = mount(Tag, {
+      props: { label: 'Tag', selected },
+      global: { stubs },
+    }).element as HTMLElement;
+    expect(root.tagName).toBe('BUTTON');
+    expect(root.getAttribute('type')).toBe('button');
+    expect(root.getAttribute('aria-pressed')).toBe(String(selected));
+    expect(root.hasAttribute('tabindex')).toBe(false);
+    expect(root.hasAttribute('role')).toBe(false);
+    expect(root.hasAttribute('aria-selected')).toBe(false);
+  });
+
+  it('is not a toggle without selected', () => {
+    const wrapper = mount(Tag, { props: { label: 'Tag' }, global: { stubs } });
+    expect(wrapper.element.tagName).toBe('SPAN');
+    expect(wrapper.find('[aria-pressed], [role]').exists()).toBe(false);
+    expect(wrapper.attributes('tabindex')).toBe('0');
+  });
+
+  it('toggles aria-pressed with v-model:selected', async () => {
     const wrapper = mount(Tag, {
-      props: { label: 'Tag', selected: true },
+      props: {
+        label: 'Tag',
+        selected: false,
+        'onUpdate:selected': (selected: boolean) =>
+          void wrapper.setProps({ selected }),
+      },
       global: { stubs },
     });
-    expect(wrapper.find(`.${BASE}`).attributes('aria-selected')).toBe('true');
+    await wrapper.trigger('click');
+    expect(wrapper.attributes('aria-pressed')).toBe('true');
+    await wrapper.trigger('click');
+    expect(wrapper.attributes('aria-pressed')).toBe('false');
+  });
+
+  it('keeps the toggle and the remove button apart when dismissible', async () => {
+    const wrapper = mount(Tag, {
+      props: { label: 'Tag', selected: true, dismissible: true },
+      global: { stubs },
+    });
+    expect(wrapper.element.tagName).toBe('SPAN');
+    expect(wrapper.attributes('tabindex')).toBeUndefined();
+    const toggle = wrapper.get(`button.${BASE}__body`);
+    expect(toggle.attributes('aria-pressed')).toBe('true');
+    expect(wrapper.find('button button').exists()).toBe(false);
+    await toggle.trigger('click');
+    expect(wrapper.emitted('update:selected')).toEqual([[false]]);
+    await wrapper.get(`.${BASE}__dismiss`).trigger('click');
+    expect(wrapper.emitted('update:selected')).toHaveLength(1);
+  });
+
+  it('leaves Enter on the remove button to the remove button', async () => {
+    const wrapper = mount(Tag, {
+      props: { label: 'Tag', dismissible: true },
+      global: { stubs },
+    });
+    await wrapper.get(`.${BASE}__dismiss`).trigger('keydown.enter');
+    expect(wrapper.emitted('click')).toBeFalsy();
+  });
+
+  it('has no axe violations as a filter group', async () => {
+    const [on, off, removable] = bands.map(band => band.name);
+    const host = mount(
+      {
+        components: { Tag },
+        template: `<div role="group" aria-label="Filters">
+          <Tag label="${on}" :selected="true" />
+          <Tag label="${off}" :selected="false" />
+          <Tag label="${removable}" :selected="true" dismissible />
+        </div>`,
+      },
+      { attachTo: document.body, global: { stubs } },
+    );
+    expect(await violations(host.element)).toEqual([]);
+    host.unmount();
   });
 
   // Disabled

@@ -33,11 +33,19 @@ message people must act on, use [`GTAlert`](/vue/alert).
 | State | Colour | Default screen-reader word |
 |-------|--------|----------------------------|
 | `ok` | `--color-success` | OK |
-| `warning` | `--color-warning` | Advarsel |
-| `error` | `--color-error` | Fejl |
-| `idle` (default) | `--color-text-tertiary`, hollow | Inaktiv |
-| `busy` | `--color-info` | Arbejder |
-| `scheduled` | `--color-info`, hollow with a dot in the middle | Planlagt |
+| `warning` | `--color-warning` | Warning |
+| `error` | `--color-error` | Error |
+| `idle` (default) | `--color-text-tertiary`, hollow | Idle |
+| `busy` | `--color-info` | Busy |
+| `scheduled` | `--color-info`, hollow with a dot in the middle | Scheduled |
+
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTStatusLamp state="busy" label="Prøvelokale" state-label="Optaget" />
+```
 
 ## Props
 

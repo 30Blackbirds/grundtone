@@ -143,7 +143,7 @@ describe('Toast close label through useToast and the container', () => {
 
   it('keeps the default label when nothing is set', async () => {
     toast('Saved');
-    expect(await closeLabels()).toEqual(['Luk']);
+    expect(await closeLabels()).toEqual(['Close']);
   });
 
   it('uses the container closeLabel for every toast', async () => {

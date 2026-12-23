@@ -13,6 +13,8 @@
   cursor: pointer;
   white-space: nowrap;
   vertical-align: middle;
+  margin: 0;
+  font-family: inherit;
   transition:
     background-color var(--duration-fast) var(--ease),
     border-color var(--duration-fast) var(--ease),
@@ -49,6 +51,12 @@
     &:hover {
       opacity: 0.9;
     }
+  }
+
+  // Square corners; the font is a token so a theme can keep its own.
+  &--square {
+    border-radius: var(--radius-xs);
+    font-family: var(--gt-tag-square-font, var(--font-family-mono));
   }
 
   // Disabled

@@ -11,8 +11,8 @@
     required: false,
     disabled: false,
     autocomplete: 'current-password',
-    showLabel: 'Vis',
-    hideLabel: 'Skjul',
+    showLabel: 'Show',
+    hideLabel: 'Hide',
   });
 
   const emit = defineEmits<{

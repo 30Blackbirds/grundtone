@@ -61,7 +61,7 @@ describe('AddressInput', () => {
   it('default placeholder text', () => {
     const wrapper = mount(AddressInput);
     expect(wrapper.find('input').attributes('placeholder')).toBe(
-      'Indtast adresse...',
+      'Enter an address…',
     );
   });
 });

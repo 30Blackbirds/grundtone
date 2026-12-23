@@ -5,11 +5,11 @@
 
   const DEFAULT_STATE_LABELS: Record<StatusLampState, string> = {
     ok: 'OK',
-    warning: 'Advarsel',
-    error: 'Fejl',
-    idle: 'Inaktiv',
-    busy: 'Arbejder',
-    scheduled: 'Planlagt',
+    warning: 'Warning',
+    error: 'Error',
+    idle: 'Idle',
+    busy: 'Busy',
+    scheduled: 'Scheduled',
   };
 
   const props = withDefaults(defineProps<StatusLampProps>(), {

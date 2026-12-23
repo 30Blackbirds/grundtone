@@ -25,6 +25,11 @@ npm install @grundtone/vue @grundtone/design-system
 </template>
 ```
 
+## Texts and languages
+
+Built-in texts are English by default; pass your own through props, and set `locale` for dates, file
+sizes and sorting. See the "Texts and languages" guide in the documentation.
+
 ## Components
 
 | Component                         | Description                                                     |
@@ -62,12 +67,16 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTNavLink` / `GTNavList`         | Side-navigation item with current page, dot, sub-items          |
 | `GTOverflowMenu`                  | Action menu; groups, icons, hints, checks, slots, v-model:open  |
 | `GTSearchField`                   | Search input and button, sm/md/lg, optional debounce            |
+| `GTSplitPane`                     | Two panes, draggable divider, collapse, remembered size         |
 | `GTSelect`                        | Dropdown select with option groups                              |
+| `GTSortableList`                  | Reorder rows by grip drag, move buttons or Alt+Arrow; v-model   |
 | `GTTable`                         | Sortable, selectable data table; loading, empty, editable cells |
 | `GTTabs` / `GTTabPanel`           | Tabbed content (underline, segment, pill)                       |
+| `GTTreeView`                      | File / outline tree (tree pattern), markers, row actions        |
 | `GTStack`                         | Column with a token gap between children                        |
 | `GTStatusLamp`                    | Status dot with label: ok, warning, error, idle, busy           |
 | `GTToggle`                        | On/off switch                                                   |
+| `GTWeekCalendar`                  | Day, week and month calendar with time zones and slot picking   |
 
 ### Composables
 

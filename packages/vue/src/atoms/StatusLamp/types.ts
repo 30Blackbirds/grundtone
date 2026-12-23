@@ -11,8 +11,9 @@ export interface StatusLampProps {
   /** Keep the label for screen readers only */
   labelHidden?: boolean;
   /**
-   * The state in words for screen readers, read after the label. Defaults to a
-   * Danish word per state; pass `''` when the label already says it
+   * The state in words for screen readers, read after the label; pass `''` when
+   * the label already says it. Default per state: 'OK', 'Warning', 'Error',
+   * 'Idle', 'Busy', 'Scheduled'
    */
   stateLabel?: string;
   /** Pulse while `busy` (off under prefers-reduced-motion) */

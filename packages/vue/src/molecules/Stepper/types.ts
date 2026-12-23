@@ -16,6 +16,6 @@ export interface StepperProps {
   allClickable?: boolean;
   /** Simple variant: just "Trin X af Y" text */
   simple?: boolean;
-  /** Label template for simple variant. Use {current} and {total} placeholders. */
+  /** Label template for simple variant. Use {current} and {total} placeholders. Default 'Step {current} of {total}' */
   simpleLabel?: string;
 }

@@ -89,7 +89,7 @@ toast.dismissAll();
 | `icon` | `string` | — | Icon name from registry |
 | `duration` | `number` | `5000` | ms (0 = persistent) |
 | `dismissible` | `boolean` | `true` | Show close button |
-| `closeLabel` | `string` | — | Accessible label for this toast's close button |
+| `closeLabel` | `string` | `'Close'` | Accessible label for this toast's close button |
 
 ## GTToastContainer Props
 
@@ -99,7 +99,7 @@ toast.dismissAll();
 | `visibleToasts` | `number` | `3` | Max visible before stacking |
 | `richColors` | `boolean` | `false` | Filled variant backgrounds |
 | `expand` | `boolean` | `false` | Always expanded (no stacking) |
-| `closeLabel` | `string` | — | Accessible label for every toast's close button, unless a toast sets its own |
+| `closeLabel` | `string` | `'Close'` | Accessible label for every toast's close button, unless a toast sets its own |
 
 ## GTToast Props
 
@@ -115,7 +115,7 @@ toast.dismissAll();
 | `dismissible` | `boolean` | `true` | Show the close button |
 | `rich` | `boolean` | `false` | Filled variant background |
 | `index` | `number` | `0` | Position in the stack, used for the stacking transform |
-| `closeLabel` | `string` | `'Luk'` | Accessible label for the close button |
+| `closeLabel` | `string` | `'Close'` | Accessible label for the close button |
 
 | Event | Payload | Description |
 | --- | --- | --- |
@@ -129,3 +129,11 @@ toast.dismissAll();
 - **WCAG**: Correct aria-live per variant, timing adjustable
 
 See [Toast (Design System)](/web/c-toast) for full CSS reference.
+
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTToast message="Gemt" close-label="Luk" />
+```

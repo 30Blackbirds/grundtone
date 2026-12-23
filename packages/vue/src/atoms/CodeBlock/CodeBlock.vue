@@ -4,8 +4,10 @@
   import type { CodeBlockProps } from './types';
 
   const props = withDefaults(defineProps<CodeBlockProps>(), {
-    copyLabel: 'Kopiér kode',
-    copiedLabel: 'Kopieret',
+    copyLabel: 'Copy code',
+    copiedLabel: 'Copied',
+    copyText: 'Copy',
+    copiedText: 'Copied!',
     language: undefined,
     label: undefined,
     copyable: true,
@@ -37,7 +39,7 @@
         :aria-label="copied ? copiedLabel : copyLabel"
         @click="copy"
       >
-        {{ copied ? 'Kopieret!' : 'Kopiér' }}
+        {{ copied ? copiedText : copyText }}
       </button>
     </div>
     <pre

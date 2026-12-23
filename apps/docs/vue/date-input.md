@@ -97,6 +97,18 @@ Default labels are "Dag", "Måned", "År". Override for other languages:
 />
 ```
 
+### Field widths
+
+Each field is as wide as its digits (`2ch`, `2ch` and `4ch`) plus the padding and border of the chosen size, so it has the same height as `GTInput` of that size. The widths follow the font size. When the fields do not fit side by side, as in a narrow grid column, they wrap to the next line instead of overflowing. The `width` of the input class does not apply to these fields.
+
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTDateInput day-label="Dag" month-label="Måned" year-label="År" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -109,9 +121,9 @@ Default labels are "Dag", "Måned", "År". Override for other languages:
 | `required` | `boolean` | `false` | Required field |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | ID prefix for sub-fields |
-| `dayLabel` | `string` | `'Dag'` | Label for day field |
-| `monthLabel` | `string` | `'Måned'` | Label for month field |
-| `yearLabel` | `string` | `'År'` | Label for year field |
+| `dayLabel` | `string` | `'Day'` | Label for day field |
+| `monthLabel` | `string` | `'Month'` | Label for month field |
+| `yearLabel` | `string` | `'Year'` | Label for year field |
 | `autocomplete` | `string` | — | Autocomplete prefix (e.g. `"bday"` → `bday-day`, `bday-month`, `bday-year`) |
 
 ## Events
@@ -202,9 +214,9 @@ Validators expect a `"DD-MM-YYYY"` format string (hyphen-separated). `useDateFie
 | `date-input` | Flex container for the three fields |
 | `date-input__field` | Wrapper for a single field |
 | `date-input__label` | Small label for each field |
-| `date-input__input--day` | Day input width constraint |
-| `date-input__input--month` | Month input width constraint |
-| `date-input__input--year` | Year input width constraint |
+| `date-input__input--day` | Day input, `2ch` wide plus padding and border |
+| `date-input__input--month` | Month input, `2ch` wide plus padding and border |
+| `date-input__input--year` | Year input, `4ch` wide plus padding and border |
 | `gt-input` | Base input class (reused) |
 | `gt-input--sm/md/lg` | Size variants (reused) |
 | `gt-input--error` | Error state (reused) |

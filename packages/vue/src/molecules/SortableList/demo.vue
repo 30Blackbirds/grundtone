@@ -1,0 +1,83 @@
+<script setup lang="ts">
+  import { ref } from 'vue';
+  import { slugify } from '@grundtone/utils';
+  import GTSortableList from './SortableList.vue';
+  import { GTIcon } from '../../atoms/Icon';
+  import { GTOverflowMenu, type OverflowMenuItem } from '../OverflowMenu';
+  import type { SortableReorderDetail } from './types';
+  import { places, venues } from '../../../../../fixtures/rockfaker';
+
+  interface NavItem extends Record<string, unknown> {
+    id: string;
+    label: string;
+    href: string;
+  }
+
+  const nav = ref<NavItem[]>(
+    [...places, ...venues].map(({ name }) => ({
+      id: slugify(name),
+      label: name,
+      href: `/${slugify(name)}`,
+    })),
+  );
+
+  const lastMove = ref('');
+  function onReorder({ item, from, to }: SortableReorderDetail<NavItem>) {
+    lastMove.value = `${item.label}: ${from + 1} → ${to + 1}`;
+  }
+
+  function onSelect({ value }: OverflowMenuItem, target: NavItem) {
+    if (value === 'remove')
+      nav.value = nav.value.filter(item => item.id !== target.id);
+  }
+</script>
+
+<template>
+  <div class="gt-demo">
+    <section class="gt-demo__section">
+      <GTSortableList
+        v-model="nav"
+        aria-label="Main navigation items"
+        @reorder="onReorder"
+      >
+        <template #item="{ item }">
+          <span class="gt-demo-sortable__label">{{ item.label }}</span>
+          <span class="gt-demo-sortable__href">Links to {{ item.href }}</span>
+        </template>
+        <template #actions="{ item }">
+          <GTOverflowMenu
+            :items="[
+              { label: 'Edit', value: 'edit', icon: 'pencil' },
+              { label: 'Remove', value: 'remove', icon: 'trash', danger: true },
+            ]"
+            @select="onSelect($event, item)"
+          >
+            <template #trigger>
+              <GTIcon
+                name="more-horizontal"
+                size="sm"
+                :label="`More for ${item.label}`"
+              />
+            </template>
+          </GTOverflowMenu>
+        </template>
+      </GTSortableList>
+      <p v-if="lastMove" class="body-text-sm text-secondary mt-2">
+        Last move: {{ lastMove }}
+      </p>
+    </section>
+  </div>
+</template>
+
+<style lang="scss" scoped>
+  .gt-demo-sortable__label {
+    display: block;
+    font-weight: tokens.font-weight('medium');
+  }
+
+  .gt-demo-sortable__href {
+    display: block;
+    color: tokens.color('text-secondary');
+    font-size: tokens.font-size('sm');
+  }
+</style>

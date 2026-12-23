@@ -58,8 +58,9 @@ switches to Apple symbols after mount. Pass `platform="apple"` or `"other"` to s
 
 - The keycaps are `aria-hidden`; a screen-reader-only text reads the combination naturally:
   "Command K" on Apple platforms, "Ctrl K" elsewhere.
-- Arrow keys and space have Danish default names (`Pil op`, `Pil ned`, `Pil venstre`, `Pil højre`,
-  `Mellemrum`); override them with `keyNames`, or the whole name with `label`.
+- Arrow keys and space have English default names (`Up arrow`, `Down arrow`, `Left arrow`,
+  `Right arrow`, `Space`); override them with `keyNames`, or the whole name with `label`. In Danish:
+  `:key-names="{ up: 'Pil op', down: 'Pil ned', space: 'Mellemrum' }"`.
 
 ## Helpers
 

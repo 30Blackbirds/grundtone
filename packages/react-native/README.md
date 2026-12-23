@@ -63,6 +63,31 @@ setMode('dark');
 
 By default, the provider follows the system color scheme.
 
+## Built-in texts
+
+Built-in texts and screen-reader names are English, and each is a prop. In Danish:
+
+```tsx
+<GTSearchField placeholder="Søg…" accessibilityLabel="Søg" buttonLabel="Søg" />
+<GTDatePicker locale="da" placeholder="DD/MM/ÅÅÅÅ" previousMonthLabel="Forrige måned" nextMonthLabel="Næste måned" />
+<GTTag label="Rav Havn" dismissible removeLabel={name => `Fjern ${name}`} />
+<GTToast message="Gemt" closeLabel="Luk" />
+```
+
+| Component                     | Props with a default text                                       |
+| ----------------------------- | --------------------------------------------------------------- |
+| `GTAccordion`                 | `toggleAllLabelOpen`, `toggleAllLabelClose`                     |
+| `GTAddressInput`              | `placeholder`, `noResultsText`, `loadingText`                   |
+| `GTAutocomplete`              | `noResultsText`, `loadingText`                                  |
+| `GTBackLink`, `GTBackToTop`   | `accessibilityLabel`                                            |
+| `GTDatePicker`                | `locale`, `placeholder`, `previousMonthLabel`, `nextMonthLabel` |
+| `GTModal`, `GTToast`          | `closeLabel`                                                    |
+| `GTOverflowMenu`, `GTSpinner` | `accessibilityLabel`                                            |
+| `GTSearchField`               | `placeholder`, `accessibilityLabel`, `buttonLabel`              |
+| `GTStepper`                   | `completedLabel`, `errorLabel`                                  |
+| `GTTag`                       | `removeLabel`                                                   |
+| `GTTextarea`                  | `counterText`, `overLimitText`                                  |
+
 ## Utilities
 
 - `useStore(store)` - Follow a store from `@grundtone/utils`; pass a function and its dependencies

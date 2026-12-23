@@ -34,6 +34,14 @@ import { GTDatePicker } from '@grundtone/vue';
 <GTDatePicker v-model="date" label="Start" initial-date="2025-12-01" />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTDatePicker locale="da" placeholder="DD/MM/ÅÅÅÅ" previous-month-label="Forrige måned" next-month-label="Næste måned" open-calendar-label="Åbn kalender" close-calendar-label="Luk kalender" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -42,19 +50,19 @@ import { GTDatePicker } from '@grundtone/vue';
 | `label` | `string` | — | Label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
-| `placeholder` | `string` | `'DD/MM/ÅÅÅÅ'` | Placeholder |
+| `placeholder` | `string` | `'DD/MM/YYYY'` | Placeholder |
 | `format` | `string` | `'DD/MM/YYYY'` | Display format |
 | `min` | `string` | — | Earliest date (ISO) |
 | `max` | `string` | — | Latest date (ISO) |
 | `initialDate` | `string` | — | Calendar starts at this month |
 | `disabled` | `boolean` | `false` | Disabled |
 | `required` | `boolean` | `false` | Required |
-| `locale` | `string` | `'da'` | Locale for names |
+| `locale` | `string` | `'en'` | Language of month and weekday names (`en` or `da`) |
 | `id` | `string` | auto | HTML `id` of the input |
-| `previousMonthLabel` | `string` | `'Forrige måned'` | Accessible label for the previous-month button |
-| `nextMonthLabel` | `string` | `'Næste måned'` | Accessible label for the next-month button |
-| `openCalendarLabel` | `string` | `'Åbn kalender'` | Accessible label for the calendar toggle while the calendar is closed |
-| `closeCalendarLabel` | `string` | `'Luk kalender'` | Accessible label for the calendar toggle while the calendar is open |
+| `previousMonthLabel` | `string` | `'Previous month'` | Accessible label for the previous-month button |
+| `nextMonthLabel` | `string` | `'Next month'` | Accessible label for the next-month button |
+| `openCalendarLabel` | `string` | `'Open calendar'` | Accessible label for the calendar toggle while the calendar is closed |
+| `closeCalendarLabel` | `string` | `'Close calendar'` | Accessible label for the calendar toggle while the calendar is open |
 
 ## Events
 

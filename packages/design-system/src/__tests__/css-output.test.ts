@@ -439,6 +439,32 @@ describe('shared skeleton placeholder', () => {
   );
 });
 
+describe('sortable list', () => {
+  it.each([
+    '.sortable-list__list',
+    '.sortable-list__item',
+    '.sortable-list__item--dragging',
+    '.sortable-list__handle',
+    '.sortable-list__content',
+    '.sortable-list__up',
+    '.sortable-list__down',
+    '.sortable-list__actions',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('lets touch drags on the grip move the row, not the page', () => {
+    expect(css).toMatch(/\.sortable-list__handle\s*\{[^}]*touch-action: none/);
+  });
+
+  it('turns the move animation off for reduced motion', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*\.sortable-list__item--move\s*\{\s*transition: none/,
+    );
+  });
+});
+
 describe('menu bar and status lamp', () => {
   it.each([
     '.menu-bar',
@@ -488,6 +514,55 @@ describe('menu bar and status lamp', () => {
   });
 });
 
+describe('tree view and split pane', () => {
+  it.each([
+    '.tree-view',
+    '.tree-view__tree',
+    '.tree-view__group',
+    '.tree-view__row',
+    '.tree-view__row--actions',
+    '.tree-view__chevron',
+    '.tree-view__toggle--open .tree-view__chevron',
+    '.tree-view__label',
+    '.tree-view__modified',
+    '.tree-view__badge',
+    '.tree-view__actions',
+    '.split-pane',
+    '.split-pane--vertical',
+    '.split-pane--stacked',
+    '.split-pane__pane--start',
+    '.split-pane__pane--end',
+    '.split-pane__divider',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('marks the selected and the focused tree row', () => {
+    expect(css).toMatch(
+      /\.tree-view__item\[aria-selected=["']?true["']?\] > \.tree-view__row\s*\{[^}]*inset 3px 0 0/,
+    );
+    expect(css).toMatch(
+      /\.tree-view__item:focus-visible > \.tree-view__row\s*\{[^}]*outline/,
+    );
+  });
+
+  it('sizes the first pane from --gt-split-pane-size', () => {
+    expect(css).toMatch(
+      /\.split-pane__pane--start\s*\{\s*flex: 0 0 var\(--gt-split-pane-size, 50%\)/,
+    );
+  });
+
+  it('animates only without reduced motion and never while dragging', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: no-preference\)\s*\{\s*\.split-pane:not\(\.split-pane--dragging\) > \.split-pane__pane--start\s*\{\s*transition: flex-basis/,
+    );
+    expect(css).toMatch(
+      /prefers-reduced-motion: no-preference\)\s*\{\s*\.tree-view__chevron\s*\{\s*transition: transform/,
+    );
+  });
+});
+
 describe('layout primitives and pagination', () => {
   it.each([
     '.stack',
@@ -511,5 +586,49 @@ describe('layout primitives and pagination', () => {
 
   it('takes the gap from the spacing tokens', () => {
     expect(css).toMatch(/\.stack--gap-lg\s*\{\s*gap:\s*var\(--space-lg\)/);
+  });
+});
+
+describe('date input field widths', () => {
+  // Each field also carries the input class (.input, or .{prefix}-input in
+  // Vue), which sets width: 100% with one class. jsdom does no layout, so this
+  // checks that the field rules outrank it whatever order the CSS ships in.
+  const rules = [
+    ...css.matchAll(/([^{}]*date-input__input--[^{}]*)\{([^}]*)\}/g),
+  ].map(([, selectors, body]) => ({
+    selectors: selectors!.split(',').map(s => s.trim()),
+    body: body!,
+  }));
+  const declared = (field: string, property: string) =>
+    rules
+      .filter(r =>
+        r.selectors.some(s => s.endsWith(`.date-input__input--${field}`)),
+      )
+      .flatMap(r => [
+        ...r.body.matchAll(new RegExp(`(?<![-\\w])${property}: ([^;]+);`, 'g')),
+      ])
+      .map(m => m[1]);
+
+  it('outranks a single-class rule with every selector', () => {
+    expect(rules.length).toBeGreaterThan(0);
+    for (const selector of rules.flatMap(r => r.selectors)) {
+      expect(selector.match(/\./g)!.length, selector).toBeGreaterThan(1);
+    }
+  });
+
+  it.each([
+    ['day', '2ch'],
+    ['month', '2ch'],
+    ['year', '4ch'],
+  ])(
+    'sizes the %s field to its digits, padding added on top',
+    (field, width) => {
+      expect(declared(field, 'width')).toEqual([width]);
+      expect(declared(field, 'box-sizing')).toEqual(['content-box']);
+    },
+  );
+
+  it('wraps instead of overflowing a narrow column', () => {
+    expect(css).toMatch(/\.date-input \{[^}]*flex-wrap: wrap;/);
   });
 });

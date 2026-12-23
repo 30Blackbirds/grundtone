@@ -32,17 +32,17 @@ describe('FocusPoint', () => {
     expect(slider(w).find('img').exists()).toBe(false);
   });
 
-  it('names and describes the slider with the Danish defaults', () => {
+  it('names and describes the slider with the English defaults', () => {
     const w = mountPoint();
     const s = slider(w);
     expect(s.attributes('tabindex')).toBe('0');
     expect(w.find(`#${s.attributes('aria-labelledby')}`).text()).toBe(
-      'Fokuspunkt',
+      'Focal point',
     );
     expect(w.find(`#${s.attributes('aria-describedby')}`).text()).toContain(
-      'piletasterne',
+      'arrow keys',
     );
-    expect(s.attributes('aria-valuetext')).toBe('Intet fokuspunkt');
+    expect(s.attributes('aria-valuetext')).toBe('No focal point');
     expect(s.attributes('aria-valuenow')).toBeUndefined();
   });
 
@@ -67,7 +67,7 @@ describe('FocusPoint', () => {
   it('describes a set point in words and percent', () => {
     const w = mountPoint({ modelValue: { x: 0.4, y: 0.6 } });
     expect(slider(w).attributes('aria-valuetext')).toBe(
-      '40 % fra venstre, 60 % fra toppen',
+      '40 % from the left, 60 % from the top',
     );
     expect(slider(w).attributes('aria-valuenow')).toBe('40');
     const marker = w.find(`.${BASE}__marker`);

@@ -30,7 +30,7 @@ describe('Select', () => {
   it('renders placeholder as disabled first option', () => {
     const wrapper = mount(Select, { props: { options } });
     const placeholder = wrapper.find('option:first-child');
-    expect(placeholder.text()).toBe('Vælg...');
+    expect(placeholder.text()).toBe('Select…');
     expect(placeholder.attributes('disabled')).toBeDefined();
   });
 

@@ -75,6 +75,14 @@ The sidebar slot receives `collapsed` and `toggleCollapsed`. Persist the user's 
 
 ---
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTAppShell nav-label="Hovednavigation" skip-link-label="Gå til indhold" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -83,8 +91,8 @@ The sidebar slot receives `collapsed` and `toggleCollapsed`. Persist the user's 
 | `railWidth` | `string` | `'4rem'` | Sidebar inline size when collapsed to an icon rail |
 | `collapsed` | `boolean` | `false` | Collapsed ↔ expanded (`v-model:collapsed`). Applies only at or above `breakpoint` |
 | `breakpoint` | `string` | `'48rem'` | Max-width below which the sidebar becomes a drawer |
-| `navLabel` | `string` | `'Hovednavigation'` | Accessible name for the sidebar `<nav>` and the mobile drawer |
-| `skipLinkLabel` | `string` | `'Spring til indhold'` | Text of the skip link that jumps to the main region |
+| `navLabel` | `string` | `'Main navigation'` | Accessible name for the sidebar `<nav>` and the mobile drawer |
+| `skipLinkLabel` | `string` | `'Skip to content'` | Text of the skip link that jumps to the main region |
 | `mainId` | `string` | `'main'` | `id` of the `<main>` region — the skip-link target |
 | `toasts` | `boolean` | `true` | Render a shared [Toast](/vue/toast) container inside the shell |
 

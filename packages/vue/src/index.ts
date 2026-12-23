@@ -84,7 +84,7 @@ export type { SliderProps } from './atoms/Slider';
 export { GTSkipLink } from './atoms/SkipLink';
 export type { SkipLinkProps } from './atoms/SkipLink';
 export { GTTag } from './atoms/Tag';
-export type { TagProps, TagSize } from './atoms/Tag';
+export type { TagProps, TagShape, TagSize } from './atoms/Tag';
 export { GTTextarea } from './atoms/Textarea';
 export type { TextareaProps } from './atoms/Textarea';
 export { GTTooltip } from './atoms/Tooltip';
@@ -240,7 +240,11 @@ export { GTPagination, paginationItems } from './molecules/Pagination';
 export type { PaginationItem, PaginationProps } from './molecules/Pagination';
 export { GTRichText } from './molecules/RichText';
 export { fromHTML } from './molecules/RichText';
-export type { RichTextProps, RichTextFeature } from './molecules/RichText';
+export type {
+  RichTextProps,
+  RichTextFeature,
+  RichTextLabels,
+} from './molecules/RichText';
 export { GTHero } from './molecules/Hero';
 export type { HeroProps, HeroAlign, HeroBackground } from './molecules/Hero';
 export { GTCodeBlock } from './atoms/CodeBlock';
@@ -320,6 +324,27 @@ export type {
   MenuBarProps,
   MenuBarSeparator,
 } from './molecules/MenuBar';
+export { GTSplitPane } from './molecules/SplitPane';
+export type {
+  SplitPaneOrientation,
+  SplitPaneProps,
+  SplitPaneUnit,
+} from './molecules/SplitPane';
+export { GTTreeView } from './molecules/TreeView';
+export type {
+  TreeId,
+  TreeNode,
+  TreeViewNodeSlotProps,
+  TreeViewProps,
+} from './molecules/TreeView';
+export { GTSortableList } from './molecules/SortableList';
+export type {
+  SortableAnnounceContext,
+  SortableItem,
+  SortableListProps,
+  SortableReorderDetail,
+  SortableSlotProps,
+} from './molecules/SortableList';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
 export type {
   OverflowMenuProps,
@@ -363,6 +388,19 @@ export type {
   SummaryItemProps,
 } from './molecules/SummaryList';
 export { GTTable } from './molecules/Table';
+export { GTWeekCalendar } from './molecules/WeekCalendar';
+export type {
+  WeekCalendarEvent,
+  WeekCalendarEventState,
+  WeekCalendarHeadingContext,
+  WeekCalendarLabels,
+  WeekCalendarLabelsInput,
+  WeekCalendarNavigateAction,
+  WeekCalendarNavigateDetail,
+  WeekCalendarProps,
+  WeekCalendarSlot,
+  WeekCalendarView,
+} from './molecules/WeekCalendar';
 export type {
   TableProps,
   TableColumn,

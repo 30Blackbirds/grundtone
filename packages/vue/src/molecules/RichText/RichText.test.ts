@@ -48,13 +48,13 @@ describe('RichText', () => {
         .map(b => b.attributes('aria-label'));
       expect(labels).toEqual(
         expect.arrayContaining([
-          'Fed',
-          'Kursiv',
-          'Kode',
-          'Overskrift 2',
-          'Overskrift 3',
-          'Punktliste',
-          'Nummereret liste',
+          'Bold',
+          'Italic',
+          'Code',
+          'Heading 2',
+          'Heading 3',
+          'Bulleted list',
+          'Numbered list',
           'Link',
         ]),
       );
@@ -64,7 +64,7 @@ describe('RichText', () => {
       const labels = (await mountRT({ features: ['bold', 'italic'] }))
         .findAll(`.${BASE}__tool`)
         .map(b => b.attributes('aria-label'));
-      expect(labels).toEqual(['Fed', 'Kursiv']);
+      expect(labels).toEqual(['Bold', 'Italic']);
     });
 
     it('toolbar has role=toolbar + aria-controls', async () => {
@@ -162,7 +162,7 @@ describe('RichText', () => {
         .setValue('https://example.com');
       await popover
         .findAll(`.${BASE}__popover-btn`)
-        .find(b => b.text().includes('Tilføj link'))!
+        .find(b => b.text().includes('Add link'))!
         .trigger('click');
       await flushPromises();
 
@@ -179,7 +179,7 @@ describe('RichText', () => {
         .setValue('javascript:alert(1)');
       await popover
         .findAll(`.${BASE}__popover-btn`)
-        .find(b => b.text().includes('Tilføj link'))!
+        .find(b => b.text().includes('Add link'))!
         .trigger('click');
       await flushPromises();
 
@@ -199,7 +199,7 @@ describe('RichText', () => {
       await popover.find('input[type="checkbox"]').setValue(true);
       await popover
         .findAll(`.${BASE}__popover-btn`)
-        .find(b => b.text().includes('Tilføj link'))!
+        .find(b => b.text().includes('Add link'))!
         .trigger('click');
       await flushPromises();
 
@@ -219,7 +219,7 @@ describe('RichText', () => {
       expect(bubble.exists()).toBe(true);
       expect(bubble.text()).toContain('https://x.dk');
 
-      await bubble.find('button[aria-label="Fjern link"]').trigger('click');
+      await bubble.find('button[aria-label="Remove link"]').trigger('click');
       await flushPromises();
       expect(ed.getHTML()).not.toContain('<a');
     });

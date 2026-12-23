@@ -10,9 +10,10 @@
   import { useTableEditing } from './useTableEditing';
 
   const props = withDefaults(defineProps<TableProps>(), {
-    selectAllLabel: 'Vælg alle rækker',
-    selectRowLabel: (row: number) => `Vælg række ${row}`,
+    selectAllLabel: 'Select all rows',
+    selectRowLabel: (row: number) => `Select row ${row}`,
     variant: 'default',
+    locale: 'en',
     density: 'normal',
     responsive: false,
     stackBelow: 'sm',
@@ -25,11 +26,10 @@
     striped: false,
     loading: false,
     skeletonRows: 5,
-    loadingLabel: 'Indlæser…',
+    loadingLabel: 'Loading…',
     emptyText: undefined,
-    editHint: 'Tryk Enter for at redigere',
-    editLabel: (column: string, row: number) =>
-      `Rediger ${column}, række ${row}`,
+    editHint: 'Press Enter to edit',
+    editLabel: (column: string, row: number) => `Edit ${column}, row ${row}`,
   });
 
   const emit = defineEmits<{
@@ -102,7 +102,7 @@
       if (typeof aVal === 'number' && typeof bVal === 'number') {
         cmp = aVal - bVal;
       } else {
-        cmp = String(aVal).localeCompare(String(bVal), 'da');
+        cmp = String(aVal).localeCompare(String(bVal), props.locale);
       }
 
       return dir === 'asc' ? cmp : -cmp;

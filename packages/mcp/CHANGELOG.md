@@ -1,5 +1,80 @@
 # @grundtone/mcp
 
+## 0.4.0 - 2026-12-23
+
+### Minor Changes
+
+- [#453](https://github.com/30Blackbirds/grundtone/pull/453)
+  [`10ba3cf`](https://github.com/30Blackbirds/grundtone/commit/10ba3cf53fcc75539aeedcc8e0ed036af5762f25)
+  Thanks [@allanasp](https://github.com/allanasp)! - Describe more of each component.
+  `grundtone_get_component` now also returns slots with their scope, events with their payload, prop
+  defaults, members exposed on a template ref, `--gt-*` custom properties and a link to the docs
+  page. Each component gets its own props: `GTTabs` no longer lists the `id` of `GTTabPanel`.
+  `GrundtoneThemeProvider` is in the catalog. The new tool `grundtone_search_icons` searches and
+  lists the names in `@grundtone/icons`. The server reports its real version.
+
+- [#448](https://github.com/30Blackbirds/grundtone/pull/448)
+  [`804f531`](https://github.com/30Blackbirds/grundtone/commit/804f531d713d2de3b30373d53e3cf537a2988a65)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add `GTWeekCalendar`: a day, week and month
+  calendar for bookings. Events are placed by time in an IANA time zone with `Intl` only,
+  overlapping events sit side by side, and the state (confirmed, pending, held) is shown by look and
+  named in the accessible name. Empty slots can be picked by click or Enter/Space, the grid has a
+  roving tabindex with arrow keys, and narrow containers get a sideways layout with days as rows.
+  All texts are props with English defaults. Events are neutral by default and take their colours
+  from `--gt-week-calendar-<state>-<part>` tokens, and `tagShape` picks a pill or square tag chip.
+  The Nuxt module registers it and the MCP catalog lists it.
+
+### Patch Changes
+
+- [#447](https://github.com/30Blackbirds/grundtone/pull/447)
+  [`c52700b`](https://github.com/30Blackbirds/grundtone/commit/c52700ba5d68025f8de18ccedb5e8b6f4b66b391)
+  Thanks [@allanasp](https://github.com/allanasp)! - A sortable list and two icons:
+
+  - `GTSortableList`: a list people put in order. Drag a row by its grip with a mouse, finger or
+    pen; or use the Move up and Move down buttons, or Alt+Up and Alt+Down on the grip. Focus follows
+    the moved row and a polite live region reads the new position. `v-model` or `items`, `itemKey`,
+    `disabled`; every word is a prop (`moveUpLabel`, `moveDownLabel`, `handleLabel`, `itemText`,
+    `announce`), with English defaults. Emits `update:modelValue` and `reorder`
+    (`{ from, to, item, items }`). Slots `item` and `actions`. Rows slide into place, except under
+    `prefers-reduced-motion`.
+  - Icons: `grip-vertical` and `more-horizontal`, from Lucide.
+  - Design system: plain CSS for `.sortable-list`.
+  - Nuxt: `GTSortableList` is auto-imported.
+  - MCP: republished so the catalog includes the new component.
+
+- [#445](https://github.com/30Blackbirds/grundtone/pull/445)
+  [`7986b57`](https://github.com/30Blackbirds/grundtone/commit/7986b57936ac7542217e8e7be557b6d614454eda)
+  Thanks [@allanasp](https://github.com/allanasp)! - GTTabs:
+
+  - New prop `orientation`. `vertical` puts the tab list to the left of the panel, moves with the up
+    and down arrow keys and sets `aria-orientation="vertical"`. The default is `horizontal`.
+  - New slot `trailing` (`{ tab, active }`) at the end of every tab button, such as a status lamp.
+  - The default `ariaLabel` is now `Tabs` (before: `Faner`). Set `ariaLabel` for another language.
+  - The panels are now wrapped in `.gt-tabs__panels`, which takes no box when horizontal. A selector
+    such as `.gt-tabs > .gt-tabs__panel` no longer matches.
+  - MCP: republished so the catalog includes the new prop.
+
+- [#451](https://github.com/30Blackbirds/grundtone/pull/451)
+  [`4bd5aca`](https://github.com/30Blackbirds/grundtone/commit/4bd5acaeb94c8ec6fb4e3b0d53e26d4c2610e991)
+  Thanks [@allanasp](https://github.com/allanasp)! - Tree view and split pane for document and file
+  editors:
+
+  - `GTTreeView`: hierarchical list following the WAI-ARIA tree pattern. Nested `items` (`id`,
+    `label`, `icon`, `children`, `badge`, `modified`, `favourite`), `v-model:expanded` (array or
+    Set) and `v-model:selected`. One tab stop; arrows, Home / End, Enter / Space, `*` and
+    type-ahead. Only expanded branches are rendered. Emits `select` and `toggle`. Slot `#actions`
+    shows controls for the hovered or focused row beside the tree, outside every treeitem; slot
+    `#marker` adds markers to a row's name. All texts are props with English defaults.
+  - `GTSplitPane`: two panes with a draggable divider (`role="separator"`), side by side or one
+    above the other. `v-model:size` in percent or pixels with limits for both panes, keyboard steps,
+    Home / End, Enter to collapse and restore (`collapsible`, `v-model:collapsed`), double-click to
+    reset, pointer capture for mouse, touch and pen, `persistKey` for localStorage (read after
+    mount, SSR safe) and optional stacking below a width (`stackBelow`).
+  - `GTNavLink`: its chevron is now a shared internal component; no visible change.
+  - Design system: plain CSS for `.tree-view` and `.split-pane`.
+  - Nuxt: the new components are auto-imported.
+  - MCP: republished so the catalog includes the new components.
+
 ## 0.3.2 - 2026-12-22
 
 ### Patch Changes

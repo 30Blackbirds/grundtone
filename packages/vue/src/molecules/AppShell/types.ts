@@ -11,9 +11,9 @@ export interface AppShellProps {
   collapsed?: boolean;
   /** Max-width media query below which the sidebar becomes a drawer. */
   breakpoint?: string;
-  /** Accessible name for the sidebar `<nav>` landmark (and the mobile drawer). */
+  /** Accessible name for the sidebar `<nav>` landmark (and the mobile drawer). Default 'Main navigation' */
   navLabel?: string;
-  /** Text of the skip link that jumps to the main region. */
+  /** Text of the skip link that jumps to the main region. Default 'Skip to content' */
   skipLinkLabel?: string;
   /** id of the `<main>` content region — the skip-link target. */
   mainId?: string;

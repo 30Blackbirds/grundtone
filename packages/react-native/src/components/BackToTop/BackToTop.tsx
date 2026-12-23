@@ -7,7 +7,11 @@ function rem(value: string): number {
   return parseFloat(value) * 16;
 }
 
-export function GTBackToTop({ label, scrollRef }: BackToTopProps) {
+export function GTBackToTop({
+  label,
+  scrollRef,
+  accessibilityLabel,
+}: BackToTopProps) {
   const { theme } = useGrundtoneTheme();
 
   function handlePress() {
@@ -52,7 +56,7 @@ export function GTBackToTop({ label, scrollRef }: BackToTopProps) {
       style={containerStyle}
       onPress={handlePress}
       accessibilityRole="button"
-      accessibilityLabel={label ?? 'Til toppen'}
+      accessibilityLabel={accessibilityLabel ?? label ?? 'Back to top'}
     >
       <Text style={iconStyle}>‹</Text>
       {label && <Text style={labelStyle}>{label}</Text>}

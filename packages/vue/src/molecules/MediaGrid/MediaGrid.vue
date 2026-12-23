@@ -17,7 +17,7 @@
     loading: false,
     skeletonCount: 8,
     draggable: true,
-    label: 'Filer',
+    label: 'Files',
   });
 
   const emit = defineEmits<{

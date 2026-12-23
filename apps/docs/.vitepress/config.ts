@@ -255,6 +255,10 @@ export default defineConfig({
               link: '/guide/branding-configuration',
             },
             {
+              text: 'Texts and languages',
+              link: '/guide/languages',
+            },
+            {
               text: 'Component Prefix',
               link: '/guide/prefix',
             },
@@ -316,7 +320,9 @@ export default defineConfig({
             { text: 'Page Header', link: '/vue/page-header' },
             { text: 'Pagination', link: '/vue/pagination' },
             { text: 'Skip Link', link: '/vue/skip-link' },
+            { text: 'Sortable List', link: '/vue/sortable-list' },
             { text: 'Spinner', link: '/vue/spinner' },
+            { text: 'Split Pane', link: '/vue/split-pane' },
             { text: 'Stack', link: '/vue/stack' },
             { text: 'Status Lamp', link: '/vue/status-lamp' },
             { text: 'Stepper', link: '/vue/stepper' },
@@ -326,6 +332,8 @@ export default defineConfig({
             { text: 'Tag', link: '/vue/tag' },
             { text: 'Toast', link: '/vue/toast' },
             { text: 'Tooltip', link: '/vue/tooltip' },
+            { text: 'Tree View', link: '/vue/tree-view' },
+            { text: 'Week Calendar', link: '/vue/week-calendar' },
           ],
         },
         {

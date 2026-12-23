@@ -59,22 +59,23 @@ export type AcceptWildcardNames = Partial<
 >;
 
 const WILDCARD_NAMES: AcceptWildcardNames = {
-  image: 'Billeder',
+  image: 'Images',
   video: 'Video',
-  audio: 'Lyd',
-  text: 'Tekst',
-  '*': 'Alle filer',
+  audio: 'Audio',
+  text: 'Text',
+  '*': 'All files',
 };
 
 /**
  * An `accept` string as text for people. Each type is named once.
  *
  * @param accept - The `accept` value of a file input
- * @param wildcardNames - Words for `image/*` and the like (Danish by default)
+ * @param wildcardNames - Words for `image/*` and the like (English by default)
  *
  * @example
  * formatAccept('image/png,image/jpeg,.pdf'); // 'PNG, JPEG, PDF'
- * formatAccept('image/*,.pdf', { image: 'Images' }); // 'Images, PDF'
+ * formatAccept('image/*,.pdf'); // 'Images, PDF'
+ * formatAccept('image/*,.pdf', { image: 'Billeder' }); // 'Billeder, PDF'
  */
 export const formatAccept = (
   accept?: string | null,

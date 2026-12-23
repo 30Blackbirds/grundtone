@@ -231,13 +231,13 @@ describe('OverflowMenu', () => {
       wrapper.unmount();
     });
 
-    it('renders the dot hidden with Danish screen-reader text', async () => {
+    it('renders the dot hidden with English screen-reader text', async () => {
       const wrapper = await openSwitcher();
       const link = wrapper.findAll('.gt-overflow-menu__link')[1];
       expect(
         link.find('.gt-overflow-menu__dot').attributes('aria-hidden'),
       ).toBe('true');
-      expect(link.find('.sr-only').text()).toBe(', ny aktivitet');
+      expect(link.find('.sr-only').text()).toBe(', new activity');
       wrapper.unmount();
     });
 
@@ -257,9 +257,7 @@ describe('OverflowMenu', () => {
       it('is off unless asked for, also when an item has a dot', () => {
         const wrapper = mount(OverflowMenu, { props: { items: places } });
         expect(dot(wrapper).exists()).toBe(false);
-        expect(trigger(wrapper).attributes('aria-label')).toBe(
-          'Flere muligheder',
-        );
+        expect(trigger(wrapper).attributes('aria-label')).toBe('More options');
       });
 
       it('follows the items and adds the text to the accessible name', async () => {
@@ -268,16 +266,14 @@ describe('OverflowMenu', () => {
         });
         expect(dot(wrapper).attributes('aria-hidden')).toBe('true');
         expect(trigger(wrapper).attributes('aria-label')).toBe(
-          'Flere muligheder, ny aktivitet',
+          'More options, new activity',
         );
 
         await wrapper.setProps({
           items: places.map(place => ({ ...place, dot: false })),
         });
         expect(dot(wrapper).exists()).toBe(false);
-        expect(trigger(wrapper).attributes('aria-label')).toBe(
-          'Flere muligheder',
-        );
+        expect(trigger(wrapper).attributes('aria-label')).toBe('More options');
       });
 
       it('reads the text after a visible label, and looks in groups', () => {

@@ -34,6 +34,32 @@ describe('mcp catalog', () => {
     ['GTOverflowMenu', 'molecule', ['open', 'items', 'groups']],
     ['GTMenuBar', 'molecule', ['menus', 'ariaLabel']],
     [
+      'GTTreeView',
+      'molecule',
+      ['items', 'expanded', 'selected', 'label', 'actionsLabel'],
+    ],
+    [
+      'GTSplitPane',
+      'molecule',
+      ['orientation', 'size', 'unit', 'min', 'endMin', 'collapsible'],
+    ],
+    [
+      'GTSortableList',
+      'molecule',
+      [
+        'items',
+        'modelValue',
+        'itemKey',
+        'itemText',
+        'disabled',
+        'ariaLabel',
+        'moveUpLabel',
+        'moveDownLabel',
+        'handleLabel',
+        'announce',
+      ],
+    ],
+    [
       'GTStatusLamp',
       'atom',
       ['state', 'label', 'labelHidden', 'stateLabel', 'pulse', 'size'],
@@ -85,6 +111,16 @@ describe('mcp catalog', () => {
     expect(doc!.kind).toBe(kind);
     const names = doc!.props.map(p => p.name);
     for (const prop of props) expect(names, `${name}.${prop}`).toContain(prop);
+  });
+
+  it('lists GTWeekCalendar as a molecule with its props', () => {
+    const doc = byName.get('GTWeekCalendar');
+    expect(doc).toBeDefined();
+    expect(doc!.kind).toBe('molecule');
+    expect(doc!.summary).toMatch(/calendar/i);
+    expect(doc!.props.map(p => p.name)).toEqual(
+      expect.arrayContaining(['events', 'date', 'view', 'timeZone', 'labels']),
+    );
   });
 
   it('shows the upload progress props on GTFileUpload', () => {

@@ -7,8 +7,12 @@ export interface CodeBlockProps {
   label?: string;
   /** Show a copy-to-clipboard button (default true). */
   copyable?: boolean;
-  /** Accessible label for the copy button */
+  /** Accessible label for the copy button. Default 'Copy code' */
   copyLabel?: string;
-  /** Accessible label for the copy button after copying */
+  /** Accessible label for the copy button after copying. Default 'Copied' */
   copiedLabel?: string;
+  /** Visible text of the copy button. Default 'Copy' */
+  copyText?: string;
+  /** Visible text of the copy button after copying. Default 'Copied!' */
+  copiedText?: string;
 }
