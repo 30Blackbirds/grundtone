@@ -63,6 +63,10 @@ const focused = () =>
     .join('');
 
 async function press(key: string, init: KeyboardEventInit = {}) {
+  // Vue drops a bubbling event that starts in the millisecond its listener was
+  // attached, so a key pressed straight after mount could be lost.
+  const mounted = Date.now();
+  while (Date.now() === mounted) await flushPromises();
   const event = new KeyboardEvent('keydown', {
     key,
     bubbles: true,
