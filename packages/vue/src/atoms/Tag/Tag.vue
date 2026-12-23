@@ -11,6 +11,7 @@
     dismissible: false,
     selected: false,
     size: 'md',
+    shape: 'pill',
     disabled: false,
   });
 
@@ -44,6 +45,7 @@
       {
         [`${base}--selected`]: selected,
         [`${base}--disabled`]: disabled,
+        [`${base}--square`]: shape === 'square',
       },
     ]"
     :role="selected !== undefined ? 'option' : undefined"
@@ -123,6 +125,12 @@
       opacity: 0.5;
       cursor: not-allowed;
       pointer-events: none;
+    }
+
+    // Square corners; the font is a token so a theme can keep its own.
+    &--square {
+      border-radius: tokens.radius('xs');
+      font-family: var(--gt-tag-square-font, #{tokens.font-family('mono')});
     }
 
     &__icon {

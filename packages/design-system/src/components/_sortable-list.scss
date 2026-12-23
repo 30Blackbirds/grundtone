@@ -1,0 +1,136 @@
+// Component: Sortable List
+// A list put in order by its rows' grips, Move up / Move down buttons and
+// Alt+Arrow keys. Dragging, the keyboard moves and the live region text need the
+// Vue component or own JS. Markup:
+// <div class="sortable-list">
+//   <ul class="sortable-list__list" role="list" aria-label="…">
+//     <li class="sortable-list__item">
+//       <button class="sortable-list__handle" type="button" aria-label="Drag to reorder"
+//         aria-describedby="row-1">…grip icon…</button>
+//       <span id="row-1" hidden>Home</span>
+//       <div class="sortable-list__content">…</div>
+//       <div class="sortable-list__moves">
+//         <button class="sortable-list__up" type="button" aria-label="Move up" disabled>…</button>
+//         <button class="sortable-list__down" type="button" aria-label="Move down">…</button>
+//       </div>
+//       <div class="sortable-list__actions">…</div>
+//     </li>
+//   </ul>
+//   <div class="sr-only" aria-live="polite" aria-atomic="true"></div>
+// </div>
+
+@use '../mixins/list' as mx;
+
+.sortable-list {
+  position: relative;
+
+  &__list {
+    @include mx.unstyled-list($reset-items: true);
+
+    margin: 0;
+    border: var(--border-width-thin) solid var(--color-border-light);
+    border-radius: var(--radius-md);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 3rem;
+    padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs);
+    color: var(--color-text);
+    background: var(--color-surface);
+
+    & + & {
+      border-top: var(--border-width-thin) solid var(--color-border-light);
+    }
+
+    &:first-child {
+      border-top-left-radius: inherit;
+      border-top-right-radius: inherit;
+    }
+
+    &:last-child {
+      border-bottom-left-radius: inherit;
+      border-bottom-right-radius: inherit;
+    }
+
+    &--dragging {
+      position: relative;
+      z-index: 1;
+      background: var(--color-surface-raised);
+      box-shadow: var(--shadow-lg);
+    }
+
+    &--move {
+      transition: transform var(--duration-fast) var(--ease-out);
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__moves,
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  &__handle,
+  &__up,
+  &__down {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      color: var(--color-text);
+      background: var(--color-surface-alt);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      color: var(--color-text-tertiary);
+      cursor: default;
+    }
+  }
+
+  // The grip takes touch drags itself instead of scrolling the page.
+  &__handle {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  &--dragging,
+  &--dragging &__handle {
+    cursor: grabbing;
+  }
+
+  &--disabled &__handle:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__item--move {
+      transition: none;
+    }
+  }
+}

@@ -157,6 +157,7 @@ export { useField } from './useField';
 export type { UseFieldOptions, UseFieldReturn } from './useField';
 export { useFormValidation } from './useFormValidation';
 export type { UseFormValidationReturn } from './useFormValidation';
+export { useStore } from './hooks/useStore';
 
 // Validators (re-exported from @grundtone/utils)
 export {
