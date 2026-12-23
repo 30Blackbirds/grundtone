@@ -618,6 +618,7 @@ export default defineConfig({
           items: [
             { text: 'Theme and config', link: '/core/core-api' },
             { text: 'Utilities', link: '/core/utils' },
+            { text: 'Stores', link: '/core/utils-store' },
             { text: 'Validation', link: '/core/utils-validation' },
             { text: 'Dates and calendar', link: '/core/utils-dates' },
             { text: 'Theme mode', link: '/core/theme-mode' },

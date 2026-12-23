@@ -44,6 +44,7 @@ describe('package entry', () => {
     'GT_DIALOG_DEFAULTS_KEY',
     'provideDialogDefaults',
     'useDebouncedRef',
+    'useStore',
     'GTCluster',
     'GTPageHeader',
     'GTPagination',

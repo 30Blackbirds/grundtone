@@ -107,6 +107,7 @@ export const COMPOSABLE_NAMES = [
   'useField',
   'useFileDrop',
   'useFormValidation',
+  'useStore',
   'useTheme',
   'useToast',
 ] as const;

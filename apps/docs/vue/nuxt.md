@@ -190,7 +190,8 @@ test keeps in step with the package exports.
 **Composables and values** (when `composables: true`), imported from `@grundtone/vue`:
 
 - `useCommandPaletteShortcut`, `useDateField`, `useDawaAutocomplete`, `useDebouncedRef`,
-  `useDownload`, `useField`, `useFileDrop`, `useFormValidation`, `useTheme`, `useToast`
+  `useDownload`, `useField`, `useFileDrop`, `useFormValidation`, `useStore`,
+  `useTheme`, `useToast`
 - `GT_DIALOG_DEFAULTS_KEY`, `GT_ICON_REGISTRY_KEY`, `provideDialogDefaults`
 
 **Validators** (when `composables: true`), imported from `@grundtone/utils`: `required`, `email`,

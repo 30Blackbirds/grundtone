@@ -36,9 +36,14 @@ SOFTWARE.
 ## Lucide (ISC)
 
 These icons are taken from Lucide `1.94.0` (`lucide-static` on npm), with the stroke width set to
-1.5 to match the rest of the set: `sliders-horizontal`, `keyboard`, `pencil`, `remove-formatting`,
-`grip-vertical`, `more-horizontal` (`ellipsis` in Lucide) (`src/icons/svg/action/`), `layout-grid`,
-`app-window` (`navigation/`), `building-2`, `braces`, `rocket`, `graduation-cap` (`object/`).
+1.5 to match the rest of the set: `sliders-horizontal`, `keyboard`, `pencil`, `remove-formatting`
+(`src/icons/svg/action/`), `layout-grid`, `app-window` (`navigation/`), `building-2`, `braces`,
+`rocket`, `graduation-cap` (`object/`), and `star`, `sun`, `moon`, `save`, `printer`, `file-plus`,
+`folder-plus`, `more-vertical` (`ellipsis-vertical` in Lucide), `minus`, `type`, `history`,
+`languages`, `git-compare` (`action/`), `columns` (`columns-2` in Lucide), `panel-left`,
+`panel-right` (`navigation/`), `git-branch`, `git-commit` (`git-commit-horizontal` in Lucide),
+`hash`, `lock`, `target` (`object/`), and `grip-vertical`, `more-horizontal` (`ellipsis` in Lucide)
+(`action/`).
 
 ```text
 ISC License
