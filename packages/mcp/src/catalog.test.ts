@@ -113,6 +113,16 @@ describe('mcp catalog', () => {
     for (const prop of props) expect(names, `${name}.${prop}`).toContain(prop);
   });
 
+  it('lists GTWeekCalendar as a molecule with its props', () => {
+    const doc = byName.get('GTWeekCalendar');
+    expect(doc).toBeDefined();
+    expect(doc!.kind).toBe('molecule');
+    expect(doc!.summary).toMatch(/calendar/i);
+    expect(doc!.props.map(p => p.name)).toEqual(
+      expect.arrayContaining(['events', 'date', 'view', 'timeZone', 'labels']),
+    );
+  });
+
   it('shows the upload progress props on GTFileUpload', () => {
     const names = byName.get('GTFileUpload')!.props.map(p => p.name);
     expect(names).toEqual(

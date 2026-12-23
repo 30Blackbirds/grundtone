@@ -329,6 +329,7 @@ export default defineConfig({
             { text: 'Toast', link: '/vue/toast' },
             { text: 'Tooltip', link: '/vue/tooltip' },
             { text: 'Tree View', link: '/vue/tree-view' },
+            { text: 'Week Calendar', link: '/vue/week-calendar' },
           ],
         },
         {

@@ -7,6 +7,8 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { GTCheckbox } from './atoms/Checkbox';
 import { GTToggle } from './atoms/Toggle';
+import { GTButton } from './atoms/Button';
+import { GTWeekCalendar } from './molecules/WeekCalendar';
 import { GTCheckboxGroup } from './molecules/CheckboxGroup';
 import { GTRadioGroup } from './molecules/RadioGroup';
 import { bands } from '../../../fixtures/rockfaker';
@@ -77,6 +79,65 @@ describe.skipIf(!hasChromium)('built CSS in chromium', () => {
     expect(await page.locator('.gt-choice__input').boundingBox()).toEqual(
       await page.locator('.gt-choice__indicator').boundingBox(),
     );
+    await page.close();
+  });
+
+  // An icon in a button draws with currentColor, so it keeps the button's
+  // text colour in every state; hovered, that is on-primary on primary.
+  it('outlined button: the icon keeps the text colour on hover', async () => {
+    const button = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(GTButton, { variant: 'outlined' }, () =>
+            h('svg', { fill: 'none', stroke: 'currentColor' }),
+          ),
+      }),
+    );
+    const page = await open(
+      `<style>:root { --color-primary: #ee6379; --color-on-primary: #171512; }
+      * { transition: none !important; }</style>${button}`,
+    );
+    await page.hover('.gt-btn');
+    const [background, color, stroke] = await page.evaluate(() => {
+      const b = getComputedStyle(document.querySelector('.gt-btn')!);
+      const svg = getComputedStyle(document.querySelector('svg')!);
+      return [b.backgroundColor, b.color, svg.stroke];
+    });
+    expect(background).toBe('rgb(238, 99, 121)');
+    expect(color).toBe('rgb(23, 21, 18)');
+    expect(stroke).toBe(color);
+    await page.close();
+  });
+
+  it('week calendar: a theme recolours events through the state tokens', async () => {
+    const now = new Date('2026-12-15T12:00:00Z');
+    const events = [
+      {
+        id: 'a',
+        start: new Date('2026-12-15T09:00:00Z'),
+        end: new Date('2026-12-15T10:00:00Z'),
+        title: first,
+      },
+    ];
+    const calendar = await render(GTWeekCalendar, {
+      events,
+      date: now,
+      now,
+      timeZone: 'UTC',
+    });
+    const page = await open(
+      `<style>.theme { --gt-week-calendar-confirmed-background: rgb(1, 2, 3);
+      --gt-week-calendar-confirmed-bar: rgb(4, 5, 6);
+      --gt-week-calendar-confirmed-text: rgb(7, 8, 9); }</style>
+      <div class="theme">${calendar}</div>`,
+    );
+    const look = await page.evaluate(() => {
+      const e = getComputedStyle(
+        document.querySelector('.gt-week-calendar__event')!,
+      );
+      return [e.backgroundColor, e.borderInlineStartColor, e.color];
+    });
+    expect(look).toEqual(['rgb(1, 2, 3)', 'rgb(4, 5, 6)', 'rgb(7, 8, 9)']);
     await page.close();
   });
 

@@ -84,7 +84,7 @@ export type { SliderProps } from './atoms/Slider';
 export { GTSkipLink } from './atoms/SkipLink';
 export type { SkipLinkProps } from './atoms/SkipLink';
 export { GTTag } from './atoms/Tag';
-export type { TagProps, TagSize } from './atoms/Tag';
+export type { TagProps, TagShape, TagSize } from './atoms/Tag';
 export { GTTextarea } from './atoms/Textarea';
 export type { TextareaProps } from './atoms/Textarea';
 export { GTTooltip } from './atoms/Tooltip';
@@ -384,6 +384,19 @@ export type {
   SummaryItemProps,
 } from './molecules/SummaryList';
 export { GTTable } from './molecules/Table';
+export { GTWeekCalendar } from './molecules/WeekCalendar';
+export type {
+  WeekCalendarEvent,
+  WeekCalendarEventState,
+  WeekCalendarHeadingContext,
+  WeekCalendarLabels,
+  WeekCalendarLabelsInput,
+  WeekCalendarNavigateAction,
+  WeekCalendarNavigateDetail,
+  WeekCalendarProps,
+  WeekCalendarSlot,
+  WeekCalendarView,
+} from './molecules/WeekCalendar';
 export type {
   TableProps,
   TableColumn,

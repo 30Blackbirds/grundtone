@@ -71,6 +71,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTStack`                         | Column with a token gap between children                        |
 | `GTStatusLamp`                    | Status dot with label: ok, warning, error, idle, busy           |
 | `GTToggle`                        | On/off switch                                                   |
+| `GTWeekCalendar`                  | Day, week and month calendar with time zones and slot picking   |
 
 ### Composables
 
