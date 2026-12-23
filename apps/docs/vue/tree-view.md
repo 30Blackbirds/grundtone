@@ -123,6 +123,15 @@ back. While focus is in the actions they stay on their row. The row reserves
 | `modified` | `boolean` | Show the modified dot |
 | `favourite` | `boolean` | Mark as a favourite |
 
+### Exported types
+
+| Type | Description |
+|------|-------------|
+| `TreeViewProps` | The props above |
+| `TreeNode` | One node |
+| `TreeId` | `string \| number`, a node id |
+| `TreeViewNodeSlotProps` | `{ node: TreeNode }`, the scope of both slots |
+
 ## Events
 
 | Event | Payload | Description |
@@ -177,5 +186,23 @@ The tree is one tab stop: the selected node, or the first one.
 | `gt-tree-view__modified` / `__favourite` | Markers |
 | `gt-tree-view__actions` | The row actions |
 
-Indentation per level is `--gt-tree-view-indent` (default `1rem`). Plain CSS (without the `gt-`
-prefix): `.tree-view` with the same elements.
+Plain CSS (without the `gt-` prefix): `.tree-view` with the same elements.
+
+## CSS Tokens
+
+| Token | Default | Description |
+|-------|---------|-------------|
+| `--gt-tree-view-indent` | `1rem` | Indentation per level |
+| `--gt-tree-view-actions-size` | `2.5rem` | Space a row reserves for its actions |
+| `--gt-tree-view-level` | `0` | Depth of a row; set by the component, set it yourself in plain CSS |
+
+Set the first two on `.gt-tree-view` (or a class on the component):
+
+```css
+.outline.gt-tree-view {
+  --gt-tree-view-indent: 1.5rem;
+}
+```
+
+Colours come from `--color-text`, `--color-text-secondary`, `--color-surface-alt`,
+`--color-primary` and `--color-focus`.

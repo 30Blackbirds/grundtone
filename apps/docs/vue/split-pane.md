@@ -65,6 +65,22 @@ const size = ref(25);
   them flow. Without `stackBelow` the split stays a split; the panes shrink and scroll, and nothing
   overflows the page.
 
+### Vertical, in pixels
+
+```vue
+<GTSplitPane
+  orientation="vertical"
+  unit="px"
+  :default-size="240"
+  :min="120"
+  :end-min="160"
+  label="Resize preview"
+>
+  <template #start>…</template>
+  <template #end>…</template>
+</GTSplitPane>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -83,6 +99,14 @@ const size = ref(25);
 | `label` | `string` | `'Resize panes'` | Accessible name of the divider |
 | `valueText` | `(size, unit) => string` | `'30%'`, `'240 px'` | `aria-valuetext` of the divider |
 | `collapsedText` | `string` | `'Collapsed'` | `aria-valuetext` while collapsed |
+
+### Exported types
+
+| Type | Description |
+|------|-------------|
+| `SplitPaneProps` | The props above |
+| `SplitPaneOrientation` | `'horizontal' \| 'vertical'` |
+| `SplitPaneUnit` | `'%' \| 'px'` |
 
 ## Events
 
@@ -126,5 +150,14 @@ The divider is one tab stop between the panes.
 | `gt-split-pane__pane` | A pane; `--start` / `--end` |
 | `gt-split-pane__divider` | The separator |
 
-The first pane's size is `--gt-split-pane-size`, the divider's hit area `--gt-split-pane-divider`
-(default `0.5rem`). Plain CSS (without the `gt-` prefix): `.split-pane` with the same elements.
+Plain CSS (without the `gt-` prefix): `.split-pane` with the same elements.
+
+## CSS Tokens
+
+| Token | Default | Description |
+|-------|---------|-------------|
+| `--gt-split-pane-divider` | `0.5rem` | Width of the divider's hit area |
+| `--gt-split-pane-size` | `50%` | Size of the first pane; set by the component, set it yourself in plain CSS |
+
+The line is `--color-border-strong`, on hover and drag `--color-primary`; the focus ring is
+`--color-focus`.
