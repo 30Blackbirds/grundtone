@@ -32,7 +32,7 @@
         </div>
 
         <svg
-          viewBox="0 0 600 200"
+          viewBox="0 0 600 216"
           style="width: 100%; max-width: 600px; height: auto"
         >
           <g v-for="(d, i) in data" :key="d.month">
@@ -57,7 +57,7 @@
             <!-- Label -->
             <text
               :x="i * 100 + 45"
-              y="196"
+              y="212"
               text-anchor="middle"
               style="font-size: 11px; fill: var(--color-text-secondary)"
             >
