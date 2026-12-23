@@ -157,6 +157,8 @@ export { useFormValidation } from './composables/useFormValidation';
 export type { UseFormValidationReturn } from './composables/useFormValidation';
 export { useDownload } from './composables/useDownload';
 export type { UseDownloadReturn } from './composables/useDownload';
+export { useStore } from './composables/useStore';
+export type { UseStoreOptions } from './composables/useStore';
 export { useToast } from './composables/useToast';
 export { useFileDrop, isFileDrag } from './composables/useFileDrop';
 export type {
