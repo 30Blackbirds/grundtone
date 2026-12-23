@@ -25,6 +25,11 @@ npm install @grundtone/vue @grundtone/design-system
 </template>
 ```
 
+## Texts and languages
+
+Built-in texts are English by default; pass your own through props, and set `locale` for dates, file
+sizes and sorting. See the "Texts and languages" guide in the documentation.
+
 ## Components
 
 | Component                         | Description                                                     |

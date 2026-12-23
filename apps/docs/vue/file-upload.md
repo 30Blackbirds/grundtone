@@ -111,7 +111,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `browseText` | `string` | `'click to browse'` | Emphasised browse action text after `dropText` |
 | `locale` | `string` | `'en'` | Locale for the formatted file sizes |
 | `maxSizeLabel` | `(size) => string` | `'Max …'` | Size limit line; receives the formatted size |
-| `acceptLabel` | `(accept) => string` | `'PNG, JPEG'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Images` |
+| `acceptLabel` | `(accept) => string` | `'PNG, JPEG'`, `'Images'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Images` |
 | `tooLargeMessage` | `(fileName, size) => string` | `'… is too large (max …)'` | Message of the `error` event for a file over `maxSize` |
 | `uploads` | `{ id, name, progress, error?, retryable? }[]` | `[]` | Uploads in progress; `progress` is `0..1`, `retryable` defaults to `true` |
 | `uploadProgressLabel` | `(fileName) => string` | `'Uploading …'` | Accessible name of an upload's progress bar |

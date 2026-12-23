@@ -255,6 +255,10 @@ export default defineConfig({
               link: '/guide/branding-configuration',
             },
             {
+              text: 'Texts and languages',
+              link: '/guide/languages',
+            },
+            {
               text: 'Component Prefix',
               link: '/guide/prefix',
             },

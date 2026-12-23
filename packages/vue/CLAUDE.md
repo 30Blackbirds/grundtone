@@ -15,6 +15,13 @@ npm install @grundtone/vue @grundtone/design-system
 </script>
 ```
 
+## Texts and languages
+
+All built-in texts are English by default, each overridable by a prop (functions for texts with a
+value, e.g. `removeLabel`, `counterText`). `locale` (default `en`): `GTDatePicker`, `GTFileUpload`,
+`GTTable`. A new text prop states its default in the doc comment (`Default 'X'`), which is what the
+MCP server returns; `packages/mcp` tests this.
+
 ## Components
 
 ### Atoms

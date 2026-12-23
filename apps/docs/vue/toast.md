@@ -89,7 +89,7 @@ toast.dismissAll();
 | `icon` | `string` | — | Icon name from registry |
 | `duration` | `number` | `5000` | ms (0 = persistent) |
 | `dismissible` | `boolean` | `true` | Show close button |
-| `closeLabel` | `string` | — | Accessible label for this toast's close button |
+| `closeLabel` | `string` | `'Close'` | Accessible label for this toast's close button |
 
 ## GTToastContainer Props
 
@@ -99,7 +99,7 @@ toast.dismissAll();
 | `visibleToasts` | `number` | `3` | Max visible before stacking |
 | `richColors` | `boolean` | `false` | Filled variant backgrounds |
 | `expand` | `boolean` | `false` | Always expanded (no stacking) |
-| `closeLabel` | `string` | — | Accessible label for every toast's close button, unless a toast sets its own |
+| `closeLabel` | `string` | `'Close'` | Accessible label for every toast's close button, unless a toast sets its own |
 
 ## GTToast Props
 

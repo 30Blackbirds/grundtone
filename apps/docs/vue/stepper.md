@@ -83,7 +83,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `steps` | `StepperStep[]` | — | Steps config (required) |
 | `activeStep` | `number` | `0` | Active step index (v-model) |
 | `allClickable` | `boolean` | `false` | All steps navigable |
-| `simple` | `boolean` | `false` | Simple "Trin X af Y" text |
+| `simple` | `boolean` | `false` | Simple "Step X of Y" text |
 | `simpleLabel` | `string` | `'Step {current} of {total}'` | Template for simple variant |
 
 ### StepperStep

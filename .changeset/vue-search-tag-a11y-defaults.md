@@ -8,9 +8,9 @@
 **Visible change: all built-in default texts are English.**
 
 **Migration:** an app that relied on the Danish defaults now has to pass Danish texts itself. Every
-text below is a prop (or a function argument), and each docs page shows a Danish example. For dates
-set `locale="da"` on `GTDatePicker`, for file sizes `locale="da-DK"` on `GTFileUpload`, and for
-Danish sorting `locale="da"` on `GTTable`.
+text below is a prop (or a function argument), each docs page shows a Danish example, and the "Texts
+and languages" guide collects them. For dates set `locale="da"` on `GTDatePicker`, for file sizes
+`locale="da-DK"` on `GTFileUpload`, and for Danish sorting `locale="da"` on `GTTable`.
 
 Changed defaults in `@grundtone/vue` (the new English default is shown):
 
