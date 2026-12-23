@@ -1133,7 +1133,7 @@
         inset 0 -1px var(--gt-wc-line);
 
       &--outside {
-        color: tokens.color('text-tertiary');
+        color: tokens.color('text-secondary');
       }
 
       &--today {
@@ -1164,6 +1164,7 @@
       justify-content: center;
       border-radius: tokens.radius('full');
       background: tokens.color('surface-alt');
+      color: tokens.color('text');
       font-size: tokens.font-size('xs');
       pointer-events: none;
     }

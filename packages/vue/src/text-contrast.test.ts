@@ -89,6 +89,8 @@ const CASES: Array<[text: string, backgrounds: Layers[]]> = [
   ],
   ...both('breadcrumb').map(s => [s, [PAGE]] as [string, Layers[]]),
   ...both('pagination__ellipsis').map(s => [s, [PAGE]] as [string, Layers[]]),
+  ['.gt-week-calendar__month-cell--outside', [PAGE]],
+  ['.gt-week-calendar__month-count', [['.gt-week-calendar__month-count']]],
   ...both('accordion').map(s => {
     const header = `${s}__header:hover`;
     return [
