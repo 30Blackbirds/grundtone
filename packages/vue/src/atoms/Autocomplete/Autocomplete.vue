@@ -276,16 +276,17 @@
       font-weight: tokens.font-weight('medium');
     }
 
+    // Text colour, not text-secondary (under 4.5:1 on the dropdown in light mode).
     &__option-description {
       font-size: tokens.font-size('xs');
-      color: tokens.color('text-tertiary');
+      color: tokens.color('text');
     }
 
     &__empty,
     &__loading {
       padding: tokens.space('sm') tokens.space('md');
       font-size: tokens.font-size('sm');
-      color: tokens.color('text-tertiary');
+      color: tokens.color('text');
       text-align: center;
     }
   }

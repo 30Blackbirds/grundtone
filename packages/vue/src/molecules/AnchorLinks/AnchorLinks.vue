@@ -110,10 +110,11 @@
     font-size: tokens.font-size('sm');
     line-height: tokens.line-height('normal');
 
+    // Text colour, not text-secondary (under 4.5:1 on surface-alt in light mode).
     &__heading {
       font-weight: tokens.font-weight('semibold');
       font-size: tokens.font-size('xs');
-      color: tokens.color('text-tertiary');
+      color: tokens.color('text');
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin: 0 0 tokens.space('sm');
@@ -136,7 +137,7 @@
       display: flex;
       align-items: center;
       gap: tokens.space('sm');
-      color: tokens.color('text-secondary');
+      color: tokens.color('text');
       text-decoration: none;
       padding: tokens.space('xs') tokens.space('sm');
       border-radius: tokens.radius('md');

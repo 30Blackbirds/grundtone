@@ -59,7 +59,7 @@
               :x="i * 100 + 45"
               y="196"
               text-anchor="middle"
-              style="font-size: 11px; fill: var(--color-text-tertiary)"
+              style="font-size: 11px; fill: var(--color-text-secondary)"
             >
               {{ d.month }}
             </text>

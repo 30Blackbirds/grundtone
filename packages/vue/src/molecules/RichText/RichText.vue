@@ -629,7 +629,7 @@
       // Placeholder for the empty document.
       p.is-editor-empty:first-child::before {
         content: attr(data-placeholder);
-        color: tokens.color('text-tertiary');
+        color: tokens.color('text-secondary');
         float: inline-start;
         block-size: 0;
         pointer-events: none;

@@ -173,7 +173,7 @@
       display: inline-block;
       min-width: 1.5rem;
       text-align: center;
-      color: tokens.color('text-tertiary');
+      color: tokens.color('text-secondary');
     }
   }
 </style>

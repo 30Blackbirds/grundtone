@@ -700,8 +700,9 @@
         }
       }
 
+      // error-dark, not error (4.30:1 on the panel in light mode, less on hover).
       &--danger {
-        color: tokens.color('error');
+        color: tokens.color('error-dark');
 
         &:hover {
           background: color-mix(in srgb, tokens.color('error') 8%, transparent);
