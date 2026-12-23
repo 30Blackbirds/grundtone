@@ -89,6 +89,9 @@ prefix in Vue.
 Date Input fields are `2ch`/`4ch` wide plus the input padding and border, and wrap in narrow
 columns. Their rules are scoped under `.date-input`, so they beat the `width: 100%` of `.input`.
 
+`.select` inherits `line-height` like the `input` element reset, so `--sm/md/lg` are as high as
+`.input`. Keep the two in step when either changes.
+
 ### Form field pattern
 
 ```html

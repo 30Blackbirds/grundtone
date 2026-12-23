@@ -87,6 +87,17 @@ pnpm add @grundtone/vue
 
 ---
 
+## Sizes
+
+A select is as high as a `GTInput` of the same size, so the two line up in a row. Both take their line height from the surrounding text, so they also match with larger or custom fonts.
+
+```vue
+<GTInput v-model="name" label="Name" size="sm" />
+<GTSelect v-model="region" :options="regions" label="Region" size="sm" />
+```
+
+---
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:
