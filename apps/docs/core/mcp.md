@@ -1,12 +1,12 @@
 # MCP server for agents
 
 `@grundtone/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server. It gives an AI
-coding agent exact knowledge of the Grundtone design system: which components exist, their props and
-types, the design-token values, and what changed lately. With it the agent reuses a component instead
+coding agent exact knowledge of the Grundtone design system: which components exist, their props,
+slots and events, the design-token values, the icon names, and what changed lately. With it the agent reuses a component instead
 of inventing one, and passes real prop names instead of guessing.
 
 The server reads a catalog that is generated from the `@grundtone/vue` source when the package is
-built. Props, types and descriptions come from the code itself, so the answers match the version you
+built. Props, slots, events and descriptions come from the code itself, so the answers match the version you
 have installed. The server only reads: it changes nothing on your machine and makes no network calls.
 
 ## Install
@@ -69,27 +69,29 @@ In a checkout, `pnpm --filter @grundtone/mcp dev` starts the server from source,
 
 ## Tools
 
-Five tools, all read-only. Every answer is text for the agent to read, and also comes as structured
+Six tools, all read-only. Every answer is text for the agent to read, and also comes as structured
 data. Text longer than 25,000 characters is cut with a note.
 
 | Tool                          | Arguments                          | Use it to                                                       |
 | ----------------------------- | ---------------------------------- | --------------------------------------------------------------- |
 | `grundtone_list_components`   | none                               | See every component with its kind and one-line summary          |
-| `grundtone_get_component`     | `name` (string, required)          | Get the props, types and import path of one component           |
+| `grundtone_get_component`     | `name` (string, required)          | Get the props, slots, events, CSS properties and docs page of one component |
 | `grundtone_search_components` | `query` (string, at least 2 characters, required) | Find a component by keyword                      |
 | `grundtone_list_tokens`       | `category` (string, optional)      | Read design-token values                                        |
+| `grundtone_search_icons`      | `query` (string, optional), `category` (string, optional) | Find an icon name, or list them all |
 | `grundtone_whats_new`         | none                               | See changes that are not released yet                           |
 
 The examples below are real answers from the server, shortened where noted.
 
 ### `grundtone_list_components`
 
-Lists the `@grundtone/vue` components (atoms and molecules) with the package version and the count. A
+Lists the `@grundtone/vue` components (atoms, molecules and the theme provider) with the package version and the count. A
 summary is shown when the component has one.
 
 ```text
-# Grundtone components (@grundtone/vue 3.8.1) — 76
+# Grundtone components (@grundtone/vue 3.10.0) — 77
 
+- **GrundtoneThemeProvider** (provider)
 - **GTAccordion** (molecule)
 - **GTAccordionItem** (molecule)
 - **GTAddressInput** (molecule)
@@ -101,30 +103,50 @@ Structured data: `{ vueVersion, count, components: [{ name, kind, summary }] }`.
 
 ### `grundtone_get_component`
 
-Returns the props of one component. The name is case-insensitive, and the `GT` prefix is optional:
+Returns the API of one component, and only of that one: `GTTabs` and `GTTabPanel` each have their own
+answer although they share a page. The name is case-insensitive, and the `GT` prefix is optional:
 `GTButton`, `button` and `Button` all find the same component. A name that matches nothing gets a
 hint, either close names or a pointer to `grundtone_list_components`.
 
-Arguments: `{ "name": "GTStatusLamp" }`
+Arguments: `{ "name": "GTMenuBar" }`
 
 ```text
-# GTStatusLamp (atom)
+# GTMenuBar (molecule)
 
-Small status dot with a label: ok, warning, error, idle or busy.
+Application menu bar (File, Edit, View …) following the WAI-ARIA menubar pattern.
 
-`import { GTStatusLamp } from '@grundtone/vue'`
+`import { GTMenuBar } from '@grundtone/vue'`
+Docs: https://docs.grundtone.dev/vue/menu-bar.html
 
 ## Props
-- **state**?: `StatusLampState` — What the lamp shows. Default `idle`
-- **label**?: `string` — What the lamp is about, or the status in words (or use the default slot)
-- **labelHidden**?: `boolean` — Keep the label for screen readers only
-- **stateLabel**?: `string` — The state in words for screen readers, read after the label. ...
-- **pulse**?: `boolean` — Pulse while `busy` (off under prefers-reduced-motion)
-- **size**?: `StatusLampSize` — Size of the dot and the label
+- **menus**: `MenuBarMenu[]` — The menus, from left to right
+- **ariaLabel**?: `string` = `'Menulinje'` — Accessible name of the menu bar
+
+## Slots
+- `start` — Before the menus, outside the menubar role, e.g. a logo
+- `label`: `MenuBarLabelSlotProps` = `{ menu: MenuBarMenu; open: boolean }` — Replaces the text of a top-level item; the item stays the trigger
+- `end` — After the menus, outside the menubar role, e.g. a status lamp
+
+## Events
+- `select`: `(item: MenuBarItem, menu: MenuBarMenu)`
 ```
 
-A `?` after the name means the prop is optional. Structured data: `{ name, kind, importPath, summary,
-props: [{ name, type, optional, description }] }`.
+How to read it:
+
+- **Props**: a `?` after the name means the prop is optional, and `=` gives the default. No `=` means
+  the component states none.
+- **Slots**: the type after the colon is the slot scope. `{ from, to, total }` without types means the
+  component binds these keys but does not declare their types. `cell-*` is a slot whose name you
+  complete, such as `cell-price`.
+- **Events**: the parentheses hold the payload.
+- **Exposed on a template ref**: members you can reach through a `ref`. Shown only when there are any.
+- **CSS custom properties**: the `--gt-*` properties of the component with their defaults. Shown only
+  when there are any.
+
+Structured data: `{ name, kind, importPath, folder, docsUrl, summary, props: [{ name, type, optional,
+description, default }], slots: [{ name, scope, scopeProps, description }], events: [{ name, payload,
+description }], exposed, cssVars: [{ name, default }] }`. `docsUrl`, `default`, `scope` and
+`scopeProps` are left out when there is nothing to say.
 
 Arguments: `{ "name": "nope" }`
 
@@ -174,6 +196,25 @@ An unknown category lists the available ones: `No token category "nope". Availab
 Structured data: `{ categories, tokens: [{ category, cssVarPrefix, tokens }] }`. The same tokens are
 explained on [Colors](/web/colors) and [Theme Configuration](/guide/theme-configuration).
 
+### `grundtone_search_icons`
+
+Searches the icon names in `@grundtone/icons`. Words are matched one by one against name and category,
+and the icon hit by most words comes first. `category` keeps one category and must match exactly.
+Without arguments it lists every icon by category.
+
+Arguments: `{ "query": "arrow left" }`
+
+```text
+# Icons in @grundtone/icons — 3 of 60
+
+Use: `<GTIcon name="…" />`
+
+- **navigation**: arrow-left, arrow-right, chevron-left
+```
+
+When nothing matches, the answer names the categories. Structured data: `{ count, categories, icons:
+[{ name, category }] }`. How to use and add icons is on [Icons](/icons/).
+
 ### `grundtone_whats_new`
 
 Returns the pending changesets of the repository the catalog was built from: new components, features
@@ -194,12 +235,22 @@ With no pending changes the answer is `No pending changesets.` Structured data:
 
 When the package is built, `catalog.ts` reads:
 
-- `packages/vue/src/{atoms,molecules}/*/`: `index.ts` for the exported `GT*` name and `types.ts` for the
-  `*Props` interface, using the TypeScript compiler. Prop names, types, whether a prop is optional and
-  its doc comment are kept.
+- `packages/vue/src/{atoms,molecules}/*/index.ts` and `packages/vue/src/index.ts`: which components are
+  exported, and from which `.vue` file.
+- each of those `.vue` files, using the TypeScript compiler: `defineProps` with its interface and
+  defaults, `defineEmits`, `defineSlots`, `defineModel`, `defineExpose`, and the `<slot>` tags of the
+  template. A declaration it cannot follow stops the build, so nothing goes missing without notice.
+- the component's folder: `--gt-*` custom properties named after the component, with the fallback in
+  `var()` or the first value the styles declare.
+- `apps/docs/vue/*.md`: the docs page of the component's folder.
+- `packages/icons/src/icons/registry.generated.ts`: the icon names and categories.
 - the generated `*-defaults.scss` files in `packages/design-system/src/core/`: the light-theme token values, the same ones that become the CSS custom properties.
 - `.changeset/*.md`: the pending changes.
 
 A component with no doc comment on its props or no summary shows up with less detail, so the quality of
-the answers follows the quality of the JSDoc in the source. The catalog only covers `@grundtone/vue`;
-the CSS classes of the design system and the other packages are not in it.
+the answers follows the quality of the JSDoc in the source. A test compares the same catalog with the
+component pages and fails when a component has no page, or when a page leaves out a prop, event or slot.
+
+Not in the catalog: the definitions of the types that props and events name (such as `MenuBarMenu`), the
+composables and helper functions of `@grundtone/vue`, the CSS classes of the design system, and the
+other packages, among them `@grundtone/utils`.

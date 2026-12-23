@@ -1,11 +1,11 @@
 # @grundtone/mcp
 
 MCP server that gives agents direct, version-locked knowledge of the Grundtone design system:
-component APIs, design tokens and recent changes. The catalog is generated from the `@grundtone/vue`
-source when the package is built.
+component APIs (props, slots, events, CSS custom properties), design tokens, icons and recent
+changes. The catalog is generated from the source when the package is built.
 
 Tools: `grundtone_list_components`, `grundtone_get_component`, `grundtone_search_components`,
-`grundtone_list_tokens` and `grundtone_whats_new`.
+`grundtone_list_tokens`, `grundtone_search_icons` and `grundtone_whats_new`.
 
 ## Use it
 
@@ -20,7 +20,8 @@ Other clients take the same command (`npx -y @grundtone/mcp`) in their MCP confi
 ## Documentation
 
 Install steps for more clients, every tool with arguments and example answers, and how the catalog
-is built are in the [MCP server page](https://grundtone.dev/core/mcp) of the documentation.
+is built are in the [MCP server page](https://docs.grundtone.dev/core/mcp.html) of the
+documentation.
 
 ## Build
 
