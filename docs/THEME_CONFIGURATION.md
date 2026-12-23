@@ -57,7 +57,7 @@ Configure these to match your brand:
 | `error`, `errorBg`                               | Errors, destructive actions |
 | `info`, `infoBg`                                 | Informational content       |
 | `background`, `surface`, `surfaceHover`          | Layout surfaces             |
-| `text`, `textSecondary`, `textTertiary`          | Text hierarchy              |
+| `text`, `textSecondary`, `textTertiary`          | Text; tertiary: decoration  |
 | `border`, `borderHover`                          | Borders                     |
 | `focus`, `focusRing`                             | Accessibility focus styles  |
 | `neutral`                                        | Neutral/gray elements       |

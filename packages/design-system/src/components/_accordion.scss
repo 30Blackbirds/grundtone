@@ -114,9 +114,11 @@
 }
 
 // Optional summary under heading
+// Text colour: text-secondary is under 4.5:1 on the header hover tint in light
+// mode. Size and weight carry the hierarchy.
 .accordion__summary {
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: var(--color-text);
   font-weight: var(--font-weight-normal);
   margin-top: var(--space-xs);
 }

@@ -185,9 +185,17 @@
       font-weight: tokens.font-weight('normal');
       color: tokens.color('text-secondary');
     }
+
+    &__required {
+      margin-left: 0.125em;
+      color: tokens.color('error');
+    }
   }
 
-  .#{$prefix}-input-hint {
+  // The help and error lines of every field component. GTSelect and
+  // GTAutocomplete name the help line `-input-help`.
+  .#{$prefix}-input-hint,
+  .#{$prefix}-input-help {
     font-size: tokens.font-size('sm');
     line-height: tokens.line-height('normal');
     color: tokens.color('text-secondary');

@@ -49,7 +49,7 @@
 
   .#{$prefix}-breadcrumb {
     font-size: tokens.font-size('sm');
-    color: tokens.color('text-tertiary');
+    color: tokens.color('text-secondary');
 
     &__list {
       display: flex;

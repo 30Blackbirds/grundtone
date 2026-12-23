@@ -50,7 +50,7 @@
 .chart__description {
   margin: 0;
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
 }
 
 // Legend
@@ -89,9 +89,10 @@
   z-index: var(--z-tooltip);
 }
 
+// Text colour, not text-secondary (under 4.5:1 on surface in light mode).
 .chart__tooltip-label {
   font-weight: var(--font-weight-medium);
-  color: var(--color-text-tertiary);
+  color: var(--color-text);
   margin-bottom: var(--space-xs);
 }
 
@@ -127,5 +128,5 @@
   gap: var(--space-xs);
   padding-top: var(--space-md);
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
 }
