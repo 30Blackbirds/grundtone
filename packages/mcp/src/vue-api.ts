@@ -394,7 +394,7 @@ function readSlots(sf: ts.SourceFile, template: string): SlotDoc[] {
 
 /** Text of the script blocks; an attribute such as `generic` may hold a `>`. */
 function scriptText(source: string): string {
-  const openings = source.matchAll(/<script\b(?:"[^"]*"|[^>"])*>/g);
+  const openings = source.matchAll(/<script\b(?:"[^"]*"|'[^']*'|[^>"'])*>/gi);
   return [...openings]
     .map(m => {
       const start = m.index + m[0].length;
