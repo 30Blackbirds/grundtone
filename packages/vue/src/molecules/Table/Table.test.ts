@@ -64,6 +64,21 @@ describe('GTTable', () => {
     expect(w.find('table').classes()).toContain('table--zebra');
   });
 
+  it.each([
+    [undefined, ['Aarhus', 'Zebra']],
+    ['da', ['Zebra', 'Aarhus']],
+  ])('sorts text in the locale %s', async (locale, sorted) => {
+    const w = mount(Table, {
+      props: {
+        columns: [{ key: 'town', label: 'Town', sortable: true }],
+        rows: [{ town: 'Zebra' }, { town: 'Aarhus' }],
+        locale,
+      },
+    });
+    await w.find('.table__sort').trigger('click');
+    expect(w.findAll('tbody td').map(cell => cell.text())).toEqual(sorted);
+  });
+
   it('sorts on click and emits events', async () => {
     const sortColumns: TableColumn[] = [
       { key: 'name', label: 'Name', sortable: true },

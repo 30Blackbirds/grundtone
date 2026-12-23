@@ -28,7 +28,7 @@ export interface ModalProps {
   transition?: ModalTransition;
   /** Accessible label override (defaults to title) */
   ariaLabel?: string;
-  /** Accessible label for the close button */
+  /** Accessible label for the close button. Default 'Close' */
   closeLabel?: string;
   /** `window`: title bar with the close button, strong border, hard shadow (as GTCard window) */
   variant?: ModalVariant;

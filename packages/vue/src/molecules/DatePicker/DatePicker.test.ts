@@ -73,7 +73,7 @@ describe('DatePicker', () => {
 
   it('renders placeholder', () => {
     const wrapper = mountPicker();
-    expect(wrapper.find('input').attributes('placeholder')).toBe('DD/MM/ÅÅÅÅ');
+    expect(wrapper.find('input').attributes('placeholder')).toBe('DD/MM/YYYY');
   });
 
   it('disabled state', () => {

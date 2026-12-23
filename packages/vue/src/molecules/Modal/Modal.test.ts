@@ -145,7 +145,9 @@ describe('Modal variant, size and title bar', () => {
     expect(dialog.classes()).toContain(`${BASE}__dialog--window`);
     const header = dialog.find(`.${BASE}__header`);
     expect(header.find('h2').text()).toBe('Test Modal');
-    expect(header.find(`.${BASE}__close`).attributes('aria-label')).toBe('Luk');
+    expect(header.find(`.${BASE}__close`).attributes('aria-label')).toBe(
+      'Close',
+    );
     expect(dialog.attributes('aria-labelledby')).toBe(
       header.find('h2').attributes('id'),
     );

@@ -4,8 +4,8 @@
   import type { AnchorLinksProps } from './types';
 
   const props = withDefaults(defineProps<AnchorLinksProps>(), {
-    heading: 'Indhold på siden',
-    ariaLabel: 'Indholdsfortegnelse',
+    heading: 'On this page',
+    ariaLabel: 'Table of contents',
     activeHighlight: true,
   });
 

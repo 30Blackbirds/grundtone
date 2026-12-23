@@ -36,26 +36,26 @@ export interface FileUploadProps {
   required?: boolean;
   /** HTML id */
   id?: string;
-  /** Accessible label for a file's remove button; receives the file name */
+  /** Accessible label for a file's remove button; receives the file name. Default 'Remove {fileName}' */
   removeFileLabel?: (fileName: string) => string;
-  /** Drop zone text before the browse action */
+  /** Drop zone text before the browse action. Default 'Drag files here or' */
   dropText?: string;
-  /** Drop zone browse action text (emphasised, after `dropText`) */
+  /** Drop zone browse action text (emphasised, after `dropText`). Default 'click to browse' */
   browseText?: string;
-  /** BCP 47 locale for the formatted file sizes */
+  /** BCP 47 locale for the formatted file sizes. Default 'en' */
   locale?: string;
-  /** Size limit line in the drop zone; receives the formatted size, e.g. "5 MB" */
+  /** Size limit line in the drop zone; receives the formatted size, e.g. "5 MB". Default 'Max {size}' */
   maxSizeLabel?: (size: string) => string;
-  /** Accepted types line in the drop zone; receives `accept`. Default `formatAccept`, e.g. "PNG, JPEG" */
+  /** Accepted types line in the drop zone; receives `accept`. Default `formatAccept`, e.g. "PNG, JPEG"; wildcards read 'Images', 'Video', 'Audio', 'Text', 'All files' */
   acceptLabel?: (accept: string) => string;
-  /** Message emitted by `error` for a file over `maxSize`; receives the file name and the formatted limit */
+  /** Message emitted by `error` for a file over `maxSize`; receives the file name and the formatted limit. Default '{fileName} is too large (max {size})' */
   tooLargeMessage?: (fileName: string, size: string) => string;
   /** Uploads in progress (or failed), one row each with a progress bar */
   uploads?: FileUploadProgress[];
-  /** Accessible name of an upload's progress bar; receives the file name */
+  /** Accessible name of an upload's progress bar; receives the file name. Default 'Uploading {fileName}' */
   uploadProgressLabel?: (fileName: string) => string;
-  /** Text shown when an upload reaches 100 % */
+  /** Text shown when an upload reaches 100 %. Default 'Done' */
   uploadDoneLabel?: string;
-  /** Text of the retry button on a failed upload (the file name is added for screen readers) */
+  /** Text of the retry button on a failed upload (the file name is added for screen readers). Default 'Retry' */
   retryLabel?: string;
 }

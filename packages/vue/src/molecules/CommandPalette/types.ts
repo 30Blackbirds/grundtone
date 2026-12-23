@@ -43,29 +43,29 @@ export interface CommandPaletteProps {
   loading?: boolean;
   /** Loading failed (announced with `errorText`) */
   error?: boolean;
-  /** Dialog title (visible, names the dialog and the list) */
+  /** Dialog title (visible, names the dialog and the list). Default 'Commands' */
   title?: string;
-  /** Accessible label of the search field */
+  /** Accessible label of the search field. Default 'Search for a command' */
   inputLabel?: string;
-  /** Placeholder of the search field */
+  /** Placeholder of the search field. Default 'Type to search …' */
   placeholder?: string;
-  /** Shown when nothing matches */
+  /** Shown when nothing matches. Default 'No results' */
   emptyText?: string;
-  /** Shown while loading */
+  /** Shown while loading. Default 'Loading …' */
   loadingText?: string;
-  /** Shown when loading failed */
+  /** Shown when loading failed. Default 'Something went wrong. Try again.' */
   errorText?: string;
-  /** Footer hint after the ↑↓ keys */
+  /** Footer hint after the ↑↓ keys. Default 'to move' */
   moveHint?: string;
-  /** Footer hint after the ↵ key */
+  /** Footer hint after the ↵ key. Default 'to select' */
   selectHint?: string;
-  /** Footer hint after the esc key */
+  /** Footer hint after the esc key. Default 'to close' */
   closeHint?: string;
-  /** Accessible label for the close button */
+  /** Accessible label for the close button. Default 'Close' */
   closeLabel?: string;
   /** Show a leading search icon in the field (decorative) */
   searchIcon?: boolean;
-  /** Accessible names of the footer keys, e.g. `{ up: 'Arrow up' }`. Danish defaults for arrows */
+  /** Accessible names of the footer keys, e.g. `{ up: 'Arrow up' }`. Default 'Up arrow', 'Down arrow' */
   keyNames?: KbdKeyNames;
   /** Close after a command is chosen */
   closeOnSelect?: boolean;

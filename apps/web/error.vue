@@ -19,10 +19,8 @@
   const statusCode = computed(() => Number(props.error?.statusCode) || 404);
 
   // English, because the site's global lang is `en` (nuxt.config) and only
-  // /studio overrides it. GTErrorPage's own defaults are Danish, so the copy is
-  // passed explicitly rather than inherited — inheriting would render Danish
-  // text under an `en` document, which is the exact mismatch /studio's
-  // `htmlAttrs.lang` exists to avoid.
+  // /studio overrides it. The site words the page itself, in its own voice,
+  // instead of taking GTErrorPage's default copy.
   const COPY: Record<number, { title: string; description: string }> = {
     404: {
       title: 'This page is off the staff',

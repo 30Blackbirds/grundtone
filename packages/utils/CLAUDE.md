@@ -121,6 +121,12 @@ generateId('input'); // → 'input-a1b2c3' (unique)
 getSystemThemeMode(); // → 'light' | 'dark' (from prefers-color-scheme)
 ```
 
+## Default language
+
+Texts are English by default: validator messages, `formatAccept` words, key names
+(`DEFAULT_KEY_NAMES`), `getMonthNames` / `getWeekdayNames` (`en`, or `da`). `formatDate`,
+`formatCurrency` and `formatBytes` format as `da-DK` unless told otherwise.
+
 ## Formatting
 
 ```typescript

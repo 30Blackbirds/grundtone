@@ -25,7 +25,7 @@ describe('AnchorLinks', () => {
     const wrapper = mount(AnchorLinks, { props: { items } });
     const heading = wrapper.find(`.${BASE}__heading`);
     expect(heading.exists()).toBe(true);
-    expect(heading.text()).toBe('Indhold på siden');
+    expect(heading.text()).toBe('On this page');
   });
 
   it('renders custom heading', () => {
@@ -64,7 +64,7 @@ describe('AnchorLinks', () => {
 
   it('has default aria-label', () => {
     const wrapper = mount(AnchorLinks, { props: { items } });
-    expect(wrapper.attributes('aria-label')).toBe('Indholdsfortegnelse');
+    expect(wrapper.attributes('aria-label')).toBe('Table of contents');
   });
 
   it('uses custom aria-label', () => {

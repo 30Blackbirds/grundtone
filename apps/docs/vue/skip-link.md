@@ -66,7 +66,7 @@ The default target is `#main`. The user's first Tab press reveals the link. Ente
 
 | Slot | Description |
 |------|-------------|
-| `default` | Link text (e.g. "Spring til indhold") |
+| `default` | Link text (e.g. "Skip to content") |
 
 ## Behavior
 

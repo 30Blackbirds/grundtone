@@ -43,9 +43,9 @@ Do not use for primary functionality (use Button). Do not mix with buttons — i
 ### Selected (filter)
 
 ```html
-<span class="tag tag--md tag--selected" tabindex="0" role="option" aria-selected="true">
+<button type="button" class="tag tag--md tag--selected" aria-pressed="true">
   <span class="tag__label">Active filter</span>
-</span>
+</button>
 ```
 
 ---
@@ -82,7 +82,7 @@ Do not use for primary functionality (use Button). Do not mix with buttons — i
 
 ## Accessibility
 
-- Focusable via `tabindex="0"`
-- `role="option"` + `aria-selected` for selectable tags
+- A selectable (filter) tag is a `<button type="button">` with `aria-pressed`
+- Other tags are focusable via `tabindex="0"`
 - Dismiss button has `aria-label="Fjern {label}"`
 - Keyboard: Enter/Space activates, × dismisses

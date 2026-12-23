@@ -104,15 +104,15 @@ isToday(new Date(2000, 0, 1)); // false
 
 ### `getMonthNames(locale?)` and `getWeekdayNames(locale?, short?)`
 
-Names for a calendar header. Supported locales are `'da'` (the default) and `'en'`; any other locale
-falls back to Danish. Weekdays start with Monday. `short` defaults to `true` and gives two-letter
+Names for a calendar header. Supported languages are `'en'` (the default) and `'da'`, also as
+`'da-DK'`; any other locale reads in English. Weekdays start with Monday. `short` defaults to `true` and gives two-letter
 names.
 
 ```ts
-getMonthNames().slice(0, 3); // ['Januar', 'Februar', 'Marts']
-getMonthNames('en').slice(0, 3); // ['January', 'February', 'March']
-getMonthNames('de').slice(0, 3); // ['Januar', 'Februar', 'Marts']
-getWeekdayNames(); // ['Ma', 'Ti', 'On', 'To', 'Fr', 'Lø', 'Sø']
+getMonthNames().slice(0, 3); // ['January', 'February', 'March']
+getMonthNames('da').slice(0, 3); // ['Januar', 'Februar', 'Marts']
+getMonthNames('de').slice(0, 3); // ['January', 'February', 'March']
+getWeekdayNames('da'); // ['Ma', 'Ti', 'On', 'To', 'Fr', 'Lø', 'Sø']
 getWeekdayNames('en', false);
 // ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 ```

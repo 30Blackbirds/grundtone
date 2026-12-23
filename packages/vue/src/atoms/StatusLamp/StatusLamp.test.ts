@@ -8,11 +8,11 @@ const BASE = 'gt-status-lamp';
 describe('StatusLamp', () => {
   it.each<[StatusLampState, string]>([
     ['ok', 'OK'],
-    ['warning', 'Advarsel'],
-    ['error', 'Fejl'],
-    ['idle', 'Inaktiv'],
-    ['busy', 'Arbejder'],
-    ['scheduled', 'Planlagt'],
+    ['warning', 'Warning'],
+    ['error', 'Error'],
+    ['idle', 'Idle'],
+    ['busy', 'Busy'],
+    ['scheduled', 'Scheduled'],
   ])('shows %s as a class and in words', (state, word) => {
     const wrapper = mount(StatusLamp, { props: { state, label: 'Backup' } });
     expect(wrapper.classes()).toContain(`${BASE}--${state}`);
@@ -23,7 +23,7 @@ describe('StatusLamp', () => {
   it('is an idle, medium lamp by default', () => {
     const wrapper = mount(StatusLamp);
     expect(wrapper.classes()).toEqual([BASE, `${BASE}--idle`, `${BASE}--md`]);
-    expect(wrapper.text()).toBe('Inaktiv');
+    expect(wrapper.text()).toBe('Idle');
   });
 
   it('hides the dot from screen readers', () => {

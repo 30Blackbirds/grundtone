@@ -12,7 +12,7 @@
   } from './types';
 
   const props = withDefaults(defineProps<MenuBarProps>(), {
-    ariaLabel: 'Menulinje',
+    ariaLabel: 'Menu bar',
   });
 
   const emit = defineEmits<{

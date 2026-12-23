@@ -73,7 +73,7 @@ describe('MediaGrid semantics', () => {
     const w = mountGrid();
     const root = w.find(`.${BASE}`);
     expect(root.attributes('role')).toBe('listbox');
-    expect(root.attributes('aria-label')).toBe('Filer');
+    expect(root.attributes('aria-label')).toBe('Files');
     expect(root.attributes('aria-multiselectable')).toBeUndefined();
     expect(opts(w)).toHaveLength(ITEMS.length);
   });

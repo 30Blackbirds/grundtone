@@ -18,6 +18,9 @@ export function GTTextarea({
   numberOfLines = 4,
   onChangeText,
   accessibilityLabel,
+  counterText = n => `${n} ${n === 1 ? 'character' : 'characters'} remaining`,
+  overLimitText = n =>
+    `${n} ${n === 1 ? 'character' : 'characters'} over the limit`,
 }: TextareaProps) {
   const { theme } = useGrundtoneTheme();
 
@@ -97,8 +100,8 @@ export function GTTextarea({
       {maxChars != null && (
         <Text style={countStyle} accessibilityLiveRegion="polite">
           {remaining! >= 0
-            ? `Du har ${remaining} tegn tilbage`
-            : `Du har overskredet med ${Math.abs(remaining!)} tegn`}
+            ? counterText(remaining!, maxChars)
+            : overLimitText(-remaining!, maxChars)}
         </Text>
       )}
     </View>

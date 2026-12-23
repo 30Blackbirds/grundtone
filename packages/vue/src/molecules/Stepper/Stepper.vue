@@ -7,7 +7,7 @@
     activeStep: 0,
     allClickable: false,
     simple: false,
-    simpleLabel: 'Trin {current} af {total}',
+    simpleLabel: 'Step {current} of {total}',
   });
 
   const emit = defineEmits<{

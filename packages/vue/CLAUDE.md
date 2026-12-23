@@ -15,17 +15,23 @@ npm install @grundtone/vue @grundtone/design-system
 </script>
 ```
 
+## Texts and languages
+
+All built-in texts are English by default, each overridable by a prop (functions for texts with a
+value, e.g. `removeLabel`, `counterText`). `locale` (default `en`): `GTDatePicker`, `GTFileUpload`,
+`GTTable`. The MCP server reads the defaults from `withDefaults`.
+
 ## Components
 
 ### Atoms
 
 | Component        | v-model                | Key Props                                                                                                                                                                                                                         |
 | ---------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GTAutocomplete` | `string`               | `suggestions`, `size`, `label`, `helpText`, `errorText`, `loading`, `minChars`                                                                                                                                                    |
+| `GTAutocomplete` | `string`               | `suggestions`, `size`, `label`, `helpText`, `errorText`, `loading`, `minChars`, `noResultsText`, `loadingText`                                                                                                                    |
 | `GTAvatar`       | —                      | `name`, `initials`, `src`, `alt`, `size` (xs/sm/md/lg/xl), `shape` (circle/square), `decorative`. Falls back to initials if the photo fails                                                                                       |
 | `GTBadge`        | —                      | `variant` (info/success/warning/error/neutral), `size` (sm/md), `dot`, `icon`                                                                                                                                                     |
 | `GTButton`       | —                      | `variant` (primary/secondary/outlined/negative/unstyled/link), `size` (sm/md/lg), `rounded`, `loading`, `block`, `as` (tag or component)                                                                                          |
-| `GTCheckList`    | —                      | `items` (`{ text, ok }[]`, required), `okLabel` (default `'Kan'`), `notOkLabel` (default `'Kan ikke'`), `size` (sm/md)                                                                                                            |
+| `GTCheckList`    | —                      | `items` (`{ text, ok }[]`, required), `okLabel` (default `'Can'`), `notOkLabel` (default `'Cannot'`), `size` (sm/md)                                                                                                              |
 | `GTCountdown`    | —                      | `seconds` or `until`, `paused`, `announceInterval`, `announceAt`. Emits `done`, `tick`. Slots: default `{ time, remaining }`, `done`                                                                                              |
 | `GTCluster`      | —                      | `gap` (none/xs/sm/md/lg/xl/2xl/3xl), `align` (start/center/end/baseline/stretch), `justify` (start/center/end/between), `as`                                                                                                      |
 | `GTDateInput`    | `{ day, month, year }` | `size`, `label`, `helpText`, `errorText`, `required`, `disabled`, `dayLabel`, `monthLabel`, `yearLabel`, `autocomplete`                                                                                                           |
@@ -41,6 +47,8 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTSkipLink`     | —                      | `href` (default `'#main'`). Slot: link text. Hidden until keyboard focus.                                                                                                                                                         |
 | `GTStack`        | —                      | `gap` (none/xs/sm/md/lg/xl/2xl/3xl), `as`                                                                                                                                                                                         |
 | `GTStatusLamp`   | —                      | `state` (ok/warning/error/idle/busy/scheduled), `label` (or default slot), `labelHidden`, `stateLabel`, `pulse` (busy only), `size` (sm/md)                                                                                       |
+| `GTTag`          | `selected`             | `label` (required), `value`, `icon`, `selected` (given = toggle button with `aria-pressed`), `dismissible`, `removeLabel`, `size` (sm/md), `shape` (pill/square). Emits `click`, `dismiss`                                        |
+| `GTTextarea`     | `string`               | `label`, `helpText`, `errorText`, `rows`, `maxChars`, `counterText(remaining, max)`, `overLimitText(over, max)`                                                                                                                   |
 | `GTToggle`       | `boolean`              | `label`, `size`, `disabled`                                                                                                                                                                                                       |
 
 ### Molecules
@@ -48,7 +56,7 @@ npm install @grundtone/vue @grundtone/design-system
 | Component                         | v-model                | Key Props                                                                                                                                                                                                                                               |
 | --------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GTAccordion` + `GTAccordionItem` | —                      | `variant` (default/bordered/card), `transition`, `showToggleAll`; item: `heading` (required), `open`                                                                                                                                                    |
-| `GTAddressInput`                  | `string`               | `type` (adresse/vejnavn/postnummer), `size`, `label`, `helpText`, `errorText`                                                                                                                                                                           |
+| `GTAddressInput`                  | `string`               | `type` (adresse/vejnavn/postnummer), `size`, `label`, `helpText`, `errorText`, `noResultsText`                                                                                                                                                          |
 | `GTAlert`                         | —                      | `variant` (info/success/warning/error, required), `heading`, `icon`, `dismissible`                                                                                                                                                                      |
 | `GTAnchorLinks`                   | —                      | `items` (required), `heading`, `activeHighlight`                                                                                                                                                                                                        |
 | `GTBreadcrumb`                    | —                      | `items` (required), `separator`                                                                                                                                                                                                                         |
@@ -64,8 +72,8 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTModal`                         | `open`                 | `title`, `variant` (default/window), `closePosition`, `closeIcon` (cross/box), `titleAlign`, `size` (sm/md/lg/full), `transition`, `persistent`, `initialFocus`. Slots `titlebar`, `footer`. Escape stops at the topmost                                |
 | `GTOverflowMenu`                  | `open` (optional)      | `items` (`label`, `value`, `href`, `target`, `rel`, `danger`, `disabled`, `active`, `description`, `avatar`, `current`, `dot`, `icon`, `hint`, `hintLabel`, `checked`), `groups`, `label`, `align`, `dotLabel`, `triggerDot`. Slots `trigger`, `footer` |
 | `GTPageHeader`                    | —                      | `title`, `description`, `level` (1-6, default 1); no heading without a title or `title` slot. Slots `default` (actions), `title`, `description`. Actions wrap below the title on narrow screens                                                         |
-| `GTPagination`                    | `page`                 | `page` (1-based), `pageSize`, `total`, `showPages`, `siblings`, `ariaLabel`, `ofLabel`, `previousLabel`, `nextLabel`, `pageAriaLabel` (`{page}`). Danish defaults (`1–25 af 240`). Emits `update:page`. Slot `default` `{ from, to, total }`            |
-| `GTSearchField`                   | `string`               | `size` (sm/md/lg), `debounce` (ms), `suggestions`, `label`, `buttonLabel`. Emits `submit`                                                                                                                                                               |
+| `GTPagination`                    | `page`                 | `page` (1-based), `pageSize`, `total`, `showPages`, `siblings`, `ariaLabel`, `ofLabel`, `previousLabel`, `nextLabel`, `pageAriaLabel` (`{page}`). English defaults (`1–25 of 240`). Emits `update:page`. Slot `default` `{ from, to, total }`           |
+| `GTSearchField`                   | `string`               | `size` (sm/md/lg), `debounce` (ms), `suggestions` (makes the input a `combobox`; without it a plain search input), `label`, `buttonLabel`. Emits `submit`                                                                                               |
 | `GTSplitPane`                     | `size`, `collapsed`    | `orientation` (horizontal = side by side/vertical), `unit` (%/px), `defaultSize`, `min`, `max`, `endMin`, `endMax`, `step`, `collapsible`, `persistKey`, `stackBelow`, `label`. Slots `start`, `end`                                                    |
 | `GTSortableList`                  | `T[]`                  | `items`, `itemKey` (default `id`), `itemText`, `disabled`, `ariaLabel`, `moveUpLabel`, `moveDownLabel`, `handleLabel`, `announce` (English defaults). Emits `reorder` (`{ from, to, item, items }`). Slots `item`, `actions`                            |
 | `GTTable`                         | `number[]`             | `columns` (`editable`), `rows`, `loading`, `skeletonRows`, `emptyText`, `selectable`, `sortBy`. Emits `edit` (`fail(message)`). Slots `cell-{key}`, `edit-{key}`, `empty`                                                                               |
@@ -167,6 +175,7 @@ All (except `required`) pass on empty string — combine with `required()` to ma
 
 ## Key Patterns
 
+- **Built-in texts**: English by default, and each one is a prop (some take a function).
 - **Label + help text + error**: All form components support `label`, `helpText`, `errorText`. Error
   replaces help text. Placed between label and input (designsystem.dk guideline).
 - **Sizes**: Most form components support `sm | md | lg`. Default is `md`.

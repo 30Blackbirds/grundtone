@@ -62,7 +62,7 @@ export interface MediaGridProps {
   skeletonCount?: number;
   /** Tiles can be dragged (see MEDIA_DRAG_MIME) */
   draggable?: boolean;
-  /** Accessible name of the listbox (or pass aria-labelledby) */
+  /** Accessible name of the listbox (or pass aria-labelledby). Default 'Files' */
   label?: string;
 }
 

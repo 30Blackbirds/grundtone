@@ -16,11 +16,12 @@ function rem(value: string): number {
 
 export function GTSearchField({
   value = '',
-  placeholder = 'Søg...',
+  placeholder = 'Search…',
+  buttonLabel = 'Search',
   disabled = false,
   onChangeText,
   onSubmit,
-  accessibilityLabel = 'Søg',
+  accessibilityLabel = 'Search',
 }: SearchFieldProps) {
   const { theme } = useGrundtoneTheme();
   const inputRef = useRef<TextInput>(null);
@@ -80,7 +81,7 @@ export function GTSearchField({
         onPress={() => onSubmit?.(value)}
         disabled={disabled}
         accessibilityRole="button"
-        accessibilityLabel="Søg"
+        accessibilityLabel={buttonLabel}
       >
         <Text style={buttonTextStyle}>🔍</Text>
       </Pressable>

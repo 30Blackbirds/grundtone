@@ -6,7 +6,7 @@
   const props = withDefaults(defineProps<SelectProps>(), {
     modelValue: undefined,
     size: 'md',
-    placeholder: 'Vælg...',
+    placeholder: 'Select…',
     label: undefined,
     helpText: undefined,
     errorText: undefined,

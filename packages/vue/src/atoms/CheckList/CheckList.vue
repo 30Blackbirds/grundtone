@@ -4,8 +4,8 @@
   import type { CheckListProps } from './types';
 
   withDefaults(defineProps<CheckListProps>(), {
-    okLabel: 'Kan',
-    notOkLabel: 'Kan ikke',
+    okLabel: 'Can',
+    notOkLabel: 'Cannot',
     size: 'md',
   });
 

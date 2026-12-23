@@ -8,6 +8,10 @@ Interactive preview of `GTAutocomplete` and `GTAddressInput` on iOS, Android, an
   :code="code"
 />
 
+## Texts
+
+The built-in texts are English. In Danish: `<GTAutocomplete noResultsText="Ingen resultater" loadingText="Søger…" />`.
+
 <script setup>
 const code = `import React, { useState } from 'react';
 import { ScrollView, View, Text } from 'react-native';

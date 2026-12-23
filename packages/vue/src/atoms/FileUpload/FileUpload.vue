@@ -12,14 +12,14 @@
   } from './types';
 
   const props = withDefaults(defineProps<FileUploadProps>(), {
-    removeFileLabel: (fileName: string) => `Fjern ${fileName}`,
-    dropText: 'Træk filer hertil eller',
-    browseText: 'klik for at vælge',
-    locale: 'da-DK',
-    maxSizeLabel: (size: string) => `Maks ${size}`,
+    removeFileLabel: (fileName: string) => `Remove ${fileName}`,
+    dropText: 'Drag files here or',
+    browseText: 'click to browse',
+    locale: 'en',
+    maxSizeLabel: (size: string) => `Max ${size}`,
     acceptLabel: (accept: string) => formatAccept(accept),
     tooLargeMessage: (fileName: string, size: string) =>
-      `${fileName} er for stor (maks ${size})`,
+      `${fileName} is too large (max ${size})`,
     label: undefined,
     helpText: undefined,
     errorText: undefined,
@@ -30,9 +30,9 @@
     required: false,
     id: undefined,
     uploads: () => [],
-    uploadProgressLabel: (fileName: string) => `Upload af ${fileName}`,
-    uploadDoneLabel: 'Færdig',
-    retryLabel: 'Prøv igen',
+    uploadProgressLabel: (fileName: string) => `Uploading ${fileName}`,
+    uploadDoneLabel: 'Done',
+    retryLabel: 'Retry',
   });
 
   const emit = defineEmits<{

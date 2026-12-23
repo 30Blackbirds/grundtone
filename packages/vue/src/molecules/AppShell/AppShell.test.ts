@@ -40,7 +40,7 @@ describe('AppShell', () => {
       const wrapper = await mountShell();
       const nav = wrapper.find(`.${BASE}__nav`);
       expect(nav.exists()).toBe(true);
-      expect(nav.attributes('aria-label')).toBe('Hovednavigation');
+      expect(nav.attributes('aria-label')).toBe('Main navigation');
       expect(nav.text()).toContain('Projekter');
       expect(wrapper.find(`.${BASE}__topbar-content`).text()).toContain(
         'Overblik',
@@ -62,7 +62,7 @@ describe('AppShell', () => {
       const wrapper = await mountShell();
       const link = wrapper.find('a.skip-link');
       expect(link.attributes('href')).toBe('#main');
-      expect(link.text()).toBe('Spring til indhold');
+      expect(link.text()).toBe('Skip to content');
     });
 
     it('lets the skip link text be overridden', async () => {
@@ -128,7 +128,7 @@ describe('AppShell', () => {
       const dialog = wrapper.find('[role="dialog"]');
       expect(dialog.exists()).toBe(true);
       expect(dialog.find('nav').attributes('aria-label')).toBe(
-        'Hovednavigation',
+        'Main navigation',
       );
     });
 

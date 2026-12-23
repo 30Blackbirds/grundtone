@@ -66,21 +66,29 @@ A pending debounced update is dropped when the field unmounts. To debounce a val
 />
 ```
 
+## Danish texts
+
+The built-in texts are English. Pass Danish ones as props:
+
+```vue
+<GTSearchField label="Søg" button-label="Søg" placeholder="Søg…" no-results-text="Ingen resultater" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string` | `''` | Search query (v-model) |
-| `placeholder` | `string` | `'Søg...'` | Placeholder text |
-| `label` | `string` | `'Søg'` | Accessible label (sr-only) |
-| `buttonLabel` | `string` | `'Søg'` | Submit button label |
+| `placeholder` | `string` | `'Search…'` | Placeholder text |
+| `label` | `string` | `'Search'` | Accessible label (sr-only) |
+| `buttonLabel` | `string` | `'Search'` | Submit button label |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | HTML id |
 | `suggestions` | `SearchSuggestion[]` | — | Autocomplete suggestions |
 | `loading` | `boolean` | `false` | Loading state |
 | `minChars` | `number` | `2` | Min chars before suggestions |
-| `noResultsText` | `string` | `'Ingen resultater'` | Empty state text |
+| `noResultsText` | `string` | `'No results'` | Empty state text |
 | `debounce` | `number` | `0` | Milliseconds to wait after typing before `update:modelValue` |
 
 ### SearchSuggestion
@@ -101,6 +109,10 @@ A pending debounced update is dropped when the field unmounts. To debounce a val
 
 - `<form role="search">` wrapper
 - Visually hidden label
+- Without `suggestions` the input is a plain search input
+- With `suggestions` (also an empty list) it is a `combobox` with `aria-autocomplete="list"` and
+  `aria-expanded`; while the list is open, `aria-controls` points at it and `aria-activedescendant`
+  at the highlighted option
 - `type="search"` + `inputmode="search"`
 - Arrow keys navigate suggestions
 - Enter selects highlighted suggestion or submits

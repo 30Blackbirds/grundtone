@@ -33,7 +33,9 @@ describe('CheckboxGroup', () => {
     const wrapper = mountCbGroup({ label: 'Nationalitet', required: true });
     const legend = wrapper.find('legend');
     expect(legend.find('[aria-hidden="true"]').text()).toBe('*');
-    expect(legend.find('.sr-only').text()).toContain('mindst én skal vælges');
+    expect(legend.find('.sr-only').text()).toContain(
+      'at least one must be selected',
+    );
   });
 
   it('lets the required text be overridden', () => {

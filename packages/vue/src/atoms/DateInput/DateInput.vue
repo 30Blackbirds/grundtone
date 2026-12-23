@@ -7,9 +7,9 @@
     size: 'md',
     disabled: false,
     required: false,
-    dayLabel: 'Dag',
-    monthLabel: 'Måned',
-    yearLabel: 'År',
+    dayLabel: 'Day',
+    monthLabel: 'Month',
+    yearLabel: 'Year',
     autocomplete: undefined,
   });
 

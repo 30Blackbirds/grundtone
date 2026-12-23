@@ -12,7 +12,7 @@ export interface AccordionProps {
   toggleAllLabelOpen?: string;
   /** Label for "hide all" state */
   toggleAllLabelClose?: string;
-  /** Accessible label for the accordion region */
+  /** Accessible label for the accordion region. Default 'Accordion' */
   ariaLabel?: string;
 }
 

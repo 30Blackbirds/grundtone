@@ -18,6 +18,8 @@ export function GTStepper({
   activeStep = 0,
   allClickable = false,
   onStepPress,
+  completedLabel = 'completed',
+  errorLabel = 'error',
 }: StepperProps) {
   const { theme } = useGrundtoneTheme();
 
@@ -65,7 +67,7 @@ export function GTStepper({
             disabled={!isClickable && !isActive}
             accessibilityRole="button"
             accessibilityState={{ selected: isActive }}
-            accessibilityLabel={`${step.label}${isCompleted ? ' (gennemført)' : ''}${step.error ? ' (fejl)' : ''}`}
+            accessibilityLabel={`${step.label}${isCompleted ? ` (${completedLabel})` : ''}${step.error ? ` (${errorLabel})` : ''}`}
           >
             <View
               style={[

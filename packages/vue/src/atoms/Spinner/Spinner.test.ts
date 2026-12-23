@@ -22,7 +22,7 @@ describe('Spinner', () => {
     const wrapper = mount(Spinner);
     const srOnly = wrapper.find('.sr-only');
     expect(srOnly.exists()).toBe(true);
-    expect(srOnly.text()).toBe('Indlæser…');
+    expect(srOnly.text()).toBe('Loading…');
   });
 
   it('renders custom ariaLabel', () => {
