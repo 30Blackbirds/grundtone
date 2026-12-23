@@ -1,5 +1,88 @@
 # @grundtone/nuxt
 
+## 3.11.0 - 2026-12-23
+
+### Minor Changes
+
+- [#447](https://github.com/30Blackbirds/grundtone/pull/447)
+  [`c52700b`](https://github.com/30Blackbirds/grundtone/commit/c52700ba5d68025f8de18ccedb5e8b6f4b66b391)
+  Thanks [@allanasp](https://github.com/allanasp)! - A sortable list and two icons:
+
+  - `GTSortableList`: a list people put in order. Drag a row by its grip with a mouse, finger or
+    pen; or use the Move up and Move down buttons, or Alt+Up and Alt+Down on the grip. Focus follows
+    the moved row and a polite live region reads the new position. `v-model` or `items`, `itemKey`,
+    `disabled`; every word is a prop (`moveUpLabel`, `moveDownLabel`, `handleLabel`, `itemText`,
+    `announce`), with English defaults. Emits `update:modelValue` and `reorder`
+    (`{ from, to, item, items }`). Slots `item` and `actions`. Rows slide into place, except under
+    `prefers-reduced-motion`.
+  - Icons: `grip-vertical` and `more-horizontal`, from Lucide.
+  - Design system: plain CSS for `.sortable-list`.
+  - Nuxt: `GTSortableList` is auto-imported.
+  - MCP: republished so the catalog includes the new component.
+
+- [#451](https://github.com/30Blackbirds/grundtone/pull/451)
+  [`4bd5aca`](https://github.com/30Blackbirds/grundtone/commit/4bd5acaeb94c8ec6fb4e3b0d53e26d4c2610e991)
+  Thanks [@allanasp](https://github.com/allanasp)! - Tree view and split pane for document and file
+  editors:
+
+  - `GTTreeView`: hierarchical list following the WAI-ARIA tree pattern. Nested `items` (`id`,
+    `label`, `icon`, `children`, `badge`, `modified`, `favourite`), `v-model:expanded` (array or
+    Set) and `v-model:selected`. One tab stop; arrows, Home / End, Enter / Space, `*` and
+    type-ahead. Only expanded branches are rendered. Emits `select` and `toggle`. Slot `#actions`
+    shows controls for the hovered or focused row beside the tree, outside every treeitem; slot
+    `#marker` adds markers to a row's name. All texts are props with English defaults.
+  - `GTSplitPane`: two panes with a draggable divider (`role="separator"`), side by side or one
+    above the other. `v-model:size` in percent or pixels with limits for both panes, keyboard steps,
+    Home / End, Enter to collapse and restore (`collapsible`, `v-model:collapsed`), double-click to
+    reset, pointer capture for mouse, touch and pen, `persistKey` for localStorage (read after
+    mount, SSR safe) and optional stacking below a width (`stackBelow`).
+  - `GTNavLink`: its chevron is now a shared internal component; no visible change.
+  - Design system: plain CSS for `.tree-view` and `.split-pane`.
+  - Nuxt: the new components are auto-imported.
+  - MCP: republished so the catalog includes the new components.
+
+- [#452](https://github.com/30Blackbirds/grundtone/pull/452)
+  [`a70bcad`](https://github.com/30Blackbirds/grundtone/commit/a70bcad740c159fd35e06b81c1ede327b946d1ff)
+  Thanks [@allanasp](https://github.com/allanasp)! - Stores that work in any framework, and one
+  import path per area of `@grundtone/utils`:
+
+  - `createStore` and `derive`: a value with `get`, `subscribe` and `dispose` (and `set`). A store
+    listens to its source only while it has subscribers, and is safe on the server.
+  - `listen`, `isClient` and `isReactNative`.
+  - Subpaths such as `@grundtone/utils/format`. The package root still has everything. The package
+    now has an `exports` map, so files inside `dist` can no longer be imported directly.
+  - `@grundtone/utils` no longer depends on `@grundtone/core`, which it did not use.
+  - `useStore` in `@grundtone/vue` and `@grundtone/react-native` follows a store. Pass a function to
+    let it create and dispose the store. Nuxt auto-imports it.
+
+- [#448](https://github.com/30Blackbirds/grundtone/pull/448)
+  [`804f531`](https://github.com/30Blackbirds/grundtone/commit/804f531d713d2de3b30373d53e3cf537a2988a65)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add `GTWeekCalendar`: a day, week and month
+  calendar for bookings. Events are placed by time in an IANA time zone with `Intl` only,
+  overlapping events sit side by side, and the state (confirmed, pending, held) is shown by look and
+  named in the accessible name. Empty slots can be picked by click or Enter/Space, the grid has a
+  roving tabindex with arrow keys, and narrow containers get a sideways layout with days as rows.
+  All texts are props with English defaults. Events are neutral by default and take their colours
+  from `--gt-week-calendar-<state>-<part>` tokens, and `tagShape` picks a pill or square tag chip.
+  The Nuxt module registers it and the MCP catalog lists it.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`9726c01`](https://github.com/30Blackbirds/grundtone/commit/9726c01d9699cd8ade72c9cbb2893103797bbfc3),
+  [`58e7a57`](https://github.com/30Blackbirds/grundtone/commit/58e7a574dad4925976957e008db99df526a7f7fc),
+  [`c52700b`](https://github.com/30Blackbirds/grundtone/commit/c52700ba5d68025f8de18ccedb5e8b6f4b66b391),
+  [`7986b57`](https://github.com/30Blackbirds/grundtone/commit/7986b57936ac7542217e8e7be557b6d614454eda),
+  [`804f531`](https://github.com/30Blackbirds/grundtone/commit/804f531d713d2de3b30373d53e3cf537a2988a65),
+  [`4bd5aca`](https://github.com/30Blackbirds/grundtone/commit/4bd5acaeb94c8ec6fb4e3b0d53e26d4c2610e991),
+  [`a70bcad`](https://github.com/30Blackbirds/grundtone/commit/a70bcad740c159fd35e06b81c1ede327b946d1ff),
+  [`e855bc1`](https://github.com/30Blackbirds/grundtone/commit/e855bc1a70366e66de276f0d0b58cce6a1f4387e),
+  [`804f531`](https://github.com/30Blackbirds/grundtone/commit/804f531d713d2de3b30373d53e3cf537a2988a65)]:
+  - @grundtone/design-system@3.11.0
+  - @grundtone/vue@3.11.0
+  - @grundtone/icons@3.11.0
+  - @grundtone/utils@3.11.0
+
 ## 3.10.0 - 2026-12-22
 
 ### Minor Changes
