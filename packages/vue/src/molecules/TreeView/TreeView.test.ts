@@ -219,6 +219,20 @@ describe('TreeView', () => {
     expect(wrapper.emitted('toggle')![1]).toEqual([items[0], false]);
   });
 
+  it('leaves shortcuts with a modifier to the browser', async () => {
+    mountTree();
+    await focusFirst();
+    const e = new KeyboardEvent('keydown', {
+      key: 'ArrowRight',
+      altKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    document.activeElement!.dispatchEvent(e);
+    expect(e.defaultPrevented).toBe(false);
+    expect(wrapper.emitted('toggle')).toBeUndefined();
+  });
+
   it('* opens every sibling parent', async () => {
     mountTree();
     await focusFirst();

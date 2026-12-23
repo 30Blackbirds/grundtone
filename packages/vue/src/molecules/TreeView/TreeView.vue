@@ -120,6 +120,8 @@
   function onKeydown(e: KeyboardEvent) {
     const target = e.target as HTMLElement;
     if (target.getAttribute('role') !== 'treeitem') return;
+    // Alt+Left, Ctrl+End and the like belong to the browser.
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const ids = visible.value;
     const id = currentId.value;
     if (id === null) return;
@@ -158,7 +160,6 @@
         setOpen(entry.parent?.node.children ?? props.items, true);
         break;
       default: {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
         const labels = ids.map(i => index.value.get(i)!.node.label);
         const hit = typeaheadIndex(labels, at, e.key);
         if (hit < 0) return;
@@ -295,14 +296,15 @@
     position: relative;
     min-width: 0;
 
-    &__tree,
-    &__group {
+    // Two classes, so a prose stylesheet's `ul` and `li` rules do not win.
+    & &__tree,
+    & &__group {
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    &__item {
+    & &__item {
       margin: 0;
       padding: 0;
       list-style: none;

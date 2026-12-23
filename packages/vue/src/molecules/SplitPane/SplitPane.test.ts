@@ -123,6 +123,12 @@ describe('SplitPane', () => {
     expect(divider().attributes('aria-valuenow')).toBe('70');
   });
 
+  it('leaves shortcuts with a modifier to the browser', async () => {
+    mountPane();
+    await divider().trigger('keydown', { key: 'ArrowLeft', altKey: true });
+    expect(sizes()).toEqual([]);
+  });
+
   it('uses the step prop and px units', async () => {
     mountPane({ unit: 'px', defaultSize: 240, step: 8, min: 200 });
     await divider().trigger('keydown', { key: 'ArrowLeft' });

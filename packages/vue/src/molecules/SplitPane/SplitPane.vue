@@ -100,6 +100,8 @@
 
   // ── Keyboard and pointer ──────────────────────────────────────────────────
   function onKeydown(e: KeyboardEvent) {
+    // Alt+Left and the like belong to the browser.
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const from = isCollapsed.value ? bounds.value.lo : size.value;
     let next: number | undefined;
     switch (e.key) {
