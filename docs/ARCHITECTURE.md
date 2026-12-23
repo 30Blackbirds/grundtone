@@ -108,8 +108,7 @@ src/
 
 #### `@grundtone/utils`
 
-**Purpose**: Framework-agnostic utilities and helpers **Dependencies**: `@grundtone/core`
-**Exports**:
+**Purpose**: Framework-agnostic utilities and helpers **Dependencies**: none **Exports**:
 
 ```typescript
 // Danish-specific utilities

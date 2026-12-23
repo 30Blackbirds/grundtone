@@ -15,7 +15,6 @@ graph TD
     rn[react-native]
 
     core --> tokens
-    core --> shared
     core --> rn
     shared --> rn
     tokens --> vue
@@ -80,9 +79,10 @@ Not needed directly when using @grundtone/vue or @grundtone/nuxt (bundled in)
 
 **Platform:** All (utilities)
 
-**What it provides:** Shared utilities, formatters, validation helpers, validator factory functions (`required()`, `email()`, `minLength()`, etc.).
+**What it provides:** Shared utilities, formatters, validation helpers, validator factory functions (`required()`, `email()`, `minLength()`, etc.), and a small [store contract](/core/utils-store) that works in any framework.
 
-- Depends on core
+- No dependencies
+- Subpath exports per area, such as `@grundtone/utils/store` and `@grundtone/utils/format`
 
 ```
 Install when: You use Vue or Nuxt (pulled in automatically)
@@ -208,7 +208,7 @@ Turborepo builds in dependency order:
 ```mermaid
 flowchart LR
     core[core] --> ds[design-system]
-    core --> utils
+    utils
     icons
     ds --> vue
     utils --> vue
@@ -220,7 +220,7 @@ flowchart LR
 1. **core** – no deps
 2. **icons** – no Grundtone deps
 3. **design-system** – depends on core
-4. **utils** – depends on core
+4. **utils** – no deps
 5. **vue** – depends on core, design-system, utils
 6. **nuxt** – depends on vue
 7. **react-native** – depends on core, utils

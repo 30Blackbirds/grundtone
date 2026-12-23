@@ -17,9 +17,34 @@ over several pages:
 | Dates and calendar (`formatDate`, `parseDate`)  | [Dates and calendar](/core/utils-dates)   |
 | Theme mode (`resolveThemeMode`, ...)            | [Theme mode](/core/theme-mode)            |
 | Keyboard shortcuts (`parseKeys`, `matchesKeys`) | [Keyboard helpers](/core/keyboard)        |
+| Stores (`createStore`, `derive`)                | [Stores](/core/utils-store)               |
 | Formatting, text, ids, files, timing, DOM       | This page                                 |
 
 The examples show the real output of each call.
+
+## Imports
+
+The package root has everything. Each area is also a subpath, which loads only that area:
+
+```ts
+import { formatDate } from '@grundtone/utils/format';
+```
+
+| Subpath                       | Has                                                               |
+| ----------------------------- | ----------------------------------------------------------------- |
+| `@grundtone/utils/browser`    | Files, downloads and theme mode                                   |
+| `@grundtone/utils/date`       | Calendar helpers                                                  |
+| `@grundtone/utils/dom`        | `listen`, focus trap and scroll lock                              |
+| `@grundtone/utils/format`     | Money, dates, phone numbers and file sizes                        |
+| `@grundtone/utils/keyboard`   | Keyboard shortcuts                                                |
+| `@grundtone/utils/store`      | [Stores](/core/utils-store), `isClient` and `isReactNative`       |
+| `@grundtone/utils/text`       | `slugify` and `generateId`                                        |
+| `@grundtone/utils/timing`     | `sleep` and `debounce`                                            |
+| `@grundtone/utils/validation` | Checks and validator factories                                    |
+
+Subpaths need a tool that reads `exports` in `package.json`: Node, any current bundler, and
+TypeScript with `moduleResolution` set to `bundler`, `node16` or `nodenext`. Import from the root
+where that is not the case, such as with Metro before React Native 0.79.
 
 ## Formatting
 
@@ -159,6 +184,19 @@ save(3); // logs 'saved 3' once, 20 ms after the last call
 const never = debounce(() => console.log('never'), 20);
 never();
 never.cancel(); // nothing is logged
+```
+
+## Events
+
+### `listen(target, type, handler, options?)`
+
+Adds an event listener and returns the function that removes it. The event type follows from the
+target and the name. `options` are those of `addEventListener`, so `signal` works too. Without a
+target it does nothing, so it needs no check on the server.
+
+```ts
+const stop = listen(isClient ? window : null, 'resize', () => console.log('resized'));
+stop();
 ```
 
 ## Focus and scroll
