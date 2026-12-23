@@ -15,13 +15,13 @@ export interface CarouselProps {
   showIndicators?: boolean;
   /** Pause autoplay on hover */
   pauseOnHover?: boolean;
-  /** Accessible label */
+  /** Accessible label. Default 'Carousel' */
   ariaLabel?: string;
-  /** Accessible label for the previous-slide button */
+  /** Accessible label for the previous-slide button. Default 'Previous slide' */
   previousSlideLabel?: string;
-  /** Accessible label for the next-slide button */
+  /** Accessible label for the next-slide button. Default 'Next slide' */
   nextSlideLabel?: string;
-  /** Accessible label for an indicator button; receives the 1-based slide number */
+  /** Accessible label for an indicator button; receives the 1-based slide number. Default 'Go to slide {n}' */
   goToSlideLabel?: (slide: number) => string;
 }
 

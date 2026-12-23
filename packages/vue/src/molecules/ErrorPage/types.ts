@@ -1,15 +1,15 @@
 export interface ErrorPageProps {
   /** HTTP status code */
   code?: number;
-  /** Error title (auto-generated from code if omitted) */
+  /** Error title. Default: an English title for `code` */
   title?: string;
-  /** Error description (auto-generated from code if omitted) */
+  /** Error description. Default: an English text for `code` */
   description?: string;
   /** Show "Go to home" button */
   showHomeLink?: boolean;
   /** Home link href */
   homeHref?: string;
-  /** Home button label */
+  /** Home button label. Default 'Go to the front page' */
   homeLabel?: string;
   /** Debug info (URL, status, message, stack) — only render in dev */
   debug?: {
@@ -18,6 +18,6 @@ export interface ErrorPageProps {
     message?: string;
     stack?: string;
   };
-  /** Accessible label for the illustration; receives `code` */
+  /** Accessible label for the illustration; receives `code`. Default 'Error {code}' */
   illustrationLabel?: (code: number | undefined) => string;
 }

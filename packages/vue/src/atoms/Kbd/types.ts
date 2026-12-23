@@ -11,7 +11,7 @@ export interface KbdProps {
   keys: KbdKeys;
   /** Accessible name for the whole combination. Default: the key names joined, e.g. "Command K" / "Ctrl K" */
   label?: string;
-  /** Accessible names per key, e.g. `{ up: 'Arrow up' }`. English defaults for arrows and space */
+  /** Accessible names per key, e.g. `{ up: 'Arrow up' }`. Default 'Up arrow', 'Down arrow', 'Left arrow', 'Right arrow', 'Space' */
   keyNames?: KbdKeyNames;
   /** `auto` renders the non-Apple form on the server and switches after mount */
   platform?: KbdPlatform;

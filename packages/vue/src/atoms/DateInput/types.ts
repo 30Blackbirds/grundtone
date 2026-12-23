@@ -23,11 +23,11 @@ export interface DateInputProps {
   disabled?: boolean;
   /** HTML id prefix (auto-generated if not provided) */
   id?: string;
-  /** Label for the day field */
+  /** Label for the day field. Default 'Day' */
   dayLabel?: string;
-  /** Label for the month field */
+  /** Label for the month field. Default 'Month' */
   monthLabel?: string;
-  /** Label for the year field */
+  /** Label for the year field. Default 'Year' */
   yearLabel?: string;
   /** Autocomplete prefix — e.g. "bday" produces bday-day, bday-month, bday-year */
   autocomplete?: string;

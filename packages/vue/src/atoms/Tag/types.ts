@@ -18,6 +18,6 @@ export interface TagProps {
   size?: TagSize;
   /** Disabled state */
   disabled?: boolean;
-  /** Accessible label for the remove button; receives the tag label */
+  /** Accessible label for the remove button; receives the tag label. Default 'Remove {label}' */
   removeLabel?: (label: string) => string;
 }

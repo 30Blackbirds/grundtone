@@ -92,9 +92,9 @@ export interface TableProps {
   sortDirection?: SortDirection;
   /** Striped rows (shorthand for variant="zebra") */
   striped?: boolean;
-  /** Accessible label for the select-all checkbox */
+  /** Accessible label for the select-all checkbox. Default 'Select all rows' */
   selectAllLabel?: string;
-  /** Accessible label for a row checkbox; receives the 1-based row number */
+  /** Accessible label for a row checkbox; receives the 1-based row number. Default 'Select row {n}' */
   selectRowLabel?: (row: number) => string;
   /**
    * Show placeholder rows instead of `rows` and set `aria-busy` on the table.
@@ -103,20 +103,17 @@ export interface TableProps {
   loading?: boolean;
   /** Number of placeholder rows while `loading` */
   skeletonRows?: number;
-  /** Screen-reader text announced (politely) when loading starts */
+  /** Screen-reader text announced (politely) when loading starts. Default 'Loading…' */
   loadingLabel?: string;
   /**
    * Text shown in one full-width row when `rows` is empty and not loading.
    * Leave unset (and no `#empty` slot) to render an empty body, as before.
    */
   emptyText?: string;
-  /** BCP 47 locale that text columns are sorted by. Defaults to `'en'`. */
+  /** BCP 47 locale that text columns are sorted by. Default 'en' */
   locale?: string;
-  /** Screen-reader hint on editable cells */
+  /** Screen-reader hint on editable cells. Default 'Press Enter to edit' */
   editHint?: string;
-  /**
-   * Accessible label for the cell editor; receives the column label and the
-   * 1-based row number
-   */
+  /** Accessible label for the cell editor; receives the column label and the 1-based row number. Default 'Edit {column}, row {n}' */
   editLabel?: (column: string, row: number) => string;
 }

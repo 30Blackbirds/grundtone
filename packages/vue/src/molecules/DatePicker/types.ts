@@ -7,7 +7,7 @@ export interface DatePickerProps {
   helpText?: string;
   /** Error message */
   errorText?: string;
-  /** Placeholder text */
+  /** Placeholder text. Default 'DD/MM/YYYY' */
   placeholder?: string;
   /** Display format for the selected date */
   format?: string;
@@ -21,16 +21,16 @@ export interface DatePickerProps {
   disabled?: boolean;
   /** Required field */
   required?: boolean;
-  /** Locale for month/weekday names */
+  /** Locale for month/weekday names. Default 'en' */
   locale?: string;
   /** HTML id */
   id?: string;
-  /** Accessible label for the previous-month button */
+  /** Accessible label for the previous-month button. Default 'Previous month' */
   previousMonthLabel?: string;
-  /** Accessible label for the next-month button */
+  /** Accessible label for the next-month button. Default 'Next month' */
   nextMonthLabel?: string;
-  /** Accessible label for the calendar toggle while the calendar is closed */
+  /** Accessible label for the calendar toggle while the calendar is closed. Default 'Open calendar' */
   openCalendarLabel?: string;
-  /** Accessible label for the calendar toggle while the calendar is open */
+  /** Accessible label for the calendar toggle while the calendar is open. Default 'Close calendar' */
   closeCalendarLabel?: string;
 }

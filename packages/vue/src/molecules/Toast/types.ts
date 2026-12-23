@@ -35,7 +35,7 @@ export interface ToastProps {
   rich?: boolean;
   /** Stack index (for stacking transforms) */
   index?: number;
-  /** Accessible label for the close button */
+  /** Accessible label for the close button. Default 'Close' */
   closeLabel?: string;
 }
 
@@ -48,7 +48,7 @@ export interface ToastContainerProps {
   richColors?: boolean;
   /** Always expanded (no stack effect) */
   expand?: boolean;
-  /** Accessible label for every toast's close button, unless a toast sets its own */
+  /** Accessible label for every toast's close button, unless a toast sets its own. Default 'Close' */
   closeLabel?: string;
 }
 
@@ -57,6 +57,6 @@ export interface ToastOptions {
   icon?: string;
   duration?: number;
   dismissible?: boolean;
-  /** Accessible label for this toast's close button */
+  /** Accessible label for this toast's close button. Default 'Close' */
   closeLabel?: string;
 }

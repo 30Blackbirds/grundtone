@@ -50,6 +50,6 @@ export interface MenuBarLabelSlotProps {
 export interface MenuBarProps {
   /** The menus, from left to right */
   menus: MenuBarMenu[];
-  /** Accessible name of the menu bar */
+  /** Accessible name of the menu bar. Default 'Menu bar' */
   ariaLabel?: string;
 }

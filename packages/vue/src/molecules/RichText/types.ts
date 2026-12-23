@@ -52,16 +52,16 @@ export interface RichTextProps {
    * allow-list.
    */
   features?: RichTextFeature[];
-  /** Accessible label for the formatting toolbar */
+  /** Accessible label for the formatting toolbar. Default 'Formatting' */
   toolbarLabel?: string;
-  /** Accessible label for the open-link button in the link popover */
+  /** Accessible label for the open-link button in the link popover. Default 'Open link in new tab' */
   openLinkLabel?: string;
-  /** Accessible label for the edit-link button in the link popover */
+  /** Accessible label for the edit-link button in the link popover. Default 'Edit link' */
   editLinkLabel?: string;
-  /** Accessible label for the remove-link button in the link popover */
+  /** Accessible label for the remove-link button in the link popover. Default 'Remove link' */
   removeLinkLabel?: string;
-  /** Accessible label for the link editor */
+  /** Accessible label for the link editor. Default 'Link' */
   linkInputLabel?: string;
-  /** Toolbar button and link editor texts; only the ones given replace the English ones */
+  /** Toolbar button and link editor texts; only the ones given replace the English ones. Default English texts (`Bold`, `Italic`, `Code`, `Heading 2`, `Heading 3`, `Bulleted list`, `Numbered list`, `URL`, `Cancel`, `Save link`, `Add link` and more) */
   labels?: Partial<RichTextLabels>;
 }

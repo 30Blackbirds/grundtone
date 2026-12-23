@@ -15,9 +15,9 @@ export interface PasswordInputProps {
   disabled?: boolean;
   /** Autocomplete hint */
   autocomplete?: 'new-password' | 'current-password';
-  /** Show button label */
+  /** Show button label. Default 'Show' */
   showLabel?: string;
-  /** Hide button label */
+  /** Hide button label. Default 'Hide' */
   hideLabel?: string;
   /** HTML name */
   name?: string;

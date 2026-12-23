@@ -8,9 +8,9 @@ export interface AnchorLinkItem {
 export interface AnchorLinksProps {
   /** List of anchor link items */
   items: AnchorLinkItem[];
-  /** Heading text above the links */
+  /** Heading text above the links. Default 'On this page' */
   heading?: string;
-  /** Accessible label for the nav element */
+  /** Accessible label for the nav element. Default 'Table of contents' */
   ariaLabel?: string;
   /** Highlight the currently visible section (requires IntersectionObserver) */
   activeHighlight?: boolean;
