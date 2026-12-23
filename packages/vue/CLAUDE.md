@@ -67,7 +67,7 @@ npm install @grundtone/vue @grundtone/design-system
 | `GTPagination`                    | `page`            | `page` (1-based), `pageSize`, `total`, `showPages`, `siblings`, `ariaLabel`, `ofLabel`, `previousLabel`, `nextLabel`, `pageAriaLabel` (`{page}`). Danish defaults (`1–25 af 240`). Emits `update:page`. Slot `default` `{ from, to, total }`            |
 | `GTSearchField`                   | `string`          | `size` (sm/md/lg), `debounce` (ms), `suggestions`, `label`, `buttonLabel`. Emits `submit`                                                                                                                                                               |
 | `GTTable`                         | `number[]`        | `columns` (`editable`), `rows`, `loading`, `skeletonRows`, `emptyText`, `selectable`, `sortBy`. Emits `edit` (`fail(message)`). Slots `cell-{key}`, `edit-{key}`, `empty`                                                                               |
-| `GTTabs` + `GTTabPanel`           | `string`          | `tabs` (required), `variant` (underline/segment/pill); panel: `id` (required)                                                                                                                                                                           |
+| `GTTabs` + `GTTabPanel`           | `string`          | `tabs` (required), `variant` (underline/segment/pill), `orientation`; slot `trailing`; panel: `id` (required)                                                                                                                                           |
 
 ## Composables
 
