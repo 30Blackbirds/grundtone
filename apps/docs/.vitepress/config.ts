@@ -316,6 +316,7 @@ export default defineConfig({
             { text: 'Page Header', link: '/vue/page-header' },
             { text: 'Pagination', link: '/vue/pagination' },
             { text: 'Skip Link', link: '/vue/skip-link' },
+            { text: 'Sortable List', link: '/vue/sortable-list' },
             { text: 'Spinner', link: '/vue/spinner' },
             { text: 'Split Pane', link: '/vue/split-pane' },
             { text: 'Stack', link: '/vue/stack' },
@@ -619,6 +620,7 @@ export default defineConfig({
           items: [
             { text: 'Theme and config', link: '/core/core-api' },
             { text: 'Utilities', link: '/core/utils' },
+            { text: 'Stores', link: '/core/utils-store' },
             { text: 'Validation', link: '/core/utils-validation' },
             { text: 'Dates and calendar', link: '/core/utils-dates' },
             { text: 'Theme mode', link: '/core/theme-mode' },

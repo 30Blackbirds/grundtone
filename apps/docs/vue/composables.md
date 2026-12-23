@@ -12,6 +12,7 @@ All composables and validators are available from `@grundtone/vue`. In Nuxt, com
 | [useFormValidation](/vue/use-form-validation) | Form-level validation aggregator |
 | [useDebouncedRef](#usedebouncedref) | A copy of a ref that follows it after a pause |
 | [useDownload](/vue/use-download) | Save a Blob as a file (SSR-safe) |
+| [useStore](/core/utils-store#in-vue) | Follow a framework-agnostic store as a ref |
 
 ## useDebouncedRef
 

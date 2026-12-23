@@ -44,6 +44,22 @@ describe('mcp catalog', () => {
       ['orientation', 'size', 'unit', 'min', 'endMin', 'collapsible'],
     ],
     [
+      'GTSortableList',
+      'molecule',
+      [
+        'items',
+        'modelValue',
+        'itemKey',
+        'itemText',
+        'disabled',
+        'ariaLabel',
+        'moveUpLabel',
+        'moveDownLabel',
+        'handleLabel',
+        'announce',
+      ],
+    ],
+    [
       'GTStatusLamp',
       'atom',
       ['state', 'label', 'labelHidden', 'stateLabel', 'pulse', 'size'],

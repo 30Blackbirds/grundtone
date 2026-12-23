@@ -79,6 +79,14 @@ beforeEach(() => {
   dirCalls.length = 0;
 });
 
+/** The file an export map entry gives an `import`, through nested conditions. */
+function importTarget(entry: unknown): string | undefined {
+  if (typeof entry === 'string') return entry;
+  const conditions = (entry ?? {}) as { import?: unknown; default?: unknown };
+  const next = conditions.import ?? conditions.default;
+  return next === undefined ? undefined : importTarget(next);
+}
+
 describe('everything is registered from the package entry', () => {
   it('registers components and composables, so the check has a denominator', async () => {
     await module({}, fakeNuxt());
@@ -132,33 +140,14 @@ describe('everything is registered from the package entry', () => {
 
       const pkg = JSON.parse(
         readFileSync(new URL(`${dir}/package.json`, import.meta.url), 'utf8'),
-      ) as {
-        exports?: Record<string, unknown>;
-        module?: string;
-        main?: string;
-        files: string[];
-      };
+      ) as { exports: Record<string, unknown>; files: string[] };
 
-      // Packages differ: vue has an export map, utils still ships main/module.
       const subpath = rest.length ? `./${rest.join('/')}` : '.';
-      let file: string | undefined;
-      if (pkg.exports) {
-        expect(
-          Object.keys(pkg.exports).includes(subpath),
-          `${entry.from} is not in ${pkgName}'s export map`,
-        ).toBe(true);
-        const target = pkg.exports[subpath];
-        file =
-          typeof target === 'string'
-            ? target
-            : (target as { import: string }).import;
-      } else {
-        expect(
-          subpath,
-          `${pkgName} has no export map, so only its root is usable`,
-        ).toBe('.');
-        file = pkg.module ?? pkg.main;
-      }
+      expect(
+        Object.keys(pkg.exports).includes(subpath),
+        `${entry.from} is not in ${pkgName}'s export map`,
+      ).toBe(true);
+      const file = importTarget(pkg.exports[subpath]);
 
       // …and the file that entry points at is inside a published directory.
       expect(file, `${pkgName} names no entry file`).toBeDefined();

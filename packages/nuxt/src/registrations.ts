@@ -79,6 +79,7 @@ export const COMPONENT_NAMES = [
   'GTSelect',
   'GTSkipLink',
   'GTSlider',
+  'GTSortableList',
   'GTSpinner',
   'GTSplitPane',
   'GTStack',
@@ -108,6 +109,7 @@ export const COMPOSABLE_NAMES = [
   'useField',
   'useFileDrop',
   'useFormValidation',
+  'useStore',
   'useTheme',
   'useToast',
 ] as const;

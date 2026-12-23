@@ -439,6 +439,32 @@ describe('shared skeleton placeholder', () => {
   );
 });
 
+describe('sortable list', () => {
+  it.each([
+    '.sortable-list__list',
+    '.sortable-list__item',
+    '.sortable-list__item--dragging',
+    '.sortable-list__handle',
+    '.sortable-list__content',
+    '.sortable-list__up',
+    '.sortable-list__down',
+    '.sortable-list__actions',
+  ])('emits %s', selector => {
+    const escaped = selector.replace(/[.-]/g, m => `\\${m}`);
+    expect(css).toMatch(new RegExp(`${escaped}[ ,{:]`));
+  });
+
+  it('lets touch drags on the grip move the row, not the page', () => {
+    expect(css).toMatch(/\.sortable-list__handle\s*\{[^}]*touch-action: none/);
+  });
+
+  it('turns the move animation off for reduced motion', () => {
+    expect(css).toMatch(
+      /prefers-reduced-motion: reduce\)\s*\{\s*\.sortable-list__item--move\s*\{\s*transition: none/,
+    );
+  });
+});
+
 describe('menu bar and status lamp', () => {
   it.each([
     '.menu-bar',

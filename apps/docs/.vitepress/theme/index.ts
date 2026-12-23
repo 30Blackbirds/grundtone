@@ -69,6 +69,7 @@ import FocusPointDemo from '../../../../packages/vue/src/atoms/FocusPoint/demo.v
 import FolderListDemo from '../../../../packages/vue/src/molecules/FolderList/demo.vue';
 import MediaGridDemo from '../../../../packages/vue/src/molecules/MediaGrid/demo.vue';
 import MenuBarDemo from '../../../../packages/vue/src/molecules/MenuBar/demo.vue';
+import SortableListDemo from '../../../../packages/vue/src/molecules/SortableList/demo.vue';
 import StatusLampDemo from '../../../../packages/vue/src/atoms/StatusLamp/demo.vue';
 import SplitPaneDemo from '../../../../packages/vue/src/molecules/SplitPane/demo.vue';
 import TreeViewDemo from '../../../../packages/vue/src/molecules/TreeView/demo.vue';
@@ -160,6 +161,7 @@ export default {
     app.component('FolderListDemo', FolderListDemo);
     app.component('MediaGridDemo', MediaGridDemo);
     app.component('MenuBarDemo', MenuBarDemo);
+    app.component('SortableListDemo', SortableListDemo);
     app.component('StatusLampDemo', StatusLampDemo);
     app.component('SplitPaneDemo', SplitPaneDemo);
     app.component('TreeViewDemo', TreeViewDemo);
