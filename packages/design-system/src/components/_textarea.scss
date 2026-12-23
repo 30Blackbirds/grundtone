@@ -19,8 +19,8 @@
     box-shadow var(--duration-fast) var(--ease-out);
 
   &::placeholder {
-    color: var(--color-text-secondary);
-    opacity: 0.7;
+    color: var(--color-text-placeholder);
+    opacity: 1;
   }
 
   &:focus {
@@ -35,7 +35,7 @@
     &:focus {
       border-color: var(--color-error);
       box-shadow: 0 0 0 3px
-        color-mix(in srgb, var(--color-error) 25%, transparent);
+        color-mix(in srgb, var(--color-error) 70%, transparent);
     }
   }
 

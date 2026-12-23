@@ -135,8 +135,8 @@
       box-shadow tokens.duration('fast') tokens.ease('ease-out');
 
     &::placeholder {
-      color: tokens.color('text-secondary');
-      opacity: 0.7;
+      color: tokens.color('text-placeholder');
+      opacity: 1;
     }
 
     &:focus {
@@ -151,7 +151,7 @@
       &:focus {
         border-color: tokens.color('error');
         box-shadow: 0 0 0 3px
-          color-mix(in srgb, #{tokens.color('error')} 25%, transparent);
+          color-mix(in srgb, #{tokens.color('error')} 70%, transparent);
       }
     }
 

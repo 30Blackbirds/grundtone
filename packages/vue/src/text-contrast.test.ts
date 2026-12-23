@@ -118,6 +118,9 @@ const CASES: Array<[text: string, backgrounds: Layers[]]> = [
       [`${s}__loading`, [[dropdown]]],
     ] as Array<[string, Layers[]]>;
   }),
+  ...both('search-field').map(
+    s => [`${s}__no-results`, [[`${s}__suggestions`]]] as [string, Layers[]],
+  ),
   ...both('overflow-menu').map(s => {
     const panel = `${s}__panel`;
     return [
@@ -143,6 +146,25 @@ describe('text contrast in the built CSS', () => {
         ),
     );
     expect(failing).toEqual([]);
+  });
+
+  it('placeholders are not faded and are >= 4.5:1 on the page', () => {
+    const placeholders = [...rules.keys()].filter(s =>
+      /::placeholder$|select--placeholder$/.test(s),
+    );
+    expect(placeholders).toContain('.gt-input::placeholder');
+    expect(placeholders).toContain('.gt-select--placeholder');
+    const failing = placeholders.filter(
+      s =>
+        Number(rules.get(s)?.get('opacity') ?? 1) < 1 ||
+        modes.some(mode => ratio(s, PAGE, mode) < AA),
+    );
+    expect(failing).toEqual([]);
+  });
+
+  it('the alert footer does not fade its content', () => {
+    for (const footer of both('alert__footer'))
+      expect(rules.get(footer)?.has('opacity')).toBe(false);
   });
 
   it('positive control: the tertiary colour fails on the page in light mode', () => {

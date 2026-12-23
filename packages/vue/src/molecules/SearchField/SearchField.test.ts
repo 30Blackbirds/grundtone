@@ -115,6 +115,17 @@ describe('SearchField', () => {
     expect(wrapper.find('.gt-search-field__suggestions').exists()).toBe(false);
   });
 
+  it('says so in readable text when nothing matches', async () => {
+    const wrapper = mount(SearchField, {
+      props: { modelValue: 'zzz', suggestions: [], minChars: 2 },
+    });
+    await wrapper.find('input').trigger('focus');
+    const line = wrapper.find('.gt-search-field__no-results');
+    expect(line.text()).not.toBe('');
+    expect(line.attributes('style')).toBeUndefined();
+    expect(wrapper.find('.gt-search-field__suggestion').exists()).toBe(false);
+  });
+
   it('does not show suggestions when none provided', () => {
     const wrapper = mount(SearchField, {
       props: { modelValue: 'test' },

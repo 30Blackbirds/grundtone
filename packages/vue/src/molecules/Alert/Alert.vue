@@ -90,8 +90,7 @@
     &__footer {
       margin-top: tokens.space('lg');
       padding-top: tokens.space('lg');
-      border-top: 1px solid currentColor;
-      opacity: 0.3;
+      border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
     }
 
     &__close {
