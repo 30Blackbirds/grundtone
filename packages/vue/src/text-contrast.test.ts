@@ -89,10 +89,13 @@ const CASES: Array<[text: string, backgrounds: Layers[]]> = [
   ],
   ...both('breadcrumb').map(s => [s, [PAGE]] as [string, Layers[]]),
   ...both('pagination__ellipsis').map(s => [s, [PAGE]] as [string, Layers[]]),
-  ...both('accordion').map(
-    s =>
-      [`${s}__summary`, [PAGE, [`${s}__header:hover`]]] as [string, Layers[]],
-  ),
+  ...both('accordion').map(s => {
+    const header = `${s}__header:hover`;
+    return [
+      `${s}__summary`,
+      [PAGE, [header], [`${s}--card`], [`${s}--card`, header]],
+    ] as [string, Layers[]];
+  }),
   ...both('anchor-links').flatMap(
     s =>
       [
