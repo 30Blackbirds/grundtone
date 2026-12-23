@@ -159,6 +159,8 @@ describe('--color-text-tertiary is for decoration', () => {
     /^\.error-page__illustration$/,
     /^\.(gt-)?badge--neutral \.(gt-)?badge__dot$/,
     /^\.(gt-)?status-lamp$/,
+    // Disabled icon buttons: WCAG 1.4.3 exempts inactive controls.
+    /^\.(gt-)?sortable-list__(handle|up|down):disabled$/,
     // The utility class and its responsive and hover variants.
     /^\.([\w\\ ]+:)*text-tertiary(:hover)?$/,
   ];
