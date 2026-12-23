@@ -79,7 +79,9 @@ export const COMPONENT_NAMES = [
   'GTSelect',
   'GTSkipLink',
   'GTSlider',
+  'GTSortableList',
   'GTSpinner',
+  'GTSplitPane',
   'GTStack',
   'GTStatusLamp',
   'GTStepper',
@@ -94,6 +96,7 @@ export const COMPONENT_NAMES = [
   'GTToastContainer',
   'GTToggle',
   'GTTooltip',
+  'GTTreeView',
 ] as const;
 
 /** Composables exported by @grundtone/vue (auto-imported for consumers). */

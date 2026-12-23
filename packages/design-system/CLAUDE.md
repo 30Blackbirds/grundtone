@@ -67,21 +67,24 @@ colour token.
 All components use BEM naming. Classes are unprefixed in SCSS source but some use configurable
 prefix in Vue.
 
-| Component   | Base Class     | Modifiers                                                                     |
-| ----------- | -------------- | ----------------------------------------------------------------------------- |
-| Accordion   | `.accordion`   | `--bordered`, `--card`                                                        |
-| Alert       | `.alert`       | `--info`, `--success`, `--warning`, `--error`                                 |
-| Badge       | `.badge`       | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--sm`, `--md`    |
-| Card        | `.card`        | `--bordered`, `--flat`, `--window`, `--nav`, `--horizontal`, `__titlebar`     |
-| Date Input  | `.date-input`  | `__field`, `__label`, `__input--day`, `__input--month`, `__input--year`       |
-| Details     | `.details`     | `--default`, `--subtle`, `--card`                                             |
-| Input       | `.input`       | `--sm`, `--md`, `--lg`, `--error`, `--disabled`, `--readonly`                 |
-| Menu Bar    | `.menu-bar`    | `__start`, `__menus`, `__end` (holds `.overflow-menu`)                        |
-| Select      | `.select`      | `--sm`, `--md`, `--lg`, `--error`                                             |
-| Skip Link   | `.skip-link`   | (visible on `:focus` only)                                                    |
-| Status Lamp | `.status-lamp` | `--ok/warning/error/idle/busy/scheduled`, `--pulse` with busy, `--sm`, `--md` |
-| Tabs        | `.tabs`        | `--underline`, `--segment`, `--pill`                                          |
-| Toggle      | `.toggle`      | `--sm`, `--md`, `--lg`, `--checked`                                           |
+| Component     | Base Class       | Modifiers                                                                                                                         |
+| ------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Accordion     | `.accordion`     | `--bordered`, `--card`                                                                                                            |
+| Alert         | `.alert`         | `--info`, `--success`, `--warning`, `--error`                                                                                     |
+| Badge         | `.badge`         | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--sm`, `--md`                                                        |
+| Card          | `.card`          | `--bordered`, `--flat`, `--window`, `--nav`, `--horizontal`, `__titlebar`                                                         |
+| Date Input    | `.date-input`    | `__field`, `__label`, `__input--day`, `__input--month`, `__input--year`                                                           |
+| Details       | `.details`       | `--default`, `--subtle`, `--card`                                                                                                 |
+| Input         | `.input`         | `--sm`, `--md`, `--lg`, `--error`, `--disabled`, `--readonly`                                                                     |
+| Menu Bar      | `.menu-bar`      | `__start`, `__menus`, `__end` (holds `.overflow-menu`)                                                                            |
+| Select        | `.select`        | `--sm`, `--md`, `--lg`, `--error`                                                                                                 |
+| Skip Link     | `.skip-link`     | (visible on `:focus` only)                                                                                                        |
+| Split Pane    | `.split-pane`    | `--horizontal/vertical`, `--stacked`, `--dragging`, `__pane--start/end`, `__divider`                                              |
+| Sortable List | `.sortable-list` | `__item` (`--dragging`, `--move`), `__handle`, `__content`, `__moves` (`__up`, `__down`), `__actions`, `--dragging`, `--disabled` |
+| Status Lamp   | `.status-lamp`   | `--ok/warning/error/idle/busy/scheduled`, `--pulse` with busy, `--sm`, `--md`                                                     |
+| Tabs          | `.tabs`          | `--underline`, `--segment`, `--pill`                                                                                              |
+| Toggle        | `.toggle`        | `--sm`, `--md`, `--lg`, `--checked`                                                                                               |
+| Tree View     | `.tree-view`     | `__tree`, `__group`, `__item`, `__row` (`--actions`), `__toggle--open`, `__actions`                                               |
 
 ### Form field pattern
 
