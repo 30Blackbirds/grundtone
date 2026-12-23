@@ -43,11 +43,13 @@
     text-align: center;
   }
 
+  // Text colour: rows are tinted on hover, when striped and when selected, and
+  // text-secondary is under 4.5:1 on those tints in light mode.
   #{$scope} .table tbody td::before {
     content: attr(data-label);
     font-weight: var(--font-weight-medium);
     font-size: var(--font-size-xs);
-    color: var(--color-text-tertiary);
+    color: var(--color-text);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     text-align: left;
@@ -93,7 +95,7 @@
     text-align: left;
     font-weight: var(--font-weight-medium);
     font-size: 0.6875rem; // 11px — smaller than xs for a refined look
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     padding: var(--space-sm) var(--space-md) var(--space-md);
@@ -128,7 +130,7 @@
   caption {
     text-align: left;
     font-size: var(--font-size-xs);
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     padding: var(--space-xs) var(--space-md) var(--space-sm);
     caption-side: bottom;
   }
@@ -354,7 +356,7 @@
     justify-content: space-between;
     padding: var(--space-sm) var(--space-md);
     font-size: var(--font-size-xs);
-    color: var(--color-text-tertiary);
+    color: var(--color-text-secondary);
     border-top: 1px solid var(--color-border-light);
   }
 

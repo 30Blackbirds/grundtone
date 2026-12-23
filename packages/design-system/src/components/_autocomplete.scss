@@ -46,21 +46,22 @@
   font-weight: var(--font-weight-medium);
 }
 
+// Text colour, not text-secondary (under 4.5:1 on the dropdown in light mode).
 .autocomplete__option-description {
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: var(--color-text);
 }
 
 .autocomplete__empty {
   padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
+  color: var(--color-text);
   text-align: center;
 }
 
 .autocomplete__loading {
   padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
+  color: var(--color-text);
   text-align: center;
 }

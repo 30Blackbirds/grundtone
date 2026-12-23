@@ -176,7 +176,8 @@ For React Native projects, use [`@react-native-picker/picker`](https://github.co
 | `.gt-select--error` | Error state |
 | `.gt-select--placeholder` | Placeholder visible |
 
-Reuses `.input-field`, `.input-label`, `.input-help`, `.input-error` from the Input component for form layout consistency.
+Reuses `.gt-input-field`, `.gt-input-label`, `.gt-input-help` and `.gt-input-error` from the Input
+component. `.gt-input-help` looks the same as `.gt-input-hint` on GTInput.
 
 ---
 

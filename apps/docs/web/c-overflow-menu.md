@@ -88,7 +88,7 @@ Do not use for primary navigation. Do not use with fewer than 3 or more than 10 
 | `.overflow-menu__item` | List item |
 | `.overflow-menu__link` | Action button/link |
 | `.overflow-menu__link--active` | Active item (checkmark) |
-| `.overflow-menu__link--danger` | Destructive action (red) |
+| `.overflow-menu__link--danger` | Destructive action (`--color-error-dark`) |
 | `.overflow-menu__link--disabled` | Disabled item |
 | `.overflow-menu--open` | Panel visible |
 | `.overflow-menu--left` | Left-aligned panel |

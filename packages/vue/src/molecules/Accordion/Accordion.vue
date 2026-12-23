@@ -163,10 +163,12 @@
       margin: 0;
     }
 
+    // Text colour: text-secondary is under 4.5:1 on the header hover tint in light
+    // mode. Size and weight carry the hierarchy.
     &__summary {
       display: block;
       font-size: tokens.font-size('xs');
-      color: tokens.color('text-tertiary');
+      color: tokens.color('text');
       font-weight: tokens.font-weight('normal');
       margin-top: tokens.space('xs');
     }

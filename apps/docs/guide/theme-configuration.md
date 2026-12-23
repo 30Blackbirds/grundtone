@@ -54,7 +54,7 @@ colors come from the theme you configure.
 | `background`, `backgroundAlt`, `surface`, `surfaceAlt`, `surfaceRaised`, `surfaceOverlay`                                                               | Backgrounds                     |
 | `modalBackdrop`                                                                                                                                         | Scrim behind modals and overlays |
 | `desk`, `deskDot`, `titlebarStripe`                                                                                                                     | Windowed app shells: desk, desk dots, striped window title bar |
-| `text`, `textSecondary`, `textTertiary`, `textInverse`, `textPlaceholder`, `textDisabled`                                                               | Text colors                     |
+| `text`, `textSecondary`, `textTertiary`, `textInverse`, `textPlaceholder`, `textDisabled`                                                               | Text colors. `textTertiary` is for decoration, not for text |
 | `borderLight`, `borderMedium`, `borderStrong`, `borderInverse`                                                                                          | Borders                         |
 | `focus`, `focusRing`                                                                                                                                    | Focus states                    |
 | `neutral`                                                                                                                                               | Neutral UI elements             |

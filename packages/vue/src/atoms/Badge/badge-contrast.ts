@@ -5,8 +5,9 @@
 export type Mode = 'light' | 'dark';
 export type Rgb = [number, number, number];
 
+/** A hex colour, or `gray`: the minifier writes #808080 that way. */
 export function hex(h: string): Rgb {
-  const v = h.replace('#', '');
+  const v = h === 'gray' ? '808080' : h.replace('#', '');
   const full = v.length === 3 ? [...v].map(c => c + c).join('') : v;
   return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16)) as Rgb;
 }
@@ -15,7 +16,7 @@ export function hex(h: string): Rgb {
 export function tokens(css: string): Map<string, Record<Mode, Rgb>> {
   const out = new Map<string, Record<Mode, Rgb>>();
   const re =
-    /--color-([a-z-]+):var\(--lightningcss-light,(#[0-9a-fA-F]{3,6})\)var\(--lightningcss-dark,(#[0-9a-fA-F]{3,6})\)/g;
+    /--color-([a-z-]+):var\(--lightningcss-light,(#[0-9a-fA-F]{3,6}|gray)\)var\(--lightningcss-dark,(#[0-9a-fA-F]{3,6}|gray)\)/g;
   for (const m of css.matchAll(re)) {
     if (!out.has(m[1]!))
       out.set(m[1]!, { light: hex(m[2]!), dark: hex(m[3]!) });

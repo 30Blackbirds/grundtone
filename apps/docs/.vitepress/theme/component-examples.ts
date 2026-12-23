@@ -512,7 +512,7 @@ export const componentExamples: Record<string, string> = {
   </nav>
 </header>`,
 
-  'c-footer': `<footer class="footer text-xs text-tertiary text-center">
+  'c-footer': `<footer class="footer text-xs text-center">
   <p>&copy; 2026 Example. All rights reserved.</p>
 </footer>`,
 
