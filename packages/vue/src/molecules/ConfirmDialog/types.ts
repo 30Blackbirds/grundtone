@@ -17,6 +17,8 @@ export interface ConfirmDialogProps {
   confirmLabel?: string;
   /** Cancel button label. Default 'Cancel' */
   cancelLabel?: string;
+  /** Accessible name of the close button, as on GTModal. Default 'Close' */
+  closeLabel?: string;
   /**
    * Destructive actions (delete, revoke) render the confirm button in the
    * negative variant so the consequence reads before the click.

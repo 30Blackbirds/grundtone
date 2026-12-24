@@ -87,7 +87,7 @@ as [Modal](/vue/modal#window-variant), and follows the same
 The built-in texts are English. Pass Danish ones as props:
 
 ```vue
-<GTConfirmDialog confirm-label="Bekræft" cancel-label="Annuller" />
+<GTConfirmDialog confirm-label="Bekræft" cancel-label="Annuller" close-label="Luk" />
 ```
 
 ## Props
@@ -99,6 +99,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `message` | `string` | — | Supporting text below the title (or use the default slot) |
 | `confirmLabel` | `string` | `'Confirm'` | Confirm button label |
 | `cancelLabel` | `string` | `'Cancel'` | Cancel button label |
+| `closeLabel` | `string` | `'Close'` | Accessible name of the close button |
 | `destructive` | `boolean` | `false` | Render the confirm button in the negative variant |
 | `loading` | `boolean` | `false` | Spinner on confirm; cancel is disabled while it runs |
 | `variant` | `'default' \| 'window'` | `'default'` | As on [Modal](/vue/modal#props) |
