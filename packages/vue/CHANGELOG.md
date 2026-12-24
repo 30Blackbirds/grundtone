@@ -1,5 +1,14 @@
 # @grundtone/vue
 
+## 3.12.1 - 2026-12-24
+
+### Patch Changes
+
+- [#465](https://github.com/30Blackbirds/grundtone/pull/465)
+  [`d5b7c43`](https://github.com/30Blackbirds/grundtone/commit/d5b7c43ea9e2fdcbdfc289cff0cc70a57482969b)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTConfirmDialog` declares `closeLabel`, the
+  accessible name of its close button. The default is still "Close".
+
 ## 3.12.0 - 2026-12-23
 
 ### Patch Changes
