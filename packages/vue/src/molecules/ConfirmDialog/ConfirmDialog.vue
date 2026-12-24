@@ -11,7 +11,8 @@
     cancelLabel: 'Cancel',
     destructive: false,
     loading: false,
-    // Left unset so GTModal applies the dialog defaults.
+    // Left unset so GTModal applies its own defaults.
+    closeLabel: undefined,
     variant: undefined,
     transition: undefined,
     closePosition: undefined,
@@ -48,6 +49,7 @@
   <GTModal
     :open="open"
     :title="title"
+    :close-label="closeLabel"
     :variant="variant"
     :transition="transition"
     :close-position="closePosition"

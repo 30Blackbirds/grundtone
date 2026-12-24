@@ -32,6 +32,19 @@ describe('ConfirmDialog', () => {
     expect(buttonByText(wrapper, 'Behold')).toBeTruthy();
   });
 
+  it('names the close button, "Close" by default', () => {
+    const closeName = (props?: Record<string, unknown>) =>
+      mountDialog(props).get('.gt-modal__close').attributes('aria-label');
+    expect(closeName()).toBe('Close');
+    expect(closeName({ closeLabel: 'Luk' })).toBe('Luk');
+  });
+
+  it('declares closeLabel instead of relying on attribute fallthrough', () => {
+    const wrapper = mountDialog({ closeLabel: 'Luk' });
+    expect(wrapper.props('closeLabel')).toBe('Luk');
+    expect(wrapper.vm.$attrs).not.toHaveProperty('closeLabel');
+  });
+
   it('emits confirm (and does NOT close) on confirm click', async () => {
     const wrapper = mountDialog();
     await buttonByText(wrapper, 'Confirm')!.trigger('click');
