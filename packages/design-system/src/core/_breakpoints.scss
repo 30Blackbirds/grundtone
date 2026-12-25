@@ -54,7 +54,7 @@ $grid-gutter-width: 32px !default;
   }
 }
 
-// Media queries
+// Styles from a breakpoint and up
 @mixin media-breakpoint-up($name, $breakpoints: $grid-breakpoints) {
   $min: breakpoint-min($name, $breakpoints);
   @if $min {
@@ -66,6 +66,7 @@ $grid-gutter-width: 32px !default;
   }
 }
 
+// Styles below a breakpoint
 @mixin media-breakpoint-down($name, $breakpoints: $grid-breakpoints) {
   $max: breakpoint-max($name, $breakpoints);
   @if $max {
@@ -77,6 +78,7 @@ $grid-gutter-width: 32px !default;
   }
 }
 
+// Styles from $lower up to, but not including, $upper
 @mixin media-breakpoint-between(
   $lower,
   $upper,
@@ -100,6 +102,7 @@ $grid-gutter-width: 32px !default;
   }
 }
 
+// Styles for one breakpoint alone
 @mixin media-breakpoint-only($name, $breakpoints: $grid-breakpoints) {
   $min: breakpoint-min($name, $breakpoints);
   $max: breakpoint-max($name, $breakpoints);
@@ -122,8 +125,10 @@ $grid-gutter-width: 32px !default;
 // ---------------------------------------------------------------------------
 // Responsive utility variant generator
 // Generates base + responsive classes for all breakpoints including 2xl.
-// Usage: @include responsive-variants using ($p) { .#{$p}flex { display: flex; } }
 // ---------------------------------------------------------------------------
+
+// The content once plain and once per breakpoint, with a class prefix.
+// Usage: @include responsive-variants using ($p) { .#{$p}flex { display: flex; } }
 @mixin responsive-variants {
   // Base (no prefix)
   @content ('');

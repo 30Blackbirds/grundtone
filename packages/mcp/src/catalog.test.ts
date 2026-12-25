@@ -2,6 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { buildCatalog } from './catalog';
+import { classesIn, commentAbove, publishedClasses } from './css-classes';
+import { publishedScss } from './scss-api';
+import { publishedExports } from './ts-exports';
 
 // The catalog is generated from the vue source at publish time. These cells
 // read the real repo, so a component that the scanner cannot see turns red
@@ -221,6 +224,160 @@ describe('mcp catalog', () => {
         '3xl',
         '4xl',
       ]);
+    });
+
+    it('has the dark value of each colour that changes in dark mode', () => {
+      const { tokens, dark } = groups.get('colors')!;
+      expect(dark!.desk).toMatch(/^#/);
+      expect(Object.keys(dark!).length).toBeGreaterThan(20);
+      for (const [key, value] of Object.entries(dark!)) {
+        expect(tokens, key).toHaveProperty(key);
+        expect(value, key).not.toBe(tokens[key]);
+      }
+    });
+  });
+
+  describe('CSS classes', () => {
+    const classes = new Map(
+      catalog.css.flatMap(g => g.classes.map(c => [c.name, c])),
+    );
+    const group = (name: string, kind: string) =>
+      catalog.css.find(g => g.name === name && g.kind === kind)!;
+
+    it('has every class of the published stylesheet', () => {
+      const published = publishedClasses(root);
+      expect(published.size).toBeGreaterThan(4000);
+      const listed = new Set(
+        [...classes.values()].flatMap(c => [
+          c.name,
+          ...(c.variants ?? []).map(v => `${v}:${c.name}`),
+        ]),
+      );
+      expect([...published].filter(name => !listed.has(name))).toEqual([]);
+      expect([...listed].filter(name => !published.has(name))).toEqual([]);
+    });
+
+    it('gives a utility its declarations and prefixes', () => {
+      expect(classes.get('p-4')).toMatchObject({
+        css: 'padding: 1rem',
+        variants: expect.arrayContaining(['sm', '2xl', 'cq-md']),
+      });
+      expect(classes.get('bg-surface-alt')!.variants).toContain('hover');
+    });
+
+    it('takes the description from the comment above the rule', () => {
+      expect(classes.get('card--fill')!.description).toMatch(
+        /as high as the container/,
+      );
+      // Written with :is() and with a nested selector
+      expect(classes.get('btn-raised')!.description).toMatch(/Raises one/);
+      expect(classes.get('buttons-raised')!.description).toMatch(/Raises one/);
+      // "Sizes" only heads the rules that follow
+      expect(classes.get('input--sm')!.description).toBeUndefined();
+    });
+
+    it('lists the optional custom properties, not the tokens', () => {
+      expect(group('button', 'element').cssVars).toEqual([
+        { name: '--button-raise', default: '2px' },
+      ]);
+      expect(
+        catalog.css.flatMap(g => g.cssVars).map(v => v.name),
+      ).not.toContain('--color-primary');
+    });
+
+    it('links the docs page of a group that has one', () => {
+      expect(group('card', 'component').docsUrl).toBe(
+        'https://docs.grundtone.dev/web/c-card.html',
+      );
+      expect(group('button', 'element').docsUrl).toBe(
+        'https://docs.grundtone.dev/web/el-button.html',
+      );
+    });
+
+    it('reads escaped class names', () => {
+      expect(classesIn('.w-1\\/2:hover')).toEqual(['w-1/2']);
+      expect(classesIn('.\\32 xl\\:p-4 > .cq-md\\:p-4')).toEqual([
+        '2xl:p-4',
+        'cq-md:p-4',
+      ]);
+    });
+
+    it('stops a comment at a ruler', () => {
+      expect(
+        commentAbove(['// --- Section ---', '// Two', '// lines', '.a {'], 4),
+      ).toBe('Two lines');
+    });
+  });
+
+  describe('SCSS mixins and functions', () => {
+    const scss = new Map(catalog.scss.map(d => [`${d.kind} ${d.name}`, d]));
+
+    it('has every mixin and function of scss/lib', () => {
+      const published = publishedScss(root);
+      expect(published.mixin.length).toBeGreaterThan(30);
+      expect(published.function.length).toBeGreaterThan(20);
+      expect([...scss.keys()].sort()).toEqual(
+        (['mixin', 'function'] as const)
+          .flatMap(kind => published[kind].map(name => `${kind} ${name}`))
+          .sort(),
+      );
+    });
+
+    it('describes each one', () => {
+      expect(catalog.scss.filter(d => !d.description).map(d => d.name)).toEqual(
+        [],
+      );
+    });
+
+    it('gives the parameters with their defaults', () => {
+      expect(scss.get('mixin button-raised')!.signature).toBe(
+        "($line: 'border-strong')",
+      );
+      expect(scss.get('mixin media-breakpoint-between')!.signature).toBe(
+        '($lower, $upper, $breakpoints: $grid-breakpoints)',
+      );
+      expect(scss.get('mixin sr-only')!.signature).toBe('()');
+    });
+  });
+
+  describe('exports', () => {
+    const exports = new Map(catalog.exports.map(e => [e.name, e]));
+
+    it('has every export of core, utils and vue that is not a component', () => {
+      const missing = [...publishedExports(root)].filter(
+        name => !exports.has(name) && !byName.has(name),
+      );
+      expect(missing).toEqual([]);
+      expect(catalog.exports.length).toBeGreaterThan(300);
+    });
+
+    it('describes each function and constant', () => {
+      expect(
+        catalog.exports
+          .filter(e => e.kind !== 'type' && !e.description)
+          .map(e => e.name),
+      ).toEqual([]);
+    });
+
+    it('gives signature and import path', () => {
+      expect(exports.get('createFocusTrap')).toMatchObject({
+        kind: 'function',
+        importPath: '@grundtone/utils',
+        signature: '(container: HTMLElement): FocusTrap',
+      });
+      expect(exports.get('useTheme')).toMatchObject({
+        kind: 'function',
+        importPath: '@grundtone/vue',
+        signature: '(): ThemeProviderContext',
+      });
+      expect(exports.get('MenuBarMenu')!.signature).toMatch(
+        /^interface MenuBarMenu \{[^]*items: MenuBarEntry\[\]/,
+      );
+    });
+
+    it('lists a re-export once, from the package that defines it', () => {
+      const required = catalog.exports.filter(e => e.name === 'required');
+      expect(required.map(e => e.importPath)).toEqual(['@grundtone/utils']);
     });
   });
 });

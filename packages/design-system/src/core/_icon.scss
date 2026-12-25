@@ -12,6 +12,8 @@ $icon-sizes: (
   '2xl': 2.5rem,
 );
 
+/// Size of an icon in rem.
+/// @param {String} $size ['lg'] - xs | sm | md | lg | xl | 2xl
 @function icon-size($size: 'lg') {
   $value: map.get($icon-sizes, $size);
   @if not $value {

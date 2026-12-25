@@ -49,21 +49,28 @@
 }
 
 // Shorthand aliases
+
+/// The same as heading('h1').
 @mixin h1 {
   @include heading('h1');
 }
+/// The same as heading('h2').
 @mixin h2 {
   @include heading('h2');
 }
+/// The same as heading('h3').
 @mixin h3 {
   @include heading('h3');
 }
+/// The same as heading('h4').
 @mixin h4 {
   @include heading('h4');
 }
+/// The same as heading('h5').
 @mixin h5 {
   @include heading('h5');
 }
+/// The same as heading('h6').
 @mixin h6 {
   @include heading('h6');
 }
@@ -89,18 +96,21 @@
 
 // ─── Form typography ─────────────────────────────────────────────────────────
 
+/// Label of a form field.
 @mixin form-label {
   font-size: func.font-size('lg');
   font-weight: func.font-weight('semibold');
   line-height: func.line-height('normal');
 }
 
+/// Help text of a form field.
 @mixin form-hint {
   font-size: func.font-size('sm');
   line-height: func.line-height('normal');
   color: func.color('text-secondary');
 }
 
+/// Error message of a form field.
 @mixin form-error {
   font-size: func.font-size('sm');
   line-height: func.line-height('normal');
@@ -110,11 +120,13 @@
 
 // ─── Focus ───────────────────────────────────────────────────────────────────
 
+/// Visible focus ring in --color-focus. Use inside &:focus-visible.
 @mixin focus {
   outline: 3px solid func.color('focus');
   outline-offset: 1px;
 }
 
+/// Removes the focus ring. Only for an element whose parent shows the focus.
 @mixin focus-reset {
   outline: none;
   outline-offset: 0;
@@ -122,6 +134,7 @@
 
 // ─── Accessibility ───────────────────────────────────────────────────────────
 
+/// Hides an element visually and keeps it for screen readers.
 @mixin sr-only {
   position: absolute !important;
   width: 1px !important;
@@ -134,6 +147,7 @@
   border: 0 !important;
 }
 
+/// With sr-only: shows the element while it has focus, e.g. a skip link.
 @mixin sr-only-focusable {
   &:active,
   &:focus {
@@ -148,6 +162,7 @@
 
 // ─── Text ────────────────────────────────────────────────────────────────────
 
+/// One line of text, cut with an ellipsis.
 @mixin text-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -156,12 +171,14 @@
 
 // ─── Print ───────────────────────────────────────────────────────────────────
 
+/// Styles for print only.
 @mixin print-only {
   @media print {
     @content;
   }
 }
 
+/// Styles for screens only, not print.
 @mixin screen-only {
   @media screen {
     @content;

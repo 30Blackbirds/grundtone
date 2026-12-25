@@ -93,4 +93,76 @@ describe('mcp server', () => {
     const { text } = await call('grundtone_search_icons', { query: 'zzz' });
     expect(text).toMatch(/^No icon matches\. Categories: .*navigation/);
   });
+
+  it('gives colours their dark value', async () => {
+    const { text } = await call('grundtone_list_tokens', {
+      category: 'colors',
+    });
+    expect(text).toMatch(
+      /- `desk`: #e9ecef, dark #\w+ \(→ `var\(--color-desk\)`\)/,
+    );
+  });
+
+  it('lists the CSS groups, one group, or the best matches', async () => {
+    const groups = await call('grundtone_search_css');
+    expect(groups.text).toMatch(/- \*\*component\*\*: .*card \(\d+\)/);
+
+    const card = await call('grundtone_search_css', { group: 'card' });
+    expect(card.text).toContain('- `.card--fill`');
+    expect(card.text).toContain('## Optional custom properties');
+
+    const hits = await call('grundtone_search_css', { query: 'shadow hard' });
+    expect((hits.data.classes as { name: string }[])[0].name).toBe(
+      'shadow-hard',
+    );
+    const many = await call('grundtone_search_css', { query: 'flex' });
+    expect(many.text).toMatch(/— 40 best of \d+/);
+    expect(many.data.classes).toHaveLength(40);
+  });
+
+  it('answers with the groups when a CSS group or class is unknown', async () => {
+    const group = await call('grundtone_search_css', { group: 'nope' });
+    expect(group.text).toMatch(/^No CSS group "nope"\.[^]*\*\*utility\*\*/);
+    const query = await call('grundtone_search_css', { query: 'zzz' });
+    expect(query.text).toMatch(/^No CSS class matches "zzz"/);
+    expect(query.data.count).toBe(0);
+  });
+
+  it('searches SCSS mixins and functions, or lists all', async () => {
+    const all = await call('grundtone_search_scss');
+    expect(all.text).toContain('## Mixins');
+    expect(all.text).toContain('## Functions');
+    const raised = await call('grundtone_search_scss', { query: 'raised' });
+    expect(raised.text).toContain("- `button-raised($line: 'border-strong')`");
+    expect(raised.data.count).toBeLessThan(all.data.count as number);
+    const none = await call('grundtone_search_scss', { query: 'zzz' });
+    expect(none.text).toMatch(/^No mixin or function matches/);
+  });
+
+  it('searches exports, exact name first', async () => {
+    const trap = await call('grundtone_search_exports', {
+      query: 'focus trap',
+    });
+    expect(trap.text).toContain(
+      "`import { createFocusTrap } from '@grundtone/utils'`",
+    );
+    const url = await call('grundtone_search_exports', { query: 'url' });
+    expect((url.data.exports as { name: string }[])[0].name).toBe('url');
+    const type = await call('grundtone_search_exports', {
+      query: 'MenuBarMenu',
+    });
+    expect(type.text).toContain('import type { MenuBarMenu }');
+    const none = await call('grundtone_search_exports', { query: 'zzz' });
+    expect(none.text).toMatch(/^No export matches/);
+  });
+
+  it('lists export names by package and kind', async () => {
+    const { text, data } = await call('grundtone_search_exports', {
+      package: 'vue',
+      kind: 'function',
+    });
+    expect(text).toMatch(/^## @grundtone\/vue\n- \*\*function\*\*: .*useTheme/);
+    expect(text).not.toContain('@grundtone/utils');
+    expect(data.count).toBeGreaterThan(10);
+  });
 });

@@ -1,26 +1,26 @@
 /**
- * Validerer et dansk CPR-nummer
+ * Validates a Danish CPR number.
  *
- * CPR numre før 2007: Bruger modulus 11 check
- * CPR numre fra 2007+: Bruger kun formatvalidering (modulus 11 ikke længere anvendt)
+ * Birth dates before 2007 are checked with modulus 11. From 2007 on only the format is checked,
+ * because newer numbers no longer follow modulus 11.
  *
- * @param cpr CPR nummer med eller uden bindestreg (format: DDMMYY-XXXX eller DDMMYYXXXX)
- * @returns true hvis gyldig CPR nummer
+ * @param cpr CPR number with or without a hyphen (DDMMYY-XXXX or DDMMYYXXXX)
+ * @returns true for a valid CPR number
  */
 export const isValidCPR = (cpr: string): boolean => {
   const cleaned = cpr.replace(/\D/g, '');
   if (cleaned.length !== 10) return false;
 
-  // Udtræk fødselsdato og kontrol cifre
+  // Birth date and control digits
   const day = parseInt(cleaned.substring(0, 2));
   const month = parseInt(cleaned.substring(2, 4));
   const year = parseInt(cleaned.substring(4, 6));
   const lastFourDigits = cleaned.substring(6, 10);
 
-  // Grundlæggende dato validering
+  // Basic date check
   if (day < 1 || day > 31 || month < 1 || month > 12) return false;
 
-  // Bestem fuldt årtal baseret på CPR regler
+  // Full year by the CPR rules
   let fullYear: number;
   const firstControlDigit = parseInt(lastFourDigits.charAt(0));
 
@@ -42,7 +42,7 @@ export const isValidCPR = (cpr: string): boolean => {
     return false;
   }
 
-  // For CPR numre udstedt før 2007, anvend modulus 11 check
+  // Before 2007: modulus 11
   if (fullYear < 2007 || (fullYear === 2007 && month === 1 && day === 1)) {
     const weights = [4, 3, 2, 7, 6, 5, 4, 3, 2, 1];
     const sum = cleaned
@@ -53,7 +53,7 @@ export const isValidCPR = (cpr: string): boolean => {
     return sum % 11 === 0;
   }
 
-  // For CPR numre fra 2007+, kun format validering (modulus 11 ikke anvendt)
+  // From 2007 on: format only
   return true;
 };
 

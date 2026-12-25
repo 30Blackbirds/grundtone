@@ -2,10 +2,11 @@
 
 `@grundtone/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server. It gives an AI
 coding agent exact knowledge of the Grundtone design system: which components exist, their props,
-slots and events, the design-token values, the icon names, and what changed lately. With it the agent reuses a component instead
-of inventing one, and passes real prop names instead of guessing.
+slots and events, the design-token values, the icon names, the CSS classes, the SCSS mixins, the helper
+functions and composables, and what changed lately. With it the agent reuses what exists instead of
+inventing it, and passes real names instead of guessing.
 
-The server reads a catalog that is generated from the `@grundtone/vue` source when the package is
+The server reads a catalog that is generated from the Grundtone source when the package is
 built. Props, slots, events and descriptions come from the code itself, so the answers match the version you
 have installed. The server only reads: it changes nothing on your machine and makes no network calls.
 
@@ -69,7 +70,7 @@ In a checkout, `pnpm --filter @grundtone/mcp dev` starts the server from source,
 
 ## Tools
 
-Six tools, all read-only. Every answer is text for the agent to read, and also comes as structured
+Nine tools, all read-only. Every answer is text for the agent to read, and also comes as structured
 data. Text longer than 25,000 characters is cut with a note.
 
 | Tool                          | Arguments                          | Use it to                                                       |
@@ -77,8 +78,11 @@ data. Text longer than 25,000 characters is cut with a note.
 | `grundtone_list_components`   | none                               | See every component with its kind and one-line summary          |
 | `grundtone_get_component`     | `name` (string, required)          | Get the props, slots, events, CSS properties and docs page of one component |
 | `grundtone_search_components` | `query` (string, at least 2 characters, required) | Find a component by keyword                      |
-| `grundtone_list_tokens`       | `category` (string, optional)      | Read design-token values                                        |
+| `grundtone_list_tokens`       | `category` (string, optional)      | Read design-token values, light and dark                        |
 | `grundtone_search_icons`      | `query` (string, optional), `category` (string, optional) | Find an icon name, or list them all |
+| `grundtone_search_css`        | `query` (string, optional), `group` (string, optional) | Find a CSS class, or list the classes of one group |
+| `grundtone_search_scss`       | `query` (string, optional)         | Find an SCSS mixin or function, or list them all                |
+| `grundtone_search_exports`    | `query` (string, optional), `package` (`core`, `utils` or `vue`), `kind` (`function`, `constant`, `class` or `type`) | Find a helper function, composable, constant or type |
 | `grundtone_whats_new`         | none                               | See changes that are not released yet                           |
 
 The examples below are real answers from the server, shortened where noted.
@@ -173,7 +177,8 @@ When nothing matches, the answer says so and points to `grundtone_list_component
 
 ### `grundtone_list_tokens`
 
-Returns the token values of the light theme, with the CSS variable to use for each one. Without
+Returns the token values, with the CSS variable to use for each one. A colour with another value in dark
+mode shows both: `primary`: #0059b3, dark #4dabf7. Without
 `category` it returns every category. The categories are `colors`, `space`, `radius`, `shadow`,
 `z-index`, `duration`, `easing`, `font-family`, `font-size`, `font-weight`, `line-height` and
 `border-width`. The match is exact: `color` finds nothing, `colors` does.
@@ -193,7 +198,8 @@ Arguments: `{ "category": "space" }`
 ```
 
 An unknown category lists the available ones: `No token category "nope". Available: colors, space, ...`.
-Structured data: `{ categories, tokens: [{ category, cssVarPrefix, tokens }] }`. The same tokens are
+Structured data: `{ categories, tokens: [{ category, cssVarPrefix, tokens, dark }] }`, where `dark` holds only
+the colours that change. The same tokens are
 explained on [Colors](/web/colors) and [Theme Configuration](/guide/theme-configuration).
 
 ### `grundtone_search_icons`
@@ -214,6 +220,90 @@ Use: `<GTIcon name="…" />`. Every name exists in both looks: provide `iconRegi
 
 When nothing matches, the answer names the categories. Structured data: `{ count, categories, icons:
 [{ name, category }] }`. How to use and add icons is on [Icons](/icons/).
+
+### `grundtone_search_css`
+
+Finds the CSS classes of `@grundtone/design-system`: utilities, component classes for plain HTML and
+element classes. `@grundtone/vue` ships the same stylesheet. The words of `query` are matched one by one
+against the class name, its description and its declarations, and the 40 best matches are shown.
+
+Arguments: `{ "query": "shadow hard" }`
+
+```text
+# CSS classes for "shadow hard" — 12
+
+- `.shadow-hard` `{ box-shadow: var(--shadow-hard) }` (also `sm:`, `md:`, `lg:`, `xl:`, `2xl:`) · shadow
+...
+```
+
+`also` names the prefixes the class exists with, such as `md:shadow-hard`. `cq-md:` follows the width of
+the container instead of the window, and `hover:` applies on hover. The last word is the group.
+
+`group` lists every class of one group, with the custom properties you may set. The name must match
+exactly.
+
+Arguments: `{ "group": "window" }`
+
+```text
+# window (utility classes) — 2
+
+- `.desk` — Dot-pattern background for the area windows sit on.
+- `.window-striped` — Stripes the title bar of every window inside (card and modal windows read the custom properties this sets). Put it on the window or any ancestor.
+
+## Optional custom properties
+- `--desk-dot-size`: `var(--border-width-thin)`
+...
+```
+
+Without arguments the answer is the list of groups with their number of classes. Structured data:
+`{ count, classes: [{ name, group, description, css, variants }] }` for a search, `{ count, groups: [{
+name, kind, docsUrl, cssVars, classes }] }` for a group, and `{ count: 0, groups: [{ name, kind, count
+}] }` for the list of groups. `css` is left out when the rule is long or is not for the class alone.
+
+### `grundtone_search_scss`
+
+Finds the mixins and functions of `@grundtone/design-system/scss/lib`, with parameters, defaults and
+description. Without `query` it lists all of them.
+
+Arguments: `{ "query": "raised" }`
+
+```text
+# SCSS mixins and functions — 2 of 76
+
+Use: `@use '@grundtone/design-system/scss/lib' as gt;`, then `@include gt.<mixin>` or `gt.<function>()`.
+
+## Mixins
+- `button-raised($line: 'border-strong')` — Raised button: a thin outline and a thicker bottom edge. ...
+- `button-raised-plain($text: 'text')` — Fill of a raised button that is not filled with its own colour: ...
+```
+
+Structured data: `{ count, scss: [{ name, kind, signature, description }] }`. More on
+[Mixins](/web/mixins) and [Functions](/web/functions).
+
+### `grundtone_search_exports`
+
+Finds what `@grundtone/utils`, `@grundtone/core` and `@grundtone/vue` export besides components: helper
+functions, stores, composables, constants, and every type with its definition. Use it also for a type
+that a prop or an event names. The words are matched one by one against name and description, an exact
+name comes first, and the 15 best matches are shown.
+
+Arguments: `{ "query": "createFocusTrap" }`
+
+````text
+# Exports for "createFocusTrap" — 1
+
+## createFocusTrap (function)
+Creates a focus trap that cycles Tab/Shift+Tab within a container. Call activate() when the container is visible, deactivate() when hidden.
+`import { createFocusTrap } from '@grundtone/utils'`
+```ts
+createFocusTrap(container: HTMLElement): FocusTrap
+```
+````
+
+`package` and `kind` narrow the search. Without `query` the answer lists the names only. Structured data:
+`{ count, exports: [{ name, kind, importPath, signature, description }] }`; the list of names leaves out
+`signature` and `description`. An export that `@grundtone/vue` passes on from another package is listed
+once, with the package that defines it.
 
 ### `grundtone_whats_new`
 
@@ -244,13 +334,20 @@ When the package is built, `catalog.ts` reads:
   `var()` or the first value the styles declare.
 - `apps/docs/vue/*.md`: the docs page of the component's folder.
 - `packages/icons/src/icons/registry.generated.ts`: the icon names and categories.
-- the generated `*-defaults.scss` files in `packages/design-system/src/core/`: the light-theme token values, the same ones that become the CSS custom properties.
+- the generated `*-defaults.scss` files in `packages/design-system/src/core/`: the token values for light and dark, the same ones that become the CSS custom properties.
+- `packages/design-system/src/index.scss`: compiled with Sass into the stylesheet the package ships. Every
+  class in it is listed under the source file that writes it, with the comment above its rule.
+- `packages/design-system/src/lib.scss`: Sass names the mixins and functions it gives, and their
+  parameters and comments are read from the source.
+- `packages/{core,utils,vue}/src/index.ts`: the TypeScript compiler names the exports, their signatures
+  and their JSDoc.
 - `.changeset/*.md`: the pending changes.
 
 A component with no doc comment on its props or no summary shows up with less detail, so the quality of
 the answers follows the quality of the JSDoc in the source. A test compares the same catalog with the
-component pages and fails when a component has no page, or when a page leaves out a prop, event or slot.
+component pages and fails when a component has no page, or when a page leaves out a prop, event or slot. Other tests compare the catalog with the published
+stylesheet, the SCSS library and the exports of the packages, and fail when one class, mixin, function or
+export is missing, or when a mixin, function or constant has no description.
 
-Not in the catalog: the definitions of the types that props and events name (such as `MenuBarMenu`), the
-composables and helper functions of `@grundtone/vue`, the CSS classes of the design system, and the
-other packages, among them `@grundtone/utils`.
+Not in the catalog: `@grundtone/react-native`, `@grundtone/email`, `@grundtone/nuxt` and the scripts for
+plain HTML in `@grundtone/design-system/behaviors`.

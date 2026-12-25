@@ -112,8 +112,7 @@ button {
   outline-offset: 2px;
 }
 
-// --- Raised: .btn-raised on one button, .buttons-raised on any ancestor ---
-
+// Raises one button with .btn-raised, or every button below .buttons-raised
 :is(.btn-raised, .buttons-raised *) {
   &:is(.btn-primary, .btn-secondary, .btn-outlined) {
     @include mx.button-raised;

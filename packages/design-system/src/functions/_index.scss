@@ -92,6 +92,7 @@
 // spoergsmaalet "er dist frisk" holder op med at afgoere noget.
 $_eases: ('ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear');
 
+/// @param {String} $type ['ease-out'] - ease | ease-in | ease-out | ease-in-out | linear
 @function ease($type: 'ease-out') {
   @if not index($_eases, $type) {
     @error "ease(): ukendt easing '#{$type}'. Gyldige: #{$_eases}. "

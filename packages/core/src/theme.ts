@@ -251,6 +251,7 @@ export interface ThemeProviderContext {
   applyTheme: () => void;
 }
 
+/** Injection key the theme provider provides its context under. */
 export const THEME_INJECTION_KEY: InjectionKey<ThemeProviderContext> =
   Symbol('grundtone-theme');
 

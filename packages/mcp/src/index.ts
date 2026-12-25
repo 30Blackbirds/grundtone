@@ -4,7 +4,8 @@
  *
  * Serves a machine-readable catalog of the @grundtone/vue design system —
  * component APIs (props, slots, events, CSS custom properties, docs links),
- * design tokens, icons, and recent changes — so
+ * design tokens, icons, CSS classes, SCSS mixins, the exports of the packages,
+ * and recent changes — so
  * agents building UIs across projects get accurate, version-locked knowledge
  * without reading the grundtone source. The catalog is generated from source
  * (see catalog.ts) at build time and read here at runtime.
@@ -16,26 +17,44 @@ import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { buildCatalog, type Catalog } from './catalog.js';
-import { componentMarkdown, iconsMarkdown } from './markdown.js';
+import type { Catalog } from './catalog.js';
+import {
+  componentMarkdown,
+  cssClassLine,
+  cssGroupMarkdown,
+  cssGroupsMarkdown,
+  exportMarkdown,
+  exportNamesMarkdown,
+  iconsMarkdown,
+  scssMarkdown,
+  tokensMarkdown,
+} from './markdown.js';
 import { rankByTerms, searchTerms } from './search.js';
 
 const CHARACTER_LIMIT = 25000;
+/** Best matches shown for a search; the count tells how many there are. */
+const MAX_HITS = 40;
+const MAX_EXPORTS = 15;
+const countOf = (shown: number, total: number) =>
+  shown < total ? `${shown} best of ${total}` : `${total}`;
 const here = dirname(fileURLToPath(import.meta.url));
 
 // Prefer the pre-generated catalog (ships with the package, version-locked to
 // the installed @grundtone/vue). Fall back to building live from a repo root
 // (GRUNDTONE_ROOT) for local dev inside the monorepo.
-function loadCatalog(): Catalog {
+async function loadCatalog(): Promise<Catalog> {
   const bundled = join(here, '..', 'catalog.json');
   if (existsSync(bundled)) {
     return JSON.parse(readFileSync(bundled, 'utf8')) as Catalog;
   }
   const root = process.env.GRUNDTONE_ROOT ?? join(here, '..', '..', '..');
+  // Loaded only here: it needs the compilers, which are not dependencies of the
+  // published package.
+  const { buildCatalog } = await import('./catalog.js');
   return buildCatalog(root);
 }
 
-const catalog = loadCatalog();
+const catalog = await loadCatalog();
 const byName = new Map(catalog.components.map(c => [c.name.toLowerCase(), c]));
 
 /** The version of this package; package.json is one level up from src and dist. */
@@ -97,7 +116,7 @@ server.registerTool(
   {
     title: 'Get a Grundtone component API',
     description:
-      'Return the full API of one @grundtone/vue component: every prop with its TypeScript type, optionality, default and description, its slots with their scope, its events with their payload, the --gt-* CSS custom properties it reads or sets, the import path and the docs page. Use before writing markup so you pass correct names and types. Case-insensitive; accepts "GTButton" or "button".',
+      'Return the full API of one @grundtone/vue component: every prop with its TypeScript type, optionality, default and description, its slots with their scope, its events with their payload, the --gt-* CSS custom properties it reads or sets, the import path and the docs page. Look up a type named in the answer (e.g. `MenuBarMenu`) with grundtone_search_exports. Use before writing markup so you pass correct names and types. Case-insensitive; accepts "GTButton" or "button".',
     inputSchema: {
       name: z
         .string()
@@ -201,7 +220,7 @@ server.registerTool(
   {
     title: 'List Grundtone design tokens',
     description:
-      'Return the design-system token values (light theme) by category: colors, space, radius, shadow, z-index, duration, easing, font-family, font-size, font-weight, line-height and border-width. Use these instead of hardcoding hex/spacing values; reference them as CSS vars (`var(--color-primary)`) or component props. Optionally filter to one category.',
+      'Return the design-system token values by category, with the dark-mode value of each colour that has its own: colors, space, radius, shadow, z-index, duration, easing, font-family, font-size, font-weight, line-height and border-width. Use these instead of hardcoding hex/spacing values; reference them as CSS vars (`var(--color-primary)`) or component props. Optionally filter to one category.',
     inputSchema: {
       category: z
         .string()
@@ -221,17 +240,7 @@ server.registerTool(
       : catalog.tokens;
     const output = { categories: groups.map(g => g.category), tokens: groups };
     const md = groups.length
-      ? groups
-          .map(g =>
-            [
-              `## ${g.category}`,
-              ...Object.entries(g.tokens).map(
-                ([k, v]) =>
-                  `- \`${k}\`: ${v} (→ \`var(--${g.cssVarPrefix ? `${g.cssVarPrefix}-` : ''}${k})\`)`,
-              ),
-            ].join('\n'),
-          )
-          .join('\n\n')
+      ? tokensMarkdown(groups)
       : `No token category "${category ?? ''}". Available: ${catalog.tokens.map(g => g.category).join(', ') || '(none)'}.`;
     return {
       content: [{ type: 'text', text: capText(md) }],
@@ -278,6 +287,185 @@ server.registerTool(
     return {
       content: [{ type: 'text', text: capText(md) }],
       structuredContent: { count: icons.length, categories, icons },
+    };
+  },
+);
+
+server.registerTool(
+  'grundtone_search_css',
+  {
+    title: 'Search Grundtone CSS classes',
+    description:
+      'Find the CSS classes that @grundtone/design-system ships: utilities (grid, spacing, flex, text, colour …), component classes for plain HTML, and element classes. Words are matched SEPARATELY against class name, description and declarations and ranked by how many hit. `group` lists every class of one group with its optional custom properties; without arguments you get the groups. Use before writing CSS of your own, so you pick a class that exists. The classes come with @grundtone/vue too.',
+    inputSchema: {
+      query: z
+        .string()
+        .optional()
+        .describe('Words to match, e.g. "striped" or "sticky".'),
+      group: z
+        .string()
+        .optional()
+        .describe('One group, e.g. "card" or "spacing". Exact name.'),
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  async ({ query, group }: { query?: string; group?: string }) => {
+    const groups = group
+      ? catalog.css.filter(g => g.name === group)
+      : catalog.css;
+    if (!groups.length || (!query?.trim() && !group)) {
+      const intro = groups.length ? '' : `No CSS group "${group}".\n\n`;
+      return {
+        content: [
+          { type: 'text', text: intro + cssGroupsMarkdown(catalog.css) },
+        ],
+        structuredContent: {
+          count: 0,
+          groups: catalog.css.map(g => ({
+            name: g.name,
+            kind: g.kind,
+            count: g.classes.length,
+          })),
+        },
+      };
+    }
+    if (!query?.trim()) {
+      return {
+        content: [
+          {
+            type: 'text',
+            text: capText(groups.map(cssGroupMarkdown).join('\n\n')),
+          },
+        ],
+        structuredContent: {
+          count: groups.reduce((n, g) => n + g.classes.length, 0),
+          groups,
+        },
+      };
+    }
+    const hits = rankByTerms(
+      groups.flatMap(g => g.classes.map(c => ({ ...c, group: g.name }))),
+      query,
+      c => [c.name, c.description ?? '', c.css ?? ''],
+    );
+    const shown = hits.slice(0, MAX_HITS);
+    const md = hits.length
+      ? [
+          `# CSS classes for "${query}" — ${countOf(shown.length, hits.length)}`,
+          '',
+          ...shown.map(c => `${cssClassLine(c)} · ${c.group}`),
+        ].join('\n')
+      : `No CSS class matches "${query}".\n\n${cssGroupsMarkdown(catalog.css)}`;
+    return {
+      content: [{ type: 'text', text: capText(md) }],
+      structuredContent: { count: hits.length, classes: shown },
+    };
+  },
+);
+
+server.registerTool(
+  'grundtone_search_scss',
+  {
+    title: 'Search Grundtone SCSS mixins and functions',
+    description:
+      'Search or list the mixins and functions of the SCSS library (`@grundtone/design-system/scss/lib`), with parameters, defaults and description. Words are matched SEPARATELY. Without `query` it lists all. Use when you write SCSS and need tokens, breakpoints or a look the design system already has, e.g. `button-raised` or `window-frame`.',
+    inputSchema: {
+      query: z
+        .string()
+        .optional()
+        .describe('Words to match, e.g. "breakpoint". Omit to list all.'),
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  async ({ query }: { query?: string }) => {
+    const docs = query?.trim()
+      ? rankByTerms(catalog.scss, query, d => [d.name, d.description])
+      : catalog.scss;
+    const md = docs.length
+      ? scssMarkdown(docs, catalog.scss.length)
+      : `No mixin or function matches "${query}". Call without arguments to list all ${catalog.scss.length}.`;
+    return {
+      content: [{ type: 'text', text: capText(md) }],
+      structuredContent: { count: docs.length, scss: docs },
+    };
+  },
+);
+
+server.registerTool(
+  'grundtone_search_exports',
+  {
+    title: 'Search Grundtone functions, composables and types',
+    description:
+      'Find what the packages export besides components: helper functions and stores (@grundtone/utils), theme functions and presets (@grundtone/core), composables and helpers (@grundtone/vue), and every exported type with its definition. Each hit has its import, signature and description. Words are matched SEPARATELY; an exact name comes first. Without `query` it lists the names. Use before writing a helper of your own, and to look up a type named in a prop.',
+    inputSchema: {
+      query: z
+        .string()
+        .optional()
+        .describe('Words or a name, e.g. "focus trap" or "MenuBarMenu".'),
+      package: z
+        .enum(['core', 'utils', 'vue'])
+        .optional()
+        .describe('Only this package.'),
+      kind: z
+        .enum(['function', 'constant', 'class', 'type'])
+        .optional()
+        .describe('Only this kind.'),
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+  },
+  async ({
+    query,
+    package: pkg,
+    kind,
+  }: {
+    query?: string;
+    package?: string;
+    kind?: string;
+  }) => {
+    const pool = catalog.exports.filter(
+      e =>
+        (!pkg || e.importPath === `@grundtone/${pkg}`) &&
+        (!kind || e.kind === kind),
+    );
+    if (!query?.trim()) {
+      return {
+        content: [{ type: 'text', text: capText(exportNamesMarkdown(pool)) }],
+        structuredContent: {
+          count: pool.length,
+          exports: pool.map(({ name, kind, importPath }) => ({
+            name,
+            kind,
+            importPath,
+          })),
+        },
+      };
+    }
+    const hits = rankByTerms(pool, query, e => [e.name, e.description]);
+    const shown = hits.slice(0, MAX_EXPORTS);
+    const md = hits.length
+      ? [
+          `# Exports for "${query}" — ${countOf(shown.length, hits.length)}`,
+          ...shown.map(exportMarkdown),
+        ].join('\n\n')
+      : `No export matches "${query}". Call without \`query\` to list the names.`;
+    return {
+      content: [{ type: 'text', text: capText(md) }],
+      structuredContent: { count: hits.length, exports: shown },
     };
   },
 );
