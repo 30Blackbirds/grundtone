@@ -1,5 +1,26 @@
 # @grundtone/vue
 
+## 3.12.2 - 2026-12-25
+
+### Patch Changes
+
+- [#467](https://github.com/30Blackbirds/grundtone/pull/467)
+  [`edff60a`](https://github.com/30Blackbirds/grundtone/commit/edff60a0fff0d70de1655b9f4a32be79161fe7a0)
+  Thanks [@allanasp](https://github.com/allanasp)! - Raise the runtime dependencies: Tiptap 3.35.3
+  in `@grundtone/vue`, `@nuxt/kit` 4.7.1 in `@grundtone/nuxt` and the MCP SDK 1.32.3 in
+  `@grundtone/mcp`. No API changes.
+
+- [#469](https://github.com/30Blackbirds/grundtone/pull/469)
+  [`865e74a`](https://github.com/30Blackbirds/grundtone/commit/865e74a0600858ce29f0b591e5347981ee6e10cf)
+  Thanks [@allanasp](https://github.com/allanasp)! - GTWeekCalendar: accessible names now hold the
+  visible text (WCAG 2.5.3, axe `label-content-name-mismatch`).
+
+  - A cell in the day and week views is named by its content: day and hour, the day marker and its
+    events. It no longer has an `aria-label`, so select it by role and name instead of by that
+    attribute.
+  - An event's name uses the time shown on it, `10–18` instead of `10:00–18:00`. `eventLabel` gets
+    the same text.
+
 ## 3.12.1 - 2026-12-24
 
 ### Patch Changes

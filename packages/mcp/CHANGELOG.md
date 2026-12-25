@@ -1,5 +1,15 @@
 # @grundtone/mcp
 
+## 0.4.2 - 2026-12-25
+
+### Patch Changes
+
+- [#467](https://github.com/30Blackbirds/grundtone/pull/467)
+  [`edff60a`](https://github.com/30Blackbirds/grundtone/commit/edff60a0fff0d70de1655b9f4a32be79161fe7a0)
+  Thanks [@allanasp](https://github.com/allanasp)! - Raise the runtime dependencies: Tiptap 3.35.3
+  in `@grundtone/vue`, `@nuxt/kit` 4.7.1 in `@grundtone/nuxt` and the MCP SDK 1.32.3 in
+  `@grundtone/mcp`. No API changes.
+
 ## 0.4.1 - 2026-12-23
 
 ### Patch Changes
