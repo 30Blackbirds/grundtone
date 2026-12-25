@@ -357,8 +357,24 @@ export function redactZone(value, zone) {
 }
 
 /**
- * Options for `Sentry.init` that keep the zone out of everything Sentry sends.
- * Spread them into the init options.
+ * What the publish scripts let Sentry collect. SDK 11 collects request bodies,
+ * headers and user data unless told otherwise; an upload script needs none of
+ * it, and its requests carry the storage key in a header.
+ */
+export const SENTRY_DATA_COLLECTION = {
+  userInfo: false,
+  cookies: false,
+  httpHeaders: { request: false, response: false },
+  httpBodies: [],
+  urlQueryParams: false,
+  databaseQueryData: false,
+  queues: false,
+  genAI: { inputs: false, outputs: false },
+};
+
+/**
+ * Options for `Sentry.init` that keep the zone out of everything Sentry sends,
+ * and limit what it collects. Spread them into the init options.
  *
  * The hooks scrub events, transactions and breadcrumbs. The transport wrapper
  * is the layer that cannot be bypassed: the envelope HEADER carries the root
@@ -372,6 +388,7 @@ export function redactZone(value, zone) {
  */
 export function sentryZoneRedaction(zone, makeTransport) {
   return {
+    dataCollection: SENTRY_DATA_COLLECTION,
     beforeSend: event => redactZone(event, zone),
     beforeSendTransaction: event => redactZone(event, zone),
     beforeBreadcrumb: crumb => redactZone(crumb, zone),

@@ -136,6 +136,6 @@
     "@typescript-eslint/parser": "^8.76.0",
     "eslint": "^10.17.0",
     "rimraf": "^6.1.5",
-    "tsup": "^8.0.2"
+    "tsup": "^9.0.0"
   }
 }

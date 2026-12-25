@@ -136,7 +136,7 @@ overrides:
   # Raised from '>=8.20.1' for GHSA-37g9-w4hg-h9qr (fixed 8.23.0); held at
   # 8.22.x by @expo/cli and react-native. Bounded to 8.x.
   ws: '>=8.23.0 <9'
-  nuxt: '>=4.6.3 <5'
+  nuxt: '>=4.7.1 <5'
   uuid: '>=11.1.1'
   tmp: '>=0.2.6'
   turbo: '>=2.9.14'
@@ -157,7 +157,8 @@ overrides:
   # 7.8.6; one floor for the 7.x line only, as with undici above.
   'semver@>=7.0.0 <7.8.6': '^7.8.6'
   svgo: '^4.1.0'
-  markdown-it: '>=14.2.0'
+  # Raised from '>=14.2.0': 15.1.0 and 15.2.1 fix slow parsing of crafted input.
+  markdown-it: '>=15.2.1 <16'
   'js-yaml@>=4.0.0 <4.3.0': '>=4.3.0'
   'brace-expansion@<1.1.18': '^1.1.18'
   'brace-expansion@>=2.0.0 <2.1.4': '^2.1.4'

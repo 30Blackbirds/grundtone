@@ -73,23 +73,27 @@ async function sendThroughSentry(redacted) {
     transport: recording,
     ...(redacted ? sentryZoneRedaction(ZONE, recording) : {}),
   });
-  Sentry.addBreadcrumb({
-    category: 'fetch',
-    data: {
-      url: `https://storage.bunnycdn.com/${ZONE}/index.html`,
-      method: 'PUT',
-    },
+  // Breadcrumbs live on the isolation scope, not on the client. A fresh scope
+  // per run keeps the control's unredacted breadcrumb out of the next case.
+  Sentry.withIsolationScope(() => {
+    Sentry.addBreadcrumb({
+      category: 'fetch',
+      data: {
+        url: `https://storage.bunnycdn.com/${ZONE}/index.html`,
+        method: 'PUT',
+      },
+    });
+    Sentry.startSpan(
+      { name: `PUT https://storage.bunnycdn.com/${ZONE}/x` },
+      () => {},
+    );
+    Sentry.captureException(
+      new Error(`PUT https://storage.bunnycdn.com/${ZONE}/x → 401`),
+      {
+        tags: { region: 'de' },
+      },
+    );
   });
-  Sentry.startSpan(
-    { name: `PUT https://storage.bunnycdn.com/${ZONE}/x` },
-    () => {},
-  );
-  Sentry.captureException(
-    new Error(`PUT https://storage.bunnycdn.com/${ZONE}/x → 401`),
-    {
-      tags: { region: 'de' },
-    },
-  );
   await Sentry.flush(2000);
   return sent.join('\n');
 }
@@ -97,23 +101,37 @@ async function sendThroughSentry(redacted) {
 describe('through the real Sentry SDK', () => {
   afterEach(async () => {
     await Sentry.close(2000);
-    // Breadcrumbs live on the scopes, not on the client: without this the
-    // control's unredacted breadcrumb rides into the next case.
-    Sentry.getCurrentScope().clear();
-    Sentry.getIsolationScope().clear();
-    Sentry.getGlobalScope().clear();
   });
 
   it('negative control: without the hooks, the zone is in what Sentry sends', async () => {
     const sent = await sendThroughSentry(false);
     expect(sent.length).toBeGreaterThan(0);
-    expect(sent).toContain(ZONE);
+    expect(sent).toContain(`${ZONE}/x → 401`);
+    expect(sent).toContain(`${ZONE}/index.html"`);
+    // SDK 11 sends spans on their own, past beforeSendTransaction.
+    expect(sent).toContain('"type":"span"');
+    expect(sent).toContain(
+      `"name":"PUT https://storage.bunnycdn.com/${ZONE}/x"`,
+    );
   });
 
   it('with sentryZoneRedaction, no event, breadcrumb or transaction carries it', async () => {
     const sent = await sendThroughSentry(true);
     expect(sent).toContain('<zone>');
+    expect(sent).toContain('"type":"span"');
     expect(sent).not.toContain(ZONE);
+  });
+});
+
+describe('what the publish scripts let Sentry collect', () => {
+  it('turns off the categories SDK 11 collects by default', () => {
+    const { dataCollection } = sentryZoneRedaction(ZONE, () => ({}));
+    expect(dataCollection).toMatchObject({
+      userInfo: false,
+      cookies: false,
+      httpHeaders: { request: false, response: false },
+      httpBodies: [],
+    });
   });
 });
 

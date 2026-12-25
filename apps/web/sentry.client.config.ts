@@ -54,4 +54,16 @@ Sentry.init({
   // is a GDPR question nobody has answered for a public site yet. Turning them
   // on is a decision with a reviewer, not a default.
   integrations: [],
+
+  // SDK 11 collects user info, cookies, headers and request bodies by default.
+  // This keeps what version 10 collected; widening it is a privacy decision.
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: { request: false, response: false },
+    httpBodies: [],
+    databaseQueryData: false,
+    queues: false,
+    genAI: { inputs: false, outputs: false },
+  },
 });

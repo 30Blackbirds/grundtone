@@ -141,21 +141,20 @@ export default defineNuxtConfig({
     // says so itself: "Sending telemetry data on issues and performance to
     // Sentry". EU-first doctrine makes silent egress the wrong default.
     telemetry: false,
-    sourceMapsUploadOptions: {
-      org: 'klanghaus',
-      // 🔴 The project name is a placeholder until someone provisions it.
-      // Upload requires SENTRY_AUTH_TOKEN, which grundtone does NOT have as a
-      // repository secret (grundtone-studio does). Without the token the
-      // upload step skips silently, and traces will point at minified lines —
-      // the acceptance criterion for this work is therefore not met by
-      // merging this file alone.
-      project: 'grundtone-web',
-      sourcemaps: {
-        // The maps exist ONLY for Sentry. grundtone.com is served as static
-        // files from edge storage, so a shipped .map is a public source
-        // disclosure — stricter here than for a private SaaS.
-        filesToDeleteAfterUpload: ['.output/public/**/*.map'],
-      },
+    org: 'klanghaus',
+    // 🔴 The project name is a placeholder until someone provisions it.
+    // Upload requires SENTRY_AUTH_TOKEN, which grundtone does NOT have as a
+    // repository secret (grundtone-studio does). Without the token the
+    // upload step skips silently, and traces will point at minified lines —
+    // the acceptance criterion for this work is therefore not met by
+    // merging this file alone.
+    project: 'grundtone-web',
+    sourcemaps: {
+      // The maps exist ONLY for Sentry. The site is served as static files
+      // from edge storage, so a shipped .map is a public source disclosure —
+      // stricter here than for a private SaaS. `true` removes them even when
+      // the upload is skipped.
+      delete: true,
     },
   },
   devtools: { enabled: false },
