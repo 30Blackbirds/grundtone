@@ -8,17 +8,23 @@ import { describe, expect, it } from 'vitest';
 // are not this test's concern.
 const pkg = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const tsc = resolve(pkg, '../../node_modules/typescript/bin/tsc');
+// It starts a whole compiler: about 4 s, and past the 5 s default on a busy machine.
+const TIMEOUT = 60_000;
 
 describe('ModuleOptions types', () => {
-  it('accepts the return value of createTheme() as `theme`, uncast', () => {
-    const run = spawnSync(
-      process.execPath,
-      [tsc, '-p', 'tsconfig.typecheck.json', '--pretty', 'false'],
-      { cwd: pkg, encoding: 'utf8' },
-    );
-    const own = `${run.stdout}${run.stderr}`
-      .split('\n')
-      .filter(line => line.startsWith('test/types/'));
-    expect(own).toEqual([]);
-  });
+  it(
+    'accepts the return value of createTheme() as `theme`, uncast',
+    () => {
+      const run = spawnSync(
+        process.execPath,
+        [tsc, '-p', 'tsconfig.typecheck.json', '--pretty', 'false'],
+        { cwd: pkg, encoding: 'utf8' },
+      );
+      const own = `${run.stdout}${run.stderr}`
+        .split('\n')
+        .filter(line => line.startsWith('test/types/'));
+      expect(own).toEqual([]);
+    },
+    TIMEOUT,
+  );
 });

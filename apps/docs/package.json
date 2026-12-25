@@ -18,9 +18,9 @@
     "@grundtone/vue": "workspace:*"
   },
   "devDependencies": {
-    "@sentry/node": "^10.75.0",
+    "@sentry/node": "^11.29.0",
     "@types/node": "^26.6.12",
-    "markdown-it": "^14.3.3",
+    "markdown-it": "^15.2.1",
     "tsx": "^4.23.16",
     "vitepress": "^1.6.4",
     "vitepress-plugin-color-preview": "^0.4.1",
