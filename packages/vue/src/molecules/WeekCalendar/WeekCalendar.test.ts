@@ -147,7 +147,7 @@ describe('GTWeekCalendar week view', () => {
   it('names the state in the accessible name, not by colour alone', () => {
     const w = render();
     expect(cell(w, 0, 2).get('button').attributes('aria-label')).toBe(
-      `10:00–18:00, ${bands[0].name}, ${people[0].fullName}, External, Confirmed`,
+      `10–18, ${bands[0].name}, ${people[0].fullName}, External, Confirmed`,
     );
     const pending = cell(w, 1, 6).get('button');
     expect(pending.attributes('aria-label')).toMatch(/, Pending$/);
@@ -204,11 +204,11 @@ describe('GTWeekCalendar week view', () => {
     const w = render({
       dayMarker: d => (d.getTime() === wednesday ? 'Free' : undefined),
     });
-    expect(cell(w, 2, 0).text()).toBe('Free');
+    expect(cell(w, 2, 0).get('.gt-week-calendar__marker').text()).toBe('Free');
     const list = w.get('ul.sr-only');
     expect(list.attributes('aria-label')).toBe('Bookings by day');
     expect(list.text()).toContain(
-      `Monday, December 14: 10:00–18:00, ${bands[0].name}`,
+      `Monday, December 14: 10–18, ${bands[0].name}`,
     );
     expect(list.text()).toContain('Wednesday, December 16: Free');
     expect(list.text()).toContain('Thursday, December 17: No bookings');
@@ -370,9 +370,7 @@ describe('GTWeekCalendar slots and keyboard', () => {
     const focusable = render().findAll('[data-cell][tabindex="0"]');
     expect(focusable).toHaveLength(1);
     expect(focusable[0].attributes('data-col')).toBe('1');
-    expect(focusable[0].attributes('aria-label')).toBe(
-      'Tuesday, December 15, 08:00–09:00',
-    );
+    expect(focusable[0].text()).toBe('Tuesday, December 15, 08:00–09:00');
   });
 
   async function press(
@@ -417,5 +415,25 @@ describe('GTWeekCalendar slots and keyboard', () => {
     const start = w.get('[data-cell][tabindex="0"]').attributes();
     expect([start['data-col'], start['data-row']]).toEqual(['1', '2']);
     expect(await press(w, 'ArrowDown')).toEqual(['1', '3']);
+  });
+});
+
+// The axe rule for this (WCAG 2.5.3) needs a browser: see accessible-names.test.ts.
+describe('GTWeekCalendar accessible names', () => {
+  it('names a cell by day, hour, marker and events', () => {
+    const w = render({ dayMarker: () => 'Free', startHour: 14 });
+    const first = cell(w, 1, 0);
+    expect(first.attributes('aria-label')).toBeUndefined();
+    expect(first.text()).toMatch(/^Tuesday, December 15, 14:00–15:00\s+Free\s/);
+    expect(
+      first.find('.gt-week-calendar__marker').attributes(),
+    ).not.toHaveProperty('aria-hidden');
+  });
+
+  it('gives eventLabel the time as it is shown', () => {
+    const w = render({ eventLabel: (e, time) => `${time} ${e.id}` });
+    const ev = cell(w, 0, 2).get('button');
+    expect(ev.attributes('aria-label')).toBe('10–18 a');
+    expect(ev.get('.gt-week-calendar__time').text()).toBe('10–18');
   });
 });
