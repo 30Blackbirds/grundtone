@@ -154,7 +154,8 @@ goes in `.modal__titlebar-actions` between the title and the close button.
 
 - `role="dialog"` and `aria-modal="true"` on the dialog
 - `aria-labelledby` points to the title element
-- Focus trapped inside dialog (Tab/Shift+Tab cycles)
+- Focus trapped inside dialog (Tab/Shift+Tab cycles). The behaviour sets `tabindex="-1"` on the
+  dialog, so a click on text in it keeps focus inside
 - Escape closes the modal (standard variant)
 - Focus restored to trigger element on close
 - Body scroll locked while open
