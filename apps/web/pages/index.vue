@@ -7,8 +7,12 @@
   // mechanism: createTheme() resolves partial sets over defaults exactly like
   // published CDN tokens do, and applyThemeToDOM() re-themes the whole page —
   // this page doesn't demo the product, it runs it.
-  import { createTheme, type Theme } from '@grundtone/core';
-  import { applyThemeToDOM } from '@grundtone/vue';
+  import {
+    showTheme,
+    themes,
+    type SiteTheme,
+    type ThemeKey,
+  } from '../lib/themes';
 
   useHead({
     title: 'grundtone — change your brand in one place, see it live everywhere',
@@ -19,48 +23,26 @@
   });
 
   // ── Whole-page theme switcher ─────────────────────────────────────────────
-  // Only REAL palettes get a pill. The blog palette is a published token set
-  // (live on the CDN, consumed by a running blog). Neutral-by-design brands
-  // deliberately have NO pill: they inherit grundtone verbatim, so a switch
-  // would show nothing. Future pills must be "real AND demonstrably
-  // different": diversity over count.
-  const stock = createTheme({});
-  const blog = createTheme({
-    light: {
-      primary: '#e94560',
-      primaryLight: '#f27a8c',
-      primaryDark: '#cf2f49',
-      onPrimary: '#ffffff',
-      secondary: '#c4a35a',
-      warning: '#e0a800',
-      info: '#4dabf7',
-      background: '#fbfaf8',
-      surface: '#f4f2ee',
-      surfaceRaised: '#ffffff',
-      text: '#1a1a2e',
-      textSecondary: '#6b6b78',
-      textTertiary: '#70707d',
-    },
-  });
-
-  type ThemeKey = 'light' | 'dark' | 'blog';
-  const themes: Record<ThemeKey, { label: string; theme: Theme }> = {
-    light: { label: 'grundtone light', theme: stock.light },
-    dark: { label: 'grundtone dark', theme: stock.dark },
-    blog: { label: '30 blackbirds Blog', theme: blog.light },
-  };
-
   const activeTheme = ref<ThemeKey>('light');
   const switchCount = ref(0);
   const lastSwitch = ref('00:00:00');
 
-  const activePrimary = computed(
-    () => themes[activeTheme.value].theme.colors.primary,
+  const activeEntry = computed<SiteTheme>(() => themes[activeTheme.value]);
+  const activePrimary = computed(() => activeEntry.value.theme.colors.primary);
+  const cardLook = computed(() =>
+    activeEntry.value.windows
+      ? ({ variant: 'window', titleAlign: 'center' } as const)
+      : {},
   );
+  useHead({
+    bodyAttrs: {
+      class: () => (activeEntry.value.windows ? 'desk window-striped' : ''),
+    },
+  });
 
   function selectTheme(key: ThemeKey) {
+    showTheme(themes[key], activeEntry.value);
     activeTheme.value = key;
-    applyThemeToDOM(themes[key].theme);
     switchCount.value++;
     lastSwitch.value = new Date().toTimeString().slice(0, 8);
   }
@@ -199,6 +181,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
               type="button"
               class="themesw__pill"
               :class="{ 'themesw__pill--on': activeTheme === key }"
+              :aria-pressed="activeTheme === key"
               @click="selectTheme(key as ThemeKey)"
             >
               {{ entry.label }}
@@ -230,6 +213,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
             from <code>applyThemeToDOM()</code>. This isn't a demo of the
             mechanism. It IS the mechanism.
           </p>
+          <TokenChanges :entry="activeEntry" />
         </div>
       </template>
     </GTHero>
@@ -314,21 +298,21 @@ applyThemeToDOM(theme.{{ activeTheme }});
       <p class="section__eyebrow">What makes grundtone different</p>
       <h2 id="why-heading">What do I get?</h2>
       <div class="cards">
-        <GTCard title="Runtime tokens, not build-time">
+        <GTCard v-bind="cardLook" title="Runtime tokens, not build-time">
           Publish a token set via CDN (versioned, immutable paths) and running
           apps update without a new deploy. shadcn/Radix/Chakra can't do that.
         </GTCard>
-        <GTCard title="One chain, designer to prod">
+        <GTCard v-bind="cardLook" title="One chain, designer to prod">
           Non-developers edit tokens visually in Studio; developers consume via
           SDK/CDN. shadcn is copy-paste for developers — this is an end-to-end
           chain.
         </GTCard>
-        <GTCard title="Self-hosted, EU-first">
+        <GTCard v-bind="cardLook" title="Self-hosted, EU-first">
           Fonts are always self-hosted — never a Google Fonts CDN.
           Infrastructure in the EU. A real difference after the Fashion-ID
           ruling, not just a checkbox.
         </GTCard>
-        <GTCard title="Accessibility built in">
+        <GTCard v-bind="cardLook" title="Accessibility built in">
           Focus management, roving tabindex and screen-reader attributes as
           shared utilities across the components — not patched on afterwards.
         </GTCard>
@@ -339,15 +323,15 @@ applyThemeToDOM(theme.{{ activeTheme }});
       <p class="section__eyebrow">Token architecture</p>
       <h2 id="tokenarch-heading">Three things nobody else has</h2>
       <div class="cards">
-        <GTCard title="Font licensing with an audit trail">
+        <GTCard v-bind="cardLook" title="Font licensing with an audit trail">
           Curated OFL fonts self-hosted, or your own — with a license
           attestation per file. We can document WHO vouched for the license.
         </GTCard>
-        <GTCard title="Light/dark per project">
+        <GTCard v-bind="cardLook" title="Light/dark per project">
           Both theme sets publish together and switch at runtime — no bespoke
           media-query hacks.
         </GTCard>
-        <GTCard title="Rollback is moving a pointer">
+        <GTCard v-bind="cardLook" title="Rollback is moving a pointer">
           Every publish is an immutable version — <code>current</code> points at
           the active one. Undo a brand by moving the pointer, not by
           re-deploying.
@@ -406,7 +390,7 @@ applyThemeToDOM(theme.{{ activeTheme }});
       </p>
       <div class="logostrip">
         <span>Studio</span><span>Etude</span><span>Backstage</span>
-        <span>Resonans</span><span>mdHaus</span>
+        <span>Resotone</span><span>mdHaus</span>
       </div>
     </section>
   </div>
