@@ -62,7 +62,18 @@ export default defineNuxtConfig({
     composables: true,
     prefix: 'GT',
   },
-  css: ['~/assets/css/landing.css'],
+  css: [
+    // The fonts of the Resotone theme, self-hosted. The browser fetches a file
+    // only when the theme is chosen and its text is on the page.
+    '@fontsource/inter/latin-400.css',
+    '@fontsource/inter/latin-500.css',
+    '@fontsource/inter/latin-600.css',
+    '@fontsource/inter/latin-700.css',
+    '@fontsource/space-grotesk/latin-500.css',
+    '@fontsource/space-grotesk/latin-600.css',
+    '@fontsource/space-grotesk/latin-700.css',
+    '~/assets/css/landing.css',
+  ],
   app: {
     head: {
       // English is canonical site copy.
