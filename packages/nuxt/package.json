@@ -1,6 +1,6 @@
 {
   "name": "@grundtone/nuxt",
-  "version": "3.12.2",
+  "version": "3.13.0",
   "description": "Nuxt module for Grundtone",
   "license": "MIT",
   "private": false,
