@@ -1,5 +1,22 @@
 # @grundtone/vue
 
+## 3.16.0 - 2026-12-25
+
+### Minor Changes
+
+- [#481](https://github.com/30Blackbirds/grundtone/pull/481)
+  [`2c1aae3`](https://github.com/30Blackbirds/grundtone/commit/2c1aae3ff915e93b4b42e816b06c5b5e229a32ae)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTable` has `reorderable`: rows are put in
+  order by dragging their grip, with Alt+Up / Alt+Down on it, or with Move up / Move down buttons.
+  Bind `v-model:rows` to take the new order. It works together with selection, cell editing and
+  stacked rows.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`2c1aae3`](https://github.com/30Blackbirds/grundtone/commit/2c1aae3ff915e93b4b42e816b06c5b5e229a32ae)]:
+  - @grundtone/design-system@3.16.0
+
 ## 3.15.0 - 2026-12-25
 
 ### Minor Changes
