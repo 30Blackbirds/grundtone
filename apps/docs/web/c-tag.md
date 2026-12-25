@@ -1,3 +1,8 @@
+---
+description:
+  CSS classes for tags that people can click or remove, such as categories, filters and keywords.
+---
+
 # Tag
 
 Interactive metadata element for categories, filters, and keywords. For static status indicators, use [Badge](/web/c-badge) instead.

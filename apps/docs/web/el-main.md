@@ -1,3 +1,7 @@
+---
+description: "When to use the HTML main element: the page's own content, once per page."
+---
+
 # Main
 
 Semantic reference for `<main>`.

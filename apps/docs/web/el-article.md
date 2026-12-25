@@ -1,3 +1,7 @@
+---
+description: "When to use the HTML article element: content that makes sense on its own, such as a post or a card."
+---
+
 # Article
 
 Semantic reference for `<article>`.

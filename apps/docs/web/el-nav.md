@@ -1,3 +1,7 @@
+---
+description: "When to use the HTML nav element: groups of links for finding the way around, each with its own name."
+---
+
 # Nav
 
 Semantic reference for `<nav>`.

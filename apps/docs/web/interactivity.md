@@ -1,3 +1,7 @@
+---
+description: CSS utility classes for the cursor, pointer events and text selection.
+---
+
 # Interactivity
 
 Cursor and pointer-events utilities.

@@ -1,3 +1,7 @@
+---
+description: "When to use the HTML search element: the form and controls for searching or filtering."
+---
+
 # Search
 
 Semantic reference for `<search>`.
