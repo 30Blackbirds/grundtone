@@ -1,13 +1,17 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { basename, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readCssClasses, type CssGroupDoc } from './css-classes.js';
 import { readCssVars, type CssVarDoc } from './css-vars.js';
 import { kebab } from './names.js';
+import { readScssApi, type ScssDoc } from './scss-api.js';
+import { readExports, type ExportDoc } from './ts-exports.js';
 import { readVueApi, type VueApi } from './vue-api.js';
 
 // ── Catalog shape ──────────────────────────────────────────────────────────
 // The catalog is generated from the @grundtone/vue source (the API each `.vue`
-// file declares + exports), the docs pages, the design-system token defaults,
+// file declares + exports), the docs pages, the design system's stylesheet, SCSS
+// library and token defaults, the exports of the core, utils and vue packages,
 // the icon registry, and the pending changesets. It is the machine-readable API surface the MCP server serves so
 // agents get accurate, version-locked knowledge without reading the repo.
 
@@ -36,6 +40,8 @@ export interface TokenGroup {
   /** CSS custom property prefix: token `md` in `space` is `var(--space-md)`. */
   cssVarPrefix: string;
   tokens: Record<string, string>;
+  /** Values in dark mode, for the tokens that change. */
+  dark?: Record<string, string>;
 }
 
 export interface ChangelogEntry {
@@ -50,6 +56,12 @@ export interface Catalog {
   components: ComponentDoc[];
   tokens: TokenGroup[];
   icons: IconDoc[];
+  /** Classes of the published stylesheet, by source file. */
+  css: CssGroupDoc[];
+  /** Mixins and functions of the SCSS library. */
+  scss: ScssDoc[];
+  /** Functions, composables, constants and types of the packages. */
+  exports: ExportDoc[];
   changelog: ChangelogEntry[];
 }
 
@@ -297,8 +309,16 @@ function extractTokens(root: string): TokenGroup[] {
     join(dsCore, '_color-defaults.scss'),
     'colors-light',
   );
+  const dark = Object.entries(
+    extractScssMap(join(dsCore, '_color-defaults.scss'), 'colors-dark'),
+  ).filter(([key, value]) => value !== colors[key]);
   if (Object.keys(colors).length)
-    groups.push({ category: 'colors', cssVarPrefix: 'color', tokens: colors });
+    groups.push({
+      category: 'colors',
+      cssVarPrefix: 'color',
+      tokens: colors,
+      dark: Object.fromEntries(dark),
+    });
   for (const src of TOKEN_SOURCES) {
     const tokens = extractScssBlockMap(join(dsCore, src.file), src.map);
     if (Object.keys(tokens).length)
@@ -353,6 +373,9 @@ export function buildCatalog(root: string): Catalog {
     components: scanComponents(root, '@grundtone/vue'),
     tokens: extractTokens(root),
     icons: extractIcons(root),
+    css: readCssClasses(root, DOCS_URL),
+    scss: readScssApi(root),
+    exports: readExports(root),
     changelog: extractChangelog(root),
   };
 }
@@ -370,6 +393,9 @@ if (isMain) {
     `catalog.json: ${catalog.components.length} components, ` +
       `${catalog.tokens.reduce((n, g) => n + Object.keys(g.tokens).length, 0)} tokens, ` +
       `${catalog.icons.length} icons, ` +
+      `${catalog.css.reduce((n, g) => n + g.classes.length, 0)} CSS classes, ` +
+      `${catalog.scss.length} SCSS mixins and functions, ` +
+      `${catalog.exports.length} exports, ` +
       `${catalog.changelog.length} changelog entries (vue ${catalog.vueVersion})`,
   );
 }

@@ -1,7 +1,7 @@
 {
   "name": "@grundtone/mcp",
   "version": "0.4.2",
-  "description": "MCP server exposing the Grundtone design system (components, tokens, changes) to agents",
+  "description": "MCP server exposing the Grundtone design system (components, CSS classes, SCSS, tokens, icons, helpers, changes) to agents",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -33,11 +33,13 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "typescript": "^5.7.3",
     "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.16"
+    "postcss": "^8.5.35",
+    "sass": "^1.108.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.3"
   }
 }

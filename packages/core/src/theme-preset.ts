@@ -213,6 +213,7 @@ export const defaultSpacing = {
   '4xl': '6rem', // 96px — 12× base
 } as const;
 
+/** Font families, sizes, weights and line heights of the default theme. */
 export const defaultTypography = {
   fontFamily: {
     base: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
@@ -381,6 +382,7 @@ export const defaultShadows: ThemeShadows = shadowsFromDefinitions(
   defaultShadowDefinitions,
 );
 
+/** Corner radii of the default theme. */
 export const defaultRadius = {
   none: '0',
   xs: '0.125rem',
@@ -403,6 +405,7 @@ export const defaultBorderWidth: ThemeBorderWidth = {
   thick: '4px',
 };
 
+/** Durations and easings of the default theme. */
 export const defaultTransitions = {
   duration: { fast: '150ms', base: '300ms', slow: '500ms' },
   timing: {
@@ -414,6 +417,7 @@ export const defaultTransitions = {
   },
 } as const;
 
+/** Stacking order of the default theme. */
 export const defaultZIndex = {
   dropdown: 1000,
   sticky: 1020,
