@@ -1,5 +1,29 @@
 # @grundtone/design-system
 
+## 3.13.0 - 2026-12-25
+
+### Minor Changes
+
+- [#472](https://github.com/30Blackbirds/grundtone/pull/472)
+  [`01bb5ba`](https://github.com/30Blackbirds/grundtone/commit/01bb5bafc4efa71972b73f074749ec48fa0127b0)
+  Thanks [@allanasp](https://github.com/allanasp)! - Window cards with a close button, and raised
+  buttons.
+
+  - `GTCard variant="window"` takes the title bar options of the window modal: `closePosition`,
+    `closeIcon`, `closeLabel` and `titleAlign`. `closable` adds the close button, which emits
+    `close`.
+  - `GTCard variant="window" fill` is as high as its container. The body fills it without padding
+    and scrolls inside it.
+  - `GTButton raised` stands up from the surface with a thicker bottom edge and goes down while
+    pressed. `.buttons-raised` on an ancestor does it for every button inside, and `--button-raise`
+    sets the height of the edge (default `2px`).
+  - The HTML classes follow: `.card__close`, `.card__close--box`, `.card--title-center`,
+    `.card--fill`, `.btn-raised`, and the mixins `button-raised`, `button-raised-plain` and
+    `window-close`.
+  - Docs: why `--shadow-hard-color` on `:root` has no effect when a theme is applied at run time.
+
+  Nothing changes for existing cards and buttons.
+
 ## 3.12.0 - 2026-12-23
 
 ### Patch Changes
