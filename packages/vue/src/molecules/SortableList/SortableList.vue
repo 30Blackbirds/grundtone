@@ -18,6 +18,8 @@
     itemKey: 'id',
     itemText: undefined,
     disabled: false,
+    selected: undefined,
+    hideMoves: false,
     ariaLabel: undefined,
     moveUpLabel: 'Move up',
     moveDownLabel: 'Move down',
@@ -58,6 +60,8 @@
   const rows = new Map<unknown, HTMLElement>();
 
   const keyOf = (item: T) => item[props.itemKey] as PropertyKey;
+  const isSelected = (item: T) =>
+    props.selected !== undefined && keyOf(item) === props.selected;
   const textId = (index: number) => `${uid}-text-${index}`;
 
   function textOf(item: T): string {
@@ -196,14 +200,21 @@
         :ref="rowRef(keyOf(item))"
         :class="[
           `${base}__item`,
-          { [`${base}__item--dragging`]: drag?.key === keyOf(item) },
+          {
+            [`${base}__item--selected`]: isSelected(item),
+            [`${base}__item--dragging`]: drag?.key === keyOf(item),
+          },
         ]"
+        :aria-current="isSelected(item) || undefined"
       >
         <button
           type="button"
           :class="`${base}__handle`"
           :aria-label="handleLabel"
           :aria-describedby="textId(index)"
+          :aria-keyshortcuts="
+            hideMoves ? 'Alt+ArrowUp Alt+ArrowDown' : undefined
+          "
           :disabled="disabled"
           @pointerdown="onPointerdown($event, index)"
           @pointermove="onPointermove"
@@ -216,11 +227,15 @@
         </button>
         <span :id="textId(index)" hidden>{{ textOf(item) }}</span>
         <div :class="`${base}__content`">
-          <slot name="item" :item="item" :index="index">{{
-            textOf(item)
-          }}</slot>
+          <slot
+            name="item"
+            :item="item"
+            :index="index"
+            :selected="isSelected(item)"
+            >{{ textOf(item) }}</slot
+          >
         </div>
-        <div :class="`${base}__moves`">
+        <div v-if="!hideMoves" :class="`${base}__moves`">
           <button
             type="button"
             :class="`${base}__up`"
@@ -243,7 +258,12 @@
           </button>
         </div>
         <div v-if="$slots.actions" :class="`${base}__actions`">
-          <slot name="actions" :item="item" :index="index" />
+          <slot
+            name="actions"
+            :item="item"
+            :index="index"
+            :selected="isSelected(item)"
+          />
         </div>
       </li>
     </TransitionGroup>
@@ -290,6 +310,15 @@
       &:last-child {
         border-bottom-left-radius: inherit;
         border-bottom-right-radius: inherit;
+      }
+
+      &--selected {
+        background: color-mix(
+          in srgb,
+          tokens.color('primary') 12%,
+          tokens.color('surface')
+        );
+        box-shadow: inset 3px 0 0 tokens.color('primary');
       }
 
       &--dragging {

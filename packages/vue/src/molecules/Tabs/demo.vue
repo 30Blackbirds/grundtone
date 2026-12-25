@@ -4,11 +4,23 @@
   import GTTabPanel from './TabPanel.vue';
   import GTStatusLamp from '../../atoms/StatusLamp/StatusLamp.vue';
   import type { StatusLampState } from '../../atoms/StatusLamp/types';
+  import { GTConfirmDialog } from '../ConfirmDialog';
+  import { GTToggle } from '../../atoms/Toggle';
   import { bands } from '../../../../../fixtures/rockfaker';
 
   const activeUnderline = ref('overview');
   const activeSegment = ref('vue');
   const activePill = ref('all');
+
+  // The dialog answers the question the tabs asked.
+  const unsaved = ref(true);
+  const asking = ref(false);
+  let answer: (leave: boolean) => void = () => {};
+  function askFirst() {
+    if (!unsaved.value) return true;
+    asking.value = true;
+    return new Promise<boolean>(resolve => (answer = resolve));
+  }
 
   const icons = ['home', 'calendar', 'users'];
   const lamps: { state: StatusLampState; text: string }[] = [
@@ -119,6 +131,33 @@
           <p>Lukkede sager.</p>
         </GTTabPanel>
       </GTTabs>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Ask before leaving</h3>
+      <GTToggle v-model="unsaved" label="There are unsaved changes" />
+      <GTTabs
+        :tabs="[
+          { id: 'profile', label: 'Profile' },
+          { id: 'members', label: 'Members' },
+        ]"
+        :before-change="askFirst"
+      >
+        <GTTabPanel id="profile"><p>The profile of the band.</p></GTTabPanel>
+        <GTTabPanel id="members"><p>The members of the band.</p></GTTabPanel>
+      </GTTabs>
+      <GTConfirmDialog
+        v-model:open="asking"
+        title="Leave without saving?"
+        message="Your changes are lost."
+        confirm-label="Leave"
+        cancel-label="Stay"
+        @confirm="
+          answer(true);
+          asking = false;
+        "
+        @cancel="answer(false)"
+      />
     </section>
 
     <section

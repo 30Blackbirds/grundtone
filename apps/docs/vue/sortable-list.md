@@ -63,6 +63,32 @@ const nav = ref([
 - A new array from the parent replaces the order shown.
 - `reorder` tells you what moved, e.g. to save only that change.
 
+### A selected row {#selected}
+
+`selected` is the id of the chosen row, for example the one being edited beside the list. The row
+gets a colour, a bar at its edge and `aria-current="true"`, and both slots are told through
+`selected`. The list does not choose a row itself: put a button in the `item` slot.
+
+```vue
+<GTSortableList v-model="fields" :selected="current" hide-moves aria-label="Fields">
+  <template #item="{ item, selected }">
+    <button type="button" :aria-current="selected || undefined" @click="current = item.id">
+      {{ item.label }}
+    </button>
+  </template>
+</GTSortableList>
+```
+
+### Without the move buttons {#hide-moves}
+
+`hide-moves` leaves out Move up and Move down. The grip and Alt+Up / Alt+Down work as before, and the
+grip tells screen readers about the keys with `aria-keyshortcuts`.
+
+Some people can neither drag nor use a keyboard. Offer the same moves another way, for example as
+items in a [more menu](/vue/overflow-menu) in the `actions` slot
+([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)). Name the keys in
+`handle-label` too, so that others can find them.
+
 ### Other languages
 
 Every word the list says is a prop. The grip and the buttons are named by `handleLabel`,
@@ -90,6 +116,8 @@ Every word the list says is a prop. The grip and the buttons are named by `handl
 | `itemKey` | `string` | `'id'` | Field with each item's unique id |
 | `itemText` | `(item: T) => string` | `label`, `name` or id | Name of an item for screen readers |
 | `disabled` | `boolean` | `false` | Nothing can be moved; every control is disabled |
+| `selected` | `PropertyKey` | — | Id of the [selected row](#selected) |
+| `hideMoves` | `boolean` | `false` | [Leave out](#hide-moves) the Move up and Move down buttons |
 | `ariaLabel` | `string` | — | Accessible name of the list |
 | `moveUpLabel` | `string` | `'Move up'` | Name of each Move up button |
 | `moveDownLabel` | `string` | `'Move down'` | Name of each Move down button |
@@ -109,8 +137,8 @@ Every word the list says is a prop. The grip and the buttons are named by `handl
 
 | Slot | Props | Description |
 |------|-------|-------------|
-| `item` | `{ item, index }` | Content of a row. Default: the item's name |
-| `actions` | `{ item, index }` | Controls at the end of a row, e.g. a more menu |
+| `item` | `{ item, index, selected }` | Content of a row. Default: the item's name |
+| `actions` | `{ item, index, selected }` | Controls at the end of a row, e.g. a more menu |
 
 ## Keyboard and pointer
 
@@ -135,7 +163,7 @@ wraps.
 |-------|-------------|
 | `gt-sortable-list` | Root; `--dragging` while a row is dragged, `--disabled` |
 | `gt-sortable-list__list` | The `ul` |
-| `gt-sortable-list__item` | A row; `--dragging` on the dragged row |
+| `gt-sortable-list__item` | A row; `--selected`, and `--dragging` on the dragged row |
 | `gt-sortable-list__handle` | The grip button |
 | `gt-sortable-list__content` | Holds the `item` slot |
 | `gt-sortable-list__moves` | Holds `__up` and `__down` |

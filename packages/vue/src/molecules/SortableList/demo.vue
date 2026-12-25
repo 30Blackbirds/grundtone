@@ -5,7 +5,7 @@
   import { GTIcon } from '../../atoms/Icon';
   import { GTOverflowMenu, type OverflowMenuItem } from '../OverflowMenu';
   import type { SortableReorderDetail } from './types';
-  import { places, venues } from '../../../../../fixtures/rockfaker';
+  import { bands, places, venues } from '../../../../../fixtures/rockfaker';
 
   interface NavItem extends Record<string, unknown> {
     id: string;
@@ -25,6 +25,11 @@
   function onReorder({ item, from, to }: SortableReorderDetail<NavItem>) {
     lastMove.value = `${item.label}: ${from + 1} → ${to + 1}`;
   }
+
+  const line = ref(
+    bands.slice(0, 4).map(({ name }) => ({ id: slugify(name), label: name })),
+  );
+  const selected = ref(line.value[1].id);
 
   function onSelect({ value }: OverflowMenuItem, target: NavItem) {
     if (value === 'remove')
@@ -66,6 +71,28 @@
         Last move: {{ lastMove }}
       </p>
     </section>
+
+    <section class="gt-demo__section">
+      <h3>Selected row, no move buttons</h3>
+      <GTSortableList
+        v-model="line"
+        :selected="selected"
+        hide-moves
+        aria-label="Line-up"
+        handle-label="Reorder: drag, or Alt with the up and down arrows"
+      >
+        <template #item="{ item, selected: current }">
+          <button
+            type="button"
+            class="gt-demo-sortable__pick"
+            :aria-current="current || undefined"
+            @click="selected = item.id"
+          >
+            {{ item.label }}
+          </button>
+        </template>
+      </GTSortableList>
+    </section>
   </div>
 </template>
 
@@ -73,6 +100,18 @@
   .gt-demo-sortable__label {
     display: block;
     font-weight: tokens.font-weight('medium');
+  }
+
+  .gt-demo-sortable__pick {
+    width: 100%;
+    min-height: 2rem;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+    cursor: pointer;
   }
 
   .gt-demo-sortable__href {

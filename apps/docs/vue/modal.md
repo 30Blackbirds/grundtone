@@ -107,7 +107,7 @@ Modals render in `<body>`, outside your app's root. Put `.window-striped`, `--ti
 
 ### Defaults for every dialog {#dialog-defaults}
 
-Set the look once, and every `GTModal`, `GTConfirmDialog` and `GTCommandPalette` uses it. A prop on a
+Set the look and the close label once, and every `GTModal`, `GTConfirmDialog` and `GTCommandPalette` uses it. A prop on a
 dialog still wins.
 
 ```ts
@@ -119,6 +119,7 @@ app.provide(GT_DIALOG_DEFAULTS_KEY, {
   closePosition: 'start',
   titleAlign: 'center',
   transition: 'rise',
+  closeLabel: 'Luk',
 });
 ```
 

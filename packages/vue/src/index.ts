@@ -363,6 +363,7 @@ export type { CookieMessageProps } from './molecules/CookieMessage';
 export { GTTabs, GTTabPanel } from './molecules/Tabs';
 export type {
   TabsProps,
+  TabsBeforeChange,
   TabsVariant,
   TabsOrientation,
   TabItem,

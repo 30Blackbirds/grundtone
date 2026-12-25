@@ -18,6 +18,7 @@
 //   </ul>
 //   <div class="sr-only" aria-live="polite" aria-atomic="true"></div>
 // </div>
+// Selected row: .sortable-list__item--selected and aria-current="true".
 
 @use '../mixins/list' as mx;
 
@@ -53,6 +54,15 @@
     &:last-child {
       border-bottom-left-radius: inherit;
       border-bottom-right-radius: inherit;
+    }
+
+    &--selected {
+      background: color-mix(
+        in srgb,
+        var(--color-primary) 12%,
+        var(--color-surface)
+      );
+      box-shadow: inset 3px 0 0 var(--color-primary);
     }
 
     &--dragging {

@@ -25,7 +25,7 @@
     moveHint: 'to move',
     selectHint: 'to select',
     closeHint: 'to close',
-    closeLabel: 'Close',
+    closeLabel: undefined,
     searchIcon: false,
     keyNames: () => ({}),
     closeOnSelect: true,

@@ -122,6 +122,48 @@ The trailing content is part of the tab button, so its text is read as part of t
 - Mark it `aria-hidden="true"` when it is decoration only.
 - Do not put links, buttons or other controls in it: a tab cannot contain another control.
 
+### Ask before leaving a tab {#before-change}
+
+`before-change` is asked before another tab is chosen, with the wanted and the current id. Return
+`false` to stay. It may return a promise, so a dialog can ask: until it is answered, the current tab
+stays selected, keeps its panel and nothing is emitted.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+
+const unsaved = ref(true);
+const asking = ref(false);
+let answer = () => {};
+
+function askFirst() {
+  if (!unsaved.value) return true;
+  asking.value = true;
+  return new Promise(resolve => (answer = resolve));
+}
+function leave() {
+  answer(true);
+  asking.value = false;
+}
+</script>
+
+<template>
+  <GTTabs :tabs="tabs" :before-change="askFirst">…</GTTabs>
+  <GTConfirmDialog
+    v-model:open="asking"
+    title="Leave without saving?"
+    confirm-label="Leave"
+    cancel-label="Stay"
+    @confirm="leave"
+    @cancel="answer(false)"
+  />
+</template>
+```
+
+- A tab set from outside, through `v-model`, is not asked about.
+- When another tab is chosen before the answer comes, only the newest choice counts.
+- With the arrow keys, focus moves to the new tab when the answer is yes.
+
 ---
 
 ## GTTabs Props
@@ -133,6 +175,7 @@ The trailing content is part of the tab button, so its text is read as part of t
 | `variant` | `'underline' \| 'segment' \| 'pill'` | `'underline'` | Visual variant |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` puts the list left of the panel |
 | `ariaLabel` | `string` | `'Tabs'` | Accessible label for tab list |
+| `beforeChange` | `(to, from) => boolean \| void \| Promise<boolean \| void>` | — | [Asked before the tab changes](#before-change); `false` stays |
 
 ### TabItem
 
