@@ -24,6 +24,11 @@ export interface ConfirmDialogProps {
    * negative variant so the consequence reads before the click.
    */
   destructive?: boolean;
+  /**
+   * Disables the confirm button, e.g. until the user has typed a name in the
+   * default slot. Cancel and close keep working.
+   */
+  confirmDisabled?: boolean;
   /** Show a loading spinner on confirm (e.g. while an async action runs). */
   loading?: boolean;
   /** Dialog look, as on GTModal. */
@@ -36,4 +41,6 @@ export interface ConfirmDialogProps {
   closeIcon?: ModalCloseIcon;
   /** Window variant: title alignment in the title bar, as on GTModal. */
   titleAlign?: ModalTitleAlign;
+  /** CSS selector of the element inside the dialog to focus on open, as on GTModal. */
+  initialFocus?: string;
 }

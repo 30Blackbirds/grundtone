@@ -10,6 +10,7 @@
     confirmLabel: 'Confirm',
     cancelLabel: 'Cancel',
     destructive: false,
+    confirmDisabled: false,
     loading: false,
     // Left unset so GTModal applies its own defaults.
     closeLabel: undefined,
@@ -18,6 +19,7 @@
     closePosition: undefined,
     closeIcon: undefined,
     titleAlign: undefined,
+    initialFocus: undefined,
   });
 
   const emit = defineEmits<{
@@ -55,6 +57,7 @@
     :close-position="closePosition"
     :close-icon="closeIcon"
     :title-align="titleAlign"
+    :initial-focus="initialFocus"
     @update:open="(v: boolean) => emit('update:open', v)"
     @close="onCancel"
   >
@@ -72,6 +75,7 @@
       <GTButton
         :variant="destructive ? 'negative' : 'primary'"
         size="sm"
+        :disabled="confirmDisabled"
         :loading="loading"
         @click="onConfirm"
       >
