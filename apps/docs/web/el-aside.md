@@ -1,3 +1,7 @@
+---
+description: "When to use the HTML aside element: content related to the page, such as a sidebar or a callout."
+---
+
 # Aside
 
 Semantic reference for `<aside>`.

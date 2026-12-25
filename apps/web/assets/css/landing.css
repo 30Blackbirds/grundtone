@@ -178,6 +178,76 @@
   margin: var(--space-sm) 0 0;
 }
 
+/* ── What the chosen theme changes ──────────────────────── */
+.tokendiff {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px dashed var(--color-border-light);
+}
+
+.tokendiff__heading {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.tokendiff__lead {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.tokendiff__group {
+  margin: var(--space-md) 0 var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+.tokendiff__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tokendiff__list > .tokendiff__item {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.tokendiff__swatches {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.tokendiff__swatches > span {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--color-border-medium);
+}
+
+.tokendiff__swatches > span + span {
+  border-inline-start: 0;
+}
+
+.tokendiff__text {
+  min-width: 0;
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.tokendiff__name {
+  display: block;
+  font-weight: 600;
+}
+
+.tokendiff__values {
+  color: var(--color-text-secondary);
+}
+
 /* ── Sections ───────────────────────────────────────────── */
 .section {
   max-width: 72rem;

@@ -1,3 +1,7 @@
+---
+description: Install grundtone step by step in Vue, Nuxt, React Native or a plain web project.
+---
+
 # Installation
 
 Step-by-step setup for each framework.

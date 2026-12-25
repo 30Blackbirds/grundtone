@@ -9,6 +9,9 @@ export interface FocusTrap {
 /**
  * Creates a focus trap that cycles Tab/Shift+Tab within a container.
  * Call activate() when the container is visible, deactivate() when hidden.
+ *
+ * Give the container `tabindex="-1"`. A click on text inside it, or on a button
+ * in Safari, then leaves focus on the container and not on the page behind it.
  */
 export function createFocusTrap(container: HTMLElement): FocusTrap {
   let handler: ((e: KeyboardEvent) => void) | null = null;
@@ -26,29 +29,38 @@ export function createFocusTrap(container: HTMLElement): FocusTrap {
       if (e.key !== 'Tab') return;
 
       const focusable = getFocusable();
-      if (focusable.length === 0) return;
+      if (focusable.length === 0) {
+        e.preventDefault();
+        return;
+      }
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      const target = e.shiftKey ? last : first;
+      const active = document.activeElement;
+      const atEdge = e.shiftKey
+        ? active === first || active === container
+        : active === last;
 
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+      if (atEdge) {
+        e.preventDefault();
+        target.focus();
+        return;
       }
+
+      // Safari passes over buttons and links by default, so Tab can leave from
+      // an element that is not at the edge. Bring focus back when it has.
+      setTimeout(() => {
+        if (handler && !container.contains(document.activeElement)) {
+          target.focus();
+        }
+      });
     };
 
     container.addEventListener('keydown', handler);
 
-    // Focus first focusable element
-    const focusable = getFocusable();
-    if (focusable.length > 0) focusable[0].focus();
+    // The container itself when there is nothing in it to focus
+    (getFocusable()[0] ?? container).focus();
   }
 
   function deactivate(): void {

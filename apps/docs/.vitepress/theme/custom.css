@@ -1,7 +1,60 @@
-/* Theme overrides if needed */
+/*
+ * The docs wear grundtone: VitePress' own colours and fonts point at the design
+ * tokens. The tokens carry both light and dark values, so one mapping is enough.
+ */
 :root {
+  --vp-font-family-base: var(--font-family-base);
+  --vp-font-family-mono: var(--font-family-mono);
   --vp-c-brand-1: var(--color-primary, #646cff);
-  --vp-c-brand-2: var(--color-primary-light, #747bff);
+  --vp-c-brand-2: var(--color-primary-dark, #747bff);
+  --vp-c-brand-3: var(--color-primary, #646cff);
+  --vp-c-brand-soft: color-mix(in srgb, var(--color-primary) 14%, transparent);
+  --vp-button-brand-text: var(--color-on-primary);
+  --vp-button-brand-hover-text: var(--color-on-primary);
+  --vp-button-brand-active-text: var(--color-on-primary);
+  --vp-c-bg: var(--color-background);
+  --vp-c-bg-alt: var(--color-background-alt);
+  --vp-c-bg-elv: var(--color-surface-raised);
+  --vp-c-bg-soft: var(--color-surface);
+  --vp-c-text-1: var(--color-text);
+  --vp-c-text-2: var(--color-text-secondary);
+  --vp-c-text-3: var(--color-text-secondary);
+  --vp-c-divider: var(--color-border-light);
+  --vp-c-gutter: var(--color-border-light);
+  --vp-nav-logo-height: 1.625rem;
+}
+
+/* grundtone's .divider class has a margin; VitePress uses the same name in its bar. */
+.VPNavBar .divider {
+  margin: 0;
+}
+
+/* The logo below every page, in the version for the current mode. */
+.part-of__dark,
+.dark .part-of__light {
+  display: none;
+}
+
+.dark .part-of__dark {
+  display: block;
+}
+
+/* Next to the logo in the header, where there is room for it. */
+.docs-part-of {
+  display: none;
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--vp-c-divider);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+@media (width >= 80rem) {
+  .docs-part-of {
+    display: inline;
+  }
 }
 
 /* Do / Don't component shared styles */

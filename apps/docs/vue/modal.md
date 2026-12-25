@@ -230,7 +230,8 @@ for [every dialog](#dialog-defaults).
 
 ## Behavior
 
-- **Focus trap**: Tab/Shift+Tab cycles within the modal
+- **Focus trap**: Tab/Shift+Tab cycles within the modal. The dialog has `tabindex="-1"`, so a click
+  on text in it, or on a button in Safari, keeps focus inside and Escape keeps working
 - **Focus restore**: Focus returns to the trigger element on close
 - **Scroll lock**: Body scroll disabled with scrollbar compensation
 - **Escape**: Closes the modal (standard variant) and stops there, so stacked layers close one at

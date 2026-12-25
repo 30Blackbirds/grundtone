@@ -217,6 +217,10 @@ with two methods:
 Focusable elements are links with `href`, enabled buttons, inputs, selects and textareas, and
 anything with a `tabindex` other than `-1`. Hidden elements are skipped.
 
+Give the container `tabindex="-1"`. A click on text inside it, or on a button in Safari, then leaves
+focus on the container and not on the page behind it, so `Tab` and `Escape` keep working. It also gets
+the focus when there is nothing else in it to focus.
+
 ```ts
 const trap = createFocusTrap(dialogElement);
 trap.activate(); // when the dialog opens
