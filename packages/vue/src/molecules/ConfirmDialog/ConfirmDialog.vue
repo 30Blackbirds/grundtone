@@ -10,6 +10,7 @@
     confirmLabel: 'Confirm',
     cancelLabel: 'Cancel',
     destructive: false,
+    confirmDisabled: false,
     loading: false,
     // Left unset so GTModal applies its own defaults.
     closeLabel: undefined,
@@ -72,6 +73,7 @@
       <GTButton
         :variant="destructive ? 'negative' : 'primary'"
         size="sm"
+        :disabled="confirmDisabled"
         :loading="loading"
         @click="onConfirm"
       >
