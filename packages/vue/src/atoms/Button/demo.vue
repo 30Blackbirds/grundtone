@@ -46,6 +46,17 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Raised</h3>
+      <div class="gt-demo__row">
+        <GTButton raised>Primary</GTButton>
+        <GTButton raised variant="secondary">Secondary</GTButton>
+        <GTButton raised variant="outlined">Outlined</GTButton>
+        <GTButton raised variant="negative">Negative</GTButton>
+        <GTButton raised disabled>Disabled</GTButton>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Rounded</h3>
       <div class="gt-demo__row">
         <GTButton rounded="none">none</GTButton>

@@ -1,0 +1,51 @@
+// Button mixins: shared by the .btn-* classes and GTButton.
+
+@use '../functions' as func;
+
+/// Raised button: a thin outline and a thicker bottom edge. While pressed, the
+/// edge disappears and the button moves down by the same amount. The edge is a
+/// shadow, so the button takes the same room in the layout.
+///
+/// --button-raise sets how far the button stands up (default 2px); it is used
+/// in calc(), so it needs a unit.
+///
+/// @param {String} $line ['border-strong'] - colour token of outline and edge
+@mixin button-raised($line: 'border-strong') {
+  $raise: var(--button-raise, 2px);
+
+  border: func.border-width('thin') solid func.color($line);
+  box-shadow: 0 #{$raise} 0 func.color($line);
+  // The edge and the movement change together, so neither is animated
+  transition-property: background-color, color;
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: func.color($line);
+    box-shadow: 0 #{$raise} 0 func.color($line);
+  }
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    box-shadow: none;
+    transform: translateY(#{$raise});
+  }
+
+  // Outside the bottom edge
+  &:focus-visible {
+    outline-offset: calc(#{$raise} + 1px);
+  }
+}
+
+/// Fill of a raised button that is not filled with its own colour: the plain
+/// surface, and the alternative surface on hover.
+///
+/// @param {String} $text ['text'] - colour token of the label
+@mixin button-raised-plain($text: 'text') {
+  &,
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: func.color('surface');
+    color: func.color($text);
+  }
+
+  &:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: func.color('surface-alt');
+  }
+}

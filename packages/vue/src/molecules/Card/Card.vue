@@ -15,11 +15,33 @@
     imageAlt: undefined,
     imageAspect: undefined,
     ariaLabel: undefined,
+    closable: false,
+    closeLabel: 'Close',
+    closePosition: 'end',
+    closeIcon: 'cross',
+    titleAlign: 'start',
+    fill: false,
   });
+
+  const emit = defineEmits<{ close: [] }>();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-card`);
   const isWindow = computed(() => props.variant === 'window');
+  const titleCentered = computed(
+    () => isWindow.value && props.titleAlign === 'center',
+  );
+  // A nav card is one link already, so its title bar has no controls.
+  const closes = computed(() => props.closable && !props.nav);
+  // Markup order is visual order, so Tab follows what is on screen. A centred
+  // title has room for one element on each side.
+  const titlebarParts = computed(() => {
+    if (!closes.value) return ['title', 'actions'];
+    if (props.closePosition === 'start') return ['close', 'title', 'actions'];
+    return titleCentered.value
+      ? ['actions', 'title', 'close']
+      : ['title', 'actions', 'close'];
+  });
 </script>
 
 <template>
@@ -33,15 +55,33 @@
       `${base}--${variant}`,
       { [`${base}--nav`]: nav },
       { [`${base}--horizontal`]: horizontal },
+      { [`${base}--title-center`]: titleCentered },
+      { [`${base}--fill`]: isWindow && fill },
     ]"
     :aria-label="ariaLabel"
   >
     <div v-if="isWindow" :class="`${base}__titlebar`">
-      <h3 :class="`${base}__title`">{{ title }}</h3>
-      <!-- No controls inside a nav card: it is one link already -->
-      <div v-if="$slots.titlebar && !nav" :class="`${base}__titlebar-actions`">
-        <slot name="titlebar" />
-      </div>
+      <template v-for="part in titlebarParts" :key="part">
+        <h3 v-if="part === 'title'" :class="`${base}__title`">{{ title }}</h3>
+        <div
+          v-else-if="part === 'actions' && $slots.titlebar && !nav"
+          :class="`${base}__titlebar-actions`"
+        >
+          <slot name="titlebar" />
+        </div>
+        <button
+          v-else-if="part === 'close'"
+          :class="[
+            `${base}__close`,
+            { [`${base}__close--box`]: closeIcon === 'box' },
+          ]"
+          type="button"
+          :aria-label="closeLabel"
+          @click="emit('close')"
+        >
+          <template v-if="closeIcon !== 'box'">&times;</template>
+        </button>
+      </template>
     </div>
 
     <div v-if="$slots.media || image" :class="`${base}__media`">
@@ -177,6 +217,52 @@
       flex-shrink: 0;
       align-items: center;
       gap: tokens.space('xs');
+    }
+
+    &__close {
+      @include tokens.window-close;
+
+      flex-shrink: 0;
+      font-size: tokens.font-size('lg');
+      color: tokens.color('text');
+    }
+
+    &__close--box {
+      @include tokens.window-close-box;
+    }
+
+    &--title-center > &__titlebar {
+      @include tokens.window-titlebar-centered('.#{$prefix}-card__title');
+    }
+
+    // Fill: as high as the container, and the body takes what is left
+    &--fill {
+      height: 100%;
+      min-height: 0;
+
+      > .#{$prefix}-card__titlebar,
+      > .#{$prefix}-card__media {
+        flex-shrink: 0;
+      }
+
+      > .#{$prefix}-card__content {
+        flex: 1 1 0;
+        gap: 0;
+        min-height: 0;
+        padding: 0;
+      }
+
+      > .#{$prefix}-card__content > .#{$prefix}-card__body {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: auto;
+      }
+
+      // Text around the body keeps its distance to the frame
+      > .#{$prefix}-card__content > .#{$prefix}-card__subheading,
+      > .#{$prefix}-card__content > .#{$prefix}-card__footer {
+        padding: tokens.space('sm') tokens.space('md');
+      }
     }
 
     // Navigation card

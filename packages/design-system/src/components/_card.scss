@@ -111,6 +111,54 @@
     gap: var(--space-xs);
   }
 
+  .card__close {
+    @include mx.window-close;
+
+    flex-shrink: 0;
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+  }
+
+  // Empty square box instead of the &times;. Leave the button empty and keep
+  // its aria-label.
+  .card__close--box {
+    @include mx.window-close-box;
+  }
+
+  &.card--title-center > .card__titlebar {
+    @include mx.window-titlebar-centered('.card__title');
+  }
+
+  // Fill: as high as the container, and the body takes what is left
+  &.card--fill {
+    height: 100%;
+    min-height: 0;
+
+    > .card__titlebar,
+    > .card__media {
+      flex-shrink: 0;
+    }
+
+    > .card__content {
+      flex: 1 1 0;
+      gap: 0;
+      min-height: 0;
+      padding: 0;
+    }
+
+    > .card__content > .card__body {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: auto;
+    }
+
+    // Text around the body keeps its distance to the frame
+    > .card__content > .card__subheading,
+    > .card__content > .card__footer {
+      padding: var(--space-sm) var(--space-md);
+    }
+  }
+
   &.card--nav:hover,
   &.card--nav:focus-visible {
     box-shadow: var(--shadow-hard);

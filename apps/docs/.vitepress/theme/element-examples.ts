@@ -31,6 +31,13 @@ export const elementExamples: Record<string, string> = {
 
   'el-btn-negative': `<button class="btn-negative">Delete Account</button>`,
 
+  'el-btn-raised': `<div class="buttons-raised cluster">
+  <button class="btn-primary">Save</button>
+  <button class="btn-secondary">Save Draft</button>
+  <button class="btn-outlined">Cancel</button>
+  <button class="btn-negative">Delete</button>
+</div>`,
+
   'el-btn-unstyled': `<span>This is a <button class="btn-unstyled" style="color: var(--color-primary); text-decoration: underline">button that looks like a link</button> inside text.</span>`,
 
   'el-size-selector': `<div class="size-selector">

@@ -69,6 +69,30 @@
   background: var(--window-title-background, transparent);
 }
 
+/// Close button in a title bar: a bare button of at least 24 by 24 px.
+/// Shared by the window card and the modal.
+@mixin window-close {
+  min-width: 24px;
+  min-height: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: func.color('text-secondary');
+  font-size: func.font-size('xl');
+  line-height: 1;
+  padding: func.space('xs');
+  border-radius: func.radius('sm');
+
+  &:hover {
+    color: func.color('text');
+  }
+
+  &:focus-visible {
+    outline: 2px solid func.color('focus');
+    outline-offset: 2px;
+  }
+}
+
 /// Close button drawn as an empty square box. --titlebar-close-size sets the
 /// side of the box (default 0.75rem); the button around it keeps its own size.
 /// The box is filled, so title bar stripes do not show through it, and its line

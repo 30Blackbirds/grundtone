@@ -82,6 +82,47 @@ hard offset shadow (no blur) and the theme radius.
 </template>
 ```
 
+#### Close button, centred title and filled body {#window-options}
+
+These apply to `variant="window"` only. The title bar options are the same as those of the
+[window modal](/vue/modal#title-bar-options).
+
+```vue
+<script setup>
+import { ref } from 'vue';
+const open = ref(true);
+</script>
+
+<template>
+  <div style="height: 20rem">
+    <GTCard
+      v-if="open"
+      variant="window"
+      title="Notes"
+      closable
+      close-label="Close notes"
+      close-position="start"
+      close-icon="box"
+      title-align="center"
+      fill
+      @close="open = false"
+    >
+      <NotesEditor />
+    </GTCard>
+  </div>
+</template>
+```
+
+- `closable` adds a close button that emits `close`. The card does not hide itself, so remove it in
+  the handler and move focus to a sensible place.
+- `close-position="start"` puts the button before the title, also in the tab order.
+- `close-icon="box"` draws an empty square box instead of a cross. `--titlebar-close-size` (default
+  `0.75rem`) sets its side; the button itself is at least 24 by 24 px.
+- `title-align="center"` centres the title in the whole bar. The `titlebar` slot then sits on the
+  side opposite the close button.
+- `fill` makes the card as high as its container, which needs a height. The body fills what is left
+  below the title bar, without padding, and scrolls inside the window.
+
 The window uses only theme tokens, so it is restyled entirely through `createTheme()` — no CSS
 overrides:
 
@@ -183,6 +224,18 @@ A card has no intrinsic width — it fills its container. Control width through 
 | `imageAlt` | `string` | — | Image alt text |
 | `imageAspect` | `string` | — | Image aspect ratio CSS value |
 | `ariaLabel` | `string` | — | Accessible label |
+| `closable` | `boolean` | `false` | Window: close button in the title bar (not in nav cards) |
+| `closeLabel` | `string` | `'Close'` | Window: accessible label for the close button |
+| `closePosition` | `'start' \| 'end'` | `'end'` | Window: side of the title bar the close button sits on |
+| `closeIcon` | `'cross' \| 'box'` | `'cross'` | Window: a cross or an empty square box |
+| `titleAlign` | `'start' \| 'center'` | `'start'` | Window: title at the start of the bar or centred |
+| `fill` | `boolean` | `false` | Window: as high as the container, with a body without padding |
+
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `close` | — | The close button was activated |
 
 ## Slots
 
@@ -218,6 +271,10 @@ A card has no intrinsic width — it fills its container. Control width through 
 | `.gt-card--window` | Window variant |
 | `.gt-card__titlebar` | Window title bar |
 | `.gt-card__titlebar-actions` | Controls in the window title bar |
+| `.gt-card__close` | Close button in the window title bar |
+| `.gt-card__close--box` | Close button drawn as an empty square box |
+| `.gt-card--title-center` | Window with a centred title |
+| `.gt-card--fill` | Window as high as its container, body without padding |
 | `.gt-card--nav` | Navigation card |
 | `.gt-card--horizontal` | Horizontal layout |
 | `.gt-card__media` | Image/media wrapper |

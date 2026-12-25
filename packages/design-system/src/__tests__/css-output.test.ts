@@ -351,6 +351,16 @@ describe('desk, striped title bars and the rise animation', () => {
     ).toContain('grid-column: 2');
   });
 
+  it('gives a window card the title bar options of the window modal', () => {
+    expect(
+      rule('.card--window.card--title-center > .card__titlebar'),
+    ).toContain('display: grid');
+    expect(rule('.card--window .card__close--box::before')).toBe(
+      rule('.modal__dialog--window .modal__close--box::before'),
+    );
+    expect(rule('.modal__close')).toContain('min-width: 24px');
+  });
+
   it('draws the modal backdrop with the backdrop colour token', () => {
     expect(rule('.modal')).toContain('background: var(--color-modal-backdrop)');
   });

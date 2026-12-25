@@ -7,6 +7,13 @@ import Button from './Button.vue';
 const BASE = 'gt-btn';
 
 describe('Button', () => {
+  it('is raised only when asked', () => {
+    expect(mount(Button).classes()).not.toContain('gt-btn--raised');
+    expect(mount(Button, { props: { raised: true } }).classes()).toContain(
+      'gt-btn--raised',
+    );
+  });
+
   // Rendering
   it('renders with default props', () => {
     const wrapper = mount(Button, { slots: { default: 'Click me' } });

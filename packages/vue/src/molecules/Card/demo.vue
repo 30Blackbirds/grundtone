@@ -54,6 +54,39 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Window with close box, centred title and filled body</h3>
+      <div class="max-w-sm" style="height: 14rem">
+        <GTCard
+          variant="window"
+          title="Notes"
+          closable
+          close-label="Close notes"
+          close-position="start"
+          close-icon="box"
+          title-align="center"
+          fill
+        >
+          <textarea
+            aria-label="Notes"
+            style="
+              display: block;
+              box-sizing: border-box;
+              width: 100%;
+              height: 100%;
+              padding: 1rem;
+              border: 0;
+              background: transparent;
+              color: inherit;
+              font: inherit;
+              resize: none;
+            "
+            value="The body fills the window, without padding."
+          />
+        </GTCard>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Window</h3>
       <div class="max-w-sm">
         <GTCard variant="window" title="System settings">
