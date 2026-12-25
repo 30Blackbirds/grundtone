@@ -124,7 +124,10 @@ export interface WeekCalendarProps {
   labels?: WeekCalendarLabelsInput;
   /** Builds the toolbar heading; default "Week 51 · Dec 14 – 20" */
   heading?: (context: WeekCalendarHeadingContext) => string;
-  /** Accessible name of an event; default time, title, subtitle, tag, state */
+  /**
+   * Accessible name of an event; default time, title, subtitle, tag, state.
+   * Keep the visible text in it, in the same order (`time` is as shown).
+   */
   eventLabel?: (event: WeekCalendarEvent, time: string) => string;
   /** Shape of the tag chip on an event, as GTTag's `shape` */
   tagShape?: TagShape;

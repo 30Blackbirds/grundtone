@@ -91,7 +91,18 @@ The default heading then reads `Uge 51 · 14.–20. dec.`.
 </GTWeekCalendar>
 ```
 
-The slot replaces the content of the event button; the button and its accessible name stay.
+The slot replaces the content of the event button; the button and its accessible name stay. The name
+must hold the text you show, in the same order, so people can say what they see (WCAG 2.5.3). If you
+show something other than time, title, subtitle and tag, build the name with `eventLabel`:
+
+```vue
+<GTWeekCalendar
+  :events="events"
+  :event-label="(event, time) => `${event.title} ${time}, ${event.state ?? 'confirmed'}`"
+>
+  <template #event="{ event, time }">{{ event.title }} {{ time }}</template>
+</GTWeekCalendar>
+```
 
 ## Props
 
@@ -112,7 +123,7 @@ The slot replaces the content of the event button; the button and its accessible
 | `selectable` | `boolean` | `false` | Slots emit `select-slot` |
 | `labels` | `WeekCalendarLabelsInput` | English | Every visible and accessible text |
 | `heading` | `(context) => string` | week number and range | Toolbar heading |
-| `eventLabel` | `(event, time) => string` | time, title, subtitle, tag, state | Accessible name of an event |
+| `eventLabel` | `(event, time) => string` | time, title, subtitle, tag, state | Accessible name of an event; `time` is the text shown, e.g. `10–18` |
 | `tagShape` | `'pill' \| 'square'` | `'pill'` | Shape of an event's tag chip, as [`GTTag`](/vue/tag)'s `shape` |
 
 `state` is `'confirmed'` (solid bar, the default), `'pending'` (dashed outline) or `'held'` (muted
@@ -174,7 +185,8 @@ The same tokens colour the chips in the month view.
   a cell. One cell is in the tab order; the arrow keys move between days and slots, Home and End go
   to the first and last day, Ctrl+Home and Ctrl+End to the first and last slot. In the narrow,
   sideways layout Left and Right move through time and Up and Down between days, as they look.
-- Events are buttons in the cell they start in, with the state in their name. A hidden list repeats
+- A cell is named by its content: day and hour, then the day marker and the events that start in it.
+- Events are buttons in the cell they start in. Their name holds the visible text and the state. A hidden list repeats
   each day's bookings, or its day marker, so a screen reader can read a day straight through.
 - The heading is a polite live region, so moving to another week is announced.
 - The current-time line is hidden from assistive technology.

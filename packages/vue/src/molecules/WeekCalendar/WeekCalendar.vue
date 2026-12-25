@@ -171,17 +171,19 @@
   const hhmm = (minutes: number) =>
     `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
 
-  function clockTime(date: Date, short: boolean) {
+  function clockTime(date: Date) {
     const { hour, minute } = zonedParts(date, tz.value);
-    return short && minute === 0 ? String(hour) : hhmm(hour * 60 + minute);
+    return minute === 0 ? String(hour) : hhmm(hour * 60 + minute);
   }
-  /** "10–18" when on the hour; `full` gives "10:00–18:00". */
-  function timeRange(event: WeekCalendarEvent, full = false) {
-    return `${clockTime(event.start, !full)}–${clockTime(event.end, !full)}`;
+  /** "10–18" when on the hour, else "10:30–12". */
+  function timeRange(event: WeekCalendarEvent) {
+    return `${clockTime(event.start)}–${clockTime(event.end)}`;
   }
 
+  // Holds the visible text in the same order (WCAG 2.5.3), so the time is the
+  // one shown on the event.
   function accessibleName(event: WeekCalendarEvent) {
-    const time = timeRange(event, true);
+    const time = timeRange(event);
     if (props.eventLabel) return props.eventLabel(event, time);
     return [
       time,
@@ -645,17 +647,17 @@
             :data-col="c"
             :data-row="hour.slot"
             :tabindex="tabIndex(c, hour.slot)"
-            :aria-label="`${col.label}, ${hour.label}`"
             :class="[`${base}__cell`, { [`${base}__cell--today`]: col.today }]"
             :style="{ '--gt-wc-col': c, '--gt-wc-row': hour.slot }"
             @click.self="activateCell(c, hour.slot)"
           >
+            <!-- Named by its content, so the marker and the events count. -->
+            <span class="sr-only">{{ col.label }}, {{ hour.label }}</span
+            >{{ ' ' }}
             <span
               v-if="hour.slot === 0 && col.marker"
               :class="`${base}__marker`"
-              aria-hidden="true"
-              >{{ col.marker }}</span
-            >
+              >{{ col.marker }}</span>{{ ' ' }}
             <button
               v-for="placed in eventsIn(col.placed, hour.slot)"
               :key="placed.event.id"
@@ -675,17 +677,17 @@
                 :event="placed.event"
                 :time="timeRange(placed.event)"
               >
+                <!-- The spaces keep the parts apart as words. -->
                 <span :class="`${base}__time`">{{
                   timeRange(placed.event)
-                }}</span>
+                }}</span>{{ ' ' }}
                 <span v-if="placed.event.title" :class="`${base}__title`">{{
                   placed.event.title
-                }}</span>
+                }}</span>{{ ' ' }}
                 <span
                   v-if="placed.event.subtitle"
                   :class="`${base}__subtitle`"
-                  >{{ placed.event.subtitle }}</span
-                >
+                  >{{ placed.event.subtitle }}</span>{{ ' ' }}
                 <span
                   v-if="placed.event.tag"
                   :class="[
