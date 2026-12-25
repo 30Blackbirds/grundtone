@@ -1,5 +1,18 @@
 # @grundtone/design-system
 
+## 3.13.1 - 2026-12-25
+
+### Patch Changes
+
+- [#475](https://github.com/30Blackbirds/grundtone/pull/475)
+  [`37b4610`](https://github.com/30Blackbirds/grundtone/commit/37b4610996fdedc874bbc51c8a77b0edfb133dae)
+  Thanks [@allanasp](https://github.com/allanasp)! - Doc comments for the validators, `sleep`, the
+  default theme constants, and the SCSS mixins and functions that had none, so editors and the MCP
+  server can describe them. No change in behaviour or CSS.
+- Updated dependencies
+  [[`37b4610`](https://github.com/30Blackbirds/grundtone/commit/37b4610996fdedc874bbc51c8a77b0edfb133dae)]:
+  - @grundtone/core@3.13.1
+
 ## 3.13.0 - 2026-12-25
 
 ### Minor Changes

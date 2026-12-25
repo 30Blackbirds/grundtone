@@ -1,5 +1,27 @@
 # @grundtone/mcp
 
+## 0.5.0 - 2026-12-25
+
+### Minor Changes
+
+- [#475](https://github.com/30Blackbirds/grundtone/pull/475)
+  [`37b4610`](https://github.com/30Blackbirds/grundtone/commit/37b4610996fdedc874bbc51c8a77b0edfb133dae)
+  Thanks [@allanasp](https://github.com/allanasp)! - The server now covers the whole design system.
+  Three new tools: `grundtone_search_css` finds the CSS classes, with declarations, breakpoint
+  prefixes and optional custom properties; `grundtone_search_scss` finds the SCSS mixins and
+  functions; `grundtone_search_exports` finds the helper functions, composables, constants and types
+  of `@grundtone/utils`, `@grundtone/core` and `@grundtone/vue`, with signatures.
+  `grundtone_list_tokens` also gives the dark value of each colour. A search puts a match in the
+  name before one in the description. `typescript` is no longer installed with the package.
+
+### Patch Changes
+
+- [#474](https://github.com/30Blackbirds/grundtone/pull/474)
+  [`9d8c65f`](https://github.com/30Blackbirds/grundtone/commit/9d8c65fabc69fa2ceba919e18bcee55a5fc02ffb)
+  Thanks [@allanasp](https://github.com/allanasp)! - The catalog knows the window card options of
+  `GTCard` (`closable`, `closePosition`, `closeIcon`, `closeLabel`, `titleAlign`, `fill` and the
+  `close` event), `raised` on `GTButton` and the `--button-raise` token.
+
 ## 0.4.2 - 2026-12-25
 
 ### Patch Changes
