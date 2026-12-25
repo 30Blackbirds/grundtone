@@ -1,5 +1,24 @@
 # @grundtone/vue
 
+## 3.15.0 - 2026-12-25
+
+### Minor Changes
+
+- [#478](https://github.com/30Blackbirds/grundtone/pull/478)
+  [`52731e3`](https://github.com/30Blackbirds/grundtone/commit/52731e30c1f5a9432e4e619b762e8037bd4f2395)
+  Thanks [@allanasp](https://github.com/allanasp)! - - The dialog defaults can carry `closeLabel`,
+  so a translated app names the close button of every dialog once.
+  - `GTTabs` has `beforeChange`, asked before another tab is chosen. Return `false`, or a promise of
+    it, to stay, for example while a dialog asks about unsaved changes.
+  - `GTSortableList` has `selected`, which marks a row, and `hideMoves`, which leaves out the Move
+    up and Move down buttons. The grip and its keys keep working.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`52731e3`](https://github.com/30Blackbirds/grundtone/commit/52731e30c1f5a9432e4e619b762e8037bd4f2395)]:
+  - @grundtone/design-system@3.15.0
+
 ## 3.14.0 - 2026-12-25
 
 ### Minor Changes
