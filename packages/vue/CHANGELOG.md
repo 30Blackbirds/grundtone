@@ -1,5 +1,24 @@
 # @grundtone/vue
 
+## 3.16.1 - 2026-12-25
+
+### Patch Changes
+
+- [#486](https://github.com/30Blackbirds/grundtone/pull/486)
+  [`d6cf77a`](https://github.com/30Blackbirds/grundtone/commit/d6cf77a4ea2e528122b05b06cc9d594e345bb1bd)
+  Thanks [@allanasp](https://github.com/allanasp)! - Escape closes a modal after a click inside it.
+  A click on text in `GTModal` or `GTCommandPalette`, or on a button in Safari, moved focus to the
+  page behind the dialog, and Escape and Tab stopped working there. The dialog now keeps the focus.
+
+  `createFocusTrap` and the modal behaviour of `@grundtone/design-system` also bring focus back when
+  Safari passes over the buttons and Tab leaves the dialog, and they hold focus in a dialog that has
+  nothing to focus.
+
+- Updated dependencies
+  [[`d6cf77a`](https://github.com/30Blackbirds/grundtone/commit/d6cf77a4ea2e528122b05b06cc9d594e345bb1bd)]:
+  - @grundtone/utils@3.16.1
+  - @grundtone/design-system@3.16.1
+
 ## 3.16.0 - 2026-12-25
 
 ### Minor Changes
