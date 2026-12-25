@@ -64,6 +64,40 @@ Confirm does **not** close the dialog. The parent closes it when the action is d
 
 ---
 
+### Type a name to confirm
+
+Bind `confirm-disabled` to keep the confirm button disabled until the content of the default slot is
+right. Cancel, Escape and close keep working. `initial-focus` puts the focus in the field on open;
+without it, the first focusable element gets it.
+
+```vue
+<script setup>
+  import { ref } from 'vue';
+  const props = defineProps({ projectName: String });
+  const open = ref(false);
+  const typed = ref('');
+</script>
+
+<template>
+  <GTConfirmDialog
+    v-model:open="open"
+    title="Delete project?"
+    message="The project and all its versions are deleted. This cannot be undone."
+    confirm-label="Delete"
+    destructive
+    :confirm-disabled="typed !== props.projectName"
+    initial-focus="input"
+    @confirm="remove"
+  >
+    <GTInput v-model="typed" :label="`Type ${props.projectName} to confirm`" />
+  </GTConfirmDialog>
+</template>
+```
+
+Clear `typed` when the dialog closes, so the next one starts disabled.
+
+---
+
 ### Window variant
 
 The dialog takes the same `variant`, `transition`, `close-position`, `close-icon` and `title-align`
@@ -101,12 +135,14 @@ The built-in texts are English. Pass Danish ones as props:
 | `cancelLabel` | `string` | `'Cancel'` | Cancel button label |
 | `closeLabel` | `string` | `'Close'` | Accessible name of the close button |
 | `destructive` | `boolean` | `false` | Render the confirm button in the negative variant |
+| `confirmDisabled` | `boolean` | `false` | Disables the confirm button, e.g. until a name is typed in the default slot |
 | `loading` | `boolean` | `false` | Spinner on confirm; cancel is disabled while it runs |
 | `variant` | `'default' \| 'window'` | `'default'` | As on [Modal](/vue/modal#props) |
 | `transition` | `ModalTransition` | `'scale'` | As on [Modal](/vue/modal#transitions) |
 | `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
 | `closeIcon` | `'cross' \| 'box'` | `'cross'` | Icon of the close button (window variant) |
 | `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
+| `initialFocus` | `string` | — | Selector of the element to focus on open, as on [Modal](/vue/modal#props) |
 
 ## Events
 
@@ -127,4 +163,5 @@ The built-in texts are English. Pass Danish ones as props:
 ## Accessibility
 
 - Inherits [Modal](/vue/modal)'s dialog semantics, focus trap and Escape handling
+- With `confirmDisabled`, say in the content what is needed: a disabled button cannot be focused and does not explain itself
 - State the consequence in `title` or `message`, and name the action on the button ("Delete", not "OK")
