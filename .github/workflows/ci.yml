@@ -114,6 +114,9 @@ jobs:
       - name: Error page ships with the generated site
         run: node scripts/assert-error-page.mjs apps/web/.output/public
 
+      - name: No source maps in the generated site
+        run: node scripts/assert-no-source-maps.mjs apps/web/.output/public
+
       # Koeres EFTER build, fordi den maaler den BYGGEDE stylesheet. Kilden
       # fortaeller hvad nogen skrev; kun resultatet fortaeller, hvad der endte
       # med at vaere defineret. En `var(--x)` uden fallback og uden definition

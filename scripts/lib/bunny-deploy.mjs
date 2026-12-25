@@ -128,6 +128,9 @@ export function uploadOrder(files, pathOf) {
  * without scripts (measured 2026-12-21). Every deploy uploads all current
  * files again, so `lastChanged` is the last deploy an asset was part of.
  *
+ * Source maps are the exception: no page asks for them and they should not be
+ * public, so they go at once.
+ *
  * @param {{path: string, lastChanged: string}[]} remote
  * @param {Set<string>} current  paths this deploy uploaded
  * @param {number} now           epoch milliseconds
@@ -137,7 +140,7 @@ export function deletableFiles(remote, current, now) {
   return remote
     .filter(({ path }) => !current.has(path))
     .filter(({ path, lastChanged }) => {
-      if (!isHashedAsset(path)) return true;
+      if (path.endsWith('.map') || !isHashedAsset(path)) return true;
       // Bunny sends UTC without a zone suffix. An unreadable date keeps the file.
       const changed = Date.parse(`${lastChanged.replace(/Z$/, '')}Z`);
       return now - changed > KEEP_ASSETS_MS;

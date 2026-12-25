@@ -133,7 +133,9 @@ export default defineNuxtConfig({
   // 'hidden': emit client source maps for the Sentry upload without
   // referencing them from the served bundles. Without this the upload has
   // nothing to work with and stack traces point at minified output.
-  sourcemap: { client: 'hidden' },
+  // Only with Sentry on: its module is also what deletes the maps after the
+  // build, so without it every map was published (measured 2026-12-25).
+  sourcemap: { client: sentryDsn ? 'hidden' : false },
   sentry: {
     // 🔴 Off by default. The plugin otherwise sends build-time telemetry to
     // Sentry on every build — an outbound third-party data flow that arrived
@@ -153,7 +155,7 @@ export default defineNuxtConfig({
       // The maps exist ONLY for Sentry. The site is served as static files
       // from edge storage, so a shipped .map is a public source disclosure —
       // stricter here than for a private SaaS. `true` removes them even when
-      // the upload is skipped.
+      // the upload is skipped. scripts/assert-no-source-maps.mjs checks it.
       delete: true,
     },
   },
