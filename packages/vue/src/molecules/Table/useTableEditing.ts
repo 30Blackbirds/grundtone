@@ -116,6 +116,9 @@ export function useTableEditing(options: TableEditingOptions) {
     let settled = false;
     let rejected: string | undefined;
     const fail = (message: string) => {
+      // The row may have been moved while the save was under way.
+      const now = options.rows().indexOf(row);
+      if (now >= 0) target.rowIndex = now;
       if (!settled) {
         rejected = message;
       } else if (editing.value) {

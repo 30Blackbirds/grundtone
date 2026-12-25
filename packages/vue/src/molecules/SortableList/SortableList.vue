@@ -1,9 +1,9 @@
 <script setup lang="ts" generic="T extends SortableItem">
-  import { computed, nextTick, ref, useId, watch } from 'vue';
+  import { computed, nextTick, ref, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../../atoms/Icon';
   import { sortableGlyphs as icons } from './glyphs';
-  import { dropIndex, moveItem } from './reorder';
+  import { useReorder } from './useReorder';
   import type {
     SortableAnnounceContext,
     SortableItem,
@@ -42,138 +42,49 @@
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-sortable-list`);
-  const uid = `sortable-${useId()}`;
 
   const source = computed(() => props.modelValue ?? props.items ?? []);
   const order = ref<T[]>([...source.value]) as { value: T[] };
   watch(source, items => (order.value = [...items]));
 
-  type Control = 'handle' | 'up' | 'down';
-  type Drag = { key: unknown; from: number; pointerId: number };
-  const drag = ref<Drag | null>(null);
-  /** The order while a row is dragged, not yet committed. */
-  const preview = ref<T[] | null>(null) as { value: T[] | null };
-  const shown = computed(() => preview.value ?? order.value);
   const message = ref('');
-
   const rootRef = ref<HTMLElement | null>(null);
-  const rows = new Map<unknown, HTMLElement>();
 
   const keyOf = (item: T) => item[props.itemKey] as PropertyKey;
   const isSelected = (item: T) =>
     props.selected !== undefined && keyOf(item) === props.selected;
-  const textId = (index: number) => `${uid}-text-${index}`;
 
   function textOf(item: T): string {
     if (props.itemText) return props.itemText(item);
     return String(item.label ?? item.name ?? keyOf(item));
   }
 
-  /** Function ref that keeps `rows` in step with the rendered rows. */
-  const rowRef = (key: unknown) => (el: unknown) => {
-    if (el instanceof HTMLElement) rows.set(key, el);
-    else rows.delete(key);
-  };
-
-  async function announce(item: T, position: number) {
-    // Cleared first, so the same text twice is read twice.
-    message.value = '';
-    await nextTick();
-    message.value = props.announce({
-      item,
-      text: textOf(item),
-      position,
-      total: order.value.length,
+  const { shown, drag, isDragging, textId, rowRef, grip, up, down } =
+    useReorder<T>({
+      items: () => order.value,
+      keyOf,
+      textOf,
+      root: rootRef,
+      disabled: () => props.disabled,
+      hideMoves: () => props.hideMoves,
+      labels: () => ({
+        handle: props.handleLabel,
+        up: props.moveUpLabel,
+        down: props.moveDownLabel,
+      }),
+      block: () => base.value,
+      onMove: move => {
+        order.value = move.items;
+        emit('update:modelValue', move.items);
+        emit('reorder', move);
+      },
+      announce: async moved => {
+        // Cleared first, so the same text twice is read twice.
+        message.value = '';
+        await nextTick();
+        message.value = props.announce(moved);
+      },
     });
-  }
-
-  /** Moving a row moves its element, which drops focus: put it back. */
-  async function refocus(key: unknown, control: Control) {
-    await nextTick();
-    const row = rows.get(key);
-    const wanted = row?.querySelector<HTMLButtonElement>(
-      `.${base.value}__${control}`,
-    );
-    const target = wanted && !wanted.disabled ? wanted : null;
-    (
-      target ?? row?.querySelector<HTMLElement>(`.${base.value}__handle`)
-    )?.focus();
-  }
-
-  function commit(next: T[], from: number, to: number, control: Control) {
-    const item = next[to]!;
-    order.value = next;
-    emit('update:modelValue', next);
-    emit('reorder', { from, to, item, items: next });
-    void announce(item, to + 1);
-    void refocus(keyOf(item), control);
-  }
-
-  function move(index: number, delta: -1 | 1, control: Control) {
-    const to = index + delta;
-    if (props.disabled || to < 0 || to >= order.value.length) return;
-    commit(moveItem(order.value, index, to), index, to, control);
-  }
-
-  function onHandleKeydown(e: KeyboardEvent, index: number) {
-    if (e.key === 'Escape' && drag.value) {
-      e.preventDefault();
-      endDrag(false);
-      return;
-    }
-    if (!e.altKey) return;
-    const delta = { ArrowUp: -1, ArrowDown: 1 }[e.key] as -1 | 1 | undefined;
-    if (!delta) return;
-    e.preventDefault();
-    move(index, delta, 'handle');
-  }
-
-  // ── Pointer drag (mouse, touch, pen) ─────────────────────────────────────
-  // The grip captures the pointer, so its moves arrive even off the row. The
-  // rows are measured by offsetTop, which the move animation's transforms
-  // leave alone.
-
-  function onPointerdown(e: PointerEvent, index: number) {
-    if (props.disabled || drag.value || e.button !== 0) return;
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    drag.value = {
-      key: keyOf(order.value[index]!),
-      from: index,
-      pointerId: e.pointerId,
-    };
-  }
-
-  function onPointermove(e: PointerEvent) {
-    const d = drag.value;
-    if (!d || e.pointerId !== d.pointerId || !rootRef.value) return;
-    const list = shown.value;
-    const current = list.findIndex(item => keyOf(item) === d.key);
-    const rects = list.map(item => {
-      const el = rows.get(keyOf(item));
-      return { top: el?.offsetTop ?? 0, height: el?.offsetHeight ?? 0 };
-    });
-    const y = e.clientY - rootRef.value.getBoundingClientRect().top;
-    const to = dropIndex(y, rects, current);
-    if (to !== current) preview.value = moveItem(list, current, to);
-  }
-
-  function endDrag(keep: boolean) {
-    const d = drag.value;
-    const next = preview.value;
-    drag.value = null;
-    preview.value = null;
-    if (!d || !keep || !next) return;
-    const to = next.findIndex(item => keyOf(item) === d.key);
-    if (to !== d.from) commit(next, d.from, to, 'handle');
-  }
-
-  function onPointerup(e: PointerEvent) {
-    if (drag.value?.pointerId === e.pointerId) endDrag(true);
-  }
-
-  function onPointercancel(e: PointerEvent) {
-    if (drag.value?.pointerId === e.pointerId) endDrag(false);
-  }
 </script>
 
 <template>
@@ -202,27 +113,12 @@
           `${base}__item`,
           {
             [`${base}__item--selected`]: isSelected(item),
-            [`${base}__item--dragging`]: drag?.key === keyOf(item),
+            [`${base}__item--dragging`]: isDragging(item),
           },
         ]"
         :aria-current="isSelected(item) || undefined"
       >
-        <button
-          type="button"
-          :class="`${base}__handle`"
-          :aria-label="handleLabel"
-          :aria-describedby="textId(index)"
-          :aria-keyshortcuts="
-            hideMoves ? 'Alt+ArrowUp Alt+ArrowDown' : undefined
-          "
-          :disabled="disabled"
-          @pointerdown="onPointerdown($event, index)"
-          @pointermove="onPointermove"
-          @pointerup="onPointerup"
-          @pointercancel="onPointercancel"
-          @lostpointercapture="onPointercancel"
-          @keydown="onHandleKeydown($event, index)"
-        >
+        <button v-bind="grip(index)">
           <GTIcon :icon="icons.grip" size="sm" />
         </button>
         <span :id="textId(index)" hidden>{{ textOf(item) }}</span>
@@ -236,24 +132,10 @@
           >
         </div>
         <div v-if="!hideMoves" :class="`${base}__moves`">
-          <button
-            type="button"
-            :class="`${base}__up`"
-            :aria-label="moveUpLabel"
-            :aria-describedby="textId(index)"
-            :disabled="disabled || index === 0"
-            @click="move(index, -1, 'up')"
-          >
+          <button v-bind="up(index)">
             <GTIcon :icon="icons.up" size="sm" />
           </button>
-          <button
-            type="button"
-            :class="`${base}__down`"
-            :aria-label="moveDownLabel"
-            :aria-describedby="textId(index)"
-            :disabled="disabled || index === shown.length - 1"
-            @click="move(index, 1, 'down')"
-          >
+          <button v-bind="down(index)">
             <GTIcon :icon="icons.down" size="sm" />
           </button>
         </div>

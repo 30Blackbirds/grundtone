@@ -38,6 +38,15 @@
     border-bottom: none;
   }
 
+  #{$scope} .table tbody td.table__order {
+    justify-content: flex-start;
+    gap: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
   #{$scope} .table tbody td.table__empty {
     display: block;
     text-align: center;
@@ -347,6 +356,31 @@
     font-size: var(--font-size-xs);
     color: var(--color-error);
     text-align: left;
+  }
+
+  // Rows that can be moved (GTTable `reorderable`). The buttons are those of
+  // the sortable list: .sortable-list__handle, __up and __down.
+  &__order {
+    width: 1%;
+    padding-right: 0;
+    white-space: nowrap;
+  }
+
+  td.table__order {
+    padding-block: var(--space-xs);
+  }
+
+  tbody tr.table__row--dragging,
+  tbody tr.table__row--dragging:hover {
+    position: relative;
+    z-index: 1;
+    background-color: var(--color-surface-raised);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &--reordering,
+  &--reordering .sortable-list__handle {
+    cursor: grabbing;
   }
 
   // Status footer
