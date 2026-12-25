@@ -1,5 +1,16 @@
 # @grundtone/vue
 
+## 3.14.0 - 2026-12-25
+
+### Minor Changes
+
+- [#477](https://github.com/30Blackbirds/grundtone/pull/477)
+  [`9cdb9d9`](https://github.com/30Blackbirds/grundtone/commit/9cdb9d94d796541b6a58f45d51554ecd8fc18496)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTConfirmDialog` has `confirmDisabled`, which
+  keeps the confirm button disabled until the parent allows it, for example until a name is typed in
+  the default slot. Cancel, Escape and close keep working. `initialFocus` puts the focus in a field
+  when the dialog opens, as on `GTModal`.
+
 ## 3.13.1 - 2026-12-25
 
 ### Patch Changes
