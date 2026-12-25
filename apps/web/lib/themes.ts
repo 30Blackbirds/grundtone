@@ -94,6 +94,7 @@ export const themes = {
     theme: resotone.light,
     variables: {
       '--desk-dot-gap': '8px',
+      '--titlebar-height': '28px',
       '--titlebar-stripe-offset': '2px',
       '--titlebar-stripe-width': '1px',
       '--titlebar-gap-width': '2px',

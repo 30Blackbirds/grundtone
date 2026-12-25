@@ -27,8 +27,8 @@
         it changes.
       </template>
       <template v-if="entry.windows">
-        Two things go beyond the theme object: the spacing of the desk dots and
-        title bar stripes is set as plain CSS variables, and the cards use
+        Two things go beyond the theme object: the desk dots and title bars are
+        sized with plain CSS variables, and the cards use
         <code>variant="window"</code>.
       </template>
     </p>

@@ -190,7 +190,8 @@
   list-style: none;
 }
 
-.tokendiff__item {
+.tokendiff__list > .tokendiff__item {
+  margin: 0;
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
