@@ -19,7 +19,7 @@
 
 ## Related Issues
 
-<!-- Please link any related issues or discussions -->
+<!-- Optional: link related issues or discussions -->
 
 - Fixes #(issue number)
 - Relates to #(issue number)
