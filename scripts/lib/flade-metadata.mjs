@@ -142,6 +142,7 @@ export function checkFladeMetadata(files, existsInOutput) {
 
   for (const { rel, html } of routeFiles) {
     const fail = msg => errors.push(`${rel}: ${msg}`);
+    if (!/<html[^>]* lang="[a-z]/.test(html)) fail('no language on <html>');
     const canonical = checkCanonical(html, fail);
     checkOgUrl(html, canonical, fail);
     checkRequiredOg(html, fail);

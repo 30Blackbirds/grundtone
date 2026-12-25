@@ -3,7 +3,14 @@
 // (infra/docs/MASTER-PLAN.md #3: apex via PullZone/Flatten-record).
 // studio.grundtone.com serves /studio — edge-rule/redirect until it warrants
 // its own build.
-import { OG_DESCRIPTION, OG_TITLE } from './lib/seo';
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_DESCRIPTION,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  OG_TITLE,
+} from './lib/seo';
 
 // ─── Sentry: declare the branch OUT LOUD, and ship nothing when inert ────────
 //
@@ -66,10 +73,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       // English is canonical site copy.
-      // NB: the old description mentioned "React" (web), a package that does
-      // not exist; corrected together with the language switch.
       htmlAttrs: { lang: 'en' },
-      title: 'grundtone — open source design system',
+      title: HOME_TITLE,
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         // Build sha in the HTML, so the deploy smoke test can tie "the site
@@ -78,22 +83,20 @@ export default defineNuxtConfig({
         { name: 'build-sha', content: process.env.BUILD_SHA ?? 'dev' },
         {
           name: 'description',
-          content:
-            'Open source design system for Vue/Nuxt with the same tokens theming your email templates. Token-native. Framework-agnostic. Runtime theming, no rebuild.',
+          content: HOME_DESCRIPTION,
         },
-        // Site-wide Open Graph/Twitter defaults. The copy is pinned verbatim;
-        // see lib/seo.ts for the source and for why og:image is deliberately
-        // missing. The per-route fields (canonical, og:url) cannot live here:
-        // they depend on the route and are set in the pages.
+        // Site-wide defaults for share cards. What depends on the route
+        // (canonical, og:url) is set in the pages, see lib/seo.ts.
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'grundtone' },
         { property: 'og:locale', content: 'en_US' },
         { property: 'og:title', content: OG_TITLE },
         { property: 'og:description', content: OG_DESCRIPTION },
-        // summary instead of summary_large_image: the large format shows an
-        // image we do not have yet, and an empty large card is worse than a
-        // small correct one. Switch when an og:image exists.
-        { name: 'twitter:card', content: 'summary' },
+        { property: 'og:image', content: OG_IMAGE },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: OG_IMAGE_ALT },
+        { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: OG_TITLE },
         { name: 'twitter:description', content: OG_DESCRIPTION },
       ],

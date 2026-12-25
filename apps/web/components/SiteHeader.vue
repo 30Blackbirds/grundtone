@@ -28,6 +28,9 @@
         </picture>
         <span v-if="onStudio" class="site-header__tier">Studio</span>
       </NuxtLink>
+      <a class="site-header__part-of" href="https://github.com/30Blackbirds">
+        a part of 30blackbirds
+      </a>
 
       <div class="site-header__links">
         <a href="https://docs.grundtone.dev">Docs</a>
