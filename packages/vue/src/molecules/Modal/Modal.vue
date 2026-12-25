@@ -162,6 +162,7 @@
           aria-modal="true"
           :aria-labelledby="titleId"
           :aria-label="ariaLabel"
+          tabindex="-1"
         >
           <div :class="`${base}__header`">
             <template v-for="part in headerParts" :key="part">
@@ -231,6 +232,11 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+
+      // Holds focus after a click on text in it, not a stop for Tab.
+      &:focus {
+        outline: none;
+      }
     }
 
     // Sizes. md is the previous fixed width. full fills the backdrop, whose
