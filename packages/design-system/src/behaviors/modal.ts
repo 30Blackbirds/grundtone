@@ -17,6 +17,10 @@ export class Modal extends GtComponent {
 
   protected init(): void {
     this.dialog = this.el.querySelector('.modal__dialog');
+    // Holds focus after a click on text in it, or on a button in Safari.
+    if (this.dialog && !this.dialog.hasAttribute('tabindex')) {
+      this.dialog.tabIndex = -1;
+    }
     this.closeBtn = this.el.querySelector('.modal__close');
     this.isPersistent = this.el.hasAttribute('data-persistent');
     this.previousFocus = null;
@@ -73,7 +77,7 @@ export class Modal extends GtComponent {
     // Focus trap — focus first focusable in dialog
     if (this.dialog) {
       const focusable = this.dialog.querySelectorAll<HTMLElement>(FOCUSABLE);
-      if (focusable.length > 0) focusable[0].focus();
+      (focusable[0] ?? this.dialog).focus();
     }
 
     this.el.dispatchEvent(new CustomEvent('gt:modal-open', { bubbles: true }));
@@ -125,21 +129,35 @@ export class Modal extends GtComponent {
 
     // Focus trap
     if (e.key === 'Tab' && this.dialog) {
+      const { dialog } = this;
       const focusable = Array.from(
-        this.dialog.querySelectorAll<HTMLElement>(FOCUSABLE),
+        dialog.querySelectorAll<HTMLElement>(FOCUSABLE),
       ).filter(el => el.offsetParent !== null);
-      if (focusable.length === 0) return;
+      if (focusable.length === 0) {
+        e.preventDefault();
+        return;
+      }
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      const target = e.shiftKey ? last : first;
+      const active = document.activeElement;
+      const atEdge = e.shiftKey
+        ? active === first || active === dialog
+        : active === last;
 
-      if (e.shiftKey && document.activeElement === first) {
+      if (atEdge) {
         e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+        target.focus();
+        return;
       }
+
+      // Safari passes over buttons and links by default, so Tab can leave from
+      // an element that is not at the edge. Bring focus back when it has.
+      setTimeout(() => {
+        const isOpen = this.el.getAttribute('aria-hidden') === 'false';
+        if (isOpen && !dialog.contains(document.activeElement)) target.focus();
+      });
     }
   }
 

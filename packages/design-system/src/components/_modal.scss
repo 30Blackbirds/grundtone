@@ -40,6 +40,11 @@
     margin: 0;
   }
 
+  // Holds focus after a click on text in it, not a stop for Tab.
+  &__dialog:focus {
+    outline: none;
+  }
+
   &__close {
     @include mx.window-close;
   }
