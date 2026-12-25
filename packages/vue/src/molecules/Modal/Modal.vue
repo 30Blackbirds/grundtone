@@ -15,7 +15,7 @@
   import type { ModalProps } from './types';
 
   const props = withDefaults(defineProps<ModalProps>(), {
-    closeLabel: 'Close',
+    closeLabel: undefined,
     persistent: false,
     transition: undefined,
     ariaLabel: undefined,
@@ -36,6 +36,9 @@
   const defaults = inject(GT_DIALOG_DEFAULTS_KEY, {});
   const transitionName = computed(
     () => props.transition ?? defaults.transition ?? 'scale',
+  );
+  const closeName = computed(
+    () => props.closeLabel ?? defaults.closeLabel ?? 'Close',
   );
   const isWindow = computed(
     () => (props.variant ?? defaults.variant) === 'window',
@@ -182,7 +185,7 @@
                   { [`${base}__close--box`]: closeBox },
                 ]"
                 type="button"
-                :aria-label="closeLabel"
+                :aria-label="closeName"
                 @click="handleClose"
               >
                 <template v-if="!closeBox">&times;</template>

@@ -191,6 +191,28 @@ describe('dialog defaults', () => {
     ]);
   });
 
+  it.each([
+    ['GTModal', GTModal, {}],
+    ['GTConfirmDialog', GTConfirmDialog, {}],
+    ['GTCommandPalette', GTCommandPalette, { groups: [] }],
+  ])('name the close button of %s', (_, dialog, required) => {
+    const nameOf = (props: object, defaults: DialogDefaults) =>
+      mount(dialog as typeof GTModal, {
+        props: { open: true, title: 'Settings', ...required, ...props },
+        global: {
+          stubs: { Teleport: true },
+          provide: { [GT_DIALOG_DEFAULTS_KEY as symbol]: defaults },
+        },
+      })
+        .find(`.${BASE}__close`)
+        .attributes('aria-label');
+    expect(nameOf({}, {})).toBe('Close');
+    expect(nameOf({}, { closeLabel: 'Luk' })).toBe('Luk');
+    expect(nameOf({ closeLabel: 'Fortryd' }, { closeLabel: 'Luk' })).toBe(
+      'Fortryd',
+    );
+  });
+
   it('come from provideDialogDefaults and follow a reactive object', async () => {
     const defaults = reactive<DialogDefaults>({ variant: 'window' });
     const App = defineComponent({

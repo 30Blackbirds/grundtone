@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { describe, it, expect, vi } from 'vitest';
+import { flushPromises, mount } from '@vue/test-utils';
 import Tabs from './Tabs.vue';
 import TabPanel from './TabPanel.vue';
 import { GT_ICON_REGISTRY_KEY } from '../../atoms/Icon/types';
@@ -80,6 +80,87 @@ describe('Tabs', () => {
     const tabEls = wrapper.findAll(`[role="tab"]`);
     expect(tabEls[2].classes()).toContain(`${BASE}__tab--active`);
     expect(tabEls[0].classes()).not.toContain(`${BASE}__tab--active`);
+  });
+
+  describe('beforeChange', () => {
+    const active = (w: ReturnType<typeof mountTabs>) =>
+      w.find('[aria-selected="true"]').text();
+    const buttons = (w: ReturnType<typeof mountTabs>) =>
+      w.findAll('[role="tab"]');
+
+    it('gets the wanted and the current tab, and can refuse', async () => {
+      const beforeChange = vi.fn(() => false);
+      const wrapper = mountTabs({ beforeChange });
+      await buttons(wrapper)[1].trigger('click');
+      await flushPromises();
+      expect(beforeChange).toHaveBeenCalledExactlyOnceWith('two', 'one');
+      expect(active(wrapper)).toBe('Tab One');
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined();
+    });
+
+    it.each([true, undefined])('goes on when it answers %s', async answer => {
+      const wrapper = mountTabs({ beforeChange: () => answer });
+      await buttons(wrapper)[1].trigger('click');
+      await flushPromises();
+      expect(active(wrapper)).toBe('Tab Two');
+      expect(wrapper.emitted('update:modelValue')).toEqual([['two']]);
+    });
+
+    it('waits for a promise, and moves focus only when it goes on', async () => {
+      const answers: ((go: boolean) => void)[] = [];
+      const wrapper = mount(Tabs, {
+        props: {
+          tabs,
+          beforeChange: () => new Promise<boolean>(r => answers.push(r)),
+        },
+        attachTo: document.body,
+      });
+      const [one, two] = wrapper.findAll<HTMLElement>('[role="tab"]');
+      one.element.focus();
+
+      await one.trigger('keydown', { key: 'ArrowRight' });
+      expect(active(wrapper)).toBe('Tab One');
+      answers[0](false);
+      await flushPromises();
+      expect(active(wrapper)).toBe('Tab One');
+      expect(document.activeElement).toBe(one.element);
+
+      await one.trigger('keydown', { key: 'ArrowRight' });
+      answers[1](true);
+      await flushPromises();
+      expect(active(wrapper)).toBe('Tab Two');
+      expect(document.activeElement).toBe(two.element);
+      wrapper.unmount();
+    });
+
+    it('drops a late answer to an older choice', async () => {
+      const answers: Record<string, (go: boolean) => void> = {};
+      const wrapper = mountTabs({
+        beforeChange: (to: string) =>
+          new Promise<boolean>(r => (answers[to] = r)),
+      });
+      await buttons(wrapper)[1].trigger('click');
+      await buttons(wrapper)[2].trigger('click');
+      answers.three(true);
+      answers.two(true);
+      await flushPromises();
+      expect(active(wrapper)).toBe('Tab Three');
+
+      await buttons(wrapper)[1].trigger('click');
+      await wrapper.setProps({ modelValue: 'one' });
+      answers.two(true);
+      await flushPromises();
+      expect(active(wrapper)).toBe('Tab One');
+    });
+
+    it('is not asked about the current tab or a change from outside', async () => {
+      const beforeChange = vi.fn(() => false);
+      const wrapper = mountTabs({ modelValue: 'one', beforeChange });
+      await buttons(wrapper)[0].trigger('click');
+      await wrapper.setProps({ modelValue: 'three' });
+      expect(beforeChange).not.toHaveBeenCalled();
+      expect(active(wrapper)).toBe('Tab Three');
+    });
   });
 
   it('tablist has role="tablist"', () => {

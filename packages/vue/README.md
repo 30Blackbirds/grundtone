@@ -93,8 +93,8 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `useCommandPaletteShortcut` | Toggle a palette on ⌘K / Ctrl+K                    |
 
 `provideDialogDefaults` (or `app.provide(GT_DIALOG_DEFAULTS_KEY, …)`) sets the default `variant`,
-`transition`, `closePosition`, `closeIcon` and `titleAlign` of every `GTModal`, `GTConfirmDialog`
-and `GTCommandPalette`.
+`transition`, `closePosition`, `closeIcon`, `titleAlign` and `closeLabel` of every `GTModal`,
+`GTConfirmDialog` and `GTCommandPalette`.
 
 ### Validators
 

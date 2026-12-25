@@ -68,6 +68,42 @@ function pointer(type: string, clientY: number, init: PointerEventInit = {}) {
 }
 
 describe('GTSortableList', () => {
+  it('marks the selected row and tells the slots', async () => {
+    mountList(
+      { selected: 'row-1' },
+      {
+        item: '<template #item="{ selected }"><i>{{ selected }}</i></template>',
+      },
+    );
+    const marked = () =>
+      items().map(li => [
+        li.classes('gt-sortable-list__item--selected'),
+        li.attributes('aria-current'),
+        li.find('i').text(),
+      ]);
+    const off = [false, undefined, 'false'];
+    const on = [true, 'true', 'true'];
+    expect(marked()).toEqual([off, on, off, off]);
+    await downs()[1].trigger('click');
+    expect(marked()).toEqual([off, off, on, off]);
+    await wrapper.setProps({ selected: undefined });
+    expect(marked()).toEqual([off, off, off, off]);
+  });
+
+  it('can leave out the move buttons and still moves by keyboard', async () => {
+    mountList({ hideMoves: true });
+    expect([...ups(), ...downs()]).toEqual([]);
+    const grip = handles()[0];
+    expect(grip.attributes('aria-keyshortcuts')).toBe(
+      'Alt+ArrowUp Alt+ArrowDown',
+    );
+    await grip.trigger('keydown', { key: 'ArrowDown', altKey: true });
+    await flushPromises();
+    expect(lastReorder()).toMatchObject({ from: 0, to: 1 });
+    expect(document.activeElement).toBe(handles()[1].element);
+    expect(live()).toContain('position 2');
+  });
+
   it('renders a named list of items with grip, move buttons and text', () => {
     mountList();
     const list = wrapper.find('ul');

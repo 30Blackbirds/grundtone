@@ -48,13 +48,13 @@ Components are auto-imported with the configured prefix — no import statements
 | `components` | `boolean` | `true` | Auto-import components |
 | `composables` | `boolean` | `true` | Auto-import composables |
 | `theme` | `{ light?: Theme; dark?: Theme }` | `undefined` | Theme configuration. Set it to match your brand: without it the module warns in development and the client plugin does not run |
-| `dialogDefaults` | `DialogDefaults` | `undefined` | Default look of every dialog |
+| `dialogDefaults` | `DialogDefaults` | `undefined` | Default look and close label of every dialog |
 | `themeMode` | `{ default?, cookieName?, inlineScript? }` | see [below](#theme-mode) | Light, dark or system choice |
 
 ### Dialog defaults {#dialog-defaults}
 
-Give every `GTModal`, `GTConfirmDialog` and `GTCommandPalette` the same look. A prop on a dialog
-still wins. The defaults also apply on the server.
+Give every `GTModal`, `GTConfirmDialog` and `GTCommandPalette` the same look and close label. A prop
+on a dialog still wins. The defaults also apply on the server.
 
 ```ts
 // nuxt.config.ts

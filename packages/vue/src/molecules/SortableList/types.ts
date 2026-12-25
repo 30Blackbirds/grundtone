@@ -30,6 +30,8 @@ export interface SortableReorderDetail<T extends SortableItem = SortableItem> {
 export interface SortableSlotProps<T extends SortableItem = SortableItem> {
   item: T;
   index: number;
+  /** The row is the one named by `selected` */
+  selected: boolean;
 }
 
 /**
@@ -47,6 +49,13 @@ export interface SortableListProps<T extends SortableItem = SortableItem> {
   itemText?: (item: T) => string;
   /** Nothing can be moved */
   disabled?: boolean;
+  /** Id of the selected row. It is marked, also for screen readers */
+  selected?: PropertyKey;
+  /**
+   * Leave out the Move up and Move down buttons. Offer the same moves another
+   * way, such as in a menu: not everyone can drag or use a keyboard
+   */
+  hideMoves?: boolean;
   /** Accessible name of the list */
   ariaLabel?: string;
   /** Accessible name of each Move up button */

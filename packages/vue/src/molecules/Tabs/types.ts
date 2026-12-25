@@ -10,6 +10,12 @@ export interface TabItem {
   icon?: string;
 }
 
+/** Gets the wanted tab and the current one; `false` keeps the current one. */
+export type TabsBeforeChange = (
+  to: string,
+  from: string,
+) => boolean | void | Promise<boolean | void>;
+
 export interface TabsProps {
   /** Tab definitions */
   tabs: TabItem[];
@@ -21,6 +27,11 @@ export interface TabsProps {
   orientation?: TabsOrientation;
   /** Accessible label for the tab list. Default `Tabs` */
   ariaLabel?: string;
+  /**
+   * Asked before another tab is chosen. Return `false`, or a promise of it, to
+   * stay on the current tab, for example while there are unsaved changes.
+   */
+  beforeChange?: TabsBeforeChange;
 }
 
 export interface TabPanelProps {

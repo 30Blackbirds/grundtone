@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, ref, provide, watch } from 'vue';
+  import { computed, nextTick, ref, provide, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../../atoms/Icon';
   import type { TabItem, TabsProps } from './types';
@@ -9,6 +9,7 @@
     variant: 'underline',
     orientation: 'horizontal',
     ariaLabel: 'Tabs',
+    beforeChange: undefined,
   });
 
   defineSlots<{
@@ -29,10 +30,15 @@
   // Internal active state — syncs with v-model or defaults to first tab
   const activeTab = ref(props.modelValue ?? props.tabs[0]?.id ?? '');
 
+  // Counts the choices, so that a slow answer cannot undo a newer one.
+  let choice = 0;
+
   watch(
     () => props.modelValue,
     val => {
-      if (val !== undefined) activeTab.value = val;
+      if (val === undefined) return;
+      choice++;
+      activeTab.value = val;
     },
   );
 
@@ -41,13 +47,21 @@
   provide('gt-tabs-active', activeTab);
   provide('gt-tabs-direction', slideDirection);
 
-  function selectTab(id: string) {
+  async function selectTab(id: string, focus = false) {
+    const mine = ++choice;
+    if (props.beforeChange && id !== activeTab.value) {
+      const answer = await props.beforeChange(id, activeTab.value);
+      if (answer === false || mine !== choice) return;
+      // A dialog that asked gives focus back to the old tab as it closes.
+      if (focus) await nextTick();
+    }
     const ids = props.tabs.map(t => t.id);
     const oldIndex = ids.indexOf(activeTab.value);
     const newIndex = ids.indexOf(id);
     slideDirection.value = newIndex > oldIndex ? 'right' : 'left';
     activeTab.value = id;
     emit('update:modelValue', id);
+    if (focus) document.getElementById(`tab-${id}`)?.focus();
   }
 
   function handleKeydown(event: KeyboardEvent) {
@@ -80,11 +94,7 @@
         return;
     }
 
-    selectTab(ids[nextIndex]);
-
-    // Focus the new active tab button
-    const el = document.getElementById(`tab-${ids[nextIndex]}`);
-    el?.focus();
+    void selectTab(ids[nextIndex], true);
   }
 </script>
 
