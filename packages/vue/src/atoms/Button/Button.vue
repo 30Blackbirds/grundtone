@@ -11,6 +11,7 @@
     disabled: false,
     loading: false,
     block: false,
+    raised: false,
   });
 
   const emit = defineEmits<{
@@ -80,6 +81,7 @@
       `${base}--${size}`,
       {
         [`${base}--block`]: block,
+        [`${base}--raised`]: raised,
         [`${base}--loading`]: loading,
         [`${base}--disabled`]: disabled,
       },
@@ -296,6 +298,25 @@
 
     &:hover {
       color: tokens.color('primary-dark');
+    }
+  }
+
+  // Raised: `raised` on one button, .buttons-raised on any ancestor. Last, and
+  // with one class more, so it wins over the variants and the anchor rules.
+  :is(.#{$prefix}-btn--raised, .buttons-raised *).#{$prefix}-btn {
+    &--primary,
+    &--secondary,
+    &--outlined {
+      @include tokens.button-raised;
+    }
+
+    &--outlined {
+      @include tokens.button-raised-plain;
+    }
+
+    &--negative {
+      @include tokens.button-raised('error');
+      @include tokens.button-raised-plain('error');
     }
   }
 

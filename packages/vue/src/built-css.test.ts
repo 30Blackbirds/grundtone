@@ -10,6 +10,7 @@ import { GTInput } from './atoms/Input';
 import { GTSelect } from './atoms/Select';
 import { GTToggle } from './atoms/Toggle';
 import { GTButton } from './atoms/Button';
+import { GTCard } from './molecules/Card';
 import { GTWeekCalendar } from './molecules/WeekCalendar';
 import { GTCheckboxGroup } from './molecules/CheckboxGroup';
 import { GTRadioGroup } from './molecules/RadioGroup';
@@ -131,6 +132,182 @@ describe.skipIf(!hasChromium)('built CSS in chromium', () => {
     expect(color).toBe('rgb(23, 21, 18)');
     expect(stroke).toBe(color);
     await page.close();
+  });
+
+  describe('raised buttons', () => {
+    const THEME = `<style>
+      :root { --color-border-strong: rgb(1, 2, 3); --color-error: rgb(4, 5, 6);
+        --color-surface: rgb(250, 250, 250); --color-surface-alt: rgb(240, 240, 240);
+        --color-primary: rgb(7, 8, 9); --color-text: rgb(10, 11, 12); }
+      * { transition: none !important; }</style>`;
+    const label = (props: object) =>
+      renderToString(
+        createSSRApp({ render: () => h(GTButton, props, () => first) }),
+      );
+    const look = (page: Page) =>
+      page.locator('#b button, #b a').evaluate(el => {
+        const s = getComputedStyle(el);
+        return {
+          line: s.borderBottomColor,
+          edge: s.boxShadow,
+          fill: s.backgroundColor,
+          text: s.color,
+          y: el.getBoundingClientRect().y,
+        };
+      });
+    const strong = 'rgb(1, 2, 3)';
+    const edge = (color: string, y = 2) => `${color} 0px ${y}px 0px 0px`;
+
+    it.each([
+      ['GTButton primary', { variant: 'primary' }, '', strong],
+      ['GTButton secondary', { variant: 'secondary' }, '', strong],
+      ['GTButton outlined', { variant: 'outlined' }, '', strong],
+      ['GTButton negative', { variant: 'negative' }, '', 'rgb(4, 5, 6)'],
+      [
+        'GTButton link',
+        { variant: 'outlined', as: 'a', href: '#' },
+        '',
+        strong,
+      ],
+      ['.btn-primary', null, 'btn-primary', strong],
+      ['.btn-secondary', null, 'btn-secondary', strong],
+      ['.btn-outlined', null, 'btn-outlined', strong],
+      ['.btn-negative', null, 'btn-negative', 'rgb(4, 5, 6)'],
+    ] as const)(
+      '%s stands up, also hovered, and goes down by the edge while pressed',
+      async (_name, props, cls, line) => {
+        for (const area of [false, true]) {
+          const button = props
+            ? await label({ ...props, raised: !area })
+            : `<button class="${cls}${area ? '' : ' btn-raised'}">${first}</button>`;
+          const page = await open(
+            `${THEME}<div id="b" class="${area ? 'buttons-raised' : ''}">${button}</div>`,
+          );
+          const rest = await look(page);
+          expect(rest).toMatchObject({ line, edge: edge(line) });
+          await page.hover('#b button, #b a');
+          expect(await look(page)).toMatchObject({
+            line,
+            edge: edge(line),
+            y: rest.y,
+          });
+          await page.mouse.down();
+          expect(await look(page)).toMatchObject({
+            line,
+            edge: 'none',
+            y: rest.y + 2,
+          });
+          await page.close();
+        }
+      },
+    );
+
+    it('fills outlined and negative with the plain surface', async () => {
+      for (const [variant, text] of [
+        ['outlined', 'rgb(10, 11, 12)'],
+        ['negative', 'rgb(4, 5, 6)'],
+      ]) {
+        const page = await open(
+          `${THEME}<div id="b">${await label({ variant, raised: true })}</div>`,
+        );
+        expect(await look(page)).toMatchObject({
+          fill: 'rgb(250, 250, 250)',
+          text,
+        });
+        await page.hover('#b button');
+        expect(await look(page)).toMatchObject({
+          fill: 'rgb(240, 240, 240)',
+          text,
+        });
+        await page.close();
+      }
+    });
+
+    it('does not move when disabled, and leaves link and plain buttons alone', async () => {
+      const page = await open(
+        `${THEME}<div id="b">${await label({ raised: true, disabled: true })}</div>`,
+      );
+      const rest = await look(page);
+      await page.hover('#b button', { force: true });
+      await page.mouse.down();
+      expect(await look(page)).toEqual(rest);
+      await page.close();
+
+      for (const props of [
+        { variant: 'link', raised: true },
+        { variant: 'unstyled', raised: true },
+        { variant: 'primary' },
+      ]) {
+        const plain = await open(
+          `${THEME}<div id="b">${await label(props)}</div>`,
+        );
+        expect((await look(plain)).edge).toBe('none');
+        await plain.close();
+      }
+    });
+
+    it('takes the height of the edge from --button-raise', async () => {
+      const page = await open(
+        `${THEME}<div id="b" class="buttons-raised" style="--button-raise: 4px">${await label({})}</div>`,
+      );
+      expect((await look(page)).edge).toBe(edge(strong, 4));
+      await page.close();
+    });
+  });
+
+  describe('window card', () => {
+    const card = (props: object, body: string) =>
+      renderToString(
+        createSSRApp({
+          render: () =>
+            h(GTCard, { title: first, variant: 'window', ...props }, () =>
+              h('div', { id: 'body', innerHTML: body }),
+            ),
+        }),
+      );
+
+    it('fill: the body takes the height below the title bar and scrolls inside', async () => {
+      for (const content of ['', '<p style="height: 900px"></p>']) {
+        const page = await open(
+          `<div style="width: 400px; height: 300px">${await card({ fill: true }, content)}</div>`,
+        );
+        const m = await page.evaluate(() => {
+          const box = (s: string) =>
+            document.querySelector(s)!.getBoundingClientRect();
+          const root = document.querySelector('.gt-card')!;
+          const body = document.querySelector('.gt-card__body')!;
+          return {
+            card: box('.gt-card').height,
+            inner: root.clientHeight - box('.gt-card__titlebar').height,
+            innerWidth: root.clientWidth,
+            body: box('.gt-card__body').height,
+            width: box('.gt-card__body').width,
+            scrolls: body.scrollHeight > body.clientHeight,
+          };
+        });
+        expect(m.card).toBe(300);
+        expect(m.body).toBe(m.inner);
+        expect(m.width).toBe(m.innerWidth);
+        expect(m.scrolls).toBe(content !== '');
+        await page.close();
+      }
+    });
+
+    it('centres the title in the whole bar, with a close button of 24px or more', async () => {
+      const page = await open(
+        `<div style="width: 400px">${await card({ closable: true, closePosition: 'start', closeIcon: 'box', titleAlign: 'center' }, '')}</div>`,
+      );
+      const [bar, title, close] = await Promise.all(
+        ['titlebar', 'title', 'close'].map(part =>
+          page.locator(`.gt-card__${part}`).boundingBox(),
+        ),
+      );
+      const middle = (b: typeof bar) => b!.x + b!.width / 2;
+      expect(Math.abs(middle(bar) - middle(title))).toBeLessThan(1);
+      expect(close!.x).toBeLessThan(title!.x);
+      expect(Math.min(close!.width, close!.height)).toBeGreaterThanOrEqual(24);
+      await page.close();
+    });
   });
 
   it('week calendar: a theme recolours events through the state tokens', async () => {

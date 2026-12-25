@@ -126,6 +126,30 @@ Expands to fill the parent container width.
 <GTButton block>Full width</GTButton>
 ```
 
+### Raised
+
+Stands up from the surface with a thin outline and a thicker bottom edge. While pressed, the edge
+disappears and the button moves down by the same amount.
+
+```vue
+<GTButton raised>Save</GTButton>
+<GTButton raised variant="negative">Delete</GTButton>
+```
+
+To raise every button in an area, also those inside other components, put `.buttons-raised` on an
+ancestor. Dialogs render in `<body>`, so use `<html>` or `<body>` to reach them.
+
+```html
+<body class="buttons-raised">
+```
+
+- Outline and edge use `color('border-strong')`; for `negative` they use `color('error')`.
+- `outlined` and `negative` sit on `color('surface')`, and on `color('surface-alt')` when hovered.
+  `primary` and `secondary` keep their fill. `link` and `unstyled` are never raised.
+- `--button-raise` (default `2px`, with a unit) sets the height of the edge. The edge is a shadow, so
+  it takes no room in the layout.
+- A disabled or loading button does not move.
+
 ## Polymorphic rendering
 
 Render as any HTML element or component using the `as` prop. Useful for links that look like
@@ -183,6 +207,7 @@ css: {
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Loading state with spinner |
 | `block` | `boolean` | `false` | Full-width display |
+| `raised` | `boolean` | `false` | Stands up with a thicker bottom edge, goes down while pressed |
 | `rounded` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | — | Border radius, using the design-system radius tokens |
 
 ## Events
@@ -216,6 +241,8 @@ All classes are prefixed with `gt-btn` to avoid collisions:
 | `.gt-btn--{variant}` | Variant modifier |
 | `.gt-btn--{size}` | Size modifier |
 | `.gt-btn--block` | Full-width |
+| `.gt-btn--raised` | Raised look |
+| `.buttons-raised` | On an ancestor: raises every button inside it |
 | `.gt-btn--loading` | Loading state |
 | `.gt-btn--disabled` | Disabled state |
 | `.gt-btn__content` | Label wrapper |

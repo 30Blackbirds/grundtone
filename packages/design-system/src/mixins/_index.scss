@@ -5,6 +5,7 @@
 // Window and list mixins live in their own files so component partials can use them
 // without loading the breakpoint module before index.scss configures it.
 @forward 'window';
+@forward 'button';
 @forward 'list';
 @forward 'skeleton';
 

@@ -1,3 +1,9 @@
+import type {
+  ModalCloseIcon,
+  ModalClosePosition,
+  ModalTitleAlign,
+} from '../Modal/types';
+
 /**
  * Visual style. `window` adds a title bar (the `title` as a heading, plus the
  * `titlebar` slot), a solid border and a hard offset shadow, all from theme
@@ -31,4 +37,22 @@ export interface CardProps {
   imageAspect?: string;
   /** Accessible label */
   ariaLabel?: string;
+  /**
+   * Window variant: a close button in the title bar. It emits `close`; the card
+   * does not hide itself. Not rendered in nav cards.
+   */
+  closable?: boolean;
+  /** Accessible label for the close button. Default 'Close' */
+  closeLabel?: string;
+  /** Window variant: side of the title bar the close button sits on (default end) */
+  closePosition?: ModalClosePosition;
+  /** Window variant: a cross (default) or an empty square box in the close button */
+  closeIcon?: ModalCloseIcon;
+  /** Window variant: title at the start of the title bar (default) or centred in it */
+  titleAlign?: ModalTitleAlign;
+  /**
+   * Window variant: the card is as high as its container, and the body fills
+   * what is left below the title bar, without padding, and scrolls inside it.
+   */
+  fill?: boolean;
 }

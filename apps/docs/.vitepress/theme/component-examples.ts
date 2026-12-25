@@ -412,6 +412,18 @@ export const componentExamples: Record<string, string> = {
   </div>
 </article>`,
 
+  'c-card-window-close': `<div style="height: 12rem">
+  <article class="card card--window card--title-center card--fill max-w-sm">
+    <div class="card__titlebar">
+      <button type="button" class="card__close card__close--box" aria-label="Close notes"></button>
+      <h3 class="card__title">Notes</h3>
+    </div>
+    <div class="card__content">
+      <div class="card__body">The body fills the window, without padding.</div>
+    </div>
+  </article>
+</div>`,
+
   'c-card-flat': `<article class="card card--flat max-w-sm">
   <div class="card__content">
     <h3 class="card__title">Flat Card</h3>

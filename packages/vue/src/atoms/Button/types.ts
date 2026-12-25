@@ -25,4 +25,10 @@ export interface ButtonProps {
   loading?: boolean;
   /** Full-width button */
   block?: boolean;
+  /**
+   * Stands up from the surface with a thicker bottom edge and goes down while
+   * pressed. No effect on `link` and `unstyled`. `.buttons-raised` on an
+   * ancestor does the same for every button inside it.
+   */
+  raised?: boolean;
 }

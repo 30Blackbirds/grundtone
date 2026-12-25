@@ -45,6 +45,10 @@ Cards must always have a **title** and **body text**. They can also contain:
 | `.card--window` | Window variant — title bar, solid border, hard offset shadow |
 | `.card__titlebar` | Window title bar holding the title heading and controls |
 | `.card__titlebar-actions` | Controls in the window title bar (e.g. a close button) |
+| `.card__close` | Close button in the window title bar |
+| `.card__close--box` | Close button drawn as an empty square box |
+| `.card--title-center` | Window title centred in the whole title bar |
+| `.card--fill` | Window as high as its container, with a body without padding |
 | `.card--nav` | Navigation card — entire card is clickable with hover elevation |
 | `.card--horizontal` | Horizontal layout — image left, content right |
 | `.card__media` | Image wrapper with 16:9 aspect ratio |
@@ -96,6 +100,13 @@ the title bar and stays the card's heading; extra controls such as a close butto
 | Title bar | `--color-surface-alt` background, `--color-text` text, `--border-width-medium` separator |
 
 <CodePreview name="c-card-window" />
+
+`.card__close` is a close button for the title bar; `.card__close--box` draws it as an empty square
+box, so leave that button empty and keep its `aria-label`. `.card--title-center` centres the title:
+put one element before it and one after it at most. `.card--fill` makes the window as high as its
+container, with a body that fills it without padding and scrolls inside it.
+
+<CodePreview name="c-card-window-close" />
 
 Do not put controls in the title bar of a navigation card: the whole card is already one link.
 

@@ -89,6 +89,35 @@ Destructive action button with error background.
 
 ---
 
+### `.btn-raised` / `.buttons-raised` {#raised}
+
+Buttons that stand up from the surface: a thin outline and a thicker bottom edge. While a button is
+pressed, the edge disappears and the button moves down by the same amount.
+
+| Class | Purpose |
+| --- | --- |
+| `.btn-raised` | Raises one button, next to its variant class |
+| `.buttons-raised` | Raises every button inside it, `GTButton` included |
+
+<CodePreview name="el-btn-raised" />
+
+```html
+<div class="buttons-raised">
+  <button class="btn-primary">Save</button>
+  <button class="btn-outlined">Cancel</button>
+</div>
+```
+
+- Outline and edge use `--color-border-strong`; for `.btn-negative` they use `--color-error`.
+- `.btn-outlined` and `.btn-negative` sit on `--color-surface`, and on `--color-surface-alt` when
+  hovered. `.btn-primary` and `.btn-secondary` keep their fill.
+- `--button-raise` (default `2px`, with a unit) sets the height of the edge.
+- The edge is a shadow, so it takes no room in the layout.
+
+In SCSS, `@include button-raised;` does the same for your own button.
+
+---
+
 ### `.btn-unstyled`
 
 Full visual reset for custom button wrappers.

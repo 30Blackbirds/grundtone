@@ -1,6 +1,8 @@
 // Element: <button>
 // Base reset + variant classes for buttons.
 
+@use '../mixins/button' as mx;
+
 button {
   font-family: inherit;
   font-size: inherit;
@@ -108,6 +110,23 @@ button {
 .btn-negative:focus-visible {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
+}
+
+// --- Raised: .btn-raised on one button, .buttons-raised on any ancestor ---
+
+:is(.btn-raised, .buttons-raised *) {
+  &:is(.btn-primary, .btn-secondary, .btn-outlined) {
+    @include mx.button-raised;
+  }
+
+  &.btn-outlined {
+    @include mx.button-raised-plain;
+  }
+
+  &.btn-negative {
+    @include mx.button-raised('error');
+    @include mx.button-raised-plain('error');
+  }
 }
 
 .btn-unstyled {

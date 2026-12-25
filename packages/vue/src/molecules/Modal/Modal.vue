@@ -272,25 +272,7 @@
     }
 
     &__close {
-      min-width: 24px;
-      min-height: 24px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: tokens.color('text-secondary');
-      font-size: tokens.font-size('xl');
-      line-height: 1;
-      padding: tokens.space('xs');
-      border-radius: tokens.radius('sm');
-
-      &:hover {
-        color: tokens.color('text');
-      }
-
-      &:focus-visible {
-        outline: 2px solid tokens.color('focus');
-        outline-offset: 2px;
-      }
+      @include tokens.window-close;
     }
 
     &__body {

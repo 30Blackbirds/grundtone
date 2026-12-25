@@ -232,6 +232,108 @@ describe('Card', () => {
       expect(content.find(`.${BASE}__footer`).text()).toBe('More');
     });
 
+    const parts = (wrapper: ReturnType<typeof mountWindow>) =>
+      Array.from(wrapper.find(`.${BASE}__titlebar`).element.children).map(
+        el => el.classList[0]!.split('__')[1],
+      );
+    const titlebar = { titlebar: '<button type="button">Info</button>' };
+
+    it('has no close button unless it is closable', () => {
+      expect(mountWindow().find(`.${BASE}__close`).exists()).toBe(false);
+    });
+
+    it('emits close from a named button, and stays rendered', async () => {
+      const wrapper = mountWindow({
+        props: {
+          title: 'Settings',
+          variant: 'window',
+          closable: true,
+          closeLabel: 'Close settings',
+        },
+      });
+      const close = wrapper.find(`.${BASE}__close`);
+      expect(close.attributes('type')).toBe('button');
+      expect(close.attributes('aria-label')).toBe('Close settings');
+      expect(close.text()).toBe('×');
+      await close.trigger('click');
+      expect(wrapper.emitted('close')).toHaveLength(1);
+      expect(wrapper.find(`.${BASE}__titlebar`).exists()).toBe(true);
+    });
+
+    it.each([
+      ['end', 'start', ['title', 'titlebar-actions', 'close']],
+      ['start', 'start', ['close', 'title', 'titlebar-actions']],
+      ['end', 'center', ['titlebar-actions', 'title', 'close']],
+      ['start', 'center', ['close', 'title', 'titlebar-actions']],
+    ] as const)(
+      'close at the %s, title at the %s: markup order is visual order',
+      (closePosition, titleAlign, order) => {
+        const wrapper = mountWindow({
+          props: {
+            title: 'Settings',
+            variant: 'window',
+            closable: true,
+            closePosition,
+            titleAlign,
+          },
+          slots: titlebar,
+        });
+        expect(parts(wrapper)).toEqual(order);
+        expect(wrapper.classes(`${BASE}--title-center`)).toBe(
+          titleAlign === 'center',
+        );
+      },
+    );
+
+    it('keeps the title first when it is centred without a close button', () => {
+      const wrapper = mountWindow({
+        props: { title: 'Settings', variant: 'window', titleAlign: 'center' },
+        slots: titlebar,
+      });
+      expect(parts(wrapper)).toEqual(['title', 'titlebar-actions']);
+    });
+
+    it('draws the close button as an empty box that keeps its name', () => {
+      const close = mountWindow({
+        props: {
+          title: 'Settings',
+          variant: 'window',
+          closable: true,
+          closeIcon: 'box',
+        },
+      }).find(`.${BASE}__close`);
+      expect(close.classes()).toContain(`${BASE}__close--box`);
+      expect(close.text()).toBe('');
+      expect(close.attributes('aria-label')).toBe('Close');
+    });
+
+    it('has no close button in a nav card, which is one link', () => {
+      const wrapper = mountWindow({
+        props: {
+          title: 'Open',
+          variant: 'window',
+          nav: true,
+          href: '/x',
+          closable: true,
+        },
+        ...iconProvide,
+      });
+      expect(wrapper.find('button').exists()).toBe(false);
+    });
+
+    it('ignores the window options in the other variants', () => {
+      const wrapper = mount(Card, {
+        props: {
+          title: 'T',
+          closable: true,
+          titleAlign: 'center' as const,
+          fill: true,
+        },
+      });
+      expect(wrapper.find('button').exists()).toBe(false);
+      expect(wrapper.classes()).toEqual([BASE, `${BASE}--raised`]);
+    });
+
     it('renders no title bar for the other variants', () => {
       for (const variant of ['raised', 'bordered', 'flat'] as const) {
         const wrapper = mount(Card, {
