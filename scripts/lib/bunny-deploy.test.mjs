@@ -343,6 +343,15 @@ describe('deletableFiles', () => {
     ]);
   });
 
+  it('deletes a source map at once, but not one this deploy uploaded', () => {
+    expect(deletable(at('assets/old.js.map', 0))).toEqual([
+      'assets/old.js.map',
+    ]);
+    expect(
+      deletableFiles([at('a.js.map', 0)], new Set(['a.js.map']), now),
+    ).toEqual([]);
+  });
+
   it('keeps an asset with an unreadable date', () => {
     expect(
       deletable({ path: 'assets/old.js', lastChanged: 'unknown' }),

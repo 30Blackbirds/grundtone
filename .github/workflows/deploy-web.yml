@@ -99,6 +99,9 @@ jobs:
             || { echo "::error::build-sha ${GITHUB_SHA} er ikke bagt ind i forsiden — smoken ville ikke kunne binde deployet til denne commit"; exit 1; }
           echo "✓ $n ruter genereret, build-sha ${GITHUB_SHA:0:7} bagt ind"
 
+      - name: No source maps in the generated site
+        run: node scripts/assert-no-source-maps.mjs apps/web/.output/public
+
       - name: Publish til Bunny Edge Storage
         run: pnpm --filter @grundtone/web publish:bunny
         env:
