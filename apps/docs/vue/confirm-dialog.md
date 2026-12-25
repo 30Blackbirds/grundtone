@@ -67,7 +67,8 @@ Confirm does **not** close the dialog. The parent closes it when the action is d
 ### Type a name to confirm
 
 Bind `confirm-disabled` to keep the confirm button disabled until the content of the default slot is
-right. Cancel, Escape and close keep working.
+right. Cancel, Escape and close keep working. `initial-focus` puts the focus in the field on open;
+without it, the first focusable element gets it.
 
 ```vue
 <script setup>
@@ -85,6 +86,7 @@ right. Cancel, Escape and close keep working.
     confirm-label="Delete"
     destructive
     :confirm-disabled="typed !== props.projectName"
+    initial-focus="input"
     @confirm="remove"
   >
     <GTInput v-model="typed" :label="`Type ${props.projectName} to confirm`" />
@@ -140,6 +142,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `closePosition` | `'start' \| 'end'` | `'end'` | Side of the close button (window variant) |
 | `closeIcon` | `'cross' \| 'box'` | `'cross'` | Icon of the close button (window variant) |
 | `titleAlign` | `'start' \| 'center'` | `'start'` | Title alignment (window variant) |
+| `initialFocus` | `string` | — | Selector of the element to focus on open, as on [Modal](/vue/modal#props) |
 
 ## Events
 

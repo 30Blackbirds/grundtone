@@ -69,6 +69,7 @@
         confirm-label="Delete"
         destructive
         :confirm-disabled="typed !== projectName"
+        initial-focus="input"
         @confirm="typeOpen = false"
       >
         <GTInput v-model="typed" :label="`Type ${projectName} to confirm`" />

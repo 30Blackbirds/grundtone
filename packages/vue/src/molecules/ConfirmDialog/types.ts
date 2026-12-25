@@ -41,4 +41,6 @@ export interface ConfirmDialogProps {
   closeIcon?: ModalCloseIcon;
   /** Window variant: title alignment in the title bar, as on GTModal. */
   titleAlign?: ModalTitleAlign;
+  /** CSS selector of the element inside the dialog to focus on open, as on GTModal. */
+  initialFocus?: string;
 }

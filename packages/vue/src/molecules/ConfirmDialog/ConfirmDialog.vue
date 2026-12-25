@@ -19,6 +19,7 @@
     closePosition: undefined,
     closeIcon: undefined,
     titleAlign: undefined,
+    initialFocus: undefined,
   });
 
   const emit = defineEmits<{
@@ -56,6 +57,7 @@
     :close-position="closePosition"
     :close-icon="closeIcon"
     :title-align="titleAlign"
+    :initial-focus="initialFocus"
     @update:open="(v: boolean) => emit('update:open', v)"
     @close="onCancel"
   >

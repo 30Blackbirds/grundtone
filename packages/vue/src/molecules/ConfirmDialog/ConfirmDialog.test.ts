@@ -117,6 +117,18 @@ describe('ConfirmDialog', () => {
     expect(confirm.attributes('disabled')).toBeUndefined();
   });
 
+  it('focuses the initialFocus element on open', async () => {
+    const wrapper = mount(ConfirmDialog, {
+      props: { open: false, title: 'Delete?', initialFocus: 'input' },
+      slots: { default: '<input id="name" />' },
+      attachTo: document.body,
+    });
+    await wrapper.setProps({ open: true });
+    await new Promise(r => requestAnimationFrame(() => r(null)));
+    expect(document.activeElement?.id).toBe('name');
+    wrapper.unmount();
+  });
+
   it('does not render when closed', () => {
     expect(mountDialog({ open: false }).text()).not.toContain('Slet nøgle?');
   });
