@@ -91,6 +91,9 @@ For key-value displays (profiles, summaries, review pages), use [Summary List](/
 | `.table__sort-icon` | Sort direction indicator |
 | `.table__select` | Checkbox column cell |
 | `.table__row--selected` | Selected row highlight |
+| `.table__order` | Cell with the grip and move buttons of a row (`.sortable-list__handle`, `__up`, `__down`) |
+| `.table__row--dragging` | The row being dragged |
+| `.table--reordering` | On the table while a row is dragged |
 | `.table__footer` | Table footer with count/actions |
 | `.table__row--skeleton` | Placeholder row while loading |
 | `.table__skeleton` | Placeholder bar in a cell |

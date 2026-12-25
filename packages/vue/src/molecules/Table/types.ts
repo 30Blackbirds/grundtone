@@ -1,3 +1,5 @@
+import type { SortableAnnounceContext } from '../SortableList';
+
 export type TableVariant = 'default' | 'borderless' | 'zebra';
 export type TableDensity = 'normal' | 'compact' | 'extra-compact';
 export type SortDirection = 'asc' | 'desc';
@@ -65,7 +67,7 @@ export interface TableEditSlotProps {
 export interface TableProps {
   /** Column definitions */
   columns: TableColumn[];
-  /** Row data — array of objects keyed by column.key */
+  /** Row data — array of objects keyed by column.key. `v-model:rows` with `reorderable` */
   rows: Record<string, unknown>[];
   /** Visual variant */
   variant?: TableVariant;
@@ -82,6 +84,31 @@ export interface TableProps {
   selectable?: boolean;
   /** Selected row indices (v-model) */
   modelValue?: number[];
+  /**
+   * Rows can be put in order: by their grip, Alt+Arrow keys on it, or Move up /
+   * Move down buttons. Bind `v-model:rows` to take the new order. The rows keep
+   * the order of `rows`, so sorting by column is off
+   */
+  reorderable?: boolean;
+  /** Field with each row's unique id, needed by `reorderable` */
+  rowKey?: string;
+  /** Name of a row for screen readers. Default: the text of the first column */
+  rowText?: (row: Record<string, unknown>) => string;
+  /**
+   * Leave out the Move up and Move down buttons. Offer the same moves another
+   * way, such as in a menu: not everyone can drag or use a keyboard
+   */
+  hideMoves?: boolean;
+  /** Header of the column with the grips, for screen readers */
+  orderLabel?: string;
+  /** Accessible name of each grip */
+  handleLabel?: string;
+  /** Accessible name of each Move up button */
+  moveUpLabel?: string;
+  /** Accessible name of each Move down button */
+  moveDownLabel?: string;
+  /** Text the live region reads after a move */
+  announceMove?: (context: SortableAnnounceContext) => string;
   /** Table caption (screen readers) */
   caption?: string;
   /** Show caption visually */

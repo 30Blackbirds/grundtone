@@ -8,6 +8,13 @@
     SortDirection,
   } from './types';
   import { useTableEditing } from './useTableEditing';
+  import { GTIcon } from '../../atoms/Icon';
+  import { sortableGlyphs as icons } from '../SortableList/glyphs';
+  import { useReorder } from '../SortableList/useReorder';
+  import type {
+    SortableAnnounceContext,
+    SortableReorderDetail,
+  } from '../SortableList';
 
   const props = withDefaults(defineProps<TableProps>(), {
     selectAllLabel: 'Select all rows',
@@ -19,6 +26,16 @@
     stackBelow: 'sm',
     selectable: false,
     modelValue: () => [],
+    reorderable: false,
+    rowKey: 'id',
+    rowText: undefined,
+    hideMoves: false,
+    orderLabel: 'Order',
+    handleLabel: 'Drag to reorder',
+    moveUpLabel: 'Move up',
+    moveDownLabel: 'Move down',
+    announceMove: (c: SortableAnnounceContext) =>
+      `${c.text}, moved to position ${c.position} of ${c.total}`,
     caption: undefined,
     captionVisible: false,
     sortBy: undefined,
@@ -37,6 +54,8 @@
     'update:sortBy': [key: string];
     'update:sortDirection': [dir: SortDirection];
     edit: [event: TableEditEvent];
+    'update:rows': [rows: Record<string, unknown>[]];
+    reorder: [detail: SortableReorderDetail];
   }>();
 
   defineSlots<
@@ -85,7 +104,7 @@
   const sortedIndices = computed(() => {
     const indices = props.rows.map((_, i) => i);
 
-    if (!internalSortBy.value) return indices;
+    if (props.reorderable || !internalSortBy.value) return indices;
 
     const key = internalSortBy.value;
     const dir = internalSortDir.value;
@@ -125,7 +144,7 @@
   }
 
   function ariaSortValue(key: string) {
-    if (internalSortBy.value !== key) return undefined;
+    if (props.reorderable || internalSortBy.value !== key) return undefined;
     return internalSortDir.value === 'asc' ? 'ascending' : 'descending';
   }
 
@@ -153,7 +172,10 @@
 
   // Loading, empty and live region
   const columnCount = computed(
-    () => props.columns.length + (props.selectable ? 1 : 0),
+    () =>
+      props.columns.length +
+      (props.selectable ? 1 : 0) +
+      (props.reorderable ? 1 : 0),
   );
   const placeholderCount = computed(() =>
     Math.max(0, Math.floor(props.skeletonRows)),
@@ -185,6 +207,58 @@
     announce,
   });
   const { error: editError, isEditing } = edit;
+
+  // Moving rows. The items are indexes into `rows`, as in selection and editing.
+  const tableRef = ref<HTMLElement | null>(null);
+  const keyOf = (index: number) =>
+    props.reorderable
+      ? (props.rows[index][props.rowKey] as PropertyKey)
+      : index;
+
+  const {
+    shown: shownIndices,
+    drag,
+    isDragging,
+    textId,
+    rowRef,
+    grip,
+    up,
+    down,
+  } = useReorder<number>({
+    items: () => sortedIndices.value,
+    keyOf,
+    textOf: rowTextOf,
+    root: tableRef,
+    disabled: () => false,
+    hideMoves: () => props.hideMoves,
+    labels: () => ({
+      handle: props.handleLabel,
+      up: props.moveUpLabel,
+      down: props.moveDownLabel,
+    }),
+    block: () => 'sortable-list',
+    // An open editor is saved first; a rejected value keeps its row in place.
+    canStart: () => {
+      edit.commit(false);
+      return !edit.editing.value;
+    },
+    onMove: ({ from, to, item, items: order }) => {
+      const rows = order.map(i => props.rows[i]);
+      const row = props.rows[item];
+      // Selection is by index, so it follows the rows to their new places.
+      const picked = props.modelValue.map(i => order.indexOf(i));
+      emit('update:rows', rows);
+      if (picked.length > 0) emit('update:modelValue', picked);
+      emit('reorder', { from, to, item: row, items: rows });
+    },
+    announce: ({ item, ...moved }) =>
+      announce(props.announceMove({ ...moved, item: props.rows[item] })),
+  });
+
+  function rowTextOf(index: number): string {
+    const row = props.rows[index];
+    return props.rowText?.(row) ?? String(row[props.columns[0]?.key] ?? '');
+  }
 
   const draftText = computed(() =>
     edit.draft.value == null ? '' : String(edit.draft.value),
@@ -244,7 +318,11 @@
       },
     ]"
   >
-    <table :class="tableClasses" :aria-busy="loading || undefined">
+    <table
+      ref="tableRef"
+      :class="[tableClasses, { 'table--reordering': !!drag }]"
+      :aria-busy="loading || undefined"
+    >
       <caption v-if="caption" :class="{ 'sr-only': !captionVisible }">
         {{
           caption
@@ -253,6 +331,9 @@
 
       <thead>
         <tr>
+          <th v-if="reorderable" class="table__order">
+            <span class="sr-only">{{ orderLabel }}</span>
+          </th>
           <th v-if="selectable" class="table__select">
             <input
               type="checkbox"
@@ -271,7 +352,7 @@
             :aria-sort="ariaSortValue(col.key)"
           >
             <button
-              v-if="col.sortable"
+              v-if="col.sortable && !reorderable"
               type="button"
               :class="[
                 'table__sort',
@@ -302,6 +383,9 @@
             class="table__row--skeleton"
             aria-hidden="true"
           >
+            <td v-if="reorderable" class="table__order">
+              <span class="table__skeleton table__skeleton--box" />
+            </td>
             <td v-if="selectable" class="table__select">
               <span class="table__skeleton table__skeleton--box" />
             </td>
@@ -325,12 +409,30 @@
         </tr>
         <template v-else>
           <tr
-            v-for="origIdx in sortedIndices"
-            :key="origIdx"
+            v-for="(origIdx, position) in shownIndices"
+            :key="keyOf(origIdx)"
+            :ref="reorderable ? rowRef(keyOf(origIdx)) : undefined"
             :class="{
+              'table__row--dragging': isDragging(origIdx),
               'table__row--selected': selectable && selected.has(origIdx),
             }"
           >
+            <td v-if="reorderable" class="table__order">
+              <button v-bind="grip(position)">
+                <GTIcon :icon="icons.grip" size="sm" />
+              </button>
+              <span :id="textId(position)" hidden>{{
+                rowTextOf(origIdx)
+              }}</span>
+              <template v-if="!hideMoves">
+                <button v-bind="up(position)">
+                  <GTIcon :icon="icons.up" size="sm" />
+                </button>
+                <button v-bind="down(position)">
+                  <GTIcon :icon="icons.down" size="sm" />
+                </button>
+              </template>
+            </td>
             <td v-if="selectable" class="table__select">
               <input
                 type="checkbox"

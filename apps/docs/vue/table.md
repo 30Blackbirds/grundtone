@@ -1,7 +1,7 @@
 # Table
 
 Data table component with sorting, selection, responsive stacking, loading and empty states,
-and in-place cell editing.
+in-place cell editing, and rows people can put in order.
 
 ## Demo
 
@@ -29,6 +29,15 @@ The built-in texts are English. Pass Danish ones as props:
 | `stackBelow` | `'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | With `responsive`, stack rows below this breakpoint instead of `sm` (40rem). No effect without `responsive` |
 | `selectable` | `boolean` | `false` | Show checkbox column |
 | `modelValue` | `number[]` | `[]` | Selected row indices (v-model) |
+| `reorderable` | `boolean` | `false` | [Rows can be moved](#reorderable). Sorting by column is off |
+| `rowKey` | `string` | `'id'` | Field with each row's unique id, needed by `reorderable` |
+| `rowText` | `(row) => string` | first column | Name of a row for screen readers |
+| `hideMoves` | `boolean` | `false` | Leave out the Move up and Move down buttons |
+| `orderLabel` | `string` | `'Order'` | Header of the grip column, for screen readers |
+| `handleLabel` | `string` | `'Drag to reorder'` | Accessible name of each grip |
+| `moveUpLabel` | `string` | `'Move up'` | Accessible name of each Move up button |
+| `moveDownLabel` | `string` | `'Move down'` | Accessible name of each Move down button |
+| `announceMove` | `(c: SortableAnnounceContext) => string` | `'{text}, moved to position {position} of {total}'` | What is read out after a move |
 | `caption` | `string` | — | Table caption for accessibility |
 | `captionVisible` | `boolean` | `false` | Show caption visually |
 | `sortBy` | `string` | — | Controlled sort column (v-model:sortBy) |
@@ -64,6 +73,8 @@ The built-in texts are English. Pass Danish ones as props:
 | `update:modelValue` | `number[]` | Selected row indices changed |
 | `update:sortBy` | `string` | Sort column changed |
 | `update:sortDirection` | `'asc' \| 'desc'` | Sort direction changed |
+| `update:rows` | `Record<string, unknown>[]` | The rows in their new order, after every move |
+| `reorder` | `{ from, to, item, items }` | What moved: indexes before and after, the row and all rows |
 | `edit` | `TableEditEvent` | An editable cell was saved with a new value |
 
 ### TableEditEvent
@@ -172,6 +183,42 @@ through a polite status region. The select-all checkbox is disabled.
 ```
 
 Without `emptyText` or `#empty` an empty table renders an empty body, as before.
+
+### Reorderable rows {#reorderable}
+
+For rows whose order is the data, such as the items of a menu. Each row starts with a grip and Move
+up / Move down buttons, as in the [sortable list](/vue/sortable-list). Bind `v-model:rows` to take
+the new order, and give every row a unique id in `id`, or name the field with `row-key`.
+
+```vue
+<script setup>
+import { ref } from 'vue';
+
+const columns = [
+  { key: 'label', label: 'Item' },
+  { key: 'type', label: 'Type' },
+];
+const items = ref([
+  { id: 'home', label: 'Home', type: 'Page' },
+  { id: 'venues', label: 'Venues', type: 'List' },
+]);
+</script>
+
+<template>
+  <GTTable v-model:rows="items" :columns="columns" reorderable caption="Navigation items" />
+</template>
+```
+
+- Drag the grip with a mouse, a finger or a pen; Escape puts the row back. Alt+Up and Alt+Down move
+  the row while its grip has focus. Focus follows the row, and the new position is read out.
+- The table shows the order of `rows`. Until you update them, the row stays where it was, so a move
+  you do not accept is undone by itself.
+- `sortable` columns and `sortBy` are ignored: a sorted view has no order to change.
+- Selected rows stay selected. An open cell editor is saved first; while its value is rejected, no
+  row can be moved.
+- With `hide-moves`, offer the same moves another way, for example in a
+  [more menu](/vue/overflow-menu), for people who can neither drag nor use a keyboard
+  ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)).
 
 ### Editable cells
 

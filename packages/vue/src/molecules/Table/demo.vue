@@ -5,7 +5,7 @@
   import { GTButton } from '../../atoms/Button';
   import { GTEmptyState } from '../EmptyState';
   import type { TableColumn, TableEditEvent } from './types';
-  import { people } from '../../../../../fixtures/rockfaker';
+  import { people, places, venues } from '../../../../../fixtures/rockfaker';
 
   const columns: TableColumn[] = [
     { key: 'name', label: 'Navn', sortable: true },
@@ -40,6 +40,23 @@
       salary: 46000,
     },
   ];
+
+  const navColumns: TableColumn[] = [
+    { key: 'label', label: 'Item' },
+    { key: 'type', label: 'Type' },
+  ];
+  const navRows = ref<Record<string, unknown>[]>([
+    ...places.slice(0, 2).map((p, i) => ({
+      id: `place-${i}`,
+      label: p.name,
+      type: 'Place',
+    })),
+    ...venues.slice(0, 2).map((v, i) => ({
+      id: `venue-${i}`,
+      label: v.name,
+      type: 'Venue',
+    })),
+  ]);
 
   const selectedRows = ref<number[]>([]);
 
@@ -119,6 +136,17 @@
       <p class="text-sm text-secondary mt-1">
         Valgte: {{ selectedRows.length }} rækker
       </p>
+    </div>
+
+    <div>
+      <h4>Reorderable rows</h4>
+      <GTTable
+        v-model:rows="navRows"
+        :columns="navColumns"
+        reorderable
+        responsive
+        caption="Navigation items"
+      />
     </div>
 
     <div>

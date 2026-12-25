@@ -22,8 +22,8 @@ In Nuxt, `GTSortableList` is auto-imported.
 ## When to use
 
 Use it when the order itself is the data: menu items, steps, priorities. For a grid of files that
-are dragged somewhere else, use [`GTMediaGrid`](/vue/media-grid). For a table sorted by a column,
-use [`GTTable`](/vue/table).
+are dragged somewhere else, use [`GTMediaGrid`](/vue/media-grid). For rows with
+columns, or a table sorted by a column, use [`GTTable`](/vue/table#reorderable).
 
 ## Usage
 
