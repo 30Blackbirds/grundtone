@@ -524,6 +524,28 @@ importers:
         specifier: ^4.23.16
         version: 4.23.16
 
+  packages/figma-plugin:
+    dependencies:
+      '@grundtone/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@figma/plugin-typings':
+        specifier: ^1.100.0
+        version: 1.143.0
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+      rimraf:
+        specifier: ^6.1.4
+        version: 6.1.4
+      tsup:
+        specifier: ^8.0.2
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.32)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+
   packages/icons:
     devDependencies:
       '@types/node':
@@ -2183,6 +2205,9 @@ packages:
   '@expo/xcpretty@4.4.7':
     resolution: {integrity: sha512-EbxYllZ7/ozONVZd425cm4XnolfW+AmSFT5aP7Jdno6oc3WrYQcHz2CO20z/2rwWwYgztmV2PXvYH+BQ8YFjqg==}
     hasBin: true
+
+  '@figma/plugin-typings@1.143.0':
+    resolution: {integrity: sha512-7oP0XwTiuAuQPRNmuPX4PeRP5fjLMnRZ6Ed7Ybr61JoW9Os04Eml/XqYE3kyvohcFQfYXsRK5sqCLaKzc8qnZg==}
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -13409,6 +13434,8 @@ snapshots:
       '@babel/code-frame': 7.29.20
       chalk: 4.1.2
       js-yaml: 4.3.2
+
+  '@figma/plugin-typings@1.143.0': {}
 
   '@floating-ui/core@1.8.0':
     dependencies:
