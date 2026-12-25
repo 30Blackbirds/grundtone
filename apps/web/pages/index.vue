@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { pageSeo } from '../lib/seo';
+  import { HOME_TITLE, homeStructuredData, pageSeo } from '../lib/seo';
   // grundtone.com — OSS home (Sentry model: OSS IS the identity).
   // English is canonical copy.
   //
@@ -15,7 +15,8 @@
   } from '../lib/themes';
 
   useHead({
-    title: 'grundtone — change your brand in one place, see it live everywhere',
+    title: HOME_TITLE,
+    script: [{ type: 'application/ld+json', innerHTML: homeStructuredData() }],
     // Canonical and og:url cannot live in nuxt.config: they depend on the
     // route. og:title/description are inherited from the site-wide defaults,
     // which are written for the front page.
@@ -85,6 +86,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
   <div>
     <GTHero title="" background="dot-grid" align="center">
       <template #eyebrow>
+        <GTBadge variant="neutral">a part of 30blackbirds</GTBadge>
         <GTBadge variant="neutral">MIT license</GTBadge>
         <GTBadge variant="neutral">npm · @grundtone/vue</GTBadge>
         <!-- "40+" instead of an exact number: exact counts drift with every
@@ -274,6 +276,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
       <div class="showcase">
         <pre
           class="showcase__tokens"
+          tabindex="0"
         ><code>import { applyThemeToDOM } from '@grundtone/vue';
 
 applyThemeToDOM(theme.{{ activeTheme }});
@@ -287,7 +290,7 @@ applyThemeToDOM(theme.{{ activeTheme }});
             aria-label="Framework examples"
           >
             <GTTabPanel v-for="tab in showcaseTabs" :id="tab.id" :key="tab.id">
-              <pre><code>{{ snippets[tab.id] }}</code></pre>
+              <pre tabindex="0"><code>{{ snippets[tab.id] }}</code></pre>
             </GTTabPanel>
           </GTTabs>
         </div>

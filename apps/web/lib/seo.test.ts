@@ -1,5 +1,10 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  homeStructuredData,
   OG_DESCRIPTION,
   OG_DESCRIPTION_STUDIO_DA,
   OG_TITLE,
@@ -42,6 +47,7 @@ describe('pageSeo', () => {
 
   it('sætter BEGGE korts beskrivelse, ikke kun og:', () => {
     const { meta } = pageSeo({ path: '/x', description: 'D' });
+    expect(meta).toContainEqual({ name: 'description', content: 'D' });
     expect(meta).toContainEqual({ property: 'og:description', content: 'D' });
     expect(meta).toContainEqual({ name: 'twitter:description', content: 'D' });
   });
@@ -83,5 +89,30 @@ describe('site-wide constants are pinned verbatim', () => {
   it('har ingen afsluttende skråstreg i SITE_URL', () => {
     expect(SITE_URL).toBe('https://grundtone.dev');
     expect(SITE_URL.endsWith('/')).toBe(false);
+  });
+});
+
+describe('search engines', () => {
+  const web = resolve(import.meta.dirname, '..');
+
+  it('find every page in the sitemap', () => {
+    const pages = readdirSync(resolve(web, 'pages'))
+      .map(file => file.replace(/(index)?\.vue$/, ''))
+      .map(page => `${SITE_URL}/${page}`);
+    const sitemap = readFileSync(resolve(web, 'public/sitemap.xml'), 'utf8');
+    const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+    expect(listed.sort()).toEqual(pages.sort());
+  });
+
+  it('can show the whole title and description of the front page', () => {
+    expect(HOME_TITLE.length).toBeLessThanOrEqual(60);
+    expect(HOME_DESCRIPTION.length).toBeLessThanOrEqual(160);
+  });
+
+  it('can read what the site is about', () => {
+    const types = JSON.parse(homeStructuredData())['@graph'].map(
+      (item: { '@type': string }) => item['@type'],
+    );
+    expect(types).toEqual(['WebSite', 'SoftwareSourceCode']);
   });
 });

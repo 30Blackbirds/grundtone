@@ -6,7 +6,7 @@ import { checkFladeMetadata } from './flade-metadata.mjs';
 // måler noget andet: at HVER REGEL for sig kan blive rød. Med kun CLI-formen
 // kunne reglerne kun prøves i flok.
 
-const OK = (over = '') => `
+const OK = (over = '') => `<html lang="en">
 <link rel="canonical" href="https://grundtone.dev/x">
 <meta property="og:url" content="https://grundtone.dev/x">
 <meta property="og:type" content="website">
@@ -26,6 +26,11 @@ const run = (files, exists = () => true) => checkFladeMetadata(files, exists);
 const alwaysThere = () => true;
 
 describe('checkFladeMetadata', () => {
+  it('fails a page without a language', () => {
+    const html = OK().replace(' lang="en"', '');
+    expect(run(two(html)).errors.join()).toContain('no language on <html>');
+  });
+
   it('godkender et komplet sæt', () => {
     expect(run(two(OK())).errors).toEqual([]);
   });

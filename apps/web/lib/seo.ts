@@ -38,13 +38,41 @@ export const OG_DESCRIPTION =
 export const OG_DESCRIPTION_STUDIO_DA =
   'grundtone Studio — rediger design-tokens visuelt, uden kode. Opdater ét sted, se ændringen live på tværs af alle dine brands. Bygget på open source grundtone.';
 
-/**
- * 🔴 og:image is DELIBERATELY OMITTED. Only an image concept exists (show the
- * principle: one token value reflected at once in 2-3 visibly different
- * surfaces), not a file, and there is no file in `public/`. An `og:image`
- * pointing at something that does not exist gives a BROKEN card, not a
- * missing one: worse than no tag. Add it when the file exists.
- */
+/** The picture on share cards, 1200 by 630 pixels, in `public/`. */
+export const OG_IMAGE = `${SITE_URL}/og.png`;
+export const OG_IMAGE_ALT = 'grundtone, a part of 30blackbirds';
+
+/** What a search result shows for the front page. */
+export const HOME_TITLE =
+  'grundtone – open source design system for Vue and Nuxt';
+export const HOME_DESCRIPTION =
+  'Accessible Vue and Nuxt components, design tokens, icons and email blocks in one theme. Change your brand while the app runs, without a rebuild. MIT license.';
+
+/** Who and what the site is about, as schema.org data for search engines. */
+export function homeStructuredData(): string {
+  const publisher = {
+    '@type': 'Organization',
+    name: '30blackbirds',
+    url: 'https://github.com/30Blackbirds',
+  };
+  const url = `${SITE_URL}/`;
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: 'grundtone', url, publisher },
+      {
+        '@type': 'SoftwareSourceCode',
+        name: 'grundtone',
+        description: HOME_DESCRIPTION,
+        url,
+        codeRepository: 'https://github.com/30Blackbirds/grundtone',
+        license: 'https://opensource.org/license/mit',
+        programmingLanguage: ['TypeScript', 'Vue', 'SCSS'],
+        author: publisher,
+      },
+    ],
+  });
+}
 
 export interface PageSeo {
   /** Rutens sti med foranstillet skråstreg, fx '/studio'. */
@@ -86,6 +114,8 @@ export function pageSeo(opts: PageSeo) {
         : []),
       ...(opts.description
         ? [
+            // Without this one the search result keeps the front page's text.
+            { name: 'description', content: opts.description },
             { property: 'og:description', content: opts.description },
             { name: 'twitter:description', content: opts.description },
           ]

@@ -72,6 +72,26 @@
   margin-inline-start: auto;
 }
 
+.site-header__part-of {
+  display: none;
+  padding-inline-start: var(--space-md);
+  border-inline-start: 1px solid var(--color-border-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text-secondary);
+}
+
+.site-header__part-of:hover {
+  color: var(--color-primary);
+}
+
+@media (min-width: 60rem) {
+  .site-header__part-of {
+    display: block;
+  }
+}
+
 /* Under ~30rem får navigationen sin egen række under mærket, så hverken
    logoet eller CTA'en skubbes ud. Ingen burger-menu: den ville skjule tre
    links bag et klik uden at spare plads nok til at retfærdiggøre det.
@@ -352,7 +372,7 @@
 }
 
 .pricing-link__note {
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
   font-size: 0.69rem;
 }
 
@@ -363,10 +383,9 @@
   flex-wrap: wrap;
   align-items: center;
   margin-top: var(--space-lg);
-  opacity: 0.75;
   font-size: 0.81rem;
   font-weight: 600;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
 }
 
 /* ── Studio demo placeholder ────────────────────────────── */
