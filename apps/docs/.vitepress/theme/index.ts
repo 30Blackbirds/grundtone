@@ -1,8 +1,11 @@
 import type { Theme } from 'vitepress';
-import DefaultTheme from 'vitepress/theme';
+// Without VitePress' own Inter: the docs use grundtone's typeface.
+import DefaultTheme from 'vitepress/theme-without-fonts';
 import { onMounted } from 'vue';
+import Layout from './Layout.vue';
 import CodePreview from './components/CodePreview.vue';
 import ColorTokens from './components/ColorTokens.vue';
+import DocsHome from './components/DocsHome.vue';
 import DoItem from './components/DoItem.vue';
 import DontItem from './components/DontItem.vue';
 import DosDonts from './components/DosDonts.vue';
@@ -86,16 +89,19 @@ import { setupColorPreview } from 'vitepress-plugin-color-preview/client';
 import DiagramPreview from 'vitepress-plugin-mermaid-diagram/DiagramPreview.vue';
 import 'vitepress-plugin-color-preview/style.css';
 import 'vitepress-plugin-mermaid-diagram/diagram-dark.css';
+import '@grundtone/design-system/fonts.css';
 import '@grundtone/design-system/dist/index.css';
 import './custom.css';
 import { STUDIO_TOKENS_LINK_ID } from '../studio-tokens';
 
 export default {
   extends: DefaultTheme,
+  Layout,
   enhanceApp({ app }) {
     app.provide(GT_ICON_REGISTRY_KEY, iconRegistry);
     app.component('CodePreview', CodePreview);
     app.component('ColorTokens', ColorTokens);
+    app.component('DocsHome', DocsHome);
     app.component('DoItem', DoItem);
     app.component('DontItem', DontItem);
     app.component('DosDonts', DosDonts);

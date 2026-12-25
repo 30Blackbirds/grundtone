@@ -1,3 +1,7 @@
+---
+description: "When to use the HTML section element: a part of the page with its own heading."
+---
+
 # Section
 
 Semantic reference for `<section>`.

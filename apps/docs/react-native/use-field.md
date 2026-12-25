@@ -1,3 +1,8 @@
+---
+description:
+  Reactive field state with validation for React Native inputs, from @grundtone/react-native.
+---
+
 # useField
 
 Reactive field state with validation, designed for use with `GTInput`.

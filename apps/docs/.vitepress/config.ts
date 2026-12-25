@@ -1,4 +1,5 @@
 import { resolve, dirname } from 'path';
+import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vitepress';
 
@@ -28,6 +29,15 @@ import { interactivityExamples } from './theme/interactivity-examples';
 import { elementExamples } from './theme/element-examples';
 import { componentExamples } from './theme/component-examples';
 import { writeMissingLeanChunks } from './lean-chunks';
+import {
+  describePage,
+  DOCS_URL,
+  llmsTxt,
+  REPO_URL,
+  seoHead,
+  titleTemplate,
+  type PageMeta,
+} from './seo';
 import { STUDIO_TOKENS_LINK_ID, resolveStudioTokensUrl } from './studio-tokens';
 
 /** All code examples merged */
@@ -102,14 +112,50 @@ const studioTokensUrl = resolveStudioTokensUrl(
   process.env.GRUNDTONE_STUDIO_TOKENS_URL,
 );
 
+/** Filled while the pages are built, written to llms.txt at the end. */
+const builtPages: PageMeta[] = [];
+
 export default defineConfig({
-  title: 'Grundtone',
-  description: 'Design system documentation for Grundtone - by 30 blackbirds',
+  title: 'grundtone',
+  description:
+    'Documentation for grundtone, an open source design system for Vue and Nuxt.',
+  lang: 'en',
+  srcExclude: ['README.md'],
+  sitemap: { hostname: DOCS_URL },
+
+  // Every page gets its own title and description from what it says.
+  transformPageData(pageData, { siteConfig }) {
+    const { relativePath, frontmatter } = pageData;
+    if (relativePath === 'index.md' || pageData.isNotFound) return;
+    const source = resolve(siteConfig.srcDir, pageData.filePath);
+    return {
+      titleTemplate: frontmatter.titleTemplate ?? titleTemplate(relativePath),
+      description:
+        pageData.description || describePage(readFileSync(source, 'utf8')),
+    };
+  },
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound || pageData.relativePath === '404.md') {
+      return [['meta', { name: 'robots', content: 'noindex' }]];
+    }
+    const page = {
+      relativePath: pageData.relativePath,
+      heading: pageData.title,
+      title,
+      description,
+    };
+    builtPages.push(page);
+    return seoHead(page);
+  },
 
   // Fail the build on a dead link. Localhost links are examples, not pages.
   ignoreDeadLinks: [/^https?:\/\/localhost/],
-  buildEnd({ outDir, assetsDir }) {
+  buildEnd({ outDir, assetsDir, site }) {
     writeMissingLeanChunks(resolve(outDir, assetsDir));
+    writeFileSync(
+      resolve(outDir, 'llms.txt'),
+      llmsTxt(builtPages, site.description),
+    );
   },
 
   markdown: {
@@ -204,25 +250,36 @@ export default defineConfig({
         href: '/favicon-16x16.png',
       },
     ],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
   ],
 
   themeConfig: {
-    logo: '/logo.png',
+    logo: {
+      light: '/wordmark.svg',
+      dark: '/wordmark-white.svg',
+      alt: 'grundtone',
+    },
+    siteTitle: false,
+    search: { provider: 'local' },
+    editLink: {
+      pattern: `${REPO_URL}/edit/main/apps/docs/:path`,
+      text: 'Edit this page on GitHub',
+    },
 
     nav: [
-      { text: 'Getting Started', link: '/guide/welcome' },
+      { text: 'Guide', link: '/guide/welcome' },
       {
-        text: 'Frameworks',
+        text: 'Components',
         items: [
           { text: 'Vue / Nuxt', link: '/vue/installation' },
           { text: 'React Native', link: '/react-native/colors' },
         ],
       },
       { text: 'Icons', link: '/icons/' },
-      { text: 'Design System', link: '/web/colors' },
+      { text: 'Tokens and CSS', link: '/web/colors' },
       { text: 'Email', link: '/email/' },
       {
-        text: 'Core Concepts',
+        text: 'More',
         items: [
           {
             text: 'Package Architecture',
@@ -635,8 +692,6 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/30Blackbirds/grundtone' },
-    ],
+    socialLinks: [{ icon: 'github', link: REPO_URL }],
   },
 });

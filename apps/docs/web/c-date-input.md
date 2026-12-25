@@ -1,3 +1,8 @@
+---
+description:
+  CSS classes for a date input with separate day, month and year fields. For dates people know from memory.
+---
+
 # Date Input
 
 Three separate fields for day, month, and year. Use for dates the user knows from memory (birth date, passport issue date). Do not use for date picking or scheduling.
