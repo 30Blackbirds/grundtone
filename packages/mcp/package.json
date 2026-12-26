@@ -1,6 +1,6 @@
 {
   "name": "@grundtone/mcp",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "description": "MCP server exposing the Grundtone design system (components, CSS classes, SCSS, tokens, icons, helpers, changes) to agents",
   "license": "MIT",
   "repository": {

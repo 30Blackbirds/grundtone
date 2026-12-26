@@ -1,5 +1,19 @@
 # @grundtone/vue
 
+## 3.19.0 - 2026-12-26
+
+### Minor Changes
+
+- [#502](https://github.com/30Blackbirds/grundtone/pull/502)
+  [`8155060`](https://github.com/30Blackbirds/grundtone/commit/8155060b340abef28a3a65a2a2416af270b2b09c)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTSelect`, `GTAutocomplete`, `GTAddressInput`,
+  `GTCheckbox`, `GTCheckboxGroup`, `GTRadioGroup`, `GTToggle`, `GTOtpInput` and `GTDatePicker` send
+  `focus` and `blur`, so `useField` can validate them when they are left. A field with several parts
+  sends each once, not between its parts.
+
+  `GTPasswordInput` no longer sends `blur` in Safari when the password is shown or hidden.
+  `GTDatePicker` moves focus to its calendar button after a day is chosen; before, focus was lost.
+
 ## 3.18.2 - 2026-12-26
 
 ### Patch Changes
