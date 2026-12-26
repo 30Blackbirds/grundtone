@@ -69,6 +69,8 @@ The built-in texts are English. Pass Danish ones as props:
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `string` | ISO date selected |
+| `focus` | `FocusEvent` | Focus entered the field |
+| `blur` | `FocusEvent` | Focus left the field and its calendar; not sent between them |
 
 ## Calendar utilities
 

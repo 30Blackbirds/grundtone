@@ -116,6 +116,8 @@ Show extra fields when a specific option is selected:
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `string` | Emitted on selection |
+| `focus` | `FocusEvent` | Focus entered the group |
+| `blur` | `FocusEvent` | Focus left the group; not sent between its options |
 
 ## Slots
 

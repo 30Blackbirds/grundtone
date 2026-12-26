@@ -143,6 +143,8 @@ The built-in texts are English. Pass Danish ones as props:
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:modelValue` | `string` | Emitted on selection change |
+| `focus` | `FocusEvent` | The select gained focus |
+| `blur` | `FocusEvent` | The select lost focus |
 
 ---
 

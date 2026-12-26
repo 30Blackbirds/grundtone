@@ -46,13 +46,17 @@ In Nuxt, `useField` is auto-imported.
 | `isValid` | `ComputedRef<boolean>` | Whether the current value passes all validators |
 | `validate()` | `() => ValidationResult` | Manually trigger validation |
 | `reset()` | `() => void` | Reset to initial state |
-| `handlers` | `object` | Event handlers to bind to GTInput via `v-bind` |
+| `handlers` | `object` | Event handlers to bind to the field via `v-bind` |
 
 ## Validation modes
 
 - **`blur`** (default) — Validates when the field loses focus. Best for most forms.
 - **`input`** — Validates on every keystroke. Use for real-time feedback.
 - **`submit`** — Only validates when `validate()` is called manually. Use with `useFormValidation`.
+
+Every field with a text value sends `blur` when it is left: `GTInput`, `GTTextarea`,
+`GTPasswordInput`, `GTSelect`, `GTAutocomplete`, `GTAddressInput`, `GTRadioGroup`, `GTOtpInput` and
+`GTDatePicker`. A field with several parts sends it once, when focus leaves all of them.
 
 ## Available validators
 

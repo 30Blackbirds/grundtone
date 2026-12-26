@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlFocus } from '../../composables/useControlFocus';
   import {
     getCalendarGrid,
     getMonthNames,
@@ -28,7 +29,11 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: string];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
+
+  const { onFocusin, onFocusout } = useControlFocus(emit);
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-date-picker`);
@@ -103,7 +108,8 @@
     const d = new Date(viewYear.value, viewMonth.value - 1, day);
     const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     emit('update:modelValue', iso);
-    isOpen.value = false;
+    returnFocus();
+    closeCalendar();
   }
 
   function prevMonth() {
@@ -151,14 +157,18 @@
   const buttonRef = ref<HTMLElement | null>(null);
   const popupRef = ref<HTMLElement | null>(null);
 
+  // The focused day is about to go away with the calendar. Not to the input: it
+  // opens the calendar again when it gets focus.
+  function returnFocus() {
+    if (popupRef.value?.contains(document.activeElement))
+      buttonRef.value?.focus();
+  }
+
   function onKeydown(e: Event) {
     if ((e as { key?: string }).key !== 'Escape' || !isOpen.value) return;
     // Closes the calendar only, not a modal around the field.
     e.stopPropagation();
-    // The focused day is about to go away. Not to the input: it opens the
-    // calendar again when it gets focus.
-    if (popupRef.value?.contains(document.activeElement))
-      buttonRef.value?.focus();
+    returnFocus();
     closeCalendar();
   }
 
@@ -177,7 +187,13 @@
 </script>
 
 <template>
-  <div :class="`${inputBase}-field`" ref="calendarRef" @keydown="onKeydown">
+  <div
+    :class="`${inputBase}-field`"
+    ref="calendarRef"
+    @keydown="onKeydown"
+    @focusin="onFocusin"
+    @focusout="onFocusout"
+  >
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}
     </label>
@@ -189,7 +205,9 @@
       {{ errorText }}
     </p>
 
-    <div :class="base">
+    <!-- tabindex: Safari does not focus a button on click, and focus would leave
+         the field. -->
+    <div :class="base" tabindex="-1">
       <div :class="`${base}__trigger`">
         <input
           :id="inputId"
@@ -289,6 +307,11 @@
 
   .#{$prefix}-date-picker {
     position: relative;
+
+    // Only holds focus after a click in Safari, not a stop for Tab.
+    &:focus {
+      outline: none;
+    }
 
     &__trigger {
       position: relative;

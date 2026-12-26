@@ -96,6 +96,8 @@ pnpm add @grundtone/vue
 | --- | --- | --- |
 | `update:modelValue` | `string` | Input text changed |
 | `select` | `DawaResult` | Full DAWA data object for selected address |
+| `focus` | `FocusEvent` | The input gained focus |
+| `blur` | `FocusEvent` | The input lost focus; not sent when a suggestion is chosen |
 
 ### DawaResult
 

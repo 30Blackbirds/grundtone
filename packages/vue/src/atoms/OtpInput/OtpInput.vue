@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, nextTick, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlFocus } from '../../composables/useControlFocus';
   import type { OtpInputProps } from './types';
 
   const props = withDefaults(defineProps<OtpInputProps>(), {
@@ -11,7 +12,11 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: string];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
+
+  const { onFocusin, onFocusout } = useControlFocus(emit);
 
   const p = computed(() => getClassPrefix());
   const inputBase = computed(() => `${p.value}-input`);
@@ -87,6 +92,8 @@
       role="group"
       :aria-label="label"
       :aria-describedby="descId"
+      @focusin="onFocusin"
+      @focusout="onFocusout"
     >
       <input
         v-for="(digit, i) in digits"

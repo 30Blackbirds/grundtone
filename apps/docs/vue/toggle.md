@@ -75,6 +75,8 @@ A toggle can be rendered without a visible label, but always provide an accessib
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `boolean` | Emitted when toggled (v-model) |
+| `focus` | `FocusEvent` | The switch gained focus |
+| `blur` | `FocusEvent` | The switch lost focus |
 
 ## Accessibility
 

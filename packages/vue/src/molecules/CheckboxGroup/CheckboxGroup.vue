@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlFocus } from '../../composables/useControlFocus';
   import type { CheckboxGroupProps } from './types';
 
   const props = withDefaults(defineProps<CheckboxGroupProps>(), {
@@ -17,7 +18,13 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: string[]];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
+
+  // The fieldset has a tabindex because Safari does not focus an option on
+  // click: focus stays on the group instead of leaving it.
+  const { onFocusin, onFocusout } = useControlFocus(emit);
 
   const pr = computed(() => getClassPrefix());
   const group = computed(() => `${pr.value}-choice-group`);
@@ -47,7 +54,14 @@
 </script>
 
 <template>
-  <fieldset :class="group" :aria-describedby="descId" :disabled="disabled">
+  <fieldset
+    :class="group"
+    :aria-describedby="descId"
+    :disabled="disabled"
+    tabindex="-1"
+    @focusin="onFocusin"
+    @focusout="onFocusout"
+  >
     <legend v-if="label" :class="`${group}__legend`">
       {{ label }}
       <template v-if="required">

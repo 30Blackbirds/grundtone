@@ -100,6 +100,8 @@ The built-in texts are English. Pass Danish ones as props:
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `string[]` | Emitted on change |
+| `focus` | `FocusEvent` | Focus entered the group |
+| `blur` | `FocusEvent` | Focus left the group; not sent between its options |
 
 ## Slots
 

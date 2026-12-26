@@ -11,6 +11,8 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: boolean];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -46,6 +48,8 @@
       :disabled="disabled"
       :aria-disabled="disabled"
       @click="toggle"
+      @focus="emit('focus', $event)"
+      @blur="emit('blur', $event)"
     >
       <span :class="`${base}__track`" />
       <span :class="`${base}__thumb`" />
