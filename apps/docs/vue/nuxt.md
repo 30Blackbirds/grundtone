@@ -197,7 +197,8 @@ test keeps in step with the package exports.
 - `GT_DIALOG_DEFAULTS_KEY`, `GT_ICON_REGISTRY_KEY`, `provideDialogDefaults`
 
 **Validators** (when `composables: true`), imported from `@grundtone/utils`: `required`, `email`,
-`phone`, `cpr`, `cvr`, `minLength`, `maxLength`, `pattern`, `url`, `composeValidators`.
+`phone`, `cpr`, `cvr`, `date`, `datePast`, `dateFuture`, `password`, `passwordStrength`, `otp`,
+`minLength`, `maxLength`, `pattern`, `url`, `composeValidators`.
 
 Everything else, such as `GrundtoneThemeProvider` or the other exports of `@grundtone/vue`, is
 imported by hand from `@grundtone/vue`.

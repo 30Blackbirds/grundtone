@@ -1,8 +1,10 @@
-import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { afterEach, describe, it, expect } from 'vitest';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
 import Drawer from './Drawer.vue';
 
 const BASE = 'gt-drawer';
+
+enableAutoUnmount(afterEach);
 
 function mountDrawer(props: Record<string, unknown> = {}) {
   return mount(Drawer, {
@@ -82,5 +84,25 @@ describe('Drawer', () => {
     const wrapper = mountDrawer();
     await wrapper.find(`.${BASE}`).trigger('keydown', { key: 'Enter' });
     expect(wrapper.emitted('update:open')).toBeFalsy();
+  });
+
+  describe('open when it mounts', () => {
+    afterEach(() => (document.body.innerHTML = ''));
+
+    it.each([
+      ['a modal drawer locks the page and takes focus', true, 'hidden'],
+      ['a panel takes focus only', false, ''],
+    ])('%s', async (_, modal, overflow) => {
+      const wrapper = mount(Drawer, {
+        props: { open: true, modal },
+        slots: { default: '<a href="#">Item</a>' },
+        global: { stubs: { Teleport: true } },
+        attachTo: document.body,
+      });
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const panel = wrapper.get(`.${BASE}__panel`).element;
+      expect(panel.contains(document.activeElement)).toBe(true);
+      expect(document.body.style.overflow).toBe(overflow);
+    });
   });
 });

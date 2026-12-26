@@ -121,6 +121,8 @@
         }
         break;
       case 'Escape':
+        // Closes the list only, not a modal around the field.
+        e.stopPropagation();
         showSuggestions.value = false;
         break;
     }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, watch, onBeforeUnmount, ref } from 'vue';
+  import { computed, watch, onBeforeUnmount, onMounted, ref } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, createScrollLock } from '@grundtone/utils';
   import type { FocusTrap } from '@grundtone/utils';
@@ -34,37 +34,45 @@
     close();
   }
 
+  // Escape belongs to the topmost layer, as in GTModal: it closes one per press.
   function handleKeydown(e: Event) {
-    if ((e as { key?: string }).key === 'Escape') close();
+    if ((e as { key?: string }).key !== 'Escape') return;
+    e.stopPropagation();
+    close();
   }
 
-  watch(
-    () => props.open,
-    isOpen => {
-      if (isOpen) {
-        // Remember the opener so focus returns there on close — the trigger is
-        // whatever had focus (hamburger, a detail-row button, …), not hard-wired.
-        previousFocus = document.activeElement as HTMLElement | null;
-        // Only a modal drawer owns the page: lock scroll + trap focus. A
-        // non-modal panel leaves the page usable, so we just move focus in.
-        if (props.modal) scrollLock.lock();
-        window.requestAnimationFrame(() => {
-          if (!panelRef.value) return;
-          if (props.modal) {
-            focusTrap = createFocusTrap(panelRef.value);
-            focusTrap.activate();
-          } else {
-            panelRef.value.focus();
-          }
-        });
-      } else {
-        focusTrap?.deactivate();
-        focusTrap = null;
-        scrollLock.unlock();
-        previousFocus?.focus();
-      }
-    },
-  );
+  function onOpenChange(isOpen: boolean) {
+    if (isOpen) {
+      // Remember the opener so focus returns there on close — the trigger is
+      // whatever had focus (hamburger, a detail-row button, …), not hard-wired.
+      previousFocus = document.activeElement as HTMLElement | null;
+      // Only a modal drawer owns the page: lock scroll + trap focus. A
+      // non-modal panel leaves the page usable, so we just move focus in.
+      if (props.modal) scrollLock.lock();
+      window.requestAnimationFrame(() => {
+        if (!panelRef.value) return;
+        if (props.modal) {
+          focusTrap = createFocusTrap(panelRef.value);
+          focusTrap.activate();
+        } else {
+          panelRef.value.focus();
+        }
+      });
+    } else {
+      focusTrap?.deactivate();
+      focusTrap = null;
+      scrollLock.unlock();
+      previousFocus?.focus();
+    }
+  }
+
+  watch(() => props.open, onOpenChange);
+
+  // Already open when it mounts, e.g. under a `v-if`. Not in setup, so the
+  // server never touches the document.
+  onMounted(() => {
+    if (props.open) onOpenChange(true);
+  });
 
   onBeforeUnmount(() => {
     focusTrap?.deactivate();

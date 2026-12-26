@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlFocus } from '../../composables/useControlFocus';
   import type { DateInputProps } from './types';
 
   const props = withDefaults(defineProps<DateInputProps>(), {
@@ -15,7 +16,11 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: { day: string; month: string; year: string }];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
+
+  const { onFocusin, onFocusout } = useControlFocus(emit);
 
   const p = computed(() => getClassPrefix());
   const inputBase = computed(() => `${p.value}-input`);
@@ -83,7 +88,11 @@
 </script>
 
 <template>
-  <div :class="`${inputBase}-field`">
+  <div
+    :class="`${inputBase}-field`"
+    @focusin="onFocusin"
+    @focusout="onFocusout"
+  >
     <!-- Label -->
     <label v-if="label" :id="labelId" :class="`${inputBase}-label`">
       {{ label }}

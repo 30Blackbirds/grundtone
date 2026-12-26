@@ -17,6 +17,7 @@ import { themeModeScript, type ThemeModeConfig } from './runtime/theme-mode';
 import {
   COMPONENT_NAMES,
   COMPOSABLE_NAMES,
+  VALIDATOR_NAMES,
   VALUE_NAMES,
 } from './registrations';
 
@@ -192,20 +193,8 @@ export default defineNuxtModule<ModuleOptions>({
       );
 
       // Auto-import validator factories from @grundtone/utils
-      const validators = [
-        'required',
-        'email',
-        'phone',
-        'cpr',
-        'cvr',
-        'minLength',
-        'maxLength',
-        'pattern',
-        'url',
-        'composeValidators',
-      ];
       addImports(
-        validators.map(name => ({
+        VALIDATOR_NAMES.map(name => ({
           name,
           from: '@grundtone/utils',
         })),

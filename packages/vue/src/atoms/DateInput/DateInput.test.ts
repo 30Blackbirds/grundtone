@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
+import { h } from 'vue';
+import { required } from '@grundtone/utils';
+import { useDateField } from '../../composables/useDateField';
 import DateInput from './DateInput.vue';
 
 const BASE = 'gt-input';
@@ -239,5 +242,42 @@ describe('DateInput', () => {
     expect(emitted[emitted.length - 1]).toEqual([
       { day: '1', month: '', year: '' },
     ]);
+  });
+
+  describe('focus and blur', () => {
+    const at = (w: ReturnType<typeof mount>, i: number) =>
+      w.findAll('input')[i]!;
+
+    it('is one control: silent between day, month and year', async () => {
+      const wrapper = mount(DateInput);
+      await at(wrapper, 0).trigger('focusin');
+      await at(wrapper, 0).trigger('focusout', {
+        relatedTarget: at(wrapper, 1).element,
+      });
+      await at(wrapper, 1).trigger('focusin');
+      expect(wrapper.emitted('focus')).toHaveLength(1);
+      expect(wrapper.emitted('blur')).toBeUndefined();
+      await at(wrapper, 1).trigger('focusout', {
+        relatedTarget: document.body,
+      });
+      expect(wrapper.emitted('blur')).toHaveLength(1);
+    });
+
+    it('lets useDateField validate when the field is left', async () => {
+      const field = useDateField({ validators: [required('Missing')] });
+      const wrapper = mount(() =>
+        h(DateInput, {
+          modelValue: field.dateValue.value,
+          errorText: field.errorText.value,
+          ...field.handlers,
+        }),
+      );
+      await at(wrapper, 0).trigger('focusin');
+      expect(wrapper.text()).not.toContain('Missing');
+      await at(wrapper, 0).trigger('focusout', {
+        relatedTarget: document.body,
+      });
+      expect(wrapper.text()).toContain('Missing');
+    });
   });
 });

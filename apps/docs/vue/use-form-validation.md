@@ -28,14 +28,14 @@ function onSubmit() {
     <GTInput
       v-model="nameField.value.value"
       :error-text="nameField.errorText.value"
-      v-on="nameField.handlers"
+      v-bind="nameField.handlers"
       label="Name"
       required
     />
     <GTInput
       v-model="emailField.value.value"
       :error-text="emailField.errorText.value"
-      v-on="emailField.handlers"
+      v-bind="emailField.handlers"
       label="Email"
       type="email"
       required

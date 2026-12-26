@@ -12,6 +12,9 @@ export class Modal extends GtComponent {
   private boundKeydown!: (e: KeyboardEvent) => void;
   private boundBackdropClick!: (e: MouseEvent) => void;
   private boundCloseClick!: () => void;
+  private boundTriggerClick!: () => void;
+  private triggers!: HTMLElement[];
+  private scrollLocked!: boolean;
   private originalOverflow!: string;
   private originalPaddingRight!: string;
 
@@ -26,20 +29,25 @@ export class Modal extends GtComponent {
     this.previousFocus = null;
     this.originalOverflow = '';
     this.originalPaddingRight = '';
+    this.scrollLocked = false;
 
     this.boundKeydown = (e: KeyboardEvent) => this.onKeydown(e);
     this.boundBackdropClick = (e: MouseEvent) => this.onBackdropClick(e);
     this.boundCloseClick = () => this.close();
+    this.boundTriggerClick = () => this.open();
 
     // Wire up triggers that target this modal
     const id = this.el.id;
-    if (id) {
-      document
-        .querySelectorAll<HTMLElement>(`[data-modal-target="#${id}"]`)
-        .forEach(trigger => {
-          trigger.addEventListener('click', () => this.open());
-        });
-    }
+    this.triggers = id
+      ? Array.from(
+          document.querySelectorAll<HTMLElement>(
+            `[data-modal-target="#${id}"]`,
+          ),
+        )
+      : [];
+    this.triggers.forEach(trigger =>
+      trigger.addEventListener('click', this.boundTriggerClick),
+    );
 
     if (this.closeBtn && !this.isPersistent) {
       this.closeBtn.addEventListener('click', this.boundCloseClick);
@@ -49,15 +57,7 @@ export class Modal extends GtComponent {
   open(): void {
     this.previousFocus = document.activeElement as HTMLElement;
 
-    // Scroll lock
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-    this.originalOverflow = document.body.style.overflow;
-    this.originalPaddingRight = document.body.style.paddingRight;
-    document.body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
+    this.lockScroll();
 
     this.el.style.display = 'flex';
     this.el.setAttribute('aria-hidden', 'false');
@@ -97,9 +97,7 @@ export class Modal extends GtComponent {
       this.el.style.display = 'none';
       this.el.setAttribute('aria-hidden', 'true');
 
-      // Restore scroll
-      document.body.style.overflow = this.originalOverflow;
-      document.body.style.paddingRight = this.originalPaddingRight;
+      this.unlockScroll();
 
       // Restore focus
       if (this.previousFocus) this.previousFocus.focus();
@@ -118,6 +116,27 @@ export class Modal extends GtComponent {
         { once: true },
       );
     }
+  }
+
+  private lockScroll(): void {
+    if (this.scrollLocked) return;
+    this.scrollLocked = true;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    this.originalOverflow = document.body.style.overflow;
+    this.originalPaddingRight = document.body.style.paddingRight;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+  }
+
+  /** Does nothing when the page is not locked: its own styles stay. */
+  private unlockScroll(): void {
+    if (!this.scrollLocked) return;
+    this.scrollLocked = false;
+    document.body.style.overflow = this.originalOverflow;
+    document.body.style.paddingRight = this.originalPaddingRight;
   }
 
   private onKeydown(e: KeyboardEvent): void {
@@ -172,9 +191,10 @@ export class Modal extends GtComponent {
     if (this.closeBtn) {
       this.closeBtn.removeEventListener('click', this.boundCloseClick);
     }
-    // Restore scroll if still open
-    document.body.style.overflow = this.originalOverflow;
-    document.body.style.paddingRight = this.originalPaddingRight;
+    this.triggers.forEach(trigger =>
+      trigger.removeEventListener('click', this.boundTriggerClick),
+    );
+    this.unlockScroll();
     this.markDestroyed();
   }
 }

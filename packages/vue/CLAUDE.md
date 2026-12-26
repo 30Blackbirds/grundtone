@@ -113,14 +113,14 @@ value, e.g. `removeLabel`, `counterText`). `locale` (default `en`): `GTDatePicke
     <GTInput
       v-model="nameField.value.value"
       :error-text="nameField.errorText.value"
-      v-on="nameField.handlers"
+      v-bind="nameField.handlers"
       label="Name"
       required
     />
     <GTInput
       v-model="emailField.value.value"
       :error-text="emailField.errorText.value"
-      v-on="emailField.handlers"
+      v-bind="emailField.handlers"
       label="Email"
       type="email"
       required
@@ -145,7 +145,7 @@ value, e.g. `removeLabel`, `counterText`). `locale` (default `en`): `GTDatePicke
   <GTDateInput
     v-model="birthDate.dateValue.value"
     :error-text="birthDate.errorText.value"
-    v-on="birthDate.handlers"
+    v-bind="birthDate.handlers"
     label="Birth date"
     autocomplete="bday"
     required

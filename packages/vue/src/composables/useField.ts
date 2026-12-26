@@ -36,7 +36,7 @@ export interface UseFieldReturn {
  * <GTInput
  *   v-model="field.value.value"
  *   :error-text="field.errorText.value"
- *   v-on="field.handlers"
+ *   v-bind="field.handlers"
  * />
  */
 export function useField(options: UseFieldOptions = {}): UseFieldReturn {

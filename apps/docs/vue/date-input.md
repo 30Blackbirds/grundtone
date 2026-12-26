@@ -131,6 +131,8 @@ The built-in texts are English. Pass Danish ones as props:
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `DateInputValue` | Emitted on input in any field |
+| `focus` | `FocusEvent` | One of the three fields gained focus |
+| `blur` | `FocusEvent` | Focus left all three fields; not sent between day, month and year |
 
 ## Behaviors
 
@@ -184,7 +186,7 @@ function onSubmit() {
     <GTDateInput
       v-model="birthDate.dateValue.value"
       :error-text="birthDate.errorText.value"
-      v-on="birthDate.handlers"
+      v-bind="birthDate.handlers"
       label="Fødselsdato"
       help-text="For eksempel: 27 03 1990"
       autocomplete="bday"

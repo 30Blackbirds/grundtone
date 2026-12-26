@@ -39,7 +39,7 @@ const emptyDate: DateInputValue = { day: '', month: '', year: '' };
  * <GTDateInput
  *   v-model="birthDate.dateValue.value"
  *   :error-text="birthDate.errorText.value"
- *   v-on="birthDate.handlers"
+ *   v-bind="birthDate.handlers"
  * />
  */
 export function useDateField(

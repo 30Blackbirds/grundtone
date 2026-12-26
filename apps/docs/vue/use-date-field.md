@@ -36,7 +36,7 @@ function onSubmit() {
     <GTDateInput
       v-model="birthDate.dateValue.value"
       :error-text="birthDate.errorText.value"
-      v-on="birthDate.handlers"
+      v-bind="birthDate.handlers"
       label="Fødselsdato"
       help-text="For eksempel: 27 03 1990"
       autocomplete="bday"
@@ -68,7 +68,7 @@ In Nuxt, `useDateField` is auto-imported.
 | `isValid` | `ComputedRef<boolean>` | Whether the current value passes all validators |
 | `validate()` | `() => ValidationResult` | Manually trigger validation |
 | `reset()` | `() => void` | Reset to initial state |
-| `handlers` | `object` | Event handlers to bind via `v-on` |
+| `handlers` | `object` | Event handlers to bind via `v-bind` |
 
 ## With useFormValidation
 
