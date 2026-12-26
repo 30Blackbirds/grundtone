@@ -18,43 +18,43 @@ Tables present data in a systematic grid of columns and rows. Use tables for str
 
 ## Default
 
-<CodePreview id="c-table-default" />
+<CodePreview name="c-table-default" />
 
 ## Borderless
 
 Removes all row borders for a cleaner look in dense interfaces.
 
-<CodePreview id="c-table-borderless" />
+<CodePreview name="c-table-borderless" />
 
 ## Zebra (striped)
 
 Alternating row backgrounds for better readability in long tables.
 
-<CodePreview id="c-table-zebra" />
+<CodePreview name="c-table-zebra" />
 
 ## Compact
 
 Reduced padding for data-dense views like dashboards.
 
-<CodePreview id="c-table-compact" />
+<CodePreview name="c-table-compact" />
 
 ## Sortable
 
 Add `data-sortable` for vanilla JS behavior. Use `aria-sort` on the active `<th>` and `.table__sort` buttons.
 
-<CodePreview id="c-table-sortable" />
+<CodePreview name="c-table-sortable" />
 
 ## Selectable
 
 Add `data-selectable` for vanilla JS behavior. Use checkboxes with `.table__select` cells.
 
-<CodePreview id="c-table-selectable" />
+<CodePreview name="c-table-selectable" />
 
 ## Responsive
 
 Wrap in `.table-wrapper--responsive` to stack rows as cards on small screens. Add `data-label` to each `<td>`.
 
-<CodePreview id="c-table-responsive" />
+<CodePreview name="c-table-responsive" />
 
 ## Loading
 
@@ -62,13 +62,13 @@ Placeholder rows with the same columns: `.table__row--skeleton` rows (with `aria
 holding `.table__skeleton` bars, and `aria-busy="true"` on the table. The pulse stops for reduced
 motion.
 
-<CodePreview id="c-table-loading" />
+<CodePreview name="c-table-loading" />
 
 ## Empty
 
 One row across all columns with `.table__empty`; it can hold an `.empty-state`.
 
-<CodePreview id="c-table-empty" />
+<CodePreview name="c-table-empty" />
 
 ## Key-value pairs?
 

@@ -14,19 +14,19 @@ Utility classes for responsive images, thumbnails, and object-fit control.
 
 Scales with parent container, never exceeds natural width.
 
-<CodePreview id="c-img-fluid" />
+<CodePreview name="c-img-fluid" />
 
 ## Thumbnail
 
 Adds padding, border, and rounded corners for a framed look.
 
-<CodePreview id="c-img-thumbnail" />
+<CodePreview name="c-img-thumbnail" />
 
 ## Object fit
 
 Control how an image fills its container.
 
-<CodePreview id="c-img-cover" />
+<CodePreview name="c-img-cover" />
 
 ---
 

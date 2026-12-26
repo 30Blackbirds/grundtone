@@ -2,19 +2,19 @@
 
 Utility classes for sizing inline SVG icons. All sizes reference `icon-size()` tokens from the design system. Icons use `currentColor` to inherit the parent's text color.
 
-Classes use the configurable `$prefix` (default `gt`). See [Component Prefix](/guide/prefix) for customization.
+The classes are part of `@grundtone/design-system/css`, and so of the CSS of `@grundtone/vue`.
 
 ## Available Classes
 
 | Class | Dimension |
 | --- | --- |
-| `.{prefix}-icon` | Base styles (inline-block, vertical-align, flex-shrink, currentColor) |
-| `.{prefix}-icon--xs` | 12px (0.75rem) |
-| `.{prefix}-icon--sm` | 16px (1rem) |
-| `.{prefix}-icon--md` | 20px (1.25rem) |
-| `.{prefix}-icon--lg` | 24px (1.5rem) — default |
-| `.{prefix}-icon--xl` | 32px (2rem) |
-| `.{prefix}-icon--2xl` | 40px (2.5rem) |
+| `.gt-icon` | Base styles (inline-block, vertical-align, flex-shrink, currentColor) |
+| `.gt-icon--xs` | 12px (0.75rem) |
+| `.gt-icon--sm` | 16px (1rem) |
+| `.gt-icon--md` | 20px (1.25rem) |
+| `.gt-icon--lg` | 24px (1.5rem) — default |
+| `.gt-icon--xl` | 32px (2rem) |
+| `.gt-icon--2xl` | 40px (2.5rem) |
 
 ## Usage
 

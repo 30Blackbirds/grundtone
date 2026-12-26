@@ -18,19 +18,19 @@ Cycling slideshow with controls, indicators, and optional autoplay. Supports sli
 
 ## Default
 
-<CodePreview id="c-carousel-default" />
+<CodePreview name="c-carousel-default" />
 
 ## Fade
 
-<CodePreview id="c-carousel-fade" />
+<CodePreview name="c-carousel-fade" />
 
 ## With captions
 
-<CodePreview id="c-carousel-caption" />
+<CodePreview name="c-carousel-caption" />
 
 ## Autoplay
 
-<CodePreview id="c-carousel-autoplay" />
+<CodePreview name="c-carousel-autoplay" />
 
 ---
 
