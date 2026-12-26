@@ -8,6 +8,7 @@
     size: 'md',
     placeholder: 'Select…',
     label: undefined,
+    ariaLabel: undefined,
     helpText: undefined,
     errorText: undefined,
     disabled: false,
@@ -87,6 +88,7 @@
       :disabled="disabled"
       :required="required"
       :value="modelValue"
+      :aria-label="ariaLabel"
       :aria-invalid="errorText ? 'true' : undefined"
       :aria-describedby="descriptionId"
       :aria-required="required || undefined"

@@ -140,6 +140,11 @@
       }
     }
 
+    // Before the checked fill, or the mark is white on a pale box.
+    &--disabled .#{$prefix}-choice__indicator {
+      background: tokens.color('surface-alt');
+    }
+
     &--checked .#{$prefix}-choice__indicator {
       border-color: tokens.color('primary');
       background: tokens.color('primary');
@@ -171,10 +176,6 @@
     &--disabled {
       opacity: 0.5;
       cursor: not-allowed;
-
-      .#{$prefix}-choice__indicator {
-        background: tokens.color('surface-alt');
-      }
     }
   }
 </style>

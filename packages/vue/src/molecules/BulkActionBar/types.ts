@@ -61,6 +61,13 @@ export interface BulkActionBarProps {
    */
   selectionKey?: string | number;
 
+  /**
+   * `fixed` lies along the bottom of the window. `sticky` takes its place where
+   * it is written and stays at the bottom of what scrolls around it: for a list
+   * in a modal or a panel. Default 'fixed'
+   */
+  position?: 'fixed' | 'sticky';
+
   /** Label for the clear control. Default 'Clear' */
   clearLabel?: string;
 

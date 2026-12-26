@@ -14,10 +14,10 @@ Tools: `grundtone_list_components`, `grundtone_get_component`, `grundtone_search
 Add it to your MCP client, for example Claude Code:
 
 ```sh
-claude mcp add grundtone -- npx -y @grundtone/mcp
+claude mcp add grundtone -- npx -y @grundtone/mcp@latest
 ```
 
-Other clients take the same command (`npx -y @grundtone/mcp`) in their MCP config.
+Other clients take the same command (`npx -y @grundtone/mcp@latest`) in their MCP config.
 
 ## Documentation
 

@@ -39,6 +39,18 @@ tile it renders for each item.
 
 Without `multiple`, `v-model:selected` is one id or `null`.
 
+### Picking several by click or tap
+
+By default a click selects one file and drops the others, as in a file manager. A finger has no Cmd
+or Ctrl key, so where people pick several files, let every click add or take away:
+
+```vue
+<GTMediaGrid v-model:selected="selected" :items="items" multiple click-mode="toggle" />
+```
+
+In a library where a click opens a file, `enter-mode="only"` makes Enter do the same, and Space still
+adds to the selection.
+
 ### Loading
 
 ```vue
@@ -75,6 +87,8 @@ The built-in texts are English. Pass Danish ones as props:
 | `items` | `MediaItem[]` | — | `{ id, name, src?, alt?, focus?, objectPosition?, meta?, disabled? }` |
 | `selected` | `MediaId[] \| MediaId \| null` | — | Selection (`v-model:selected`): array with `multiple` |
 | `multiple` | `boolean` | `false` | Several files; sets `aria-multiselectable` |
+| `clickMode` | `'only' \| 'toggle'` | `'only'` | What a plain click or tap does with `multiple` |
+| `enterMode` | `'only' \| 'toggle'` | `'toggle'` | What Enter does |
 | `columns` | `number` | — | Fixed column count. Without it the grid auto-fills tiles of at least `--gt-media-grid-min` (10rem) and reads the columns from the layout |
 | `loading` | `boolean` | `false` | Skeleton tiles and `aria-busy` |
 | `skeletonCount` | `number` | `8` | Number of skeleton tiles |
@@ -139,12 +153,13 @@ passes these props from each item and from its own state.
 | Tab | Into and out of the grid (one tab stop, roving tabindex) |
 | Arrow keys | Move focus left, right, up and down a row; they stop at the edges |
 | Home / End | First / last tile |
-| Space / Enter | Toggle the selection of the focused tile |
+| Space | Toggle the selection of the focused tile |
+| Enter | The same, or select only that tile with `enter-mode="only"` |
 | Shift + arrow / Home / End | Extend the selection from the anchor (`multiple`) |
 | Shift + Space | Select from the anchor to the focused tile (`multiple`) |
 | Ctrl/Cmd + A | Select every enabled tile (`multiple`) |
 
-Pointer: a click selects only that tile; Shift+click selects a range; Cmd/Ctrl+click toggles one
+Pointer: a click selects only that tile, or toggles it with `click-mode="toggle"`; Shift+click selects a range; Cmd/Ctrl+click toggles one
 tile (`multiple`).
 
 ## Accessibility

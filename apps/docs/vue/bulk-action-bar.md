@@ -68,6 +68,23 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+### In a modal or a panel
+
+By default the bar lies along the bottom of the window. For a list inside a modal, a drawer or a pane,
+write it after the list with `position="sticky"`. It then stays at the bottom of what scrolls around
+it, and covers nothing at the end of the list. Where it is narrow, the actions get a line of their own.
+
+In `GTModal` it reaches the edges when it is written directly in the default slot. In
+a scrolling box of your own, put the padding on the list and not on the box, or the list shows below
+the bar.
+
+```vue
+<GTModal v-model:open="open" title="Files">
+  <GTMediaGrid v-model:selected="selected" :items="items" multiple click-mode="toggle" />
+  <GTBulkActionBar position="sticky" :count="selected.length" :label="`${selected.length} selected`" />
+</GTModal>
+```
+
 ---
 
 ## Contracts
@@ -164,6 +181,7 @@ component that can report success without data will eventually do so.
 | `state` | `'idle' \| 'sending' \| 'receipt' \| 'error'` | `'idle'` | `sending` disables actions; `sending` and `error` both keep the selection. |
 | `message` | `string` | — | Receipt text. Omit for no receipt. Keeps the bar visible while unacknowledged. |
 | `selectionKey` | `string \| number` | — | Identity of the selection. Bump it when the selected rows change, whatever their number. |
+| `position` | `'fixed' \| 'sticky'` | `'fixed'` | Along the bottom of the window, or of what scrolls around the list. |
 | `clearLabel` | `string` | `'Clear'` | Label for the clear control. |
 | `ariaLabel` | `string` | — | Accessible name for the bar. |
 

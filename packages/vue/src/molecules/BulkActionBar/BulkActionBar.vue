@@ -8,6 +8,7 @@
     state: 'idle',
     message: undefined,
     selectionKey: undefined,
+    position: 'fixed',
     clearLabel: 'Clear',
     ariaLabel: undefined,
   });
@@ -96,10 +97,11 @@
     else reserveSpace(instanceId, Number.parseFloat(value) || 0);
   }
 
+  // A sticky bar takes room of its own and covers nothing.
   watch(
-    visible,
-    async isVisible => {
-      if (!isVisible) {
+    () => visible.value && props.position === 'fixed',
+    async covers => {
+      if (!covers) {
         applyPadding('0px');
         return;
       }
@@ -121,7 +123,7 @@
     <section
       v-if="visible"
       ref="barRef"
-      :class="base"
+      :class="[base, { [`${base}--sticky`]: position === 'sticky' }]"
       :aria-label="ariaLabel"
       :aria-busy="busy || undefined"
     >
@@ -201,6 +203,36 @@
     &__clear {
       flex: 0 0 auto;
     }
+
+    &--sticky {
+      position: sticky;
+      inset-block-end: calc(-1 * var(--_bar-edge, 0px));
+      container-type: inline-size;
+      margin-block-start: var(--space-md);
+    }
+
+    // The width of the list decides, not of the window: the actions get a line
+    // of their own under the count, and still scroll sideways.
+    @container (max-width: 37rem) {
+      &--sticky &__inner {
+        flex-wrap: wrap;
+        padding: var(--space-sm) var(--space-md);
+        row-gap: var(--space-sm);
+      }
+
+      &--sticky &__actions {
+        order: 1;
+        flex-basis: 100%;
+      }
+
+      &--sticky &__receipt {
+        white-space: normal;
+      }
+
+      &--sticky &__clear {
+        margin-inline-start: auto;
+      }
+    }
   }
 
   // The exit fires when the bar stops being visible — which is when the RECEIPT
@@ -214,5 +246,30 @@
   .#{$prefix}-bulk-action-bar-slide-enter-from,
   .#{$prefix}-bulk-action-bar-slide-leave-to {
     transform: translateY(100%);
+  }
+
+  // Sticky stops at the padding of what scrolls, and the list would show below
+  // the bar. In a modal it goes to the edge.
+  .#{$prefix}-modal__body {
+    --_bar-edge: var(--space-lg);
+
+    > .#{$prefix}-bulk-action-bar--sticky {
+      margin-inline: calc(-1 * var(--_bar-edge));
+      margin-block-end: calc(-1 * var(--_bar-edge));
+    }
+  }
+
+  // Sliding would lengthen what scrolls around it.
+  .#{$prefix}-bulk-action-bar--sticky {
+    &.#{$prefix}-bulk-action-bar-slide-enter-active,
+    &.#{$prefix}-bulk-action-bar-slide-leave-active {
+      transition: opacity var(--duration-normal, 0.2s) var(--ease-out, ease-out);
+    }
+
+    &.#{$prefix}-bulk-action-bar-slide-enter-from,
+    &.#{$prefix}-bulk-action-bar-slide-leave-to {
+      transform: none;
+      opacity: 0;
+    }
   }
 </style>

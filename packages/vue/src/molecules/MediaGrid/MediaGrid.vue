@@ -13,6 +13,8 @@
   const props = withDefaults(defineProps<MediaGridProps>(), {
     selected: undefined,
     multiple: false,
+    clickMode: 'only',
+    enterMode: 'toggle',
     columns: undefined,
     loading: false,
     skeletonCount: 8,
@@ -165,6 +167,8 @@
       case 'Enter':
         e.preventDefault();
         if (props.multiple && e.shiftKey) selectRange(current);
+        else if (e.key === 'Enter' && props.enterMode === 'only')
+          selectOnly(current);
         else toggle(current);
         return;
       case 'a':
@@ -188,7 +192,11 @@
   function onClick(index: number, e: MouseEvent) {
     activeIndex.value = index;
     if (props.multiple && e.shiftKey) selectRange(index);
-    else if (props.multiple && (e.metaKey || e.ctrlKey)) toggle(index);
+    else if (
+      props.multiple &&
+      (props.clickMode === 'toggle' || e.metaKey || e.ctrlKey)
+    )
+      toggle(index);
     else selectOnly(index);
   }
 

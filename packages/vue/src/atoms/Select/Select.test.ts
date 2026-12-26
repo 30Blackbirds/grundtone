@@ -21,6 +21,16 @@ describe('Select', () => {
     expect(wrapper.find('select').classes()).toContain(BASE);
   });
 
+  it('takes a name without a visible label, on the select itself', () => {
+    const wrapper = mount(Select, {
+      props: { options },
+      attrs: { 'aria-label': 'Folder' },
+    });
+    expect(wrapper.get('select').attributes('aria-label')).toBe('Folder');
+    expect(wrapper.attributes('aria-label')).toBeUndefined();
+    expect(wrapper.find('label').exists()).toBe(false);
+  });
+
   it('renders all options', () => {
     const wrapper = mount(Select, { props: { options } });
     // 3 options + 1 placeholder

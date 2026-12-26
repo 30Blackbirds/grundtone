@@ -27,6 +27,8 @@ export interface SelectProps {
   placeholder?: string;
   /** Visible label above select */
   label?: string;
+  /** Accessible name when there is no visible label */
+  ariaLabel?: string;
   /** Help text below label */
   helpText?: string;
   /** Error message (replaces helpText when present) */

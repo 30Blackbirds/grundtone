@@ -115,6 +115,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset (matches GTInput) |
 | `placeholder` | `string` | `'Select…'` | Disabled first option text |
 | `label` | `string` | — | Visible label above select |
+| `ariaLabel` | `string` | — | Accessible name when there is no visible label |
 | `helpText` | `string` | — | Help text below label |
 | `errorText` | `string` | — | Error message (replaces helpText) |
 | `disabled` | `boolean` | `false` | Disabled state |
@@ -151,7 +152,7 @@ The built-in texts are English. Pass Danish ones as props:
 ## Accessibility
 
 - Native `<select>` — full keyboard and screen reader support by default
-- `<label>` linked to select via `for`/`id`
+- `<label>` linked to select via `for`/`id`. Without a visible label, give it a name with `aria-label`
 - `aria-invalid` and `aria-describedby` for error states
 - `aria-required` when required
 - Disabled options are greyed out, never removed (preserves spatial consistency)

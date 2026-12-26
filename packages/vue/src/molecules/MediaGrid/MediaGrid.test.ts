@@ -221,6 +221,22 @@ describe('MediaGrid roving tabindex and keys', () => {
     expect(lastSelected(w)).toEqual(['a']);
   });
 
+  it('Enter selects only the tile with enter-mode only, Space still adds', async () => {
+    const w = mountModel({
+      multiple: true,
+      enterMode: 'only',
+      selected: ['a', 'b'],
+    });
+    (opts(w)[2]!.element as HTMLElement).focus();
+    await key(w, 'Enter');
+    expect(lastSelected(w)).toEqual(['c']);
+    await key(w, 'Enter');
+    expect(lastSelected(w)).toEqual(['c']);
+    await key(w, 'ArrowLeft');
+    await key(w, ' ');
+    expect(lastSelected(w)).toEqual(['b', 'c']);
+  });
+
   it('Shift+arrow extends a range from the anchor, skipping disabled', async () => {
     const w = mountModel({ multiple: true });
     (opts(w)[1]!.element as HTMLElement).focus();
@@ -266,6 +282,25 @@ describe('MediaGrid pointer selection', () => {
     expect(lastSelected(w)).toEqual(['c']);
     await opts(w)[5]!.trigger('click', { shiftKey: true });
     expect(lastSelected(w)).toEqual(['a', 'b', 'c', 'e', 'f']);
+  });
+
+  it('a plain click adds and takes away with click-mode toggle', async () => {
+    const w = mountModel({ multiple: true, clickMode: 'toggle' });
+    await opts(w)[0]!.trigger('click');
+    await opts(w)[2]!.trigger('click');
+    expect(lastSelected(w)).toEqual(['a', 'c']);
+    await opts(w)[0]!.trigger('click');
+    expect(lastSelected(w)).toEqual(['c']);
+    await opts(w)[3]!.trigger('click'); // disabled
+    expect(selectedIds(w)).toEqual(['c.pdf']);
+    await opts(w)[1]!.trigger('click', { shiftKey: true });
+    expect(lastSelected(w)).toEqual(['a', 'b']); // a range, as always
+  });
+
+  it('click-mode changes nothing without multiple', async () => {
+    const w = mountModel({ clickMode: 'toggle', selected: 'a' });
+    await opts(w)[0]!.trigger('click');
+    expect(lastSelected(w)).toBe('a');
   });
 
   it('emits a single id without multiple', async () => {
