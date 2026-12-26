@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, type VueWrapper } from '@vue/test-utils';
-import { h, ref, type VNode } from 'vue';
+import { h, nextTick, ref, type VNode } from 'vue';
 import { GTAutocomplete } from '../../atoms/Autocomplete';
 import { GTTooltip } from '../../atoms/Tooltip';
 import { GTDatePicker } from '../DatePicker';
@@ -17,6 +17,7 @@ let wrapper: VueWrapper;
 afterEach(() => {
   wrapper?.unmount();
   document.body.innerHTML = '';
+  vi.restoreAllMocks();
 });
 
 interface Layer {
@@ -105,4 +106,37 @@ describe('Escape inside a modal', () => {
       expect(wrapper.emitted('update:open')).toEqual([[false]]);
     },
   );
+});
+
+describe('Escape before the first frame', () => {
+  it.each([
+    ['a modal', GTModal, { title: name }],
+    ['a drawer', GTDrawer, { ariaLabel: name }],
+    ['a non-modal drawer', GTDrawer, { ariaLabel: name, modal: false }],
+  ])('closes %s', async (_, component, props) => {
+    vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(0);
+    document.body.innerHTML = '<button id="opener">Open</button>';
+    const opener = document.querySelector<HTMLElement>('#opener')!;
+    opener.focus();
+    wrapper = mount(component as typeof GTModal, {
+      props: { open: false, ...props } as { open: boolean; title: string },
+      slots: { default: () => h('button', 'Save') },
+      global: { stubs: { teleport: true, transition: true } },
+      attachTo: document.body,
+    });
+    await wrapper.setProps({ open: true });
+    await nextTick();
+
+    // On the panel, not on a button in it: the key that opened it may still be
+    // on its way.
+    const active = document.activeElement!;
+    expect(active.getAttribute('role')).toBe('dialog');
+    active.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    );
+    expect(wrapper.emitted('update:open')).toEqual([[false]]);
+
+    await wrapper.setProps({ open: false });
+    expect(document.activeElement).toBe(opener);
+  });
 });

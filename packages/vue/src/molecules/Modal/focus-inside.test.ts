@@ -38,7 +38,9 @@ const layers = {
 window.show = name => {
   const open = ref(false);
   const set = value => (open.value = value);
-  const outside = id => h('button', { id }, 'Outside');
+  const outside = id => h('button', {
+    id, onKeydown: e => e.key === 'Enter' && set(true),
+  }, 'Outside');
   createApp({
     render: () => [
       outside('before'),
@@ -126,6 +128,21 @@ describe.each(['chromium', 'webkit'] as const)('focus in %s', name => {
           );
         }
       }
+    },
+  );
+
+  it.each(['modal', 'drawer'])(
+    'the Enter that opens the %s does not press a button in it',
+    async layer => {
+      await show(layer);
+      await page.keyboard.press('Escape');
+      await page.locator('[role="dialog"]').waitFor({ state: 'hidden' });
+      await page.focus('#before');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() =>
+        document.activeElement?.closest('[role="dialog"] *:not([tabindex])'),
+      );
+      expect(await page.locator('[role="dialog"]').count()).toBe(1);
     },
   );
 });
