@@ -130,8 +130,9 @@ Texts are English by default: validator messages, `formatAccept` words, key name
 ## Formatting
 
 ```typescript
-import { formatDate, toIsoDate, formatPhoneNumber } from '@grundtone/utils';
+import { formatDate, formatRelativeTime, toIsoDate, formatPhoneNumber } from '@grundtone/utils';
 
+formatRelativeTime('2027-06-27T12:00:00Z', { now }); // → '3 days ago' (English by default)
 formatDate('2027-06-30'); // → '30. juni 2027' (calendar day, no time-zone shift)
 formatDate(new Date('2027-03-01T23:30:00Z')); // → '2. marts 2027' (Europe/Copenhagen)
 formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // → '1. marts 2027'
