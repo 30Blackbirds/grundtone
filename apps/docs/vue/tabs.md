@@ -38,10 +38,12 @@ pnpm add @grundtone/vue
 
 ```vue
 <template>
-  <GTTabs :tabs="[
-    { id: 'overview', label: 'Overview' },
-    { id: 'details', label: 'Details' },
-  ]">
+  <GTTabs
+    :tabs="[
+      { id: 'overview', label: 'Overview' },
+      { id: 'details', label: 'Details' },
+    ]"
+  >
     <GTTabPanel id="overview"><p>Overview content.</p></GTTabPanel>
     <GTTabPanel id="details"><p>Details content.</p></GTTabPanel>
   </GTTabs>
@@ -74,10 +76,12 @@ pnpm add @grundtone/vue
 
 ```vue
 <template>
-  <GTTabs :tabs="[
-    { id: 'search', label: 'Search', icon: 'search' },
-    { id: 'done', label: 'Done', icon: 'check' },
-  ]">
+  <GTTabs
+    :tabs="[
+      { id: 'search', label: 'Search', icon: 'search' },
+      { id: 'done', label: 'Done', icon: 'check' },
+    ]"
+  >
     <GTTabPanel id="search"><p>Search results.</p></GTTabPanel>
     <GTTabPanel id="done"><p>Completed items.</p></GTTabPanel>
   </GTTabs>
@@ -94,14 +98,14 @@ The `trailing` slot adds content at the end of every tab button, here a
 
 ```vue
 <script setup>
-const tabs = [
-  { id: 'rav', label: 'Rav Havn', icon: 'home' },
-  { id: 'neon', label: 'Neon Sølv', icon: 'calendar' },
-];
-const status = {
-  rav: { state: 'ok', text: 'online' },
-  neon: { state: 'idle', text: 'offline' },
-};
+  const tabs = [
+    { id: 'rav', label: 'Rav Havn', icon: 'home' },
+    { id: 'neon', label: 'Neon Sølv', icon: 'calendar' },
+  ];
+  const status = {
+    rav: { state: 'ok', text: 'online' },
+    neon: { state: 'idle', text: 'offline' },
+  };
 </script>
 
 <template>
@@ -115,10 +119,11 @@ const status = {
 </template>
 ```
 
-The trailing content is part of the tab button, so its text is read as part of the tab's name
-("Rav Havn online"):
+The trailing content is part of the tab button, so its text is read as part of the tab's name ("Rav
+Havn online"):
 
-- Give it words when it carries information (`state-label` on the lamp), in the language of the page.
+- Give it words when it carries information (`state-label` on the lamp), in the language of the
+  page.
 - Mark it `aria-hidden="true"` when it is decoration only.
 - Do not put links, buttons or other controls in it: a tab cannot contain another control.
 
@@ -130,21 +135,21 @@ stays selected, keeps its panel and nothing is emitted.
 
 ```vue
 <script setup>
-import { ref } from 'vue';
+  import { ref } from 'vue';
 
-const unsaved = ref(true);
-const asking = ref(false);
-let answer = () => {};
+  const unsaved = ref(true);
+  const asking = ref(false);
+  let answer = () => {};
 
-function askFirst() {
-  if (!unsaved.value) return true;
-  asking.value = true;
-  return new Promise(resolve => (answer = resolve));
-}
-function leave() {
-  answer(true);
-  asking.value = false;
-}
+  function askFirst() {
+    if (!unsaved.value) return true;
+    asking.value = true;
+    return new Promise(resolve => (answer = resolve));
+  }
+  function leave() {
+    answer(true);
+    asking.value = false;
+  }
 </script>
 
 <template>
@@ -168,41 +173,41 @@ function leave() {
 
 ## GTTabs Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `tabs` | `TabItem[]` | **required** | Tab definitions |
-| `modelValue` | `string` | first tab ID | Active tab (v-model) |
-| `variant` | `'underline' \| 'segment' \| 'pill'` | `'underline'` | Visual variant |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` puts the list left of the panel |
-| `ariaLabel` | `string` | `'Tabs'` | Accessible label for tab list |
-| `beforeChange` | `(to, from) => boolean \| void \| Promise<boolean \| void>` | — | [Asked before the tab changes](#before-change); `false` stays |
+| Prop           | Type                                                        | Default        | Description                                                   |
+| -------------- | ----------------------------------------------------------- | -------------- | ------------------------------------------------------------- |
+| `tabs`         | `TabItem[]`                                                 | **required**   | Tab definitions                                               |
+| `modelValue`   | `string`                                                    | first tab ID   | Active tab (v-model)                                          |
+| `variant`      | `'underline' \| 'segment' \| 'pill'`                        | `'underline'`  | Visual variant                                                |
+| `orientation`  | `'horizontal' \| 'vertical'`                                | `'horizontal'` | `vertical` puts the list left of the panel                    |
+| `ariaLabel`    | `string`                                                    | `'Tabs'`       | Accessible label for tab list                                 |
+| `beforeChange` | `(to, from) => boolean \| void \| Promise<boolean \| void>` | —              | [Asked before the tab changes](#before-change); `false` stays |
 
 ### TabItem
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Unique identifier |
-| `label` | `string` | Tab label text |
-| `icon` | `string` | Optional icon name (all tabs must have icon if one does) |
+| Property | Type     | Description                                              |
+| -------- | -------- | -------------------------------------------------------- |
+| `id`     | `string` | Unique identifier                                        |
+| `label`  | `string` | Tab label text                                           |
+| `icon`   | `string` | Optional icon name (all tabs must have icon if one does) |
 
 ## GTTabPanel Props
 
-| Prop | Type | Description |
-| --- | --- | --- |
+| Prop | Type     | Description             |
+| ---- | -------- | ----------------------- |
 | `id` | `string` | Must match a TabItem.id |
 
 ## Slots
 
-| Slot | Description |
-| --- | --- |
-| `default` | `GTTabs`: one `GTTabPanel` per tab. `GTTabPanel`: the panel content |
-| `trailing` | `GTTabs`: end of every tab button, with `{ tab, active }` |
+| Slot       | Description                                                         |
+| ---------- | ------------------------------------------------------------------- |
+| `default`  | `GTTabs`: one `GTTabPanel` per tab. `GTTabPanel`: the panel content |
+| `trailing` | `GTTabs`: end of every tab button, with `{ tab, active }`           |
 
 ## Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
-| `update:modelValue` | `string` | Active tab changed |
+| Event               | Payload  | Description                                                      |
+| ------------------- | -------- | ---------------------------------------------------------------- |
+| `update:modelValue` | `string` | Active tab changed; not sent when the active tab is chosen again |
 
 ---
 
@@ -220,20 +225,20 @@ function leave() {
 
 ## CSS Classes
 
-| Class | Element |
-| --- | --- |
-| `.gt-tabs` | Root container |
-| `.gt-tabs--underline` | Underline variant |
-| `.gt-tabs--segment` | Segment variant |
-| `.gt-tabs--pill` | Pill variant |
-| `.gt-tabs--vertical` | Vertical orientation |
-| `.gt-tabs__list` | Tab button row, a column when vertical |
-| `.gt-tabs__tab` | Single tab button |
-| `.gt-tabs__tab--active` | Active tab |
-| `.gt-tabs__icon` | Tab icon |
-| `.gt-tabs__trailing` | Box around the `trailing` slot |
-| `.gt-tabs__panels` | Box around the panels (no box when horizontal) |
-| `.gt-tabs__panel` | Content panel |
+| Class                   | Element                                        |
+| ----------------------- | ---------------------------------------------- |
+| `.gt-tabs`              | Root container                                 |
+| `.gt-tabs--underline`   | Underline variant                              |
+| `.gt-tabs--segment`     | Segment variant                                |
+| `.gt-tabs--pill`        | Pill variant                                   |
+| `.gt-tabs--vertical`    | Vertical orientation                           |
+| `.gt-tabs__list`        | Tab button row, a column when vertical         |
+| `.gt-tabs__tab`         | Single tab button                              |
+| `.gt-tabs__tab--active` | Active tab                                     |
+| `.gt-tabs__icon`        | Tab icon                                       |
+| `.gt-tabs__trailing`    | Box around the `trailing` slot                 |
+| `.gt-tabs__panels`      | Box around the panels (no box when horizontal) |
+| `.gt-tabs__panel`       | Content panel                                  |
 
 ---
 

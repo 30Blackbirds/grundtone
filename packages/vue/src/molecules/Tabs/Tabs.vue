@@ -48,8 +48,10 @@
   provide('gt-tabs-direction', slideDirection);
 
   async function selectTab(id: string, focus = false) {
+    // Also drops a pending choice when the current tab is chosen again.
     const mine = ++choice;
-    if (props.beforeChange && id !== activeTab.value) {
+    if (id === activeTab.value) return;
+    if (props.beforeChange) {
       const answer = await props.beforeChange(id, activeTab.value);
       if (answer === false || mine !== choice) return;
       // A dialog that asked gives focus back to the old tab as it closes.

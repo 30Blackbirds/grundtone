@@ -1,4 +1,4 @@
-import { computed, nextTick, ref, useId } from 'vue';
+import { computed, nextTick, onScopeDispose, ref, useId } from 'vue';
 import type { Ref } from 'vue';
 import { dropIndex, moveItem } from './reorder';
 
@@ -97,11 +97,6 @@ export function useReorder<T>(options: ReorderOptions<T>) {
   }
 
   function onKeydown(e: KeyboardEvent, index: number) {
-    if (e.key === 'Escape' && drag.value) {
-      e.preventDefault();
-      endDrag(false);
-      return;
-    }
     if (!e.altKey) return;
     const delta = { ArrowUp: -1, ArrowDown: 1 }[e.key] as -1 | 1 | undefined;
     if (!delta) return;
@@ -110,18 +105,40 @@ export function useReorder<T>(options: ReorderOptions<T>) {
   }
 
   // ── Pointer drag (mouse, touch, pen) ─────────────────────────────────────
-  // The grip captures the pointer, so its moves arrive even off the row. The
-  // rows are measured by offsetTop, which the move animation's transforms
-  // leave alone.
+  // The document listens while a row is dragged. The grip cannot: its element
+  // moves with the row, which makes it lose the pointer and focus. The rows are
+  // measured by offsetTop, which the move animation's transforms leave alone.
+
+  let listening: AbortController | undefined;
+  onScopeDispose(() => listening?.abort());
+
+  function listen() {
+    listening = new AbortController();
+    const { signal } = listening;
+    document.addEventListener('pointermove', onPointermove, { signal });
+    document.addEventListener('pointerup', onPointerup, { signal });
+    document.addEventListener('pointercancel', onPointercancel, { signal });
+    // First in line, so that a dialog around the rows stays open.
+    document.addEventListener('keydown', onEscape, { signal, capture: true });
+  }
+
+  function onEscape(e: KeyboardEvent) {
+    if (e.key !== 'Escape' || !drag.value) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const { key } = drag.value;
+    endDrag(false);
+    void refocus(key, 'handle');
+  }
 
   function onPointerdown(e: PointerEvent, index: number) {
     if (drag.value || e.button !== 0 || !canMove()) return;
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     drag.value = {
       key: keyOf(options.items()[index]!),
       from: index,
       pointerId: e.pointerId,
     };
+    listen();
   }
 
   function onPointermove(e: PointerEvent) {
@@ -141,6 +158,7 @@ export function useReorder<T>(options: ReorderOptions<T>) {
   function endDrag(keep: boolean) {
     const d = drag.value;
     const next = preview.value;
+    listening?.abort();
     drag.value = null;
     preview.value = null;
     if (!d || !keep || !next) return;
@@ -173,10 +191,6 @@ export function useReorder<T>(options: ReorderOptions<T>) {
       ? 'Alt+ArrowUp Alt+ArrowDown'
       : undefined,
     onPointerdown: (e: PointerEvent) => onPointerdown(e, index),
-    onPointermove,
-    onPointerup,
-    onPointercancel,
-    onLostpointercapture: onPointercancel,
     onKeydown: (e: KeyboardEvent) => onKeydown(e, index),
   });
 
