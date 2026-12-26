@@ -56,6 +56,7 @@ describe('package entry', () => {
     'GTSortableList',
     'GTCopyButton',
     'GTCopyBox',
+    'GTTagInput',
     'useDownload',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();

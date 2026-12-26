@@ -31,6 +31,7 @@ export const componentGroups: ComponentGroup[] = [
       ['search-field', 'Search Field'],
       ['select', 'Select'],
       ['slider', 'Slider'],
+      ['tag-input', 'Tag Input'],
       ['textarea', 'Textarea'],
       ['toggle', 'Toggle'],
     ],

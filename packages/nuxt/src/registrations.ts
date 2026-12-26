@@ -93,6 +93,7 @@ export const COMPONENT_NAMES = [
   'GTTable',
   'GTTabs',
   'GTTag',
+  'GTTagInput',
   'GTTextarea',
   'GTToast',
   'GTToastContainer',
