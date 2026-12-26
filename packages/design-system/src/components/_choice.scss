@@ -123,6 +123,11 @@
     }
   }
 
+  // Disabled box, before the checked fill, or the mark is white on a pale box
+  &--disabled .choice__indicator {
+    background: var(--color-surface-alt);
+  }
+
   // Checked state
   &--checked .choice__indicator {
     border-color: var(--color-primary);
@@ -158,9 +163,5 @@
   &--disabled {
     opacity: 0.5;
     cursor: not-allowed;
-
-    .choice__indicator {
-      background: var(--color-surface-alt);
-    }
   }
 }

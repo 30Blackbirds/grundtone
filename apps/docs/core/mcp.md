@@ -18,14 +18,14 @@ install by hand; Node.js 18 or newer is needed.
 ::: code-group
 
 ```sh [Claude Code]
-claude mcp add grundtone -- npx -y @grundtone/mcp
+claude mcp add grundtone -- npx -y @grundtone/mcp@latest
 ```
 
 ```json [Claude Desktop]
 // claude_desktop_config.json
 {
   "mcpServers": {
-    "grundtone": { "command": "npx", "args": ["-y", "@grundtone/mcp"] }
+    "grundtone": { "command": "npx", "args": ["-y", "@grundtone/mcp@latest"] }
   }
 }
 ```
@@ -34,7 +34,7 @@ claude mcp add grundtone -- npx -y @grundtone/mcp
 // .cursor/mcp.json (project) or ~/.cursor/mcp.json (all projects)
 {
   "mcpServers": {
-    "grundtone": { "command": "npx", "args": ["-y", "@grundtone/mcp"] }
+    "grundtone": { "command": "npx", "args": ["-y", "@grundtone/mcp@latest"] }
   }
 }
 ```
@@ -43,18 +43,19 @@ claude mcp add grundtone -- npx -y @grundtone/mcp
 // .vscode/mcp.json
 {
   "servers": {
-    "grundtone": { "command": "npx", "args": ["-y", "@grundtone/mcp"] }
+    "grundtone": { "command": "npx", "args": ["-y", "@grundtone/mcp@latest"] }
   }
 }
 ```
 
 :::
 
-Any other client that can start a stdio server takes the same command: `npx -y @grundtone/mcp`.
+Any other client that can start a stdio server takes the same command: `npx -y @grundtone/mcp@latest`.
 Restart the client afterwards, then ask it to list the Grundtone components to check that it works.
 
-`npx -y @grundtone/mcp` always fetches the latest version. To lock it to the version of
-`@grundtone/vue` you use, name the version: `npx -y @grundtone/mcp@<version>`.
+`@latest` makes `npx` look for a new version at every start. Without it, `npx` may keep starting an old
+copy from its cache, and new components are missing. To lock it, name a version instead:
+`npx -y @grundtone/mcp@<version>`.
 
 ## Configuration
 

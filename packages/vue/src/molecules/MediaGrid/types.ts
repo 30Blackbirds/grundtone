@@ -51,6 +51,17 @@ export interface MediaGridProps {
   /** Allow selecting several files (aria-multiselectable, Shift/Cmd/Ctrl) */
   multiple?: boolean;
   /**
+   * What a plain click or tap does with `multiple`: `only` selects that file
+   * alone, `toggle` adds it or takes it away and keeps the others. A finger has
+   * no Cmd or Ctrl, so use `toggle` where people pick several. Default 'only'
+   */
+  clickMode?: 'only' | 'toggle';
+  /**
+   * What Enter does: `toggle` as Space, or `only` to select that file alone.
+   * Default 'toggle'
+   */
+  enterMode?: 'only' | 'toggle';
+  /**
    * Fixed number of columns. Without it the grid fills the width with tiles of
    * at least `--gt-media-grid-min` (10rem) and arrow keys read the columns from
    * the rendered layout.

@@ -157,6 +157,17 @@ describe('GTBulkActionBar — reserved space', () => {
     expect(reserved()).toBe('56px');
   });
 
+  it('reserves nothing when it is sticky, and follows a change', async () => {
+    const w = mountBar({ position: 'sticky' });
+    await w.vm.$nextTick();
+    await Promise.resolve();
+    expect(bar(w).classes()).toContain(`${BASE}--sticky`);
+    expect(reserved()).toBe('0px');
+    await w.setProps({ position: 'fixed' });
+    await Promise.resolve();
+    expect(reserved()).toBe('56px');
+  });
+
   it('releases the space when the bar goes away', async () => {
     const w = mountBar();
     await w.setProps({ count: 0 });
