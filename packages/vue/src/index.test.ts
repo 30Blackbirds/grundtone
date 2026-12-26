@@ -54,6 +54,8 @@ describe('package entry', () => {
     'GTSplitPane',
     'GTTreeView',
     'GTSortableList',
+    'GTCopyButton',
+    'GTCopyBox',
     'useDownload',
   ] as const)('exports %s', name => {
     expect(pkg[name]).toBeDefined();

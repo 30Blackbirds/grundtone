@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { computed, ref } from 'vue';
+  import { computed } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useCopy } from '../../composables/useCopy';
   import type { CodeBlockProps } from './types';
 
   const props = withDefaults(defineProps<CodeBlockProps>(), {
@@ -8,6 +9,7 @@
     copiedLabel: 'Copied',
     copyText: 'Copy',
     copiedText: 'Copied!',
+    failedText: 'Could not copy',
     language: undefined,
     label: undefined,
     copyable: true,
@@ -15,17 +17,21 @@
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-code-block`);
-  const copied = ref(false);
 
   const hasHeader = computed(
     () => !!props.label || !!props.language || props.copyable,
   );
 
-  async function copy() {
-    await navigator.clipboard.writeText(props.code);
-    copied.value = true;
-    setTimeout(() => (copied.value = false), 2000);
-  }
+  const { state, copy } = useCopy(() => props.code);
+
+  const copyButton = computed(
+    () =>
+      ({
+        idle: { label: props.copyLabel, text: props.copyText },
+        copied: { label: props.copiedLabel, text: props.copiedText },
+        failed: { label: props.failedText, text: props.failedText },
+      })[state.value],
+  );
 </script>
 
 <template>
@@ -36,10 +42,10 @@
         v-if="copyable"
         type="button"
         :class="`${base}__copy`"
-        :aria-label="copied ? copiedLabel : copyLabel"
+        :aria-label="copyButton.label"
         @click="copy"
       >
-        {{ copied ? copiedText : copyText }}
+        {{ copyButton.text }}
       </button>
     </div>
     <!-- In the tab order, so long lines can be scrolled with the arrow keys -->

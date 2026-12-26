@@ -249,6 +249,10 @@ export { GTHero } from './molecules/Hero';
 export type { HeroProps, HeroAlign, HeroBackground } from './molecules/Hero';
 export { GTCodeBlock } from './atoms/CodeBlock';
 export type { CodeBlockProps } from './atoms/CodeBlock';
+export { GTCopyButton } from './atoms/CopyButton';
+export type { CopyButtonProps } from './atoms/CopyButton';
+export { GTCopyBox } from './molecules/CopyBox';
+export type { CopyBoxProps } from './molecules/CopyBox';
 export { GTMeter } from './atoms/Meter';
 export type {
   MeterProps,

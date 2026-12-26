@@ -357,6 +357,8 @@ export default defineConfig({
             { text: 'Command Palette', link: '/vue/command-palette' },
             { text: 'Confirm Dialog', link: '/vue/confirm-dialog' },
             { text: 'Cookie Message', link: '/vue/cookie-message' },
+            { text: 'Copy Box', link: '/vue/copy-box' },
+            { text: 'Copy Button', link: '/vue/copy-button' },
             { text: 'Countdown', link: '/vue/countdown' },
             { text: 'Details', link: '/vue/details' },
             { text: 'Divider', link: '/vue/divider' },
