@@ -5,11 +5,17 @@ import {
   HOME_DESCRIPTION,
   HOME_TITLE,
   homeStructuredData,
+  NUXT_DESCRIPTION,
+  NUXT_TITLE,
   OG_DESCRIPTION,
   OG_DESCRIPTION_STUDIO_DA,
   OG_TITLE,
   SITE_URL,
   pageSeo,
+  THEMES_DESCRIPTION,
+  THEMES_TITLE,
+  VUE_DESCRIPTION,
+  VUE_TITLE,
 } from './seo';
 
 // `pageSeo()` er en ren funktion, og dens output ender ORDRET i det serverede
@@ -104,9 +110,14 @@ describe('search engines', () => {
     expect(listed.sort()).toEqual(pages.sort());
   });
 
-  it('can show the whole title and description of the front page', () => {
-    expect(HOME_TITLE.length).toBeLessThanOrEqual(60);
-    expect(HOME_DESCRIPTION.length).toBeLessThanOrEqual(160);
+  it.each([
+    ['/', HOME_TITLE, HOME_DESCRIPTION],
+    ['/vue', VUE_TITLE, VUE_DESCRIPTION],
+    ['/nuxt', NUXT_TITLE, NUXT_DESCRIPTION],
+    ['/themes', THEMES_TITLE, THEMES_DESCRIPTION],
+  ])('can show the whole title and description of %s', (_, title, text) => {
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(text.length).toBeLessThanOrEqual(160);
   });
 
   it('can read what the site is about', () => {

@@ -587,3 +587,254 @@
 .meaning__bridge {
   margin-top: var(--space-lg);
 }
+
+/* ── The pages about one subject: /vue, /nuxt and /themes ───────────────── */
+.themesw__more {
+  margin: var(--space-md) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.hero.hero--left {
+  max-width: 72rem;
+  margin-inline: auto;
+  background: none;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--space-lg) var(--space-md);
+}
+
+.section > .tokendiff {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.section > .tokendiff .tokendiff__heading {
+  font-size: var(--font-size-2xl);
+}
+
+.section__lead a,
+.demo__docs a,
+.index a,
+.nextlinks a {
+  color: var(--color-primary-dark);
+}
+
+.site-header__links a.router-link-active {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.themebar {
+  margin: var(--space-md) 0;
+  padding: var(--space-sm) var(--space-md) 0;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+}
+
+/* Stays in view while the demos scroll past. Not on phones, where it and the
+   header would fill too much of the screen. */
+@media (min-width: 56rem) {
+  .themebar {
+    position: sticky;
+    top: 4rem;
+    z-index: 5;
+  }
+
+  .demos.demos--pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.demos {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.demo {
+  min-width: 0;
+}
+
+.demo__title {
+  margin: 0 0 var(--space-sm);
+}
+
+.demo__stage {
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+}
+
+.demo__docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.demo__fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.demo__column {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.demo__column > * {
+  min-width: 0;
+}
+
+.demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.demo__drawer {
+  padding: var(--space-lg);
+}
+
+.codes {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.codes > * {
+  min-width: 0;
+}
+
+@media (min-width: 56rem) {
+  .showcase--even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.showcase--even {
+  margin-top: var(--space-md);
+}
+
+.inlinecode {
+  display: inline-block;
+  margin-inline-end: var(--space-sm);
+}
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-lg);
+}
+
+.index ul,
+.nextlinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index li {
+  margin: 0;
+  padding: var(--space-xs) 0;
+}
+
+.nextlinks {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.nextlinks > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.nextlinks a {
+  min-width: 12rem;
+  font-weight: 600;
+}
+
+.nextlinks span {
+  color: var(--color-text-secondary);
+}
+
+.builder {
+  display: grid;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.builder > * {
+  min-width: 0;
+}
+
+.builder__form {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: start;
+  justify-items: start;
+}
+
+.builder__form > .slider,
+.builder__form > [class*='slider'] {
+  width: 100%;
+}
+
+.builder__color {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.builder__color input {
+  width: 4rem;
+  height: 2.75rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.builder__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.brands {
+  display: grid;
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+
+.brands__panel {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.brands__panel h3 {
+  margin: 0;
+  color: inherit;
+}
+
+@media (min-width: 48rem) {
+  .builder,
+  .brands {
+    grid-template-columns: 1fr 1fr;
+  }
+}

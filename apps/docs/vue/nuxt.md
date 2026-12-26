@@ -1,5 +1,7 @@
 # Nuxt 3 Installation
 
+See the module at work on [grundtone.dev/nuxt](https://grundtone.dev/nuxt).
+
 Install the Nuxt module — it pulls in `@grundtone/vue`, `@grundtone/design-system`, and all dependencies automatically:
 
 ```bash

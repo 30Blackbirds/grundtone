@@ -7,12 +7,7 @@
   // mechanism: createTheme() resolves partial sets over defaults exactly like
   // published CDN tokens do, and applyThemeToDOM() re-themes the whole page —
   // this page doesn't demo the product, it runs it.
-  import {
-    showTheme,
-    themes,
-    type SiteTheme,
-    type ThemeKey,
-  } from '../lib/themes';
+  import { componentCount } from '../lib/components';
 
   useHead({
     title: HOME_TITLE,
@@ -24,29 +19,19 @@
   });
 
   // ── Whole-page theme switcher ─────────────────────────────────────────────
-  const activeTheme = ref<ThemeKey>('light');
+  const { active, entry } = useSiteTheme();
   const switchCount = ref(0);
   const lastSwitch = ref('00:00:00');
-
-  const activeEntry = computed<SiteTheme>(() => themes[activeTheme.value]);
-  const activePrimary = computed(() => activeEntry.value.theme.colors.primary);
+  const activePrimary = computed(() => entry.value.theme.colors.primary);
   const cardLook = computed(() =>
-    activeEntry.value.windows
+    entry.value.windows
       ? ({ variant: 'window', titleAlign: 'center' } as const)
       : {},
   );
-  useHead({
-    bodyAttrs: {
-      class: () => (activeEntry.value.windows ? 'desk window-striped' : ''),
-    },
-  });
-
-  function selectTheme(key: ThemeKey) {
-    showTheme(themes[key], activeEntry.value);
-    activeTheme.value = key;
+  watch(active, () => {
     switchCount.value++;
     lastSwitch.value = new Date().toTimeString().slice(0, 8);
-  }
+  });
 
   // ── Framework showcase ────────────────────────────────────────────────────
   const activeTab = ref('vue');
@@ -89,10 +74,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
         <GTBadge variant="neutral">a part of 30blackbirds</GTBadge>
         <GTBadge variant="neutral">MIT license</GTBadge>
         <GTBadge variant="neutral">npm · @grundtone/vue</GTBadge>
-        <!-- "40+" instead of an exact number: exact counts drift with every
-             release. A build-generated exact number would need `import *` of
-             the whole package, which defeats tree-shaking on a static page. -->
-        <GTBadge variant="success" dot>40+ components</GTBadge>
+        <GTBadge variant="success" dot>{{ componentCount }} components</GTBadge>
       </template>
       <template #title>
         Change your brand <mark>in one place</mark>.<br />
@@ -172,22 +154,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
         </div>
 
         <div class="themesw">
-          <div
-            class="themesw__row"
-            role="group"
-            aria-label="Switch brand theme"
-          >
-            <button
-              v-for="(entry, key) in themes"
-              :key="key"
-              type="button"
-              class="themesw__pill"
-              :class="{ 'themesw__pill--on': activeTheme === key }"
-              :aria-pressed="activeTheme === key"
-              @click="selectTheme(key as ThemeKey)"
-            >
-              {{ entry.label }}
-            </button>
+          <ThemePicker>
             <button
               type="button"
               class="themesw__pill themesw__pill--soon"
@@ -204,7 +171,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
             >
               Backstage · coming soon
             </button>
-          </div>
+          </ThemePicker>
           <div class="themesw__status" aria-live="polite">
             themed {{ lastSwitch }} · 0 builds · 0 deploys · switch #{{
               switchCount
@@ -215,7 +182,10 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
             from <code>applyThemeToDOM()</code>. This isn't a demo of the
             mechanism. It IS the mechanism.
           </p>
-          <TokenChanges :entry="activeEntry" />
+          <TokenChanges :entry="entry" />
+          <p class="themesw__more">
+            <NuxtLink to="/themes">Build your own theme →</NuxtLink>
+          </p>
         </div>
       </template>
     </GTHero>
@@ -279,7 +249,7 @@ b.button({ label: 'Buy ticket', href: '{{url}}' });`,
           tabindex="0"
         ><code>import { applyThemeToDOM } from '@grundtone/vue';
 
-applyThemeToDOM(theme.{{ activeTheme }});
+applyThemeToDOM(theme.{{ active }});
 // ← one call. No rebuild, no deploy.
 // active primary: {{ activePrimary }}</code></pre>
         <div class="showcase__frameworks">
