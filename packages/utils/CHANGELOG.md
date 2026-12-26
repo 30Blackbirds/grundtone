@@ -1,5 +1,15 @@
 # @grundtone/utils
 
+## 3.19.0 - 2026-12-26
+
+### Minor Changes
+
+- [#503](https://github.com/30Blackbirds/grundtone/pull/503)
+  [`7273751`](https://github.com/30Blackbirds/grundtone/commit/72737517d4e00d1c557c7447ff20b703fcd9c364)
+  Thanks [@allanasp](https://github.com/allanasp)! - `formatRelativeTime` says how long ago or how
+  far ahead a moment is: "3 days ago", "in 2 hours", "now". It works in every locale without texts
+  of your own, and writes the date from seven days away.
+
 ## 3.18.1 - 2026-12-26
 
 ### Patch Changes

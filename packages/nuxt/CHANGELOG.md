@@ -1,5 +1,25 @@
 # @grundtone/nuxt
 
+## 3.19.0 - 2026-12-26
+
+### Minor Changes
+
+- [#504](https://github.com/30Blackbirds/grundtone/pull/504)
+  [`38543b1`](https://github.com/30Blackbirds/grundtone/commit/38543b1767046e4f26870d7a7f4e6ad8592b6da5)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTagInput` is a field for a list of short
+  values such as codes, keywords or addresses. Values are typed or pasted ("da, en" gives two),
+  checked one by one with `validate`, limited with `max`, never repeated and kept in order.
+  Suggestions are optional.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`8155060`](https://github.com/30Blackbirds/grundtone/commit/8155060b340abef28a3a65a2a2416af270b2b09c),
+  [`7273751`](https://github.com/30Blackbirds/grundtone/commit/72737517d4e00d1c557c7447ff20b703fcd9c364),
+  [`38543b1`](https://github.com/30Blackbirds/grundtone/commit/38543b1767046e4f26870d7a7f4e6ad8592b6da5)]:
+  - @grundtone/vue@3.19.0
+  - @grundtone/utils@3.19.0
+
 ## 3.18.2 - 2026-12-26
 
 ### Patch Changes
