@@ -1,5 +1,12 @@
 <script setup lang="ts">
-  import { computed, watch, onBeforeUnmount, onMounted, ref } from 'vue';
+  import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    watch,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, createScrollLock } from '@grundtone/utils';
   import type { FocusTrap } from '@grundtone/utils';
@@ -49,14 +56,14 @@
       // Only a modal drawer owns the page: lock scroll + trap focus. A
       // non-modal panel leaves the page usable, so we just move focus in.
       if (props.modal) scrollLock.lock();
+      // The panel itself as soon as it is there, so that Escape is heard from
+      // the start; the first control in it a frame later, as in GTModal.
+      void nextTick(() => panelRef.value?.focus());
+      if (!props.modal) return;
       window.requestAnimationFrame(() => {
         if (!panelRef.value) return;
-        if (props.modal) {
-          focusTrap = createFocusTrap(panelRef.value);
-          focusTrap.activate();
-        } else {
-          panelRef.value.focus();
-        }
+        focusTrap = createFocusTrap(panelRef.value);
+        focusTrap.activate();
       });
     } else {
       focusTrap?.deactivate();

@@ -156,7 +156,8 @@ listener) do not close on the same press. A persistent modal also keeps Escape t
 
 ### Initial focus
 
-Focus goes to the first focusable element by default. `initial-focus` takes a CSS selector inside
+Focus goes to the dialog itself as soon as it opens, so Escape works at once, and a frame later to
+the first focusable element. `initial-focus` takes a CSS selector inside
 the dialog, e.g. a search field:
 
 ```vue

@@ -427,9 +427,11 @@
     }
 
     // The list is as high as its tabs, or scrolls when there is no room for
-    // them, so that what comes after it stays in view.
+    // them, so that what comes after it stays in view. The second row has to be
+    // a plain `1fr`: any other row takes the whole height of the panel, on top
+    // of the row of the list.
     &--vertical#{&}--after-list {
-      grid-template-rows: minmax(0, max-content) minmax(max-content, 1fr);
+      grid-template-rows: minmax(0, max-content) 1fr;
 
       > .#{$prefix}-tabs__after-list {
         grid-area: 2 / 1;

@@ -2,6 +2,7 @@
   import {
     computed,
     inject,
+    nextTick,
     onBeforeUnmount,
     onMounted,
     ref,
@@ -99,7 +100,11 @@
       previousFocus = document.activeElement as HTMLElement;
       scrollLock.lock();
 
-      // Focus trap — delayed to let Teleport render
+      // The dialog itself as soon as it is there, so that Escape is heard from
+      // the start. Not a button in it yet: the key press that opened the modal
+      // may still be under way and would click it.
+      void nextTick(() => dialogRef.value?.focus());
+
       window.requestAnimationFrame(() => {
         if (dialogRef.value) {
           focusTrap = createFocusTrap(dialogRef.value);
