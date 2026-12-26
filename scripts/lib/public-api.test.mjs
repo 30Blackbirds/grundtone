@@ -7,6 +7,7 @@ import {
   exportedNames,
   removedExports,
   removedEntryPoints,
+  typeEntries,
 } from './public-api.mjs';
 
 // Den ægte sag, målt 2026-08-19: npm's 2.23.3 havde tre komponenter som
@@ -145,60 +146,99 @@ describe('removedEntryPoints — eksport-map-nøgler', () => {
   });
 });
 
-// 🔴 Regressionen fra [review]s fund 2026-08-20. De ti eksisterende tests var
-// alle grønne, mens gaten var blind for nuxt og mcp: `removedEntryPoints()`
-// var rigtig, men blev aldrig kaldt for dem, fordi en type-guard lå foran.
-// En test af funktionen alene kunne per konstruktion ikke se det. Denne
-// tester det led, fejlen sad i — at de to tab er uafhængige.
+describe('typeEntries', () => {
+  it('finds types in every shape an exports map can have', () => {
+    expect(
+      typeEntries({
+        types: './main.d.ts',
+        exports: {
+          '.': { types: './index.d.ts', import: './index.js' },
+          './browser': { import: { types: './browser.d.mts' } },
+          './old': { require: { types: './old.d.ts' } },
+          './css': './index.css',
+        },
+      }),
+    ).toEqual({
+      '.': './index.d.ts',
+      './browser': './browser.d.mts',
+      './old': './old.d.ts',
+    });
+  });
+
+  it('falls back to the top-level field', () => {
+    expect(typeEntries({ types: './index.d.ts' })).toEqual({
+      '.': './index.d.ts',
+    });
+    expect(typeEntries({})).toEqual({});
+  });
+});
+
 describe('auditPackage', () => {
-  const localPkg = { exports: { '.': './dist/index.js' } };
-  const publishedPkg = {
-    exports: { '.': './dist/index.js', './css': './dist/index.css' },
-  };
+  const pkg = { exports: { '.': './index.js', './browser': './browser.js' } };
+  const surface = (types = {}, rest = {}) => ({ pkg, types, ...rest });
+  const removed = (published, local, allowedRemovals) =>
+    auditPackage({ published, local, allowedRemovals }).removed;
 
-  it('sammenligner exports-mappen for en pakke UDEN typer', () => {
-    const result = auditPackage({ localPkg, publishedPkg });
-
-    expect(result.entryPointsRemoved).toEqual(['./css']);
-    expect(result.comparedTypes).toBe(false);
-    expect(result.exportsRemoved).toEqual([]);
-  });
-
-  it('sammenligner begge dele når typer findes på begge sider', () => {
-    const result = auditPackage({
-      localPkg,
-      publishedPkg,
-      localDts: `export { A } from './a';`,
-      publishedDts: `export { A } from './a';\nexport { B } from './b';`,
+  it('finds nothing when nothing is lost, and says what it compared', () => {
+    const same = surface({ '.': 'export { A };' }, { css: '' });
+    expect(auditPackage({ published: same, local: same })).toEqual({
+      removed: [],
+      compared: ['entry points', 'types of .', 'keyframes'],
     });
-
-    expect(result.entryPointsRemoved).toEqual(['./css']);
-    expect(result.exportsRemoved).toEqual(['B']);
-    expect(result.comparedTypes).toBe(true);
   });
 
-  it('respekterer erklærede fjernelser i begge tab', () => {
-    const result = auditPackage({
-      localPkg,
-      publishedPkg,
-      localDts: `export { A } from './a';`,
-      publishedDts: `export { A } from './a';\nexport { B } from './b';`,
-      allowedRemovals: ['./css', 'B'],
-    });
-
-    expect(result.entryPointsRemoved).toEqual([]);
-    expect(result.exportsRemoved).toEqual([]);
+  it('finds a lost entry point in a package without types', () => {
+    expect(removed(surface(), { pkg: { exports: { '.': './x.js' } } })).toEqual(
+      ['./browser'],
+    );
   });
 
-  it('kun én side har typer: exports-mappen måles stadig', () => {
-    for (const half of [
-      { localDts: `export { A } from './a';` },
-      { publishedDts: `export { A } from './a';` },
-    ]) {
-      const result = auditPackage({ localPkg, publishedPkg, ...half });
-      expect(result.comparedTypes).toBe(false);
-      expect(result.entryPointsRemoved).toEqual(['./css']);
-    }
+  it('finds a name lost from the main entry and from a subpath', () => {
+    expect(
+      removed(
+        surface({ '.': 'export { A, B };', './browser': 'export { A, C };' }),
+        surface({ '.': 'export { A };', './browser': 'export { A };' }),
+      ),
+    ).toEqual(['B', './browser: C']);
+  });
+
+  it('sees a subpath loss although the main entry still has the name', () => {
+    expect(
+      removed(
+        surface({ '.': 'export { A };', './browser': 'export { A };' }),
+        surface({ '.': 'export { A };', './browser': 'export { B };' }),
+      ),
+    ).toEqual(['./browser: A']);
+  });
+
+  it('counts types that are gone altogether as lost', () => {
+    expect(removed(surface({ '.': 'export { A };' }), surface())).toEqual([
+      'A',
+    ]);
+  });
+
+  it('counts a stylesheet that is gone as the loss of its keyframes', () => {
+    expect(
+      removed(surface({}, { css: '@keyframes gt-in {}' }), surface()),
+    ).toEqual(['gt-in']);
+  });
+
+  it('reports a lost entry point once, not also name by name', () => {
+    expect(
+      removed(surface({ './browser': 'export { A };' }), {
+        pkg: { exports: { '.': './x.js' } },
+      }),
+    ).toEqual(['./browser']);
+  });
+
+  it('accepts what is declared, for every kind of loss', () => {
+    expect(
+      removed(
+        surface({ '.': 'export { A, B };' }, { css: '@keyframes gt-in {}' }),
+        { pkg: { exports: {} }, types: { '.': 'export { A };' } },
+        ['./browser', 'B', 'gt-in'],
+      ),
+    ).toEqual([]);
   });
 });
 

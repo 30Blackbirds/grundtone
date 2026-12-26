@@ -110,48 +110,58 @@ export function removedEntryPoints(
 }
 
 /**
- * Sammenligner EN pakkes udgivne offentlige flade med den, et publish ville
- * give. Samler begge former for tab, saa deres indbyrdes uafhaengighed er en
- * egenskab ved koden frem for ved kaldsrækkefølgen i et script.
+ * The type file of every entry point: `{ '.': 'dist/index.d.ts', … }`.
  *
- * 🔴 Hvorfor den ligger her og ikke i scriptet ([review]s fund 2026-08-20):
- * entry-point-tjekket blev to gange placeret efter en guard, der kun handlede
- * om TYPER — og begge gange saa gaten groen ud, fordi den sprang maalingen
- * over frem for at foretage den. Anden gang flyttede vi tjekket "op", men kun
- * forbi to af tre guards. Saa laenge raekkefolgen kunne slaa et tjek fra, var
- * en enhedstest af `removedEntryPoints()` alene blind for fejlen: funktionen
- * var rigtig, kaldet skete bare aldrig. Her er uafhaengigheden strukturel —
- * entry-points beregnes altid, typer kun naar begge sider har dem.
- *
- * `localDts`/`publishedDts` er .d.ts-KILDETEKST eller null. null betyder
- * "ingen typer at sammenligne", aldrig "ingenting gaar tabt".
+ * Reads `types` in the exports map, also under `import` or `require`, and falls
+ * back to the top-level field for `.`.
  */
-export function auditPackage({
-  localPkg,
-  publishedPkg,
-  localDts = null,
-  publishedDts = null,
-  localCss = null,
-  publishedCss = null,
-  allowedRemovals = [],
-}) {
-  return {
-    keyframesRemoved:
-      localCss != null && publishedCss != null
-        ? removedKeyframes(publishedCss, localCss, allowedRemovals)
-        : [],
-    comparedKeyframes: localCss != null && publishedCss != null,
-    entryPointsRemoved: removedEntryPoints(
-      publishedPkg,
-      localPkg,
+export function typeEntries(pkg) {
+  const entries = {};
+  for (const [entry, target] of Object.entries(pkg?.exports ?? {})) {
+    const file =
+      target?.types ?? target?.import?.types ?? target?.require?.types;
+    if (file) entries[entry] = file;
+  }
+  const main = pkg?.types ?? pkg?.typings;
+  if (main) entries['.'] ??= main;
+  return entries;
+}
+
+/**
+ * Everything public the published package has and the next one would not.
+ *
+ * `local` and `published` are `{ pkg, types, css }`, with `types` as source text
+ * per entry point (see typeEntries). Every kind of loss is always measured
+ * here, so no order of checks in the script can skip one: that happened twice,
+ * and the gate was green both times. `compared` says what was measured.
+ *
+ * A name lost from a subpath is reported as `./browser: name`. Types that are
+ * gone altogether count as the loss of every name in them.
+ */
+export function auditPackage({ local, published, allowedRemovals = [] }) {
+  const removed = removedEntryPoints(published.pkg, local.pkg, allowedRemovals);
+  const compared = ['entry points'];
+
+  const gone = new Set(removedEntryPoints(published.pkg, local.pkg));
+  for (const [entry, source] of Object.entries(published.types ?? {})) {
+    if (gone.has(entry)) continue; // already reported as a whole
+    const names = removedExports(
+      source,
+      local.types?.[entry] ?? '',
       allowedRemovals,
-    ),
-    exportsRemoved:
-      localDts != null && publishedDts != null
-        ? removedExports(publishedDts, localDts, allowedRemovals)
-        : [],
-    comparedTypes: localDts != null && publishedDts != null,
-  };
+    );
+    removed.push(...names.map(n => (entry === '.' ? n : `${entry}: ${n}`)));
+    compared.push(`types of ${entry}`);
+  }
+
+  if (published.css != null) {
+    removed.push(
+      ...removedKeyframes(published.css, local.css ?? '', allowedRemovals),
+    );
+    compared.push('keyframes');
+  }
+
+  return { removed, compared };
 }
 
 /**

@@ -553,13 +553,16 @@ gates are chained into that command:
 release       = pnpm build:packages && pnpm release:gates && changeset publish
 release:gates = osv-scanner && assert-osv-ignores-expire.py
                 && assert-release-invariants.mjs && assert-no-downgrade-publish.mjs
+                && assert-no-public-api-loss.mjs && assert-license-shipped.mjs
 ```
 
 So the gates run exactly when a publish can happen and always before it. With pending changesets the
 command never runs, and a gate can no longer block the Version Packages PR that would fix what it
 complains about. The downgrade gate measures the tree `changeset version` produced (the versions
-being published) and throws when npm cannot be reached. A missing `osv-scanner` binary stops the
-chain before anything is published.
+being published) and throws when npm cannot be reached. The API gate compares each built package
+with the one on npm and stops when an entry point, an exported name or a `gt-` keyframe is gone. To
+remove one on purpose, declare it in `.api-removals.json` and release a major. A missing
+`osv-scanner` binary stops the chain before anything is published.
 
 The workflow only installs the scanner (checksum-verified); pull requests and pushes to `main` keep
 their own vuln-scan reader in `osv-scanner.yml`. `scripts/lib/release-workflow.test.mjs` checks the

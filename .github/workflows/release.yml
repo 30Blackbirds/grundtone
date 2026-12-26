@@ -152,6 +152,8 @@ jobs:
       # - assert-no-downgrade-publish.mjs: no package below its npm `latest`. It
       #   runs on the tree `changeset version` produced, i.e. the versions that
       #   are published, and throws when npm cannot be reached.
+      # - assert-no-public-api-loss.mjs: no export, entry point or keyframe that npm's
+      #   `latest` has is gone from the build, unless .api-removals.json declares it.
       # scripts/lib/release-workflow.test.mjs and workflow-order.test.mjs measure
       # this wiring on the files.
       #

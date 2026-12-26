@@ -35,6 +35,7 @@ const SPEC = {
     'assert-osv-ignores-expire.py',
     'scripts/assert-release-invariants.mjs',
     'scripts/assert-no-downgrade-publish.mjs',
+    'scripts/assert-no-public-api-loss.mjs',
   ],
   installMarker: 'osv-scanner_linux_amd64',
 };
