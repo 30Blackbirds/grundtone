@@ -1,17 +1,14 @@
 // @vitest-environment node
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import vue from '@vitejs/plugin-vue';
-import { chromium, webkit, type Browser, type Page } from 'playwright';
-import { build, type Rollup } from 'vite';
+import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bands } from '../../../../../fixtures/rockfaker';
+import { bundle, engines, pathFrom } from '../../../test/browser';
 
 // Where focus goes after a click is up to the browser, and jsdom does not
 // imitate it. Safari does not focus a button on click and passes over buttons
 // on Tab, so the same tests run in WebKit where that is installed.
-const path = (file: string) =>
-  fileURLToPath(new URL(file, import.meta.url)).replaceAll('\\', '/');
+const path = pathFrom(import.meta.url);
 
 const ENTRY = `
 import { createApp, h, ref } from 'vue';
@@ -54,36 +51,6 @@ window.show = name => {
 };
 `;
 
-async function bundle(): Promise<string> {
-  const result = (await build({
-    configFile: false,
-    logLevel: 'error',
-    define: { 'process.env.NODE_ENV': '"production"' },
-    plugins: [
-      {
-        name: 'test-entry',
-        enforce: 'pre',
-        resolveId: id =>
-          id.endsWith('test-entry.js') ? path('./entry.virtual.js') : null,
-        load(id) {
-          if (id.endsWith('entry.virtual.js')) return ENTRY;
-          // The styles play no part here and need the build's Sass set-up.
-          return id.includes('type=style') ? '' : null;
-        },
-      },
-      vue(),
-    ],
-    build: {
-      write: false,
-      minify: false,
-      lib: { entry: 'test-entry.js', formats: ['iife'], name: 'Entry' },
-    },
-  })) as Rollup.RollupOutput[];
-  return result[0]!.output[0].code;
-}
-
-const engines = { chromium, webkit };
-
 describe.each(['chromium', 'webkit'] as const)('focus in %s', name => {
   const installed = existsSync(engines[name].executablePath());
   if (!installed) {
@@ -100,7 +67,10 @@ describe.each(['chromium', 'webkit'] as const)('focus in %s', name => {
   let page: Page;
 
   beforeAll(async () => {
-    [browser, script] = await Promise.all([engines[name].launch(), bundle()]);
+    [browser, script] = await Promise.all([
+      engines[name].launch(),
+      bundle(ENTRY),
+    ]);
   }, 60_000);
   afterAll(async () => {
     await browser?.close();
