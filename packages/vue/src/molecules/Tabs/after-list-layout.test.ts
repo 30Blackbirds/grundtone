@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -46,48 +46,59 @@ const markup = (tabs: number, panel: number, height?: number) =>
     }),
   );
 
-describe('vertical tabs with something after the list', () => {
-  let browser: Browser;
-  beforeAll(async () => {
-    browser = await chromium.launch();
-  });
-  afterAll(async () => {
-    await browser?.close();
-  });
+// The coverage run in CI has no browser; the test job has.
+const hasChromium = existsSync(chromium.executablePath());
+if (!hasChromium)
+  console.warn(
+    'after-list-layout.test.ts: chromium is not installed, SKIPPED ' +
+      '(pnpm exec playwright install chromium).',
+  );
 
-  async function measure(...args: Parameters<typeof markup>) {
-    const page = await browser.newPage();
-    await page.setContent(`<style>${CSS}</style>${await markup(...args)}`);
-    const sizes = await page.evaluate(() => {
-      const box = (selector: string) =>
-        document.querySelector(selector)!.getBoundingClientRect();
-      return {
-        tabs: box('#tabs').height,
-        list: box('[role="tablist"]').height,
-        content: box('#content').height,
-        addEnd: box('#add').bottom - box('#tabs').top,
-      };
+describe.skipIf(!hasChromium)(
+  'vertical tabs with something after the list',
+  () => {
+    let browser: Browser;
+    beforeAll(async () => {
+      browser = await chromium.launch();
     });
-    await page.close();
-    return sizes;
-  }
+    afterAll(async () => {
+      await browser?.close();
+    });
 
-  it('is as high as a panel that is higher than the list', async () => {
-    const { tabs, content } = await measure(4, 600);
-    expect(content).toBe(600);
-    expect(tabs).toBe(content);
-  });
+    async function measure(...args: Parameters<typeof markup>) {
+      const page = await browser.newPage();
+      await page.setContent(`<style>${CSS}</style>${await markup(...args)}`);
+      const sizes = await page.evaluate(() => {
+        const box = (selector: string) =>
+          document.querySelector(selector)!.getBoundingClientRect();
+        return {
+          tabs: box('#tabs').height,
+          list: box('[role="tablist"]').height,
+          content: box('#content').height,
+          addEnd: box('#add').bottom - box('#tabs').top,
+        };
+      });
+      await page.close();
+      return sizes;
+    }
 
-  it('keeps the list in view beside a panel that is too high', async () => {
-    const free = await measure(4, 50);
-    const { list } = await measure(4, 600, 300);
-    expect(list).toBe(free.list);
-  });
+    it('is as high as a panel that is higher than the list', async () => {
+      const { tabs, content } = await measure(4, 600);
+      expect(content).toBe(600);
+      expect(tabs).toBe(content);
+    });
 
-  it('scrolls a long list and keeps what comes after it in view', async () => {
-    const { tabs, list, addEnd } = await measure(30, 50, 300);
-    expect(tabs).toBe(300);
-    expect(list).toBeLessThan(300);
-    expect(addEnd).toBeLessThanOrEqual(300);
-  });
-});
+    it('keeps the list in view beside a panel that is too high', async () => {
+      const free = await measure(4, 50);
+      const { list } = await measure(4, 600, 300);
+      expect(list).toBe(free.list);
+    });
+
+    it('scrolls a long list and keeps what comes after it in view', async () => {
+      const { tabs, list, addEnd } = await measure(30, 50, 300);
+      expect(tabs).toBe(300);
+      expect(list).toBeLessThan(300);
+      expect(addEnd).toBeLessThanOrEqual(300);
+    });
+  },
+);
