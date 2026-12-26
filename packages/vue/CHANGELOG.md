@@ -1,5 +1,20 @@
 # @grundtone/vue
 
+## 3.17.0 - 2026-12-26
+
+### Minor Changes
+
+- [#491](https://github.com/30Blackbirds/grundtone/pull/491)
+  [`8d4c530`](https://github.com/30Blackbirds/grundtone/commit/8d4c5307f5e6e7d40fe0915ab74276cc20114d15)
+  Thanks [@allanasp](https://github.com/allanasp)! - New `GTCopyBox`: a value to copy and pass on,
+  such as a new key or an invitation's link. It has a heading, a value that wraps, a copy button and
+  a hint. When the browser refuses the clipboard, the value is selected and the box says what to do.
+
+  New `GTCopyButton`: the button on its own, for a value that is already on the page.
+
+  `GTCodeBlock` says "Could not copy" when the browser refuses the clipboard, where it used to say
+  nothing. The text is the new `failedText` prop.
+
 ## 3.16.2 - 2026-12-26
 
 ### Patch Changes
