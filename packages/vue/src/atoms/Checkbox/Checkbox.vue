@@ -10,6 +10,8 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: boolean];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -40,6 +42,8 @@
       :disabled="disabled"
       :name="name"
       @change="handleChange"
+      @focus="emit('focus', $event)"
+      @blur="emit('blur', $event)"
     />
     <span :class="`${base}__indicator`" aria-hidden="true" />
     <span v-if="label || helpText" :class="`${base}__body`">

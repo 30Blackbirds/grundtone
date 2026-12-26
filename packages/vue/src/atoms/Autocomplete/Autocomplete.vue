@@ -25,6 +25,8 @@
     'update:modelValue': [value: string];
     search: [query: string];
     select: [suggestion: AutocompleteSuggestion];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -104,13 +106,15 @@
     }
   }
 
-  function handleFocus() {
+  function handleFocus(event: FocusEvent) {
+    emit('focus', event);
     if (props.modelValue.length >= props.minChars) {
       isOpen.value = true;
     }
   }
 
-  function handleBlur() {
+  function handleBlur(event: FocusEvent) {
+    emit('blur', event);
     // Delay to allow click on option
     setTimeout(() => {
       isOpen.value = false;

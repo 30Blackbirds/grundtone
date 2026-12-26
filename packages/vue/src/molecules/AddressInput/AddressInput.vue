@@ -24,6 +24,8 @@
   const emit = defineEmits<{
     'update:modelValue': [value: string];
     select: [result: DawaResult];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
 
   const { results, loading, search, clear } = useDawaAutocomplete({
@@ -75,5 +77,7 @@
     @update:model-value="handleInput"
     @search="handleSearch"
     @select="handleSelect"
+    @focus="emit('focus', $event)"
+    @blur="emit('blur', $event)"
   />
 </template>

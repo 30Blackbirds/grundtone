@@ -94,6 +94,8 @@ The built-in texts are English. Pass Danish ones as props:
 | `update:modelValue` | `string` | Input text changed |
 | `search` | `string` | Debounced search query |
 | `select` | `AutocompleteSuggestion` | Suggestion selected |
+| `focus` | `FocusEvent` | The input gained focus |
+| `blur` | `FocusEvent` | The input lost focus; not sent when a suggestion is chosen |
 
 ---
 

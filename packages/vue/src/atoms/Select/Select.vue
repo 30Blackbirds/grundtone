@@ -19,6 +19,8 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: string];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -89,6 +91,8 @@
       :aria-describedby="descriptionId"
       :aria-required="required || undefined"
       @change="handleChange"
+      @focus="emit('focus', $event)"
+      @blur="emit('blur', $event)"
     >
       <option
         v-if="placeholder"

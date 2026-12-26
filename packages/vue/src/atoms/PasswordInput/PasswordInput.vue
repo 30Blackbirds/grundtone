@@ -60,7 +60,9 @@
       {{ errorText }}
     </p>
 
-    <div :class="base">
+    <!-- tabindex: Safari does not focus a button on click, and focus would leave
+         the field. -->
+    <div :class="base" tabindex="-1">
       <input
         :id="inputId"
         :type="showPassword ? 'text' : 'password'"
@@ -98,6 +100,11 @@
 
   .#{$prefix}-password-input {
     position: relative;
+
+    // Only holds focus after a click in Safari, not a stop for Tab.
+    &:focus {
+      outline: none;
+    }
 
     &__toggle {
       position: absolute;

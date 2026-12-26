@@ -38,3 +38,5 @@ import { GTCheckbox } from '@grundtone/vue';
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `boolean` | Emitted on toggle |
+| `focus` | `FocusEvent` | The checkbox gained focus |
+| `blur` | `FocusEvent` | The checkbox lost focus |

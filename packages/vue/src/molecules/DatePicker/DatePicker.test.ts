@@ -102,4 +102,21 @@ describe('DatePicker', () => {
     await wrapper.find(`.${BASE}__icon-btn`).trigger('click');
     expect(wrapper.find('[role="grid"]').exists()).toBe(true);
   });
+
+  it('moves focus to the calendar button when a day is chosen', async () => {
+    const wrapper = mount(DatePicker, {
+      props: { modelValue: '2026-12-10' },
+      global: { stubs },
+      attachTo: document.body,
+    });
+    const button = wrapper.get<HTMLElement>(`.${BASE}__icon-btn`);
+    await button.trigger('click');
+    const day = wrapper.get<HTMLElement>(`.${BASE}__day:not([disabled])`);
+    day.element.focus();
+    await day.trigger('click');
+    expect(wrapper.find(`.${BASE}__calendar`).exists()).toBe(false);
+    expect(document.activeElement).toBe(button.element);
+    expect(wrapper.emitted('blur')).toBeUndefined();
+    wrapper.unmount();
+  });
 });

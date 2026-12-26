@@ -45,6 +45,8 @@ import { GTOtpInput } from '@grundtone/vue';
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:modelValue` | `string` | The combined value changed |
+| `focus` | `FocusEvent` | Focus entered the boxes |
+| `blur` | `FocusEvent` | Focus left all the boxes; not sent between them |
 
 ## Behavior
 
