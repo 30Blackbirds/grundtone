@@ -157,6 +157,7 @@ describe('Tabs', () => {
       const beforeChange = vi.fn(() => false);
       const wrapper = mountTabs({ modelValue: 'one', beforeChange });
       await buttons(wrapper)[0].trigger('click');
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined();
       await wrapper.setProps({ modelValue: 'three' });
       expect(beforeChange).not.toHaveBeenCalled();
       expect(active(wrapper)).toBe('Tab Three');
