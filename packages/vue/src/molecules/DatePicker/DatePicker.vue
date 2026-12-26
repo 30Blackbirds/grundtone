@@ -148,8 +148,18 @@
     closeCalendar();
   }
 
+  const buttonRef = ref<HTMLElement | null>(null);
+  const popupRef = ref<HTMLElement | null>(null);
+
   function onKeydown(e: Event) {
-    if ((e as { key?: string }).key === 'Escape') closeCalendar();
+    if ((e as { key?: string }).key !== 'Escape' || !isOpen.value) return;
+    // Closes the calendar only, not a modal around the field.
+    e.stopPropagation();
+    // The focused day is about to go away. Not to the input: it opens the
+    // calendar again when it gets focus.
+    if (popupRef.value?.contains(document.activeElement))
+      buttonRef.value?.focus();
+    closeCalendar();
   }
 
   function onInputChange(e: Event) {
@@ -200,6 +210,7 @@
           @focus="!isOpen && toggleCalendar()"
         />
         <button
+          ref="buttonRef"
           type="button"
           :class="`${base}__icon-btn`"
           :aria-label="isOpen ? closeCalendarLabel : openCalendarLabel"
@@ -212,6 +223,7 @@
 
       <div
         v-if="isOpen"
+        ref="popupRef"
         :class="`${base}__calendar`"
         role="dialog"
         aria-modal="false"

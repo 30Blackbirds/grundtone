@@ -96,6 +96,8 @@
         }
         break;
       case 'Escape':
+        // Closes the list only, not a modal around the field.
+        event.stopPropagation();
         isOpen.value = false;
         activeIndex.value = -1;
         break;

@@ -19,7 +19,7 @@ const field = useField({
   <GTInput
     v-model="field.value.value"
     :error-text="field.errorText.value"
-    v-on="field.handlers"
+    v-bind="field.handlers"
     label="Email"
     type="email"
   />
@@ -46,7 +46,7 @@ In Nuxt, `useField` is auto-imported.
 | `isValid` | `ComputedRef<boolean>` | Whether the current value passes all validators |
 | `validate()` | `() => ValidationResult` | Manually trigger validation |
 | `reset()` | `() => void` | Reset to initial state |
-| `handlers` | `object` | Event handlers to bind to GTInput via `v-on` |
+| `handlers` | `object` | Event handlers to bind to GTInput via `v-bind` |
 
 ## Validation modes
 

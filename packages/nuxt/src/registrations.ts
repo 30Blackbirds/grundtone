@@ -123,3 +123,23 @@ export const VALUE_NAMES = [
   'GT_ICON_REGISTRY_KEY',
   'provideDialogDefaults',
 ] as const;
+
+/** Validator factories, auto-imported from @grundtone/utils. */
+export const VALIDATOR_NAMES = [
+  'composeValidators',
+  'cpr',
+  'cvr',
+  'date',
+  'dateFuture',
+  'datePast',
+  'email',
+  'maxLength',
+  'minLength',
+  'otp',
+  'password',
+  'passwordStrength',
+  'pattern',
+  'phone',
+  'required',
+  'url',
+] as const;

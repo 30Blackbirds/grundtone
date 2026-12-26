@@ -65,7 +65,10 @@
   }
 
   function onKeydown(e: Event) {
-    if ((e as { key?: string }).key === 'Escape') hide();
+    if ((e as { key?: string }).key !== 'Escape' || !visible.value) return;
+    // Closes the tooltip only, not a modal around it.
+    e.stopPropagation();
+    hide();
   }
 
   // Hover handlers

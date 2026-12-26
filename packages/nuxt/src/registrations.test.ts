@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import * as validation from '@grundtone/utils/validation';
 import * as vue from '@grundtone/vue';
 import {
   COMPONENT_NAMES,
   COMPOSABLE_NAMES,
+  VALIDATOR_NAMES,
   VALUE_NAMES,
 } from './registrations';
 
@@ -30,6 +32,14 @@ describe('registration lists match what @grundtone/vue exports', () => {
       .filter(name => /^use[A-Z]/.test(name))
       .sort();
     expect([...COMPOSABLE_NAMES].sort()).toEqual(fromEntry);
+  });
+
+  it('lists every validator the entry exports', () => {
+    // Those the entry passes on; the rest of the module is helpers like isCvr.
+    const fromEntry = Object.keys(validation).filter(name =>
+      exported.has(name),
+    );
+    expect([...VALIDATOR_NAMES].sort()).toEqual(fromEntry.sort());
   });
 
   it('only registers values the entry actually exports', () => {
