@@ -21,25 +21,25 @@ A key-value list for presenting information in a structured, scannable format. U
 
 Key-value pairs with optional action links.
 
-<CodePreview id="c-summary-list-default" />
+<CodePreview name="c-summary-list-default" />
 
 ## Borderless
 
 Removes row dividers for a cleaner look.
 
-<CodePreview id="c-summary-list-borderless" />
+<CodePreview name="c-summary-list-borderless" />
 
 ## Card
 
 Wraps the list in a card with a title and optional card-level actions.
 
-<CodePreview id="c-summary-list-card" />
+<CodePreview name="c-summary-list-card" />
 
 ## Read-only (no actions)
 
 Add `summary-list__row--no-actions` when a row has no action column.
 
-<CodePreview id="c-summary-list-readonly" />
+<CodePreview name="c-summary-list-readonly" />
 
 ---
 

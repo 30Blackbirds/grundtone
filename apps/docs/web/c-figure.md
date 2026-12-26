@@ -17,11 +17,11 @@ Semantic container for images with captions. Uses HTML5 `<figure>` and `<figcapt
 
 ## Default
 
-<CodePreview id="c-figure-default" />
+<CodePreview name="c-figure-default" />
 
 ## End-aligned caption
 
-<CodePreview id="c-figure-end" />
+<CodePreview name="c-figure-end" />
 
 ---
 

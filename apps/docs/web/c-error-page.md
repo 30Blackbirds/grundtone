@@ -39,11 +39,11 @@ Full-page error display with musical illustrations, status code, title, descript
 
 ## 404 — Not Found
 
-<CodePreview id="c-error-page-404" />
+<CodePreview name="c-error-page-404" />
 
 ## 500 — Server Error
 
-<CodePreview id="c-error-page-500" />
+<CodePreview name="c-error-page-500" />
 
 ---
 

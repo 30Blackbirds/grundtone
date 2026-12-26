@@ -146,12 +146,8 @@
   transition: none;
 }
 
-/* Reset for figure and carousel inside .vp-doc */
-.vp-doc .figure,
-.vp-doc .carousel {
-  display: revert-layer;
+.vp-doc .figure {
   margin: 0;
-  overflow: revert-layer;
 }
 
 /* Also reset for responsive wrapper */

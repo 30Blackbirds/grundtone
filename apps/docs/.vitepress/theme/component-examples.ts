@@ -947,10 +947,10 @@ export const componentExamples: Record<string, string> = {
   'c-img-thumbnail': `<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect fill='%23718096' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-size='14' text-anchor='middle' dy='.3em'%3EThumbnail%3C/text%3E%3C/svg%3E" alt="Thumbnail" class="img-thumbnail" style="max-width: 150px" />`,
 
   'c-img-cover': `<div class="flex gap-4">
-  <div style="width: 120px; height: 80px; overflow: hidden; border-radius: var(--radius-md)">
+  <div style="width: 120px; height: 120px; overflow: hidden; border-radius: var(--radius-md)">
     <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23718096' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-size='14' text-anchor='middle' dy='.3em'%3Eimg-cover%3C/text%3E%3C/svg%3E" alt="Cover" class="img-cover" />
   </div>
-  <div style="width: 120px; height: 80px; overflow: hidden; border-radius: var(--radius-md)">
+  <div style="width: 120px; height: 120px; overflow: hidden; border-radius: var(--radius-md)">
     <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23718096' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-size='14' text-anchor='middle' dy='.3em'%3Eimg-contain%3C/text%3E%3C/svg%3E" alt="Contain" class="img-contain" />
   </div>
 </div>`,

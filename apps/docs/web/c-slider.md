@@ -18,15 +18,15 @@ Range input for selecting numeric values visually. Supports single value, dual-t
 
 ## Default
 
-<CodePreview id="c-slider-default" />
+<CodePreview name="c-slider-default" />
 
 ## Range (dual thumb)
 
-<CodePreview id="c-slider-range" />
+<CodePreview name="c-slider-range" />
 
 ## Disabled
 
-<CodePreview id="c-slider-disabled" />
+<CodePreview name="c-slider-disabled" />
 
 ---
 

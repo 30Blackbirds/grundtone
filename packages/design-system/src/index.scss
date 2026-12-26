@@ -44,6 +44,8 @@ $_colors-dark: map.merge(c-def.$colors-dark, $color-overrides-dark);
 @use 'utilities/containers';
 @use 'utilities/container-queries';
 @use 'utilities/aspect-ratio';
+@use 'utilities/image';
+@use 'utilities/icon';
 @use 'utilities/z-index';
 @use 'utilities/position';
 @use 'utilities/background';

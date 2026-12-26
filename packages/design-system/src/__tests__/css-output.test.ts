@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { compile } from 'sass';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 // Compiles the real entries the build compiles (src/index.scss → dist/index.css,
@@ -42,6 +42,32 @@ describe('IBM Plex @font-face (self-hosted)', () => {
       expect(u).not.toMatch(/^(https?:)?\/\//); // never a CDN
       expect(existsSync(resolve(distDir, u)), u).toBe(true);
     }
+  });
+});
+
+describe('every utility stylesheet', () => {
+  it('is in the built CSS', () => {
+    const { loadedUrls } = compile(join(pkg, 'src/index.scss'), {
+      silenceDeprecations: ['if-function'],
+    });
+    const loaded = new Set(loadedUrls.map(url => url.pathname));
+    const missing = readdirSync(join(pkg, 'src/utilities'))
+      .filter(file => file !== '_index.scss')
+      .filter(file => !loaded.has(join(pkg, 'src/utilities', file)));
+    expect(missing).toEqual([]);
+  });
+
+  it.each([
+    ['img-fluid', 'max-width: 100%'],
+    ['img-thumbnail', 'padding: var(--space-xs)'],
+    ['img-cover', 'object-fit: cover'],
+    ['img-contain', 'object-fit: contain'],
+    ['gt-icon', 'display: inline-block'],
+    ['gt-icon--sm', 'width: 1rem'],
+    ['gt-icon--2xl', 'width: 2.5rem'],
+  ])('.%s has %s', (name, declaration) => {
+    const rule = css.match(new RegExp(`^\\.${name} \\{([^}]*)\\}`, 'm'));
+    expect(rule?.[1]).toContain(declaration);
   });
 });
 
