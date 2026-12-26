@@ -1,5 +1,32 @@
 # @grundtone/mcp
 
+## 0.5.9 - 2026-12-26
+
+### Patch Changes
+
+- [#502](https://github.com/30Blackbirds/grundtone/pull/502)
+  [`8155060`](https://github.com/30Blackbirds/grundtone/commit/8155060b340abef28a3a65a2a2416af270b2b09c)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTSelect`, `GTAutocomplete`, `GTAddressInput`,
+  `GTCheckbox`, `GTCheckboxGroup`, `GTRadioGroup`, `GTToggle`, `GTOtpInput` and `GTDatePicker` send
+  `focus` and `blur`, so `useField` can validate them when they are left. A field with several parts
+  sends each once, not between its parts.
+
+  `GTPasswordInput` no longer sends `blur` in Safari when the password is shown or hidden.
+  `GTDatePicker` moves focus to its calendar button after a day is chosen; before, focus was lost.
+
+- [#503](https://github.com/30Blackbirds/grundtone/pull/503)
+  [`7273751`](https://github.com/30Blackbirds/grundtone/commit/72737517d4e00d1c557c7447ff20b703fcd9c364)
+  Thanks [@allanasp](https://github.com/allanasp)! - `formatRelativeTime` says how long ago or how
+  far ahead a moment is: "3 days ago", "in 2 hours", "now". It works in every locale without texts
+  of your own, and writes the date from seven days away.
+
+- [#504](https://github.com/30Blackbirds/grundtone/pull/504)
+  [`38543b1`](https://github.com/30Blackbirds/grundtone/commit/38543b1767046e4f26870d7a7f4e6ad8592b6da5)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTagInput` is a field for a list of short
+  values such as codes, keywords or addresses. Values are typed or pasted ("da, en" gives two),
+  checked one by one with `validate`, limited with `max`, never repeated and kept in order.
+  Suggestions are optional.
+
 ## 0.5.8 - 2026-12-26
 
 ### Patch Changes
