@@ -47,6 +47,8 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTCluster`                       | Wrapping row with a token gap, align and justify                |
 | `GTCommandPalette`                | Search-and-run dialog: combobox with grouped listbox            |
 | `GTCookieMessage`                 | GDPR cookie consent                                             |
+| `GTCopyBox`                       | A value to copy and pass on: a new key, an invitation's link    |
+| `GTCopyButton`                    | Button that copies a text and says how it went                  |
 | `GTCountdown`                     | m:ss countdown with polite screen-reader updates                |
 | `GTDateInput`                     | Day/month/year date entry (3 separate fields)                   |
 | `GTDetails`                       | Collapsible content (native `<details>`)                        |

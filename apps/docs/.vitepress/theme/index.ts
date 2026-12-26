@@ -57,6 +57,8 @@ import ConfirmDialogDemo from '../../../../packages/vue/src/molecules/ConfirmDia
 import DrawerDemo from '../../../../packages/vue/src/molecules/Drawer/demo.vue';
 import EmptyStateDemo from '../../../../packages/vue/src/molecules/EmptyState/demo.vue';
 import CodeBlockDemo from '../../../../packages/vue/src/atoms/CodeBlock/demo.vue';
+import CopyButtonDemo from '../../../../packages/vue/src/atoms/CopyButton/demo.vue';
+import CopyBoxDemo from '../../../../packages/vue/src/molecules/CopyBox/demo.vue';
 import MeterDemo from '../../../../packages/vue/src/atoms/Meter/demo.vue';
 import AvatarDemo from '../../../../packages/vue/src/atoms/Avatar/demo.vue';
 import CheckListDemo from '../../../../packages/vue/src/atoms/CheckList/demo.vue';
@@ -153,6 +155,8 @@ export default {
     app.component('DrawerDemo', DrawerDemo);
     app.component('EmptyStateDemo', EmptyStateDemo);
     app.component('CodeBlockDemo', CodeBlockDemo);
+    app.component('CopyButtonDemo', CopyButtonDemo);
+    app.component('CopyBoxDemo', CopyBoxDemo);
     app.component('MeterDemo', MeterDemo);
     app.component('AvatarDemo', AvatarDemo);
     app.component('CheckListDemo', CheckListDemo);

@@ -45,6 +45,8 @@ export const COMPONENT_NAMES = [
   'GTCommandPalette',
   'GTConfirmDialog',
   'GTCookieMessage',
+  'GTCopyBox',
+  'GTCopyButton',
   'GTCountdown',
   'GTDateInput',
   'GTDatePicker',

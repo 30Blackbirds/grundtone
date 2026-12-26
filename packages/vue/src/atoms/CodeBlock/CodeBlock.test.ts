@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import CodeBlock from './CodeBlock.vue';
 
 const BASE = 'gt-code-block';
@@ -39,8 +39,18 @@ describe('CodeBlock', () => {
     const btn = wrapper.find(`.${BASE}__copy`);
     expect(btn.exists()).toBe(true);
     await btn.trigger('click');
+    await flushPromises();
     expect(writeText).toHaveBeenCalledWith('sk_live_x');
     expect(btn.text()).toContain('Copied');
+  });
+
+  it('says so when the browser refuses the clipboard', async () => {
+    writeText.mockRejectedValueOnce(new Error('denied'));
+    const btn = mountCode().find(`.${BASE}__copy`);
+    await btn.trigger('click');
+    await flushPromises();
+    expect(btn.text()).toBe('Could not copy');
+    expect(btn.attributes('aria-label')).toBe('Could not copy');
   });
 
   it('hides the copy button when copyable is false', () => {

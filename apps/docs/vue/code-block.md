@@ -19,6 +19,7 @@ Displays a snippet of code or text with an optional header and a copy button.
 
 - Inline code in running text — use `<code>`
 - Editable code — use [Textarea](/vue/textarea)
+- A key or a link to copy and pass on — use [Copy Box](/vue/copy-box)
 
 ---
 
@@ -51,7 +52,7 @@ pnpm add @grundtone/vue
 The built-in texts are English. Pass Danish ones as props:
 
 ```vue
-<GTCodeBlock copy-label="Kopiér kode" copied-label="Kopieret" copy-text="Kopiér" copied-text="Kopieret!" />
+<GTCodeBlock copy-label="Kopiér kode" copied-label="Kopieret" copy-text="Kopiér" copied-text="Kopieret!" failed-text="Kunne ikke kopiere" />
 ```
 
 ## Props
@@ -66,6 +67,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `copiedLabel` | `string` | `'Copied'` | Accessible label for the copy button after copying |
 | `copyText` | `string` | `'Copy'` | Visible text of the copy button |
 | `copiedText` | `string` | `'Copied!'` | Visible text of the copy button after copying |
+| `failedText` | `string` | `'Could not copy'` | Text and accessible label of the copy button for two seconds when the browser refuses |
 
 The header renders when `label` or `language` is set, or when `copyable` is `true`.
 
@@ -75,4 +77,4 @@ The header renders when `label` or `language` is set, or when `copyable` is `tru
 
 - The code is in the tab order, so long lines can be scrolled with the arrow keys
 - The copy button is labelled "Copy code", and "Copied" for two seconds after a copy
-- Copying uses `navigator.clipboard`, which needs a secure context (HTTPS or localhost)
+- Copying uses `navigator.clipboard`, which needs a secure context (HTTPS or localhost). When the browser refuses, the button says so

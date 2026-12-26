@@ -15,4 +15,6 @@ export interface CodeBlockProps {
   copyText?: string;
   /** Visible text of the copy button after copying. Default 'Copied!' */
   copiedText?: string;
+  /** Text and label of the copy button when the browser refuses. Default 'Could not copy' */
+  failedText?: string;
 }
