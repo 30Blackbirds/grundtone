@@ -416,5 +416,3 @@ export type {
   TableEditEvent,
   TableEditSlotProps,
 } from './molecules/Table';
-
-// Organisms
