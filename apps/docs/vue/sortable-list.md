@@ -84,10 +84,54 @@ gets a colour, a bar at its edge and `aria-current="true"`, and both slots are t
 `hide-moves` leaves out Move up and Move down. The grip and Alt+Up / Alt+Down work as before, and
 the grip tells screen readers about the keys with `aria-keyshortcuts`.
 
-Some people can neither drag nor use a keyboard. Offer the same moves another way, for example as
-items in a [more menu](/vue/overflow-menu) in the `actions` slot
+Some people can neither drag nor use a keyboard. Offer the same moves [from a menu](#move)
 ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)). Name the keys in
 `handle-label` too, so that others can find them.
+
+### Moves from a menu {#move}
+
+Call `move(from, to)` on the list, with indexes counted from 0. It emits the same events as the
+row's own controls and reads the new position out, and focus stays on the menu's button.
+
+```vue
+<script setup>
+  import { useTemplateRef } from 'vue';
+
+  const list = useTemplateRef('list');
+  const moves = index => [
+    { label: 'Move up', value: '-1', disabled: index === 0 },
+    { label: 'Move down', value: '1', disabled: index === fields.value.length - 1 },
+  ];
+</script>
+
+<template>
+  <GTSortableList ref="list" v-model="fields" hide-moves aria-label="Fields">
+    <template #actions="{ item, index }">
+      <GTOverflowMenu
+        :items="moves(index)"
+        :aria-label="`Move ${item.label}`"
+        @select="list.move(index, index + Number($event.value))"
+      />
+    </template>
+  </GTSortableList>
+</template>
+```
+
+An index outside the list and a `disabled` list are ignored.
+
+### The arrow keys alone {#arrow-keys}
+
+With `arrow-keys`, Up and Down move the row while its grip has focus. Alt with the arrows still
+works. The page no longer scrolls with those keys on a grip, so say what they do in `handle-label`.
+
+```vue
+<GTSortableList v-model="fields" arrow-keys handle-label="Drag, or use the up and down arrows" />
+```
+
+### Read only
+
+`disabled` keeps the grips and buttons, greyed out. Add `hide-disabled` for readers who can never
+change the order.
 
 ### Other languages
 
@@ -116,8 +160,10 @@ Every word the list says is a prop. The grip and the buttons are named by `handl
 | `itemKey`       | `string`                                 | `'id'`                                              | Field with each item's unique id                           |
 | `itemText`      | `(item: T) => string`                    | `label`, `name` or id                               | Name of an item for screen readers                         |
 | `disabled`      | `boolean`                                | `false`                                             | Nothing can be moved; every control is disabled            |
+| `hideDisabled` | `boolean` | `false` | With `disabled`: leave out the grips and the move buttons |
 | `selected`      | `PropertyKey`                            | —                                                   | Id of the [selected row](#selected)                        |
 | `hideMoves`     | `boolean`                                | `false`                                             | [Leave out](#hide-moves) the Move up and Move down buttons |
+| `arrowKeys` | `boolean` | `false` | [Up and Down](#arrow-keys) move the row without Alt too |
 | `ariaLabel`     | `string`                                 | —                                                   | Accessible name of the list                                |
 | `moveUpLabel`   | `string`                                 | `'Move up'`                                         | Name of each Move up button                                |
 | `moveDownLabel` | `string`                                 | `'Move down'`                                       | Name of each Move down button                              |
@@ -140,11 +186,18 @@ Every word the list says is a prop. The grip and the buttons are named by `handl
 | `item`    | `{ item, index, selected }` | Content of a row. Default: the item's name     |
 | `actions` | `{ item, index, selected }` | Controls at the end of a row, e.g. a more menu |
 
+## Exposed
+
+| Method | Description |
+| --- | --- |
+| `move(from, to)` | [Moves a row](#move) from one index to another, as its own controls do |
+
 ## Keyboard and pointer
 
 | Input             | Where               | Result                                                             |
 | ----------------- | ------------------- | ------------------------------------------------------------------ |
 | Alt+Up / Alt+Down | Grip                | Move the row one place; focus stays on its grip                    |
+| Up / Down | Grip, with `arrowKeys` | The same |
 | Enter, Space      | Move up / Move down | Move the row one place; focus follows the row                      |
 | Drag              | Grip                | The rows make room as you move; the order is set on release        |
 | Escape            | While dragging      | Put the row back where it was; a dialog around the list stays open |

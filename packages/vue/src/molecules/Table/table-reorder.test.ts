@@ -176,4 +176,30 @@ describe('GTTable reorderable', () => {
     });
     expect(wrapper.find('tbody tr').findAll('td')).toHaveLength(3);
   });
+
+  it('moves with the arrow key alone when asked', async () => {
+    mountTable({ arrowKeys: true });
+    await buttons('handle')[0]!.trigger('keydown', { key: 'ArrowDown' });
+    expect(names()).toEqual([second, first, third]);
+  });
+
+  it('moves a row from outside, and only when reorderable', async () => {
+    const { table, picked } = mountTable({ modelValue: [0] });
+    const { move } = table.vm as unknown as {
+      move(from: number, to: number): void;
+    };
+    move(0, 2);
+    await flushPromises();
+    expect(names()).toEqual([second, third, first]);
+    expect(picked.value).toEqual([2]);
+    expect(wrapper.find('[role="status"]').text()).toBe(
+      `${first}, moved to position 3 of 3`,
+    );
+
+    wrapper.unmount();
+    const plain = mountTable({ reorderable: false }).table;
+    (plain.vm as unknown as { move: typeof move }).move(0, 1);
+    await flushPromises();
+    expect(names()).toEqual([first, second, third]);
+  });
 });

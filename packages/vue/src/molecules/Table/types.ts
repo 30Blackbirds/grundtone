@@ -14,6 +14,11 @@ export interface TableColumn {
   key: string;
   /** Column header label */
   label: string;
+  /**
+   * Keep the header for screen readers only, e.g. over a column of menus. The
+   * label still shows beside the value where `responsive` stacks the rows
+   */
+  labelHidden?: boolean;
   /** Right-align numeric column */
   numeric?: boolean;
   /** Enable sorting on this column */
@@ -99,6 +104,11 @@ export interface TableProps {
    * way, such as in a menu: not everyone can drag or use a keyboard
    */
   hideMoves?: boolean;
+  /**
+   * Up and Down move the row while its grip has focus, without Alt too. The
+   * page no longer scrolls with those keys there
+   */
+  arrowKeys?: boolean;
   /** Header of the column with the grips, for screen readers */
   orderLabel?: string;
   /** Accessible name of each grip */

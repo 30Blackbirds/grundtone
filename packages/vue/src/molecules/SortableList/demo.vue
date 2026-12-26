@@ -1,8 +1,9 @@
 <script setup lang="ts">
-  import { ref } from 'vue';
+  import { ref, useTemplateRef } from 'vue';
   import { slugify } from '@grundtone/utils';
   import GTSortableList from './SortableList.vue';
   import { GTIcon } from '../../atoms/Icon';
+  import { GTToggle } from '../../atoms/Toggle';
   import { GTOverflowMenu, type OverflowMenuItem } from '../OverflowMenu';
   import type { SortableReorderDetail } from './types';
   import { bands, places, venues } from '../../../../../fixtures/rockfaker';
@@ -30,6 +31,8 @@
     bands.slice(0, 4).map(({ name }) => ({ id: slugify(name), label: name })),
   );
   const selected = ref(line.value[1].id);
+  const lineUp = useTemplateRef('lineUp');
+  const editable = ref(true);
 
   function onSelect({ value }: OverflowMenuItem, target: NavItem) {
     if (value === 'remove')
@@ -73,13 +76,18 @@
     </section>
 
     <section class="gt-demo__section">
-      <h3>Selected row, no move buttons</h3>
+      <h3>Selected row, moves in a menu</h3>
+      <GTToggle v-model="editable" label="The order can be changed" />
       <GTSortableList
+        ref="lineUp"
         v-model="line"
         :selected="selected"
+        :disabled="!editable"
+        hide-disabled
         hide-moves
+        arrow-keys
         aria-label="Line-up"
-        handle-label="Reorder: drag, or Alt with the up and down arrows"
+        handle-label="Reorder: drag, or use the up and down arrows"
       >
         <template #item="{ item, selected: current }">
           <button
@@ -90,6 +98,20 @@
           >
             {{ item.label }}
           </button>
+        </template>
+        <template v-if="editable" #actions="{ item, index }">
+          <GTOverflowMenu
+            :items="[
+              { label: 'Move up', value: '-1', disabled: index === 0 },
+              {
+                label: 'Move down',
+                value: '1',
+                disabled: index === line.length - 1,
+              },
+            ]"
+            :aria-label="`Move ${item.label}`"
+            @select="lineUp?.move(index, index + Number($event.value))"
+          />
         </template>
       </GTSortableList>
     </section>

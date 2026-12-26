@@ -18,8 +18,10 @@
     itemKey: 'id',
     itemText: undefined,
     disabled: false,
+    hideDisabled: false,
     selected: undefined,
     hideMoves: false,
+    arrowKeys: false,
     ariaLabel: undefined,
     moveUpLabel: 'Move up',
     moveDownLabel: 'Move down',
@@ -59,7 +61,9 @@
     return String(item.label ?? item.name ?? keyOf(item));
   }
 
-  const { shown, drag, isDragging, textId, rowRef, grip, up, down } =
+  const controls = computed(() => !(props.disabled && props.hideDisabled));
+
+  const { shown, drag, isDragging, textId, rowRef, move, grip, up, down } =
     useReorder<T>({
       items: () => order.value,
       keyOf,
@@ -67,6 +71,7 @@
       root: rootRef,
       disabled: () => props.disabled,
       hideMoves: () => props.hideMoves,
+      arrowKeys: () => props.arrowKeys,
       labels: () => ({
         handle: props.handleLabel,
         up: props.moveUpLabel,
@@ -85,6 +90,20 @@
         message.value = props.announce(moved);
       },
     });
+
+  // Gone at once. Vue would keep a removed row for a moment, so that two sets
+  // of items showed together when one replaced the other.
+  function onLeave(_: Element, done: () => void) {
+    done();
+  }
+
+  defineExpose({
+    /**
+     * Move the row at index `from` to index `to`, e.g. from a menu in the row.
+     * Emits, reads out and keeps focus as a move with the row's own controls.
+     */
+    move: (from: number, to: number) => move(from, to),
+  });
 </script>
 
 <template>
@@ -104,6 +123,7 @@
       role="list"
       :aria-label="ariaLabel"
       :move-class="`${base}__item--move`"
+      @leave="onLeave"
     >
       <li
         v-for="(item, index) in shown"
@@ -118,10 +138,12 @@
         ]"
         :aria-current="isSelected(item) || undefined"
       >
-        <button v-bind="grip(index)">
-          <GTIcon :icon="icons.grip" size="sm" />
-        </button>
-        <span :id="textId(index)" hidden>{{ textOf(item) }}</span>
+        <template v-if="controls">
+          <button v-bind="grip(index)">
+            <GTIcon :icon="icons.grip" size="sm" />
+          </button>
+          <span :id="textId(index)" hidden>{{ textOf(item) }}</span>
+        </template>
         <div :class="`${base}__content`">
           <slot
             name="item"
@@ -131,7 +153,7 @@
             >{{ textOf(item) }}</slot
           >
         </div>
-        <div v-if="!hideMoves" :class="`${base}__moves`">
+        <div v-if="controls && !hideMoves" :class="`${base}__moves`">
           <button v-bind="up(index)">
             <GTIcon :icon="icons.up" size="sm" />
           </button>
@@ -219,6 +241,11 @@
       flex: 1;
       min-width: 0;
       overflow-wrap: anywhere;
+
+      // No grip before it.
+      &:first-child {
+        padding-inline-start: tokens.space('xs');
+      }
     }
 
     &__moves,

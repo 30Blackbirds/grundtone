@@ -1,4 +1,4 @@
-import { computed, nextTick, onScopeDispose, ref, useId } from 'vue';
+import { computed, nextTick, onScopeDispose, ref, useId, watch } from 'vue';
 import type { Ref } from 'vue';
 import { dropIndex, moveItem } from './reorder';
 
@@ -25,6 +25,8 @@ export interface ReorderOptions<T> {
   disabled: () => boolean;
   /** There are no move buttons, so the grip has to tell about its keys */
   hideMoves: () => boolean;
+  /** The arrow keys move a row without Alt too */
+  arrowKeys: () => boolean;
   labels: () => Record<Control, string>;
   /** Block that the control classes belong to */
   block: () => string;
@@ -42,7 +44,7 @@ export interface ReorderOptions<T> {
 }
 
 /**
- * Rows people put in order: by dragging a grip, by Alt+Arrow on it, or by Move
+ * Rows people put in order: by dragging a grip, by arrow keys on it, or by Move
  * up / Move down buttons. Shared by GTSortableList and GTTable.
  */
 export function useReorder<T>(options: ReorderOptions<T>) {
@@ -79,29 +81,48 @@ export function useReorder<T>(options: ReorderOptions<T>) {
     (wanted && !wanted.disabled ? wanted : find('handle'))?.focus();
   }
 
-  function commit(items: T[], from: number, to: number, control: Control) {
+  // The same for what else has focus in a row, such as the button of a menu.
+  // Read just before the rows are rendered: a menu that closes as it asks for
+  // the move has given focus back to its button by then.
+  let focused: Element | null = null;
+  watch(shown, () => (focused = document.activeElement));
+  watch(
+    shown,
+    () => {
+      const dropped = document.activeElement === document.body;
+      const inRow = [...rows.values()].some(row => row.contains(focused));
+      if (dropped && inRow && !drag.value) (focused as HTMLElement).focus();
+      focused = null;
+    },
+    { flush: 'post' },
+  );
+
+  /** `control` is what asked for the move and gets focus back, if any did. */
+  function commit(items: T[], from: number, to: number, control?: Control) {
     const item = items[to]!;
     // Read before the owner takes the new order.
     const key = keyOf(item);
     const text = options.textOf(item);
     options.onMove({ from, to, item, items });
     options.announce({ item, text, position: to + 1, total: items.length });
-    void refocus(key, control);
+    if (control) void refocus(key, control);
   }
 
-  function move(index: number, delta: -1 | 1, control: Control) {
-    const to = index + delta;
+  /** Move the row at `from` to `to`, as if it was moved by its controls. */
+  function move(from: number, to: number, control?: Control) {
     const items = options.items();
-    if (to < 0 || to >= items.length || !canMove()) return;
-    commit(moveItem(items, index, to), index, to, control);
+    if (from === to || !(from in items) || !(to in items)) return;
+    if (drag.value || !canMove()) return;
+    commit(moveItem(items, from, to), from, to, control);
   }
 
   function onKeydown(e: KeyboardEvent, index: number) {
-    if (!e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!e.altKey && !options.arrowKeys()) return;
     const delta = { ArrowUp: -1, ArrowDown: 1 }[e.key] as -1 | 1 | undefined;
     if (!delta) return;
     e.preventDefault();
-    move(index, delta, 'handle');
+    move(index, index + delta, 'handle');
   }
 
   // ── Pointer drag (mouse, touch, pen) ─────────────────────────────────────
@@ -188,7 +209,9 @@ export function useReorder<T>(options: ReorderOptions<T>) {
   const grip = (index: number) => ({
     ...button('handle', index),
     'aria-keyshortcuts': options.hideMoves()
-      ? 'Alt+ArrowUp Alt+ArrowDown'
+      ? options.arrowKeys()
+        ? 'ArrowUp ArrowDown'
+        : 'Alt+ArrowUp Alt+ArrowDown'
       : undefined,
     onPointerdown: (e: PointerEvent) => onPointerdown(e, index),
     onKeydown: (e: KeyboardEvent) => onKeydown(e, index),
@@ -197,14 +220,14 @@ export function useReorder<T>(options: ReorderOptions<T>) {
   /** Attributes and listener of a row's Move up button. */
   const up = (index: number) => ({
     ...button('up', index, index === 0),
-    onClick: () => move(index, -1, 'up'),
+    onClick: () => move(index, index - 1, 'up'),
   });
 
   /** Attributes and listener of a row's Move down button. */
   const down = (index: number) => ({
     ...button('down', index, index === shown.value.length - 1),
-    onClick: () => move(index, 1, 'down'),
+    onClick: () => move(index, index + 1, 'down'),
   });
 
-  return { shown, drag, isDragging, textId, rowRef, grip, up, down };
+  return { shown, drag, isDragging, textId, rowRef, move, grip, up, down };
 }
