@@ -1,5 +1,24 @@
 # @grundtone/vue
 
+## 3.16.2 - 2026-12-26
+
+### Patch Changes
+
+- [#488](https://github.com/30Blackbirds/grundtone/pull/488)
+  [`1b54ae8`](https://github.com/30Blackbirds/grundtone/commit/1b54ae878045175c10e9a630c6e33b1a3ddeb246)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTCodeBlock`: long lines can be scrolled with
+  the keyboard. The code is now in the tab order.
+
+- [#489](https://github.com/30Blackbirds/grundtone/pull/489)
+  [`83295ad`](https://github.com/30Blackbirds/grundtone/commit/83295ad49bc22d95f29f932a19174c069c74cc1e)
+  Thanks [@allanasp](https://github.com/allanasp)! - Rows in `GTSortableList` and in a `GTTable`
+  with `reorderable` can now be dragged upwards. The browser took the pointer from the grip as soon
+  as its row moved, which cancelled the drag. Escape while dragging now also works after the row has
+  moved, and no longer closes a dialog around the list.
+
+  `GTTabs` no longer emits `update:modelValue` when the active tab is clicked again. It did so
+  without asking `beforeChange`.
+
 ## 3.16.1 - 2026-12-25
 
 ### Patch Changes
