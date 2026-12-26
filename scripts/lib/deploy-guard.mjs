@@ -55,9 +55,6 @@ const byCodeUnit = (a, b) => {
   return 0;
 };
 
-/** A file that names a Bunny zone/key secret, in any position. */
-export const BUNNY_SECRET = /\bBUNNY_[A-Z0-9_]*(ZONE|API_KEY)\b/;
-
 /**
  * 🔴 READS the secret from its own environment, rather than merely NAMING it.
  * Measured on this repo: seven files mention a Bunny zone/key, but only three
