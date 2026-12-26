@@ -13,10 +13,10 @@
   });
 
   defineSlots<{
-    /** Content right after the tab list, such as a button that adds a tab */
-    'after-list'?: () => unknown;
     /** One `GTTabPanel` per tab */
     default?: () => unknown;
+    /** Content right after the tab list, such as a button that adds a tab */
+    'after-list'?: () => unknown;
     /** Content at the end of every tab button, such as a status lamp */
     trailing?: (scope: { tab: TabItem; active: boolean }) => unknown;
   }>();
