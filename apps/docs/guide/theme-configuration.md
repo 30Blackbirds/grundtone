@@ -3,6 +3,8 @@
 How the theme system works and how to configure it in each package. See
 [Installation](/guide/installation) for setup steps.
 
+Build a theme and copy its code on [grundtone.dev/themes](https://grundtone.dev/themes).
+
 ---
 
 ## Theme Interface

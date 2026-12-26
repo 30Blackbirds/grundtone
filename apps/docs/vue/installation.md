@@ -1,5 +1,7 @@
 # Vue 3 Installation
 
+Try the components and switch the theme on [grundtone.dev/vue](https://grundtone.dev/vue).
+
 Install the Vue component library and design system:
 
 ```bash

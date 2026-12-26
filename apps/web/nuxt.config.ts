@@ -59,7 +59,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/studio'],
+      routes: ['/', '/vue', '/nuxt', '/themes', '/studio'],
     },
   },
   grundtone: {

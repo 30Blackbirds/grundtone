@@ -105,6 +105,62 @@ export const themes = {
 
 export type ThemeKey = keyof typeof themes;
 
+/** WCAG relative luminance of a `#rrggbb` colour. */
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map(at => {
+    const c = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio between two `#rrggbb` colours, from 1 to 21. */
+export function contrast(a: string, b: string): number {
+  const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (high + 0.05) / (low + 0.05);
+}
+
+export interface CustomThemeChoice {
+  /** `#rrggbb` */
+  primary: string;
+  /** Pixels */
+  radius: number;
+}
+
+function customOverrides({ primary, radius }: CustomThemeChoice) {
+  const white = contrast(primary, '#ffffff');
+  return {
+    light: {
+      colors: {
+        primary,
+        primaryDark: `color-mix(in srgb, ${primary}, black 25%)`,
+        onPrimary:
+          white >= contrast(primary, '#000000') ? '#ffffff' : '#000000',
+      },
+      radius: { sm: `${radius / 2}px`, md: `${radius}px`, lg: `${radius}px` },
+    },
+  };
+}
+
+/** The theme a visitor builds on /themes. */
+export function customTheme(choice: CustomThemeChoice): SiteTheme {
+  const { light } = createTheme(customOverrides(choice));
+  return { label: 'your theme', theme: light };
+}
+
+/** The code that makes the same theme in an app. */
+export function customThemeCode(choice: CustomThemeChoice): string {
+  const overrides = JSON.stringify(customOverrides(choice), null, 2)
+    .replace(/"(\w+)":/g, '$1:')
+    .replaceAll('"', "'");
+  return `import { createTheme } from '@grundtone/core';
+import { applyThemeToDOM } from '@grundtone/vue';
+
+const { light } = createTheme(${overrides});
+
+applyThemeToDOM(light);`;
+}
+
 /**
  * Every variable `applyThemeToDOM()` writes for a theme, caught from the
  * function itself, so the list on the page cannot differ from what it does.

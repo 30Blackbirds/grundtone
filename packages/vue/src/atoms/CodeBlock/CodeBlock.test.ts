@@ -21,6 +21,10 @@ describe('CodeBlock', () => {
     );
   });
 
+  it('can be scrolled with the keyboard', () => {
+    expect(mountCode().find('pre').attributes('tabindex')).toBe('0');
+  });
+
   it('shows the label / language in the header', () => {
     expect(mountCode({ label: 'Install' }).find(`.${BASE}__label`).text()).toBe(
       'Install',

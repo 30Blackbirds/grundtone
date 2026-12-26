@@ -1,5 +1,14 @@
+import { createTheme } from '@grundtone/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cssVariables, showTheme, themes, tokenChanges } from './themes';
+import {
+  contrast,
+  cssVariables,
+  customTheme,
+  customThemeCode,
+  showTheme,
+  themes,
+  tokenChanges,
+} from './themes';
 import type { SiteTheme } from './themes';
 
 /** Stands in for the page's root element and keeps what is set on it. */
@@ -76,5 +85,44 @@ describe('showTheme', () => {
     showTheme(themes.resotone);
     showTheme(themes.light, themes.resotone);
     expect(Object.fromEntries(root)).toEqual(cssVariables(themes.light));
+  });
+});
+
+describe('customTheme', () => {
+  it('changes the chosen colour and corners, and nothing that was not asked', () => {
+    const changed = names(customTheme({ primary: '#1f6f4a', radius: 20 }));
+    expect(changed).toEqual(
+      expect.arrayContaining(['--color-primary', '--radius-md']),
+    );
+    expect(changed).not.toContain('--color-background');
+  });
+
+  it.each(['#ffe14d', '#0b1f3a', '#e94560', '#808080'])(
+    'keeps the text on a %s button readable',
+    primary => {
+      const { colors } = customTheme({ primary, radius: 8 }).theme;
+      expect(contrast(primary, colors.onPrimary!)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+});
+
+describe('customThemeCode', () => {
+  it('is code that makes the same theme', () => {
+    const choice = { primary: '#1f6f4a', radius: 20 };
+    const applied: unknown[] = [];
+    const body = customThemeCode(choice).replace(/^import .*$/gm, '');
+    new Function('createTheme', 'applyThemeToDOM', body)(
+      createTheme,
+      (theme: unknown) => applied.push(theme),
+    );
+    expect(applied).toEqual([customTheme(choice).theme]);
+  });
+});
+
+describe('contrast', () => {
+  it('gives the ratios WCAG defines, in either order', () => {
+    expect(contrast('#000000', '#ffffff')).toBeCloseTo(21);
+    expect(contrast('#ffffff', '#767676')).toBeCloseTo(4.54, 2);
+    expect(contrast('#123456', '#123456')).toBe(1);
   });
 });

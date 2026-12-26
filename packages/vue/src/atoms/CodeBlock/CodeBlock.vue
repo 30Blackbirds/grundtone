@@ -42,8 +42,10 @@
         {{ copied ? copiedText : copyText }}
       </button>
     </div>
+    <!-- In the tab order, so long lines can be scrolled with the arrow keys -->
     <pre
       :class="`${base}__pre`"
+      tabindex="0"
     ><code :class="`${base}__code`">{{ code }}</code></pre>
   </div>
 </template>

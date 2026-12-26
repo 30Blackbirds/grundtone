@@ -48,6 +48,17 @@ export const HOME_TITLE =
 export const HOME_DESCRIPTION =
   'Accessible Vue and Nuxt components, design tokens, icons and email blocks in one theme. Change your brand while the app runs, without a rebuild. MIT license.';
 
+/** The pages about one subject each. */
+export const VUE_TITLE = 'Vue design system and component library – grundtone';
+export const VUE_DESCRIPTION =
+  'Open source Vue 3 components for forms, tables, navigation and dialogs, on one set of design tokens. Try them live and change the theme without a rebuild.';
+export const NUXT_TITLE = 'Nuxt design system module – grundtone';
+export const NUXT_DESCRIPTION =
+  'Add one module to Nuxt and get accessible components, composables, styles and fonts without imports. Server rendered, with light and dark mode. MIT license.';
+export const THEMES_TITLE = 'Runtime theming with CSS variables – grundtone';
+export const THEMES_DESCRIPTION =
+  'Change the colours, fonts and corners of a Vue app while it runs. Build a theme, see which design tokens it changes, and copy the code. No rebuild.';
+
 /** Who and what the site is about, as schema.org data for search engines. */
 export function homeStructuredData(): string {
   const publisher = {

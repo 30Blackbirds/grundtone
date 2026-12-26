@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  // The open source identity owns the navigation: Docs, Components and GitHub
+  // The open source identity owns the navigation: its pages, Docs and GitHub
   // are the primary destinations. Studio is the ONE highlighted button on the
   // right (the usual "Get Started" slot), phrased as a tier, not as a
   // competing product. Header chrome is English.
@@ -33,10 +33,10 @@
       </a>
 
       <div class="site-header__links">
+        <NuxtLink to="/vue">Vue</NuxtLink>
+        <NuxtLink to="/nuxt">Nuxt</NuxtLink>
+        <NuxtLink to="/themes">Themes</NuxtLink>
         <a href="https://docs.grundtone.dev">Docs</a>
-        <a href="https://docs.grundtone.dev/vue/installation.html"
-          >Components</a
-        >
         <a href="https://github.com/30Blackbirds/grundtone">GitHub</a>
       </div>
 

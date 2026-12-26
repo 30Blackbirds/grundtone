@@ -73,5 +73,6 @@ The header renders when `label` or `language` is set, or when `copyable` is `tru
 
 ## Accessibility
 
-- The copy button is labelled "Kopiér kode", and "Kopieret" for two seconds after a copy
+- The code is in the tab order, so long lines can be scrolled with the arrow keys
+- The copy button is labelled "Copy code", and "Copied" for two seconds after a copy
 - Copying uses `navigator.clipboard`, which needs a secure context (HTTPS or localhost)
