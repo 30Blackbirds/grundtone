@@ -1,5 +1,14 @@
 # @grundtone/core
 
+## 3.18.2 - 2026-12-26
+
+### Patch Changes
+
+- [#497](https://github.com/30Blackbirds/grundtone/pull/497)
+  [`57113ab`](https://github.com/30Blackbirds/grundtone/commit/57113abbb8e736a85dbfba36f7232248089f31c4)
+  Thanks [@allanasp](https://github.com/allanasp)! - Remove leftover files that nothing used.
+  Nothing changes in how the packages work.
+
 ## 3.13.1 - 2026-12-25
 
 ### Patch Changes

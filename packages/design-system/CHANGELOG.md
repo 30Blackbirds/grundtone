@@ -1,5 +1,23 @@
 # @grundtone/design-system
 
+## 3.18.2 - 2026-12-26
+
+### Patch Changes
+
+- [#499](https://github.com/30Blackbirds/grundtone/pull/499)
+  [`94e5d39`](https://github.com/30Blackbirds/grundtone/commit/94e5d396598980995f71772ab14245b2a7b1d281)
+  Thanks [@allanasp](https://github.com/allanasp)! - The documented classes `.img-fluid`,
+  `.img-thumbnail`, `.img-cover`, `.img-contain`, `.gt-icon` and `.gt-icon--xs` to `.gt-icon--2xl`
+  are now in the built CSS. They were documented, but missing from it.
+
+- [#497](https://github.com/30Blackbirds/grundtone/pull/497)
+  [`57113ab`](https://github.com/30Blackbirds/grundtone/commit/57113abbb8e736a85dbfba36f7232248089f31c4)
+  Thanks [@allanasp](https://github.com/allanasp)! - Remove leftover files that nothing used.
+  Nothing changes in how the packages work.
+- Updated dependencies
+  [[`57113ab`](https://github.com/30Blackbirds/grundtone/commit/57113abbb8e736a85dbfba36f7232248089f31c4)]:
+  - @grundtone/core@3.18.2
+
 ## 3.18.1 - 2026-12-26
 
 ### Patch Changes
