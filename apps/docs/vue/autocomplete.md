@@ -20,7 +20,7 @@ Input field with dropdown suggestion list. Follows the ARIA combobox pattern for
 
 - 5–15 fixed options — use [Select](/vue/select)
 - Fewer than 5 options — use radio buttons
-- Multiple selections — use checkboxes
+- Multiple selections — use [Checkbox Group](/vue/checkbox-group), or [Tag Input](/vue/tag-input) for values people write
 
 ---
 

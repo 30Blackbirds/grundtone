@@ -253,6 +253,8 @@ export { GTCopyButton } from './atoms/CopyButton';
 export type { CopyButtonProps } from './atoms/CopyButton';
 export { GTCopyBox } from './molecules/CopyBox';
 export type { CopyBoxProps } from './molecules/CopyBox';
+export { GTTagInput } from './molecules/TagInput';
+export type { TagInputProps, TagInputSize } from './molecules/TagInput';
 export { GTMeter } from './atoms/Meter';
 export type {
   MeterProps,

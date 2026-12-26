@@ -55,6 +55,11 @@ const FIELDS: Record<
     inside: ['[role="option"]'],
   },
   GTAddressInput: { enter: 'input' },
+  GTTagInput: {
+    props: { modelValue: ['da', 'en', 'sv'] },
+    enter: 'input',
+    inside: ['[aria-label="Remove en"]', '.gt-tag__label'],
+  },
   GTCheckbox: { props: { label: 'Band' }, enter: 'input' },
   GTToggle: { props: { label: 'Band' }, enter: '[role="switch"]' },
   GTCheckboxGroup: {

@@ -58,6 +58,7 @@ import DrawerDemo from '../../../../packages/vue/src/molecules/Drawer/demo.vue';
 import EmptyStateDemo from '../../../../packages/vue/src/molecules/EmptyState/demo.vue';
 import CodeBlockDemo from '../../../../packages/vue/src/atoms/CodeBlock/demo.vue';
 import CopyButtonDemo from '../../../../packages/vue/src/atoms/CopyButton/demo.vue';
+import TagInputDemo from '../../../../packages/vue/src/molecules/TagInput/demo.vue';
 import CopyBoxDemo from '../../../../packages/vue/src/molecules/CopyBox/demo.vue';
 import MeterDemo from '../../../../packages/vue/src/atoms/Meter/demo.vue';
 import AvatarDemo from '../../../../packages/vue/src/atoms/Avatar/demo.vue';
@@ -157,6 +158,7 @@ export default {
     app.component('CodeBlockDemo', CodeBlockDemo);
     app.component('CopyButtonDemo', CopyButtonDemo);
     app.component('CopyBoxDemo', CopyBoxDemo);
+    app.component('TagInputDemo', TagInputDemo);
     app.component('MeterDemo', MeterDemo);
     app.component('AvatarDemo', AvatarDemo);
     app.component('CheckListDemo', CheckListDemo);

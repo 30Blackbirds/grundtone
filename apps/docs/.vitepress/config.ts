@@ -415,6 +415,7 @@ export default defineConfig({
             { text: 'Search Field', link: '/vue/search-field' },
             { text: 'Select', link: '/vue/select' },
             { text: 'Slider', link: '/vue/slider' },
+            { text: 'Tag Input', link: '/vue/tag-input' },
             { text: 'Textarea', link: '/vue/textarea' },
             { text: 'Toggle', link: '/vue/toggle' },
           ],
