@@ -1,5 +1,15 @@
 # @grundtone/mcp
 
+## 0.5.8 - 2026-12-26
+
+### Patch Changes
+
+- [#499](https://github.com/30Blackbirds/grundtone/pull/499)
+  [`94e5d39`](https://github.com/30Blackbirds/grundtone/commit/94e5d396598980995f71772ab14245b2a7b1d281)
+  Thanks [@allanasp](https://github.com/allanasp)! - The documented classes `.img-fluid`,
+  `.img-thumbnail`, `.img-cover`, `.img-contain`, `.gt-icon` and `.gt-icon--xs` to `.gt-icon--2xl`
+  are now in the built CSS. They were documented, but missing from it.
+
 ## 0.5.7 - 2026-12-26
 
 ### Patch Changes
