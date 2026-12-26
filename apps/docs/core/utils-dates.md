@@ -5,7 +5,7 @@ Date helpers in `@grundtone/utils`. They have no dependencies and use only the s
 as is usual in Denmark.
 
 ```ts
-import { formatDate, toIsoDate, parseDate, getCalendarGrid } from '@grundtone/utils';
+import { formatDate, formatRelativeTime, parseDate, toIsoDate } from '@grundtone/utils';
 ```
 
 Checks on dates held as day, month and year strings (`isValidDate`, `isDateInPast`,
@@ -15,11 +15,13 @@ Checks on dates held as day, month and year strings (`isValidDate`, `isDateInPas
 
 ### `formatDate(date, options?)`
 
-Formats a date in Danish long format. `options` is a `FormatDateOptions` object:
+Formats a date in long format, in Danish unless `locale` says otherwise. `options` is a `FormatDateOptions` object:
 
 | Option     | Type     | Default              | Meaning                                                       |
 | ---------- | -------- | -------------------- | ------------------------------------------------------------- |
 | `timeZone` | `string` | `'Europe/Copenhagen'` | IANA time zone used to read the calendar day of an instant    |
+| `locale` | `string` | `'da-DK'` | BCP 47 locale the date is written in |
+| `time` | `boolean` | `false` | Add hours and minutes; ignored for a bare `'YYYY-MM-DD'` |
 
 - A bare `'YYYY-MM-DD'` string is a calendar day. It is formatted as it is, whatever the time zone
   of the process or `timeZone` is.
@@ -30,9 +32,39 @@ Formats a date in Danish long format. `options` is a `FormatDateOptions` object:
 formatDate('2027-06-30'); // '30. juni 2027'
 formatDate(new Date('2027-03-01T23:30:00Z')); // '2. marts 2027'
 formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // '1. marts 2027'
+formatDate('2027-06-30', { locale: 'en-GB' }); // '30 June 2027'
+formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30'
 ```
 
-The result has no time of day and the language is always Danish.
+### `formatRelativeTime(date, options?)`
+
+Says how long ago, or how far ahead, a moment is. Within a minute it says "now", and from seven days
+away it writes the date with `formatDate`. `options` is a `FormatRelativeTimeOptions` object:
+
+| Option | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `now` | `Date \| string` | the current time | The moment to count from |
+| `locale` | `string` | `'en'` | BCP 47 locale of the text and the date |
+| `style` | `'long' \| 'short' \| 'narrow'` | `'long'` | `3 minutes ago`, `3 min. ago` or `3m ago` |
+| `dateAfterDays` | `number` | `7` | From this many days away the date is written; `Infinity` for never |
+| `timeZone` | `string` | `'Europe/Copenhagen'` | Time zone of that date |
+
+```ts
+const now = '2027-06-30T12:00:00Z';
+formatRelativeTime('2027-06-30T11:59:30Z', { now }); // 'now'
+formatRelativeTime('2027-06-27T12:00:00Z', { now }); // '3 days ago'
+formatRelativeTime('2027-06-30T14:00:00Z', { now }); // 'in 2 hours'
+formatRelativeTime('2027-06-27T12:00:00Z', { now, locale: 'da-DK' }); // 'for 3 dage siden'
+formatRelativeTime('2027-05-01T12:00:00Z', { now }); // 'May 1, 2027'
+```
+
+- It counts whole units that have passed, not calendar days: 47 hours ago is "1 day ago".
+- The words come from the runtime (`Intl.RelativeTimeFormat`), so every locale works without texts
+  of your own. Where the runtime does not have it, the date is written.
+- The text does not update by itself. On a page rendered on a server, pass the same `now` on both
+  sides, or the texts can differ.
+- Put it in a `<time>` element with the exact moment, so that it can be found:
+  `<time :datetime="iso" :title="formatDate(iso, { time: true })">`.
 
 ### `toIsoDate(value)`
 

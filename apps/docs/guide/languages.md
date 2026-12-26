@@ -54,6 +54,7 @@ The calendar names exist in English and Danish; any other language reads in Engl
 
 The formatters `formatDate`, `formatCurrency` and `formatBytes` in `@grundtone/utils` are not texts
 of a component and format as Danish unless you pass another locale or currency.
+`formatRelativeTime` writes English unless you pass a `locale`.
 
 ## Key names and file types
 
