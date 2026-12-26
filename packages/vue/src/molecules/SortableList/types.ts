@@ -36,7 +36,7 @@ export interface SortableSlotProps<T extends SortableItem = SortableItem> {
 
 /**
  * A list people put in order: drag a row by its grip (mouse, touch or pen), or
- * use the Move up / Move down buttons or Alt+Arrow keys on the grip.
+ * use the Move up / Move down buttons or the arrow keys on the grip.
  */
 export interface SortableListProps<T extends SortableItem = SortableItem> {
   /** The items in their current order. Use this or `v-model` */
@@ -49,6 +49,8 @@ export interface SortableListProps<T extends SortableItem = SortableItem> {
   itemText?: (item: T) => string;
   /** Nothing can be moved */
   disabled?: boolean;
+  /** With `disabled`: leave out the grips and the move buttons */
+  hideDisabled?: boolean;
   /** Id of the selected row. It is marked, also for screen readers */
   selected?: PropertyKey;
   /**
@@ -56,6 +58,11 @@ export interface SortableListProps<T extends SortableItem = SortableItem> {
    * way, such as in a menu: not everyone can drag or use a keyboard
    */
   hideMoves?: boolean;
+  /**
+   * Up and Down move the row while its grip has focus, without Alt too. The
+   * page no longer scrolls with those keys there
+   */
+  arrowKeys?: boolean;
   /** Accessible name of the list */
   ariaLabel?: string;
   /** Accessible name of each Move up button */

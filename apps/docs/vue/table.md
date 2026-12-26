@@ -33,6 +33,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `rowKey` | `string` | `'id'` | Field with each row's unique id, needed by `reorderable` |
 | `rowText` | `(row) => string` | first column | Name of a row for screen readers |
 | `hideMoves` | `boolean` | `false` | Leave out the Move up and Move down buttons |
+| `arrowKeys` | `boolean` | `false` | Up and Down move the row from its grip without Alt too |
 | `orderLabel` | `string` | `'Order'` | Header of the grip column, for screen readers |
 | `handleLabel` | `string` | `'Drag to reorder'` | Accessible name of each grip |
 | `moveUpLabel` | `string` | `'Move up'` | Accessible name of each Move up button |
@@ -59,6 +60,7 @@ The built-in texts are English. Pass Danish ones as props:
 |----------|------|-------------|
 | `key` | `string` | Data property key |
 | `label` | `string` | Column header text |
+| `labelHidden` | `boolean` | Keep the header for screen readers only. Stacked rows still show it |
 | `numeric` | `boolean` | Right-align and use tabular-nums |
 | `sortable` | `boolean` | Enable sorting on this column |
 | `width` | `string` | Fixed CSS width |
@@ -216,9 +218,22 @@ const items = ref([
 - `sortable` columns and `sortBy` are ignored: a sorted view has no order to change.
 - Selected rows stay selected. An open cell editor is saved first; while its value is rejected, no
   row can be moved.
-- With `hide-moves`, offer the same moves another way, for example in a
-  [more menu](/vue/overflow-menu), for people who can neither drag nor use a keyboard
+- `move(from, to)` on the table moves a row from outside, with indexes into `rows`. Use it for
+  [moves from a menu](/vue/sortable-list#move): it reads the new position out and keeps focus.
+- With `hide-moves`, offer the same moves another way, for example in such a menu, for people who can neither drag nor use a keyboard
   ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)).
+
+### A column without a visible header {#hidden-header}
+
+Set `labelHidden` on a column whose content speaks for itself, such as a menu. Screen readers still
+read the header.
+
+```js
+const columns = [
+  { key: 'name', label: 'Name' },
+  { key: 'menu', label: 'Actions', labelHidden: true },
+];
+```
 
 ### Editable cells
 

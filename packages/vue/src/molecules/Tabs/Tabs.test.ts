@@ -300,6 +300,26 @@ describe('Tabs orientation', () => {
     wrapper.unmount();
   });
 
+  it('gives the label an element of its own', () => {
+    const labels = mountTabs().findAll(`.${BASE}__label`);
+    expect(labels.map(label => label.text())).toEqual(tabs.map(t => t.label));
+  });
+
+  it('puts the after-list slot between the tab list and the panels', () => {
+    const wrapper = mount(Tabs, {
+      props: { tabs, orientation: 'vertical' },
+      slots: { 'after-list': '<button>Add</button>' },
+    });
+    expect([...wrapper.element.children].map(el => el.className)).toEqual([
+      `${BASE}__list`,
+      `${BASE}__after-list`,
+      `${BASE}__panels`,
+    ]);
+    // A tab list holds tabs only.
+    expect(wrapper.get('[role="tablist"]').text()).not.toContain('Add');
+    expect(mountTabs().find(`.${BASE}__after-list`).exists()).toBe(false);
+  });
+
   it('adds no trailing box without the slot', () => {
     const wrapper = mountBands();
     expect(wrapper.find(`.${BASE}__trailing`).exists()).toBe(false);

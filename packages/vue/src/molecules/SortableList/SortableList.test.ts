@@ -345,4 +345,93 @@ describe('GTSortableList', () => {
     expect(html).toContain('role="list"');
     expect(html).toContain(rows[0]!.label);
   });
+
+  describe('arrowKeys', () => {
+    const press = (key: string, init = {}) =>
+      handles()[1]!.trigger('keydown', { key, ...init });
+
+    it('needs Alt unless asked', async () => {
+      mountList({ hideMoves: true });
+      await press('ArrowUp');
+      expect(wrapper.emitted('reorder')).toBeUndefined();
+      expect(handles()[1]!.attributes('aria-keyshortcuts')).toBe(
+        'Alt+ArrowUp Alt+ArrowDown',
+      );
+    });
+
+    it('moves the row with the arrow key alone, and still with Alt', async () => {
+      mountList({ arrowKeys: true, hideMoves: true });
+      expect(handles()[1]!.attributes('aria-keyshortcuts')).toBe(
+        'ArrowUp ArrowDown',
+      );
+      await press('ArrowUp');
+      expect(lastReorder()).toMatchObject({ from: 1, to: 0 });
+      await press('ArrowDown', { altKey: true });
+      expect(lastReorder()).toMatchObject({ from: 1, to: 2 });
+    });
+
+    it.each(['ctrlKey', 'metaKey', 'shiftKey'])(
+      'leaves the arrows with %s to the browser',
+      async modifier => {
+        mountList({ arrowKeys: true });
+        await press('ArrowUp', { [modifier]: true });
+        expect(wrapper.emitted('reorder')).toBeUndefined();
+      },
+    );
+  });
+
+  describe('move', () => {
+    const move = (from: number, to: number) =>
+      (wrapper.vm as unknown as { move(a: number, b: number): void }).move(
+        from,
+        to,
+      );
+
+    it('moves a row from outside, as its own controls do', async () => {
+      mountList();
+      move(0, 2);
+      await flushPromises();
+      const expected = [1, 2, 0, 3].map(i => rows[i]!);
+      expect(shownLabels()).toEqual(labels(expected));
+      expect(lastUpdate()).toEqual(expected);
+      expect(lastReorder()).toMatchObject({ from: 0, to: 2, item: rows[0] });
+      expect(live()).toBe(`${rows[0]!.label}, moved to position 3 of 4`);
+      expect(document.activeElement).toBe(document.body);
+    });
+
+    it.each([
+      [1, 1],
+      [0, -1],
+      [3, 4],
+      [9, 0],
+    ])('does nothing from %i to %i', async (from, to) => {
+      mountList();
+      move(from, to);
+      await flushPromises();
+      expect(wrapper.emitted('reorder')).toBeUndefined();
+      expect(live()).toBe('');
+    });
+
+    it('does nothing in a disabled list', () => {
+      mountList({ disabled: true });
+      move(0, 1);
+      expect(wrapper.emitted('reorder')).toBeUndefined();
+    });
+  });
+
+  it('leaves out the controls of a disabled list when asked', async () => {
+    mountList({ disabled: true });
+    expect(handles()).toHaveLength(4);
+    await wrapper.setProps({ hideDisabled: true });
+    expect(wrapper.findAll('button')).toHaveLength(0);
+    await wrapper.setProps({ disabled: false });
+    expect(wrapper.findAll('button')).toHaveLength(12);
+  });
+
+  it('never shows the rows of two sets together', async () => {
+    mountList();
+    const next = [{ id: 'new', label: venues[0].name }];
+    await wrapper.setProps({ items: next });
+    expect(shownLabels()).toEqual(labels(next));
+  });
 });

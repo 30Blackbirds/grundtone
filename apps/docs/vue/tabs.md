@@ -127,6 +127,27 @@ Havn online"):
 - Mark it `aria-hidden="true"` when it is decoration only.
 - Do not put links, buttons or other controls in it: a tab cannot contain another control.
 
+Long labels wrap. To cut them instead, style the label's own element:
+
+```css
+.my-tabs .gt-tabs__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+```
+
+The `after-list` slot goes right after the list, under it when vertical. It is outside the
+`tablist`, so it may hold links and buttons. It stays in view when a long list scrolls.
+
+```vue
+<GTTabs orientation="vertical" :tabs="tabs" aria-label="Bands">
+  <template #after-list>
+    <GTButton variant="link" @click="addBand">Add a band</GTButton>
+  </template>
+</GTTabs>
+```
+
 ### Ask before leaving a tab {#before-change}
 
 `before-change` is asked before another tab is chosen, with the wanted and the current id. Return
@@ -202,6 +223,7 @@ stays selected, keeps its panel and nothing is emitted.
 | ---------- | ------------------------------------------------------------------- |
 | `default`  | `GTTabs`: one `GTTabPanel` per tab. `GTTabPanel`: the panel content |
 | `trailing` | `GTTabs`: end of every tab button, with `{ tab, active }`           |
+| `after-list` | `GTTabs`: right after the tab list, e.g. a button that adds a tab |
 
 ## Events
 
@@ -237,6 +259,8 @@ stays selected, keeps its panel and nothing is emitted.
 | `.gt-tabs__tab--active` | Active tab                                     |
 | `.gt-tabs__icon`        | Tab icon                                       |
 | `.gt-tabs__trailing`    | Box around the `trailing` slot                 |
+| `.gt-tabs__label` | The label of a tab |
+| `.gt-tabs__after-list` | Box around the `after-list` slot |
 | `.gt-tabs__panels`      | Box around the panels (no box when horizontal) |
 | `.gt-tabs__panel`       | Content panel                                  |
 

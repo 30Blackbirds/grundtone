@@ -1,9 +1,10 @@
 <script setup lang="ts">
-  import { ref } from 'vue';
+  import { ref, useTemplateRef } from 'vue';
   import GTTable from './Table.vue';
   import { GTBadge } from '../../atoms/Badge';
   import { GTButton } from '../../atoms/Button';
   import { GTEmptyState } from '../EmptyState';
+  import { GTOverflowMenu } from '../OverflowMenu';
   import type { TableColumn, TableEditEvent } from './types';
   import { people, places, venues } from '../../../../../fixtures/rockfaker';
 
@@ -41,9 +42,28 @@
     },
   ];
 
+  const navTable = useTemplateRef('navTable');
+  type NavRow = Record<string, unknown>;
+  const movesOf = (row: NavRow) => {
+    const index = navRows.value.indexOf(row);
+    return [
+      { label: 'Move up', value: '-1', disabled: index === 0 },
+      {
+        label: 'Move down',
+        value: '1',
+        disabled: index === navRows.value.length - 1,
+      },
+    ];
+  };
+  function onMove(row: NavRow, delta: number) {
+    const index = navRows.value.indexOf(row);
+    navTable.value?.move(index, index + delta);
+  }
+
   const navColumns: TableColumn[] = [
     { key: 'label', label: 'Item' },
     { key: 'type', label: 'Type' },
+    { key: 'menu', label: 'Actions', labelHidden: true, width: '4rem' },
   ];
   const navRows = ref<Record<string, unknown>[]>([
     ...places.slice(0, 2).map((p, i) => ({
@@ -139,14 +159,26 @@
     </div>
 
     <div>
-      <h4>Reorderable rows</h4>
+      <h4>Reorderable rows, moves in a menu under a hidden header</h4>
       <GTTable
+        ref="navTable"
         v-model:rows="navRows"
         :columns="navColumns"
         reorderable
+        hide-moves
+        arrow-keys
+        handle-label="Reorder: drag, or use the up and down arrows"
         responsive
         caption="Navigation items"
-      />
+      >
+        <template #cell-menu="{ row }">
+          <GTOverflowMenu
+            :items="movesOf(row)"
+            :aria-label="`Move ${row.label}`"
+            @select="onMove(row, Number($event.value))"
+          />
+        </template>
+      </GTTable>
     </div>
 
     <div>

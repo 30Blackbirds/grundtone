@@ -14,9 +14,15 @@ const ENTRY = `
 import { createApp, h, ref } from 'vue';
 import GTSortableList from '${path('./SortableList.vue')}';
 import GTTable from '${path('../Table/Table.vue')}';
+import GTOverflowMenu from '${path('../OverflowMenu/OverflowMenu.vue')}';
 
 const rows = ref(${JSON.stringify(names)}.map(name => ({ id: name, name })));
 const set = next => (rows.value = next);
+const list = ref();
+const menu = index => h(GTOverflowMenu, {
+  items: [{ label: 'Up', value: '-1' }, { label: 'Down', value: '1' }],
+  onSelect: ({ value }) => list.value.move(index, index + Number(value)),
+});
 const lists = {
   list: () => h(GTSortableList, {
     modelValue: rows.value, 'onUpdate:modelValue': set,
@@ -25,6 +31,13 @@ const lists = {
     columns: [{ key: 'name', label: 'Name' }],
     rows: rows.value, reorderable: true, 'onUpdate:rows': set,
   }),
+  'list with menus': () => h(GTSortableList, {
+    ref: list, modelValue: rows.value, 'onUpdate:modelValue': set,
+  }, { actions: ({ index }) => menu(index) }),
+  'table with menus': () => h(GTTable, {
+    ref: list, columns: [{ key: 'name', label: 'Name' }],
+    rows: rows.value, reorderable: true, 'onUpdate:rows': set,
+  }, { 'cell-name': ({ row }) => [row.name, menu(rows.value.indexOf(row))] }),
 };
 window.outside = [];
 document.addEventListener('keydown', e => window.outside.push(e.key));
@@ -67,8 +80,7 @@ describe.each(['chromium', 'webkit'] as const)('dragging in %s', name => {
     await browser?.close();
   });
 
-  /** Take the grip of row `from` and move it, in steps, over row `to`. */
-  async function drag(kind: string, from: number, to: number) {
+  async function show(kind: string) {
     await page?.close();
     page = await browser.newPage({ reducedMotion: 'reduce' });
     await page.setContent(
@@ -77,6 +89,11 @@ describe.each(['chromium', 'webkit'] as const)('dragging in %s', name => {
     );
     await page.addScriptTag({ content: script });
     await page.evaluate(k => (window as unknown as TestWindow).show(k), kind);
+  }
+
+  /** Take the grip of row `from` and move it, in steps, over row `to`. */
+  async function drag(kind: string, from: number, to: number) {
+    await show(kind);
     const middle = async (selector: string, index: number) => {
       const box = (await page.locator(selector).nth(index).boundingBox())!;
       return [box.x + box.width / 2, box.y + box.height / 2] as const;
@@ -110,6 +127,36 @@ describe.each(['chromium', 'webkit'] as const)('dragging in %s', name => {
     expect(await focused()).toBe(to);
     expect(await page.evaluate(() => String(getSelection()))).toBe('');
   });
+
+  it.each(['list with menus', 'table with menus'])(
+    'moves a row of the %s from its menu, which keeps focus',
+    async kind => {
+      await show(kind);
+      const trigger = page.locator('[aria-haspopup]');
+      // On its way up the browser takes the row itself out of the page, and
+      // with it the focus.
+      for (const [from, key] of [
+        [2, 'Up'],
+        [1, 'Up'],
+        [0, 'Down'],
+      ] as const) {
+        const to = key === 'Up' ? from - 1 : from + 1;
+        await trigger.nth(from).focus();
+        await page.keyboard.press('Enter');
+        await page.locator('[role="menuitem"]:focus').waitFor();
+        await page.keyboard.press(key === 'Up' ? 'Home' : 'End');
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(
+          text => document.body.textContent?.includes(text),
+          `moved to position ${to + 1} of 4`,
+        );
+        expect(
+          await trigger.nth(to).evaluate(el => el === document.activeElement),
+        ).toBe(true);
+      }
+      expect(await order()).toEqual([a, c, b, d]);
+    },
+  );
 
   it.each(['list', 'table'])(
     'Escape puts a row of the %s back, and closes nothing around it',

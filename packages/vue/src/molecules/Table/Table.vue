@@ -30,6 +30,7 @@
     rowKey: 'id',
     rowText: undefined,
     hideMoves: false,
+    arrowKeys: false,
     orderLabel: 'Order',
     handleLabel: 'Drag to reorder',
     moveUpLabel: 'Move up',
@@ -221,6 +222,7 @@
     isDragging,
     textId,
     rowRef,
+    move,
     grip,
     up,
     down,
@@ -231,6 +233,7 @@
     root: tableRef,
     disabled: () => false,
     hideMoves: () => props.hideMoves,
+    arrowKeys: () => props.arrowKeys,
     labels: () => ({
       handle: props.handleLabel,
       up: props.moveUpLabel,
@@ -253,6 +256,17 @@
     },
     announce: ({ item, ...moved }) =>
       announce(props.announceMove({ ...moved, item: props.rows[item] })),
+  });
+
+  defineExpose({
+    /**
+     * With `reorderable`: move the row at index `from` to index `to`, e.g. from
+     * a menu in the row. Emits, reads out and keeps focus as a move with the
+     * row's own controls.
+     */
+    move: (from: number, to: number) => {
+      if (props.reorderable) move(from, to);
+    },
   });
 
   function rowTextOf(index: number): string {
@@ -362,7 +376,10 @@
               ]"
               @click="toggleSort(col.key)"
             >
-              {{ col.label }}
+              <span v-if="col.labelHidden" class="sr-only">{{
+                col.label
+              }}</span>
+              <template v-else>{{ col.label }}</template>
               <span class="table__sort-icon" aria-hidden="true">
                 <template v-if="internalSortBy === col.key">
                   {{ internalSortDir === 'asc' ? '▲' : '▼' }}
@@ -370,6 +387,9 @@
                 <template v-else>⇅</template>
               </span>
             </button>
+            <span v-else-if="col.labelHidden" class="sr-only">{{
+              col.label
+            }}</span>
             <template v-else>{{ col.label }}</template>
           </th>
         </tr>

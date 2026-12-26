@@ -13,6 +13,8 @@
   });
 
   defineSlots<{
+    /** Content right after the tab list, such as a button that adds a tab */
+    'after-list'?: () => unknown;
     /** One `GTTabPanel` per tab */
     default?: () => unknown;
     /** Content at the end of every tab button, such as a status lamp */
@@ -102,7 +104,14 @@
 
 <template>
   <div
-    :class="[base, `${base}--${variant}`, { [`${base}--vertical`]: vertical }]"
+    :class="[
+      base,
+      `${base}--${variant}`,
+      {
+        [`${base}--vertical`]: vertical,
+        [`${base}--after-list`]: $slots['after-list'],
+      },
+    ]"
   >
     <div
       :class="`${base}__list`"
@@ -132,11 +141,14 @@
           size="sm"
           :class="`${base}__icon`"
         />
-        {{ tab.label }}
+        <span :class="`${base}__label`">{{ tab.label }}</span>
         <span v-if="$slots.trailing" :class="`${base}__trailing`">
           <slot name="trailing" :tab="tab" :active="activeTab === tab.id" />
         </span>
       </button>
+    </div>
+    <div v-if="$slots['after-list']" :class="`${base}__after-list`">
+      <slot name="after-list" />
     </div>
     <!-- Takes no box when horizontal; the second column when vertical. -->
     <div :class="`${base}__panels`">
@@ -207,6 +219,11 @@
 
     &__icon {
       flex-shrink: 0;
+    }
+
+    // Can be cut with an ellipsis in a vertical list.
+    &__label {
+      min-width: 0;
     }
 
     &__trailing {
@@ -406,6 +423,25 @@
     &--vertical#{&}--pill {
       > .#{$prefix}-tabs__list {
         align-self: start;
+      }
+    }
+
+    // The list is as high as its tabs, or scrolls when there is no room for
+    // them, so that what comes after it stays in view.
+    &--vertical#{&}--after-list {
+      grid-template-rows: minmax(0, max-content) minmax(max-content, 1fr);
+
+      > .#{$prefix}-tabs__after-list {
+        grid-area: 2 / 1;
+        min-width: 0;
+      }
+
+      > .#{$prefix}-tabs__panels {
+        grid-area: 1 / 2 / span 2;
+      }
+
+      &.#{$prefix}-tabs--underline > .#{$prefix}-tabs__after-list {
+        border-inline-end: 1px solid tokens.color('border-light');
       }
     }
   }

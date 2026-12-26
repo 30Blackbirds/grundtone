@@ -1,10 +1,12 @@
 <script setup lang="ts">
   import { ref } from 'vue';
+  import { slugify } from '@grundtone/utils';
   import GTTabs from './Tabs.vue';
   import GTTabPanel from './TabPanel.vue';
   import GTStatusLamp from '../../atoms/StatusLamp/StatusLamp.vue';
   import type { StatusLampState } from '../../atoms/StatusLamp/types';
   import { GTConfirmDialog } from '../ConfirmDialog';
+  import { GTButton } from '../../atoms/Button';
   import { GTToggle } from '../../atoms/Toggle';
   import { bands } from '../../../../../fixtures/rockfaker';
 
@@ -20,6 +22,11 @@
     if (!unsaved.value) return true;
     asking.value = true;
     return new Promise<boolean>(resolve => (answer = resolve));
+  }
+
+  const added = ref(bands.slice(0, 2));
+  function addBand() {
+    added.value = bands.slice(0, added.value.length + 1);
   }
 
   const icons = ['home', 'calendar', 'users'];
@@ -158,6 +165,32 @@
         "
         @cancel="answer(false)"
       />
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Vertical, with a button after the list</h3>
+      <GTTabs
+        orientation="vertical"
+        :tabs="added.map(({ name }) => ({ id: slugify(name), label: name }))"
+        aria-label="Bands"
+      >
+        <template #after-list>
+          <GTButton
+            variant="link"
+            size="sm"
+            :disabled="added.length === bands.length"
+            @click="addBand"
+            >Add a band</GTButton
+          >
+        </template>
+        <GTTabPanel
+          v-for="band in added"
+          :id="slugify(band.name)"
+          :key="band.name"
+        >
+          <p>{{ band.name }} play {{ band.genre }}.</p>
+        </GTTabPanel>
+      </GTTabs>
     </section>
 
     <section

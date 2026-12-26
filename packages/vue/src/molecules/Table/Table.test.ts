@@ -211,4 +211,27 @@ describe('GTTable', () => {
     const selectedRows = w.findAll('.table__row--selected');
     expect(selectedRows).toHaveLength(1);
   });
+
+  it('keeps a hidden header for screen readers and for stacked rows', () => {
+    const wrapper = mount(Table, {
+      props: {
+        columns: [
+          { key: 'a', label: 'Actions', labelHidden: true },
+          { key: 'b', label: 'City', labelHidden: true, sortable: true },
+          { key: 'c', label: 'Name' },
+        ],
+        rows: [{ a: 1, b: 2, c: 3 }],
+        responsive: true,
+      },
+    });
+    const headers = wrapper.findAll('th');
+    expect(headers.map(th => th.find('.sr-only').exists())).toEqual([
+      true,
+      true,
+      false,
+    ]);
+    expect(headers[0]!.text()).toBe('Actions');
+    expect(headers[1]!.get('button').text()).toContain('City');
+    expect(wrapper.get('td').attributes('data-label')).toBe('Actions');
+  });
 });
