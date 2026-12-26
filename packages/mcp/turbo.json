@@ -3,6 +3,12 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      // The catalog reads files that these two builds write again.
+      "dependsOn": [
+        "^build",
+        "@grundtone/design-system#build",
+        "@grundtone/icons#build"
+      ],
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/.changeset/*",
