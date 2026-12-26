@@ -32,7 +32,7 @@
     "changeset:empty": "changeset add --empty",
     "version-packages": "changeset version && npx tsx scripts/add-changelog-dates.ts && pnpm install --lockfile-only",
     "release": "pnpm build:packages && pnpm release:gates && changeset publish",
-    "release:gates": "osv-scanner --recursive --skip-git --config=osv-scanner.toml ./ && python3 .github/scripts/assert-osv-ignores-expire.py osv-scanner.toml && node scripts/assert-release-invariants.mjs && node scripts/assert-no-downgrade-publish.mjs && node scripts/assert-license-shipped.mjs",
+    "release:gates": "osv-scanner --recursive --skip-git --config=osv-scanner.toml ./ && python3 .github/scripts/assert-osv-ignores-expire.py osv-scanner.toml && node scripts/assert-release-invariants.mjs && node scripts/assert-no-downgrade-publish.mjs && node scripts/assert-no-public-api-loss.mjs && node scripts/assert-license-shipped.mjs",
     "release:snapshot": "pnpm build:packages && changeset version --snapshot && changeset publish --tag snapshot --no-git-tag",
     "release:snapshot:tagged": "pnpm build:packages && changeset version --snapshot",
     "prerelease:enter": "changeset pre enter",

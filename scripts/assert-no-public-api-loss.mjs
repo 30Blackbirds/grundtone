@@ -1,189 +1,126 @@
 #!/usr/bin/env node
 /**
- * Nægter et publish der ville FJERNE offentlige eksporter uden at nogen har
- * erklæret det.
+ * Stops a publish that would remove public API nobody declared as removed.
  *
- * 🔴 Hvorfor den ikke er dækket af version-drift-gaten ved siden af:
- * dén asserterer at develop er NYERE end npm's `latest`. Den er grøn så
- * længe 2.24.0 > 2.23.3 — uanset hvad de to versioner INDEHOLDER. Målt
- * 2026-08-19 på @grundtone/vue: den udgivne 2.23.3 (fra main-æraen)
- * eksporterer 20 navne som develops 2.24.0 ikke har — GTFooter, GTHeader,
- * GTMasonry, hele theme-typefladen og `createTheme`/`iconRegistry`. Et
- * publish fra develop ville altså slette 20 offentlige API-punkter og levere
- * det som en minor bump, MENS drift-gaten sagde ja.
+ * The downgrade gate next to it only compares version numbers, so it is green
+ * for a higher version with less in it. This one compares what the published
+ * package offers with what the build offers: entry points, exported names (for
+ * every entry point with types) and `gt-` keyframes.
  *
- * En gate der måler rækkefølge kan ikke se et tab. Denne måler mængden.
+ * Removing something on purpose is fine. Declare it in `.api-removals.json`
+ * ({"@grundtone/vue": ["GTFoo"]}) and release it as a major.
  *
- * Bevidste fjernelser er lovlige — de skal bare ERKLÆRES i
- * `.api-removals.json` ({"@grundtone/vue": ["GTFoo"]}). Forskellen på en
- * beslutning og et uheld er at nogen skrev den ned.
- *
- * 🔴 Begge sider måles på den BYGGEDE .d.ts, aldrig på src/index.ts.
- * Første udgave sammenlignede udgivet .d.ts mod kilde-index, og rapporterede
- * 47 tabte eksporter i core og 64 i utils — alle falske: pakkerne bruger
- * `export * from './x'`, som en kilde-parser ikke kan følge, mens builden
- * flader dem ud. En gate der larmer af den forkerte grund er lige så ubrugelig
- * som en der tier; det er den samme fejl som at måle to forskellige objekter
- * og kalde forskellen et fund. Kræver at pakkerne er bygget først.
+ * Both sides are read from BUILT .d.ts files, so build the packages first. The
+ * list of packages is discovered, and a package that cannot be fetched from npm
+ * stops the gate: not being able to look is not the same as nothing being lost.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { auditPackage } from './lib/public-api.mjs';
+import { lookupPublished } from './lib/npm-dist-tag.mjs';
+import { auditPackage, typeEntries } from './lib/public-api.mjs';
+import {
+  changesetIgnored,
+  publishablePackages,
+} from './lib/publishable-packages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PACKAGES = [
-  'vue',
-  'core',
-  'utils',
-  'icons',
-  'design-system',
-  'nuxt',
-  'mcp',
-];
+const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 
-const declared = existsSync(join(root, '.api-removals.json'))
-  ? JSON.parse(readFileSync(join(root, '.api-removals.json'), 'utf8'))
-  : {};
+const removalsFile = join(root, '.api-removals.json');
+const declared = existsSync(removalsFile) ? readJson(removalsFile) : {};
 
-let failed = 0;
-
-for (const pkg of PACKAGES) {
-  const name = `@grundtone/${pkg}`;
-  const localPkg = JSON.parse(
-    readFileSync(join(root, 'packages', pkg, 'package.json'), 'utf8'),
+const fs = { readdirSync, readFileSync };
+const packages = publishablePackages(root, fs, {
+  ignore: changesetIgnored(root, fs),
+}).filter(pkg => !pkg.ignored);
+if (!packages.length) {
+  console.error(
+    '::error::found no publishable packages, so nothing to compare',
   );
+  process.exit(1);
+}
 
-  // Hent den udgivne pakke FOERST. Baade exports-mappen og typerne
-  // sammenlignes mod den, og uden den er der ingen udgivet flade at tabe
-  // noget fra.
-  let dir;
+/** What a package on disk offers: its manifest, types per entry, stylesheet. */
+function surfaceOf(name, base, { published = false } = {}) {
+  const pkg = readJson(join(base, 'package.json'));
+  const types = {};
+  for (const [entry, file] of Object.entries(typeEntries(pkg))) {
+    const path = join(base, file);
+    if (!existsSync(path)) {
+      // Broken on npm already: nothing to lose, and the fix must get out.
+      if (published) continue;
+      throw new Error(
+        `${name}: package.json promises types in "${file}" for "${entry}", but ${path} does not exist`,
+      );
+    }
+    types[entry] = readFileSync(path, 'utf8');
+  }
+  const css = pkg.exports?.['./css'];
+  const cssFile = typeof css === 'string' ? join(base, css) : null;
+  return {
+    pkg,
+    types,
+    css: cssFile && existsSync(cssFile) ? readFileSync(cssFile, 'utf8') : null,
+  };
+}
+
+/** Downloads the published package and reads what it offers. */
+function publishedSurface(name, version) {
+  const dir = mkdtempSync(join(tmpdir(), 'apiloss-'));
   try {
-    dir = mkdtempSync(join(tmpdir(), 'apiloss-'));
-    execFileSync('npm', ['pack', `${name}@latest`, '--silent'], {
+    execFileSync('npm', ['pack', `${name}@${version}`, '--silent'], {
       cwd: dir,
       stdio: 'pipe',
     });
     const tgz = readdirSync(dir).find(f => f.endsWith('.tgz'));
     execFileSync('tar', ['xzf', tgz], { cwd: dir });
-  } catch {
-    // Aldrig udgivet, eller registry utilgaengeligt. Vi skelner IKKE her:
-    // begge betyder "ingen udgivet flade at tabe noget fra", og et forsoeg paa
-    // at gaette ville goere gaten groen paa en fejl (jf. lib/npm-dist-tag.mjs).
-    console.log(
-      `· ${name}: ingen udgivet pakke at sammenligne med — springes over`,
-    );
+    return surfaceOf(name, join(dir, 'package'), { published: true });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+let failed = 0;
+
+for (const { name, dir } of packages) {
+  const latest = lookupPublished(name, 'latest');
+  if (latest.state === 'unpublished') {
+    console.log(`· ${name}: never published, so nothing to lose`);
     continue;
   }
-
-  const publishedPkg = JSON.parse(
-    readFileSync(join(dir, 'package', 'package.json'), 'utf8'),
-  );
-
-  // Lokalt BYGGET typedefinition, fundet via pakkens EGEN types-erklaering —
-  // ikke via gaettede stier. Lover pakken typer den ikke byggede, ville enhver
-  // TypeScript-forbruger miste dem tavst, fordi JS stadig virker.
-  const localTypes = (localPkg.types ?? localPkg.typings ?? '').replace(
-    /^\.\//,
-    '',
-  );
-  const localDts = localTypes ? join(root, 'packages', pkg, localTypes) : null;
-  if (localDts && !existsSync(localDts)) {
-    console.error(
-      `::error::${name}: package.json lover "${localPkg.types}", men filen findes ikke efter build. ` +
-        `Enhver TypeScript-forbruger ville miste typerne — tavst, fordi JS stadig virker.`,
-    );
-    failed++;
-    continue;
-  }
-
-  const publishedTypes = (
-    publishedPkg.types ??
-    publishedPkg.typings ??
-    ''
-  ).replace(/^\.\//, '');
-  const publishedDts = publishedTypes
-    ? join(dir, 'package', publishedTypes)
-    : null;
-
-  // 🔴 Scriptet TRAEFFER ingen beslutning her; det laeser filer og rapporterer.
-  // Begge tab afgoeres af auditPackage(), hvor entry-points beregnes
-  // ubetinget. Det er med vilje: to gange laa entry-point-tjekket bag en guard,
-  // der kun handlede om TYPER, og begge gange saa gaten groen ud, fordi den
-  // sprang maalingen over frem for at foretage den. Saa laenge raekkefolgen i
-  // dette script kunne slaa et tjek fra, kunne ingen enhedstest af de enkelte
-  // funktioner se fejlen.
-  // `./css` peger paa den stylesheet forbrugere faktisk importerer. Findes den
-  // ikke i en pakke, er der ingen keyframes at tabe.
-  const cssOf = (pkg, base) => {
-    const rel = pkg?.exports?.['./css'];
-    if (typeof rel !== 'string') return null;
-    const file = join(base, rel.replace(/^\.\//, ''));
-    return existsSync(file) ? readFileSync(file, 'utf8') : null;
-  };
 
   const audit = auditPackage({
-    localPkg,
-    publishedPkg,
-    localCss: cssOf(localPkg, join(root, 'packages', pkg)),
-    publishedCss: cssOf(publishedPkg, join(dir, 'package')),
-    localDts: localDts ? readFileSync(localDts, 'utf8') : null,
-    publishedDts:
-      publishedDts && existsSync(publishedDts)
-        ? readFileSync(publishedDts, 'utf8')
-        : null,
-    allowedRemovals: declared[name] ?? [],
+    local: surfaceOf(name, join(root, 'packages', dir)),
+    published: publishedSurface(name, latest.version),
+    allowedRemovals: declared[name],
   });
 
-  if (audit.entryPointsRemoved.length) {
+  if (audit.removed.length) {
     console.error(
-      `::error::${name}: et publish ville FJERNE ${audit.entryPointsRemoved.length} entry-point(s) fra ` +
-        `exports-mappen, som ${publishedPkg.version} har: ${audit.entryPointsRemoved.join(', ')}. ` +
-        `En forbruger der importerer dem knaekker. Genskab dem, eller erklaer ` +
-        `fjernelsen i .api-removals.json (og udgiv som major).`,
-    );
-    failed++;
-  }
-
-  if (audit.keyframesRemoved.length) {
-    console.error(
-      `::error::${name}: et publish ville FJERNE ${audit.keyframesRemoved.length} ` +
-        `gt-praefikset keyframe(s), som ${publishedPkg.version} har: ` +
-        `${audit.keyframesRemoved.join(', ')}. Et keyframe-navn er GLOBALT og ` +
-        `kan ikke scopes — en forbruger med \`animation: <navn>\` knaekker uden ` +
-        `advarsel. Genskab navnet, eller erklaer fjernelsen i .api-removals.json.`,
-    );
-    failed++;
-  } else if (audit.comparedKeyframes) {
-    console.log(`✓ ${name}: ingen gt-keyframes går tabt`);
-  }
-
-  if (!audit.comparedTypes) {
-    console.log(
-      `· ${name}: ingen typer at sammenligne — kun exports-mappen maalt`,
-    );
-    continue;
-  }
-
-  if (audit.exportsRemoved.length) {
-    console.error(
-      `::error::${name}: et publish ville FJERNE ${audit.exportsRemoved.length} offentlige eksporter, ` +
-        `som ${publishedPkg.version} har: ${audit.exportsRemoved.join(', ')}. ` +
-        `Port dem, eller erklær fjernelsen i .api-removals.json (og udgiv som major).`,
+      `::error::${name}: a publish would remove ${audit.removed.length} public name(s) that ` +
+        `${latest.version} has: ${audit.removed.join(', ')}. Put them back, or declare them in ` +
+        `.api-removals.json and release a major.`,
     );
     failed++;
   } else {
     console.log(
-      `✓ ${name}: ingen offentlige eksporter går tabt (udgivet ${publishedPkg.version})`,
+      `✓ ${name}: nothing lost since ${latest.version} (${audit.compared.join(', ')})`,
     );
   }
 }
 
 if (failed) {
-  console.error(`\n✗ ${failed} pakke(r) ville tabe offentligt API.`);
+  console.error(`\n✗ ${failed} package(s) would lose public API.`);
   process.exit(1);
 }
-console.log('\n✓ ingen pakke taber offentligt API ved publish.');
+console.log('\n✓ no package loses public API.');
