@@ -92,6 +92,14 @@ The built-in texts are English. Pass Danish ones as props:
 
 ---
 
+## Exposed
+
+| Method | Description |
+| ------ | ----------- |
+| `move(from, to)` | With `reorderable`: [moves a row](#reorderable) from one index to another, as its own controls do |
+
+---
+
 ## Slots
 
 | Slot | Props | Description |
