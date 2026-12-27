@@ -156,6 +156,12 @@
       &:focus {
         outline: none;
       }
+
+      // On a phone the toasts are as wide as the screen and lie over the panel.
+      @media (max-width: 639px) {
+        padding-block: var(--gt-toast-room-top, 0)
+          var(--gt-toast-room-bottom, 0);
+      }
     }
 
     // ── Transitions ────────────────────────────────────────────────────────

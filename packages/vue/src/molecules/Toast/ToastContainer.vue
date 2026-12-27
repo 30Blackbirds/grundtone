@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, watch } from 'vue';
+  import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import Toast from './Toast.vue';
   import type { ToastContainerProps, ToastItem } from './types';
@@ -49,6 +49,36 @@
       if (!active || active === document.body) cameFrom?.focus();
     },
   );
+
+  // A dialog on a phone keeps clear of the toasts (Modal.vue, Drawer.vue), so
+  // they have to know how high the toasts are, and at which end of the screen.
+  const root = () => document.documentElement.style;
+  let observer: ResizeObserver | undefined;
+
+  function giveRoomBack() {
+    observer?.disconnect();
+    observer = undefined;
+    root().removeProperty('--gt-toast-room-top');
+    root().removeProperty('--gt-toast-room-bottom');
+  }
+
+  watch(
+    [containerRef, () => props.position],
+    ([container, position]) => {
+      giveRoomBack();
+      if (!container || typeof ResizeObserver === 'undefined') return;
+      const end = position.startsWith('top') ? 'top' : 'bottom';
+      observer = new ResizeObserver(() =>
+        root().setProperty(
+          `--gt-toast-room-${end}`,
+          `${container.offsetHeight}px`,
+        ),
+      );
+      observer.observe(container);
+    },
+    { flush: 'post' },
+  );
+  onBeforeUnmount(giveRoomBack);
 
   // Gone first, so that an action can show a toast of its own, or fail.
   function act({ id, action }: ToastItem) {

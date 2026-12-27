@@ -37,6 +37,8 @@
     text-align: right;
     padding: var(--space-xs) var(--space-md);
     border-bottom: none;
+    // A long word, such as an address, breaks instead of leaving the card.
+    overflow-wrap: anywhere;
   }
 
   #{$scope} .table tbody td.table__order {
@@ -64,6 +66,7 @@
     letter-spacing: 0.04em;
     text-align: left;
     flex-shrink: 0;
+    max-width: 50%;
   }
 }
 

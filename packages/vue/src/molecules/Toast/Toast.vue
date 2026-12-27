@@ -102,6 +102,14 @@
     }
   }
 
+  // Stands still for as long: the toast goes away when the animation ends.
+  @keyframes gt-toast-countdown-still {
+    from,
+    to {
+      width: 100%;
+    }
+  }
+
   @keyframes gt-toast-enter {
     from {
       opacity: 0;
@@ -305,8 +313,7 @@
       }
 
       .#{$prefix}-toast__countdown {
-        animation: none;
-        width: 100%;
+        animation-name: gt-toast-countdown-still;
       }
     }
 

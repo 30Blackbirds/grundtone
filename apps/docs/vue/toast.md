@@ -156,6 +156,9 @@ toast.dismissAll();
 - **Countdown bar**: Visual timer, pauses on hover/focus
 - **Keyboard**: with a [modal](/vue/modal) or modal [drawer](/vue/drawer) open, Tab goes from it to the
   buttons of the toasts and back. A toast that goes away hands focus back to where it came from
+- **Phones**: below 640 px a toast is as wide as the screen. An open modal moves, and gets lower when
+  it has to, so that its buttons stay in view. A drawer gets room at the end of what it scrolls
+- **Reduced motion**: the countdown bar stands still, and the toast goes away after the same time
 - **Rich colors**: Optional filled backgrounds per variant
 - **WCAG**: Correct aria-live per variant, timing adjustable
 

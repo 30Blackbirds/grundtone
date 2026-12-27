@@ -25,7 +25,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `rows` | `Record<string, unknown>[]` | — | Row data (required) |
 | `variant` | `'default' \| 'borderless' \| 'zebra'` | `'default'` | Visual variant |
 | `density` | `'normal' \| 'compact' \| 'extra-compact'` | `'normal'` | Row density |
-| `responsive` | `boolean` | `false` | Stack rows on mobile |
+| `responsive` | `boolean` | `false` | Stack rows on mobile. A value too long for its line wraps, also in the middle of a word |
 | `stackBelow` | `'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | With `responsive`, stack rows below this breakpoint instead of `sm` (40rem). No effect without `responsive` |
 | `selectable` | `boolean` | `false` | Show checkbox column |
 | `modelValue` | `number[]` | `[]` | Selected row indices (v-model) |

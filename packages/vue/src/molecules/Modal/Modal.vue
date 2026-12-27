@@ -353,6 +353,30 @@
       pointer-events: none;
     }
 
+    // On a phone the toasts are as wide as the screen. The dialog stays in the
+    // middle while it is clear of them, and else moves and gets lower.
+    @media (max-width: 639px) {
+      flex-direction: column;
+
+      &::before,
+      &::after {
+        content: '';
+        flex: 1 0 0;
+      }
+
+      &::before {
+        min-height: calc(var(--gt-toast-room-top, 0px) - tokens.space('lg'));
+      }
+
+      &::after {
+        min-height: calc(var(--gt-toast-room-bottom, 0px) - tokens.space('lg'));
+      }
+
+      &__dialog {
+        min-height: 0;
+      }
+    }
+
     // Vue Transition classes per animation type
     // Backdrop always fades
     &--scale-enter-active,
