@@ -10,11 +10,7 @@ import {
 import { TOGGLE_SIZES } from '@grundtone/core';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { ToggleProps } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTToggle — toggle switch component driven by Grundtone theme tokens.

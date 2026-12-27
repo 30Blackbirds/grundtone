@@ -91,7 +91,7 @@ The built-in texts are English. Pass Danish ones as props:
 | --- | --- | --- | --- |
 | `modelValue` | `JSONContent \| null` | `null` | The document (`v-model`). The source of truth |
 | `placeholder` | `string` | `''` | Shown while the document is empty |
-| `readonly` | `boolean` | `false` | Render the content only; the toolbar is hidden |
+| `readonly` | `boolean` | `false` | Render the content only; the toolbar is hidden. Can change at any time, for example behind an edit button |
 | `disabled` | `boolean` | `false` | Dimmed and non-interactive |
 | `error` | `boolean \| string` | `false` | Invalid state, or the id of the message that describes it |
 | `ariaLabel` | `string` | — | Accessible label for the editor |

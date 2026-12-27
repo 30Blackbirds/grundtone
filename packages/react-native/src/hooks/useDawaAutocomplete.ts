@@ -45,12 +45,14 @@ export function useDawaAutocomplete(options: UseDawaAutocompleteOptions = {}) {
       if (q.length < minChars) {
         setResults([]);
         setLoading(false);
+        setError(null);
         return;
       }
 
       setLoading(true);
       timerRef.current = setTimeout(async () => {
-        abortRef.current = new AbortController();
+        const request = new AbortController();
+        abortRef.current = request;
         try {
           const params = new URLSearchParams({
             q,
@@ -58,7 +60,7 @@ export function useDawaAutocomplete(options: UseDawaAutocompleteOptions = {}) {
             per_side: String(maxResults),
           });
           const response = await fetch(`${DAWA_API}?${params}`, {
-            signal: abortRef.current.signal,
+            signal: request.signal,
           });
           if (!response.ok)
             throw new Error(`DAWA API error: ${response.status}`);
@@ -86,7 +88,8 @@ export function useDawaAutocomplete(options: UseDawaAutocompleteOptions = {}) {
             setResults([]);
           }
         } finally {
-          setLoading(false);
+          // A cancelled request must not end the wait for the one after it.
+          if (!request.signal.aborted) setLoading(false);
         }
       }, debounceMs);
     },

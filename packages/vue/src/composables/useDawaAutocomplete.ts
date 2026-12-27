@@ -61,15 +61,8 @@ export function useDawaAutocomplete(
   let abortController: AbortController | null = null;
 
   async function fetchResults(q: string) {
-    // Cancel previous request
-    abortController?.abort();
-    abortController = new AbortController();
-
-    if (q.length < minChars) {
-      results.value = [];
-      loading.value = false;
-      return;
-    }
+    const request = new AbortController();
+    abortController = request;
 
     loading.value = true;
     error.value = null;
@@ -81,7 +74,7 @@ export function useDawaAutocomplete(
         per_side: String(maxResults),
       });
       const response = await fetch(`${DAWA_API}?${params}`, {
-        signal: abortController.signal,
+        signal: request.signal,
       });
       if (!response.ok) throw new Error(`DAWA API error: ${response.status}`);
 
@@ -105,7 +98,8 @@ export function useDawaAutocomplete(
         results.value = [];
       }
     } finally {
-      loading.value = false;
+      // A cancelled request must not end the wait for the one after it.
+      if (abortController === request) loading.value = false;
     }
   }
 
@@ -125,8 +119,12 @@ export function useDawaAutocomplete(
   // Debounced watch on query
   watch(query, q => {
     fetchDebounced.cancel();
+    abortController?.abort();
+    abortController = null;
     if (q.length < minChars) {
       results.value = [];
+      loading.value = false;
+      error.value = null;
       return;
     }
     fetchDebounced(q);

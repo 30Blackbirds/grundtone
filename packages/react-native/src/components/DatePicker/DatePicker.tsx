@@ -18,10 +18,7 @@ import {
   isToday as checkIsToday,
 } from '@grundtone/utils';
 import type { DatePickerProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export function GTDatePicker({
   value = '',

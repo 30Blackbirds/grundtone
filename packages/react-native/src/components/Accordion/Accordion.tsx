@@ -8,11 +8,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { AccordionProps, AccordionVariant } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 type SetOpen = React.Dispatch<React.SetStateAction<boolean>>;
 
