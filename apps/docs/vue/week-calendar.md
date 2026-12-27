@@ -104,11 +104,30 @@ show something other than time, title, subtitle and tag, build the name with `ev
 </GTWeekCalendar>
 ```
 
+### A colour per event
+
+A calendar that collects events from several places can give each place its colour. `color` is any CSS
+colour, and takes the place of the state's bar colour in all three views. The dashed outline and the
+stripes stay, so the state still shows.
+
+```vue
+<GTWeekCalendar
+  :events="[
+    { id: 1, start, end, title: 'Rehearsal', tag: 'Room A', color: 'var(--color-success)' },
+    { id: 2, start, end, title: 'Concert', tag: 'Room B', color: '#b45309' },
+  ]"
+/>
+```
+
+Colour is never the only sign: not everyone can tell the colours apart, and a screen reader does not say
+them. Name the place in `tag` or `title` too. The month view and narrow layouts do not show the tag, so
+use the title there.
+
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `events` | `WeekCalendarEvent[]` | `[]` | `{ id, start, end, title?, subtitle?, tag?, state?, disabled? }` |
+| `events` | `WeekCalendarEvent[]` | `[]` | `{ id, start, end, title?, subtitle?, tag?, state?, color?, disabled? }` |
 | `date` | `Date` | today | Date in view (`v-model:date`) |
 | `view` | `'day' \| 'week' \| 'month'` | `'week'` | Period shown (`v-model:view`) |
 | `views` | `WeekCalendarView[]` | all three | Views in the switch; fewer than two hides it |
@@ -160,7 +179,7 @@ outline and the stripes stay, so states remain distinguishable without colour.
 }
 ```
 
-The same tokens colour the chips in the month view.
+The same tokens colour the chips in the month view. An event's own `color` wins over the bar token.
 
 ## Events
 

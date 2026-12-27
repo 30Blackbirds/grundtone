@@ -379,6 +379,10 @@
   const eventsIn = (placed: PlacedEvent[], slot: number) =>
     placed.filter(e => e.slot === slot);
 
+  /** The bar token of the event's state, for this event only. */
+  const eventColor = ({ color, state = 'confirmed' }: WeekCalendarEvent) =>
+    color ? { [`--gt-week-calendar-${state}-bar`]: color } : undefined;
+
   function eventStyle(e: PlacedEvent) {
     return {
       '--gt-wc-offset': e.offset,
@@ -667,7 +671,7 @@
                 `${base}__event--${placed.event.state ?? 'confirmed'}`,
                 { [`${base}__event--disabled`]: placed.event.disabled },
               ]"
-              :style="eventStyle(placed)"
+              :style="[eventStyle(placed), eventColor(placed.event)]"
               :aria-label="accessibleName(placed.event)"
               :aria-disabled="placed.event.disabled || undefined"
               @click="onEventClick(placed.event)"
@@ -770,6 +774,7 @@
                     `${base}__event--${event.state ?? 'confirmed'}`,
                     { [`${base}__event--disabled`]: event.disabled },
                   ]"
+                  :style="eventColor(event)"
                   :aria-label="accessibleName(event)"
                   :aria-disabled="event.disabled || undefined"
                   @click="onEventClick(event)"
