@@ -148,6 +148,12 @@
     line-height: var(--line-height-normal);
   }
 
+  // A button in the toast; leaves the corner to the close button.
+  &__action {
+    flex-shrink: 0;
+    margin-inline-end: var(--space-sm);
+  }
+
   &__close {
     position: absolute;
     top: var(--space-sm);

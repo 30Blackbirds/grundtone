@@ -1,5 +1,12 @@
 <script setup lang="ts">
+  import { computed, ref } from 'vue';
   import GTBreadcrumb from './Breadcrumb.vue';
+
+  const path = ['Page', 'Grid', 'Column', 'Text'];
+  const depth = ref(path.length);
+  const chosen = computed(() =>
+    path.slice(0, depth.value).map((label, value) => ({ label, value })),
+  );
 </script>
 
 <template>
@@ -37,6 +44,15 @@
           { label: 'Settings', href: '/settings' },
           { label: 'Profile' },
         ]"
+      />
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Buttons, for a path on the same page</h3>
+      <GTBreadcrumb
+        aria-label="Selected component"
+        :items="chosen"
+        @select="(_, index) => (depth = index + 1)"
       />
     </section>
   </div>

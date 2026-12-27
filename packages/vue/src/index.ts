@@ -251,6 +251,8 @@ export { GTCodeBlock } from './atoms/CodeBlock';
 export type { CodeBlockProps } from './atoms/CodeBlock';
 export { GTCopyButton } from './atoms/CopyButton';
 export type { CopyButtonProps } from './atoms/CopyButton';
+export { GTIconButton } from './atoms/IconButton';
+export type { IconButtonProps } from './atoms/IconButton';
 export { GTCopyBox } from './molecules/CopyBox';
 export type { CopyBoxProps } from './molecules/CopyBox';
 export { GTTagInput } from './molecules/TagInput';
@@ -384,6 +386,7 @@ export type {
   ToastItem,
   ToastVariant,
   ToastPosition,
+  ToastAction,
   ToastOptions,
 } from './molecules/Toast';
 export { GTRadioGroup } from './molecules/RadioGroup';

@@ -54,6 +54,31 @@ toast.success('Gemt', { icon: 'check' });
 toast.error('Fejl', { icon: 'close' });
 ```
 
+### With an action
+
+`action` puts one button in the toast, e.g. to undo. Pressing it removes the toast and calls `onClick`:
+
+```vue
+<script setup>
+import { useToast } from '@grundtone/vue';
+
+const toast = useToast();
+
+function remove(grid) {
+  const restore = grid.remove();
+  toast('Deleted the grid and 2 components inside it', {
+    duration: 10000,
+    action: { label: 'Undo', onClick: restore },
+  });
+}
+</script>
+```
+
+Give people time to read the text and reach the button: use a longer `duration` than the default five
+seconds, or `0`. The countdown stands still while the pointer or focus is in the toast. A toast must
+not be the only way to do something, since it goes away; keep Undo in a menu or on a shortcut too. The
+button goes away with focus on it, so move focus in `onClick`, for example to what was restored.
+
 ### Persistent (no auto-hide)
 
 ```vue
@@ -90,6 +115,7 @@ toast.dismissAll();
 | `duration` | `number` | `5000` | ms (0 = persistent) |
 | `dismissible` | `boolean` | `true` | Show close button |
 | `closeLabel` | `string` | `'Close'` | Accessible label for this toast's close button |
+| `action` | `{ label: string; onClick: () => void }` | — | A button in the toast (`ToastAction`) |
 
 ## GTToastContainer Props
 
@@ -116,10 +142,12 @@ toast.dismissAll();
 | `rich` | `boolean` | `false` | Filled variant background |
 | `index` | `number` | `0` | Position in the stack, used for the stacking transform |
 | `closeLabel` | `string` | `'Close'` | Accessible label for the close button |
+| `actionLabel` | `string` | — | Text of a button in the toast |
 
 | Event | Payload | Description |
 | --- | --- | --- |
 | `dismiss` | — | The close button was clicked, or the duration ran out |
+| `action` | — | The button with `actionLabel` was pressed; remove the toast yourself |
 
 ## Features
 

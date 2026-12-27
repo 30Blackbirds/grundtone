@@ -121,4 +121,23 @@ describe('Breadcrumb', () => {
     expect(wrapper.find('ol').classes()).toContain(`${BASE}__list`);
     expect(wrapper.findAll('li')[0].classes()).toContain(`${BASE}__item`);
   });
+
+  it('makes an item with a value a button that emits select', async () => {
+    const path = [
+      { label: 'Page', value: 'page' },
+      { label: 'Grid', value: 0 },
+      { label: 'Docs', value: 'docs', href: '/docs' },
+      { label: 'Text', value: 'text' },
+    ];
+    const wrapper = mount(Breadcrumb, { props: { items: path } });
+    const buttons = wrapper.findAll('button');
+    expect(buttons.map(b => b.text())).toEqual(['Page', 'Grid']);
+    expect(buttons[0]!.attributes('type')).toBe('button');
+    await buttons[1]!.trigger('click');
+    expect(wrapper.emitted('select')).toEqual([[path[1], 1]]);
+    expect(wrapper.find('a').attributes('href')).toBe('/docs');
+    const current = wrapper.find('[aria-current]');
+    expect(current.text()).toBe('Text');
+    expect(current.attributes('aria-current')).toBe('location');
+  });
 });

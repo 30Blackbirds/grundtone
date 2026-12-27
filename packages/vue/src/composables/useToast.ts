@@ -26,6 +26,7 @@ function addToast(
     duration: options?.duration ?? 5000,
     dismissible: options?.dismissible ?? true,
     closeLabel: options?.closeLabel,
+    action: options?.action,
   };
 
   // Newest first
@@ -59,6 +60,7 @@ export interface UseToastReturn {
  * const toast = useToast();
  * toast.success('Gemt!');
  * toast.error('Fejl', { icon: 'alert-circle', duration: 0 });
+ * toast('Grid deleted', { action: { label: 'Undo', onClick: restore } });
  */
 export function useToast(): UseToastReturn {
   const fn = ((message: string, options?: ToastOptions) =>

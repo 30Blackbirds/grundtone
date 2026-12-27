@@ -10,7 +10,7 @@ Navigation breadcrumb trail with semantic markup and accessible structure.
 | --- | --- |
 | `.breadcrumb` | Container on `<ol>` — flex layout, gap, reset list styles |
 | `.breadcrumb__item` | `<li>` — inline-flex alignment |
-| `.breadcrumb__link` | `<a>` — primary color, underline on hover |
+| `.breadcrumb__link` | `<a>` — primary color, underline on hover. Also on a `<button>`, for a path that chooses something on the same page |
 | `.breadcrumb__separator` | Separator span — tertiary color, `user-select: none` |
 | `.breadcrumb__current` | Current page span — text color, medium weight |
 

@@ -6,5 +6,6 @@ export type {
   ToastItem,
   ToastVariant,
   ToastPosition,
+  ToastAction,
   ToastOptions,
 } from './types';

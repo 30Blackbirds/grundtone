@@ -73,6 +73,16 @@ const selected = ref<TreeId | null>(null);
 - A click, Enter or Space selects a node and opens or closes a parent. A click on the chevron only
   opens or closes.
 
+### Choose without opening
+
+In an outline where a chosen row shows its settings elsewhere, a click should not fold the row as well.
+With `toggle-on="chevron"` a click, Enter and Space only choose. The chevron and the Left and Right
+keys open and close:
+
+```vue
+<GTTreeView v-model:selected="selected" :items="outline" toggle-on="chevron" label="Outline" />
+```
+
 ### Markers
 
 `modified: true` shows a dot and `favourite: true` marks a favourite; both are read after the label
@@ -105,6 +115,7 @@ back. While focus is in the actions they stay on their row. The row reserves
 | `items` | `TreeNode[]` | — | Root nodes (required) |
 | `v-model:expanded` | `TreeId[] \| Set<TreeId>` | — | Ids of open nodes |
 | `v-model:selected` | `TreeId \| null` | — | Id of the selected node |
+| `toggleOn` | `'row' \| 'chevron'` | `'row'` | What opens and closes a parent; with `chevron`, choosing does not |
 | `label` | `string` | `'Files'` | Accessible name of the tree |
 | `modifiedLabel` | `string` | `'modified'` | Screen-reader text for the modified dot |
 | `favouriteLabel` | `string` | `'favourite'` | Screen-reader text for a favourite |
@@ -158,7 +169,7 @@ The tree is one tab stop: the selected node, or the first one.
 | Right | Open a closed parent; on an open one, go to its first child |
 | Left | Close an open parent; otherwise go to the parent |
 | Home / End | First / last visible node |
-| Enter, Space | Select; also open or close a parent |
+| Enter, Space | Select; also open or close a parent, unless `toggleOn` is `chevron` |
 | `*` | Open every parent at the same level |
 | A letter | Next visible node whose label starts with it |
 | Tab | To the row actions, then out of the tree |

@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import Toast from './Toast.vue';
@@ -162,5 +162,26 @@ describe('Toast close label through useToast and the container', () => {
       'Close',
       'Dismiss',
     ]);
+  });
+
+  it('has a button for its action, and goes away when it is pressed', async () => {
+    const toast = useToast();
+    const undo = vi.fn(() => toast('Undone'));
+    const wrapper = mount(ToastContainer, { attachTo: document.body });
+    toast('Deleted', { action: { label: 'Undo', onClick: undo } });
+    await nextTick();
+    const button = document.querySelector<HTMLElement>('.gt-toast__action')!;
+    expect(button.textContent!.trim()).toBe('Undo');
+    button.click();
+    await nextTick();
+    expect(undo).toHaveBeenCalledOnce();
+    // The toast of the action itself stays.
+    expect(document.querySelectorAll('.gt-toast')).toHaveLength(1);
+    expect(document.querySelector('.gt-toast')!.textContent).toContain(
+      'Undone',
+    );
+    expect(document.querySelector('.gt-toast__action')).toBeNull();
+    toast.dismissAll();
+    wrapper.unmount();
   });
 });

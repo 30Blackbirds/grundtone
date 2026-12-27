@@ -2,7 +2,7 @@
   import { computed, ref } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import Toast from './Toast.vue';
-  import type { ToastContainerProps } from './types';
+  import type { ToastContainerProps, ToastItem } from './types';
   import { toastState } from '../../composables/useToast';
 
   const props = withDefaults(defineProps<ToastContainerProps>(), {
@@ -28,6 +28,12 @@
     const idx = toastState.toasts.findIndex(t => t.id === id);
     if (idx >= 0) toastState.toasts.splice(idx, 1);
   }
+
+  // Gone first, so that an action can show a toast of its own, or fail.
+  function act({ id, action }: ToastItem) {
+    dismiss(id);
+    action?.onClick();
+  }
 </script>
 
 <template>
@@ -52,9 +58,11 @@
         :duration="item.duration"
         :dismissible="item.dismissible"
         :close-label="item.closeLabel ?? closeLabel"
+        :action-label="item.action?.label"
         :rich="richColors"
         :index="i"
         @dismiss="dismiss(item.id)"
+        @action="act(item)"
       />
     </div>
   </Teleport>

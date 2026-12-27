@@ -354,4 +354,19 @@ describe('TreeView', () => {
     expect(html).toContain('aria-selected="true"');
     expect(html).not.toContain('gt-tree-view__actions');
   });
+
+  it('chooses without folding when toggleOn is chevron', async () => {
+    mountTree({ toggleOn: 'chevron' });
+    const row = () => item(b0!);
+    await row().find('.gt-tree-view__row').trigger('click');
+    await row().trigger('keydown', { key: 'Enter' });
+    await row().trigger('keydown', { key: ' ' });
+    expect(wrapper.emitted('select')).toHaveLength(3);
+    expect(wrapper.emitted('toggle')).toBeUndefined();
+    await row().find('.gt-tree-view__toggle').trigger('click');
+    expect(row().attributes('aria-expanded')).toBe('true');
+    await row().trigger('keydown', { key: 'ArrowLeft' });
+    expect(row().attributes('aria-expanded')).toBe('false');
+    expect(wrapper.emitted('select')).toHaveLength(3);
+  });
 });

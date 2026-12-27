@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import GTButton from '../../atoms/Button/Button.vue';
   import { GTIcon } from '../../atoms/Icon';
   import type { ToastProps } from './types';
 
@@ -11,12 +12,15 @@
     icon: undefined,
     duration: 5000,
     dismissible: true,
+    actionLabel: undefined,
     rich: false,
     index: 0,
   });
 
   const emit = defineEmits<{
     dismiss: [];
+    /** The button with `actionLabel` was pressed. */
+    action: [];
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -55,6 +59,17 @@
         {{ description }}
       </p>
     </div>
+
+    <GTButton
+      v-if="actionLabel"
+      type="button"
+      variant="outlined"
+      size="sm"
+      :class="`${base}__action`"
+      @click="emit('action')"
+    >
+      {{ actionLabel }}
+    </GTButton>
 
     <button
       v-if="dismissible"
@@ -167,6 +182,12 @@
       color: tokens.color('text-secondary');
       margin-top: tokens.space('xs');
       line-height: tokens.line-height('normal');
+    }
+
+    // Leaves the corner to the close button.
+    &__action {
+      flex-shrink: 0;
+      margin-inline-end: tokens.space('sm');
     }
 
     &__close {
