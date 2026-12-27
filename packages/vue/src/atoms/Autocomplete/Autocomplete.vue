@@ -45,12 +45,7 @@
   const inputRef = ref<HTMLInputElement | null>(null);
 
   const showDropdown = computed(
-    () =>
-      isOpen.value &&
-      props.modelValue.length >= props.minChars &&
-      (props.suggestions.length > 0 ||
-        props.loading ||
-        props.modelValue.length >= props.minChars),
+    () => isOpen.value && props.modelValue.length >= props.minChars,
   );
 
   const activeDescendant = computed(() =>
