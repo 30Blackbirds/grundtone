@@ -61,8 +61,8 @@ export function getGrundtoneConfig(): GrundtoneConfig {
  *
  * @example
  * getClassPrefix() // 'gt' (default)
- * // After defineGrundtoneConfig({ prefix: 'KH' })
- * getClassPrefix() // 'kh'
+ * // After defineGrundtoneConfig({ prefix: 'Acme' })
+ * getClassPrefix() // 'acme'
  */
 export function getClassPrefix(): string {
   return currentConfig.prefix.toLowerCase();

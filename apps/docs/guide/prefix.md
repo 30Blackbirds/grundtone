@@ -17,14 +17,14 @@ Set `prefix` in `nuxt.config.ts`. It changes the names of the auto-imported comp
 export default defineNuxtConfig({
   modules: ['@grundtone/nuxt'],
   grundtone: {
-    prefix: 'KH',
+    prefix: 'Acme',
   },
 });
 ```
 
 ```vue
 <template>
-  <KHButton variant="primary">Submit</KHButton>
+  <AcmeButton variant="primary">Submit</AcmeButton>
 </template>
 ```
 
@@ -40,19 +40,19 @@ Choose the name where you import the component:
 
 ```vue
 <script setup>
-import { GTButton as KHButton } from '@grundtone/vue';
+import { GTButton as AcmeButton } from '@grundtone/vue';
 </script>
 
 <template>
-  <KHButton variant="primary">Submit</KHButton>
+  <AcmeButton variant="primary">Submit</AcmeButton>
 </template>
 ```
 
 ## CSS classes keep `gt-`
 
 ::: warning Do not change the class prefix
-`defineGrundtoneConfig({ prefix: 'KH' })` from `@grundtone/core` changes the class names that components
-write, for example to `kh-btn`. The CSS in `@grundtone/vue` is built with `gt-`, so those components lose
+`defineGrundtoneConfig({ prefix: 'Acme' })` from `@grundtone/core` changes the class names that components
+write, for example to `acme-btn`. The CSS in `@grundtone/vue` is built with `gt-`, so those components lose
 their styles. A Sass variable in your own build cannot change CSS that is already built.
 :::
 

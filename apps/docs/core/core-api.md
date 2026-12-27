@@ -153,8 +153,8 @@ getGrundtoneConfig(); // { prefix: 'GT', iconColor: 'currentColor' }
 getClassPrefix(); // 'gt'
 getIconColor(); // 'currentColor'
 
-defineGrundtoneConfig({ prefix: 'KH' }); // { prefix: 'KH', iconColor: 'currentColor' }
-getClassPrefix(); // 'kh'
+defineGrundtoneConfig({ prefix: 'Acme' }); // { prefix: 'Acme', iconColor: 'currentColor' }
+getClassPrefix(); // 'acme'
 ```
 
 Each call starts from the defaults and then applies what you pass; it does not add to the earlier
