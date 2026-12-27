@@ -224,8 +224,8 @@ importers:
         specifier: ^1.6.4
         version: 1.6.4(@algolia/client-search@5.49.2)(@types/node@26.6.12)(change-case@5.4.4)(esbuild@0.28.2)(fuse.js@7.5.0)(jiti@2.7.0)(postcss@8.5.35)(sass@1.108.2)(search-insights@2.17.3)(terser@5.51.4)(tsx@4.23.16)(typescript@5.9.3)(yaml@2.9.1)
       vitepress-plugin-color-preview:
-        specifier: ^0.4.1
-        version: 0.4.1(markdown-it@15.2.1)
+        specifier: ^0.5.1
+        version: 0.5.1(markdown-it@15.2.1)
       vitepress-plugin-mermaid-diagram:
         specifier: ^0.3.2
         version: 0.3.2(markdown-it@15.2.1)
@@ -9971,10 +9971,16 @@ packages:
       yaml:
         optional: true
 
-  vitepress-plugin-color-preview@0.4.1:
-    resolution: {integrity: sha512-6DDAm3OaofqkfzlqTRprK/wyyDjUsE3VH6ecuFllcNyIRbYRkVPyhKXmzD9MXu3ZD6vIaebkjOZFcbvbIIAeqg==}
+  vitepress-plugin-color-preview@0.5.1:
+    resolution: {integrity: sha512-9nU4R/2b3PM9qeVYnzdE6HMfgGtWH+A84tvZEimlhfBr5ejJr1/8ILq75tJC4He0+16ZAsWVUx7G7gHKS2SkAw==}
     peerDependencies:
       markdown-it: '>=15.2.1 <16'
+      marked: '>=15.0.0'
+    peerDependenciesMeta:
+      markdown-it:
+        optional: true
+      marked:
+        optional: true
 
   vitepress-plugin-mermaid-diagram@0.3.2:
     resolution: {integrity: sha512-ECmsDtEy7745CMQqDP1zkCxHx2zq5Vj+FGOss1gUowirJvYmtxahMQ2jV6/BvPm9cltcm2XQajAqPTYJKmVKEA==}
@@ -23507,8 +23513,8 @@ snapshots:
       tsx: 4.23.16
       yaml: 2.9.1
 
-  vitepress-plugin-color-preview@0.4.1(markdown-it@15.2.1):
-    dependencies:
+  vitepress-plugin-color-preview@0.5.1(markdown-it@15.2.1):
+    optionalDependencies:
       markdown-it: 15.2.1
 
   vitepress-plugin-mermaid-diagram@0.3.2(markdown-it@15.2.1):

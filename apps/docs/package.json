@@ -23,7 +23,7 @@
     "markdown-it": "^15.2.1",
     "tsx": "^4.23.16",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-color-preview": "^0.4.1",
+    "vitepress-plugin-color-preview": "^0.5.1",
     "vitepress-plugin-mermaid-diagram": "^0.3.2"
   }
 }
