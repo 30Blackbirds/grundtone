@@ -9,11 +9,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { SpinnerProps } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTSpinner — loading indicator driven by Grundtone theme tokens.

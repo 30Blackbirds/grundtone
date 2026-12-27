@@ -9,11 +9,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { InputProps, InputSize, InputRadius, InputType } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 function getKeyboardType(type: InputType): KeyboardTypeOptions {
   switch (type) {

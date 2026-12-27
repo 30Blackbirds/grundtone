@@ -9,10 +9,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { TooltipProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTTooltip — long press to show tooltip on RN.

@@ -24,6 +24,8 @@ export interface AddressInputProps {
   placeholder?: string;
   /** Text when no address matches. Default 'No addresses found' */
   noResultsText?: string;
+  /** Text when the address service does not answer. Default 'Addresses cannot be looked up right now' */
+  searchErrorText?: string;
   /** Required field */
   required?: boolean;
   /** Disabled state */

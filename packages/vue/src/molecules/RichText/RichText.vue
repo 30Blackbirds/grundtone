@@ -1,8 +1,17 @@
 <script setup lang="ts">
-  import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+  import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    onMounted,
+    ref,
+    shallowRef,
+    useId,
+    watch,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, type FocusTrap } from '@grundtone/utils';
-  import { useEditor, EditorContent, type JSONContent } from '@tiptap/vue-3';
+  import { Editor, EditorContent, type JSONContent } from '@tiptap/vue-3';
   import { generateHTML } from '@tiptap/html';
   import type { AnyExtension } from '@tiptap/core';
   import { buildExtensions } from './extensions';
@@ -89,54 +98,81 @@
     props.modelValue ? generateHTML(props.modelValue, extensions.value) : '',
   );
 
-  // The live editor is only created for the editable path (client-side).
-  const editor = props.readonly
-    ? null
-    : useEditor({
-        content: props.modelValue ?? undefined,
-        editable: !props.disabled,
-        extensions: extensions.value,
-        editorProps: {
-          attributes: {
-            role: 'textbox',
-            'aria-multiline': 'true',
-            'aria-label': props.ariaLabel ?? '',
-            'aria-invalid': isInvalid.value ? 'true' : 'false',
-            ...(describedById.value
-              ? { 'aria-describedby': describedById.value }
-              : {}),
-            id: editorId,
-            class: `${base.value}__editor`,
-          },
-          // ⌘/Ctrl+K opens the link popover (add or edit, depending on
-          // context) — matches the prototype's trigger contract.
-          handleKeyDown: (_view, event) => {
-            if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
-              event.preventDefault();
-              openLinkPopover();
-              return true;
-            }
-            return false;
-          },
+  // The live editor exists only while the field is editable, in the browser.
+  const editor = shallowRef<Editor | null>(null);
+
+  function createEditor() {
+    editor.value = new Editor({
+      content: props.modelValue ?? undefined,
+      editable: !props.disabled,
+      extensions: extensions.value,
+      editorProps: {
+        attributes: {
+          role: 'textbox',
+          'aria-multiline': 'true',
+          'aria-label': props.ariaLabel ?? '',
+          'aria-invalid': isInvalid.value ? 'true' : 'false',
+          ...(describedById.value
+            ? { 'aria-describedby': describedById.value }
+            : {}),
+          id: editorId,
+          class: `${base.value}__editor`,
         },
-        onUpdate: ({ editor: ed }) => {
-          editorTick.value++;
-          emit('update:modelValue', ed.getJSON());
-          emit('update:html', ed.getHTML());
+        // ⌘/Ctrl+K opens the link popover (add or edit, depending on
+        // context) — matches the prototype's trigger contract.
+        handleKeyDown: (_view, event) => {
+          if ((event.metaKey || event.ctrlKey) && event.key === 'k') {
+            event.preventDefault();
+            openLinkPopover();
+            return true;
+          }
+          return false;
         },
-        onFocus: () => emit('focus'),
-        onBlur: () => emit('blur'),
-        onSelectionUpdate: () => {
-          editorTick.value++;
-          syncLinkBubble();
-        },
-      });
+      },
+      onUpdate: ({ editor: ed }) => {
+        editorTick.value++;
+        emit('update:modelValue', ed.getJSON());
+        emit('update:html', ed.getHTML());
+      },
+      onFocus: () => emit('focus'),
+      onBlur: () => emit('blur'),
+      onSelectionUpdate: () => {
+        editorTick.value++;
+        syncLinkBubble();
+      },
+    });
+  }
+
+  function destroyEditor() {
+    editor.value?.destroy();
+    editor.value = null;
+  }
+
+  onMounted(() => {
+    if (!props.readonly) createEditor();
+  });
+
+  watch(
+    () => props.readonly,
+    readonly => {
+      if (!readonly) {
+        createEditor();
+        return;
+      }
+      linkTrap?.deactivate();
+      linkTrap = null;
+      linkPopover.value.open = false;
+      bubble.value.open = false;
+      destroyEditor();
+    },
+    { flush: 'post' },
+  );
 
   // External model changes → sync into the editor without emitting a loop.
   watch(
     () => props.modelValue,
     value => {
-      const ed = editor?.value;
+      const ed = editor.value;
       if (!ed) return;
       if (JSON.stringify(ed.getJSON()) !== JSON.stringify(value ?? {})) {
         ed.commands.setContent(value ?? '', { emitUpdate: false });
@@ -146,12 +182,15 @@
 
   watch(
     () => props.disabled,
-    d => editor?.value?.setEditable(!d),
+    d => editor.value?.setEditable(!d),
   );
 
   onBeforeUnmount(() => {
     linkTrap?.deactivate();
-    editor?.value?.destroy();
+    // Leave a copy of the text in place, for a transition around the field.
+    const content = editor.value?.view.dom.parentNode;
+    content?.parentNode?.replaceChild(content.cloneNode(true), content);
+    destroyEditor();
   });
 
   // TipTap transactions don't invalidate Vue computeds on their own — the
@@ -160,7 +199,7 @@
   const editorTick = ref(0);
 
   function ed() {
-    return editor?.value ?? null;
+    return editor.value;
   }
 
   // Public escape hatch: consumers (and tests) get the underlying TipTap

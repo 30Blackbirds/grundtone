@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { flushPromises, mount } from '@vue/test-utils';
 import AddressInput from './AddressInput.vue';
 
 const BASE = 'gt-autocomplete';
@@ -63,5 +63,37 @@ describe('AddressInput', () => {
     expect(wrapper.find('input').attributes('placeholder')).toBe(
       'Enter an address…',
     );
+  });
+
+  describe('when the lookup ends without addresses', () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    async function searchWith(fetchMock: () => Promise<unknown>, props = {}) {
+      vi.stubGlobal('fetch', vi.fn(fetchMock));
+      const wrapper = mount(AddressInput, {
+        props: { modelValue: 'Rock', debounce: 0, ...props },
+      });
+      await wrapper.find('input').setValue('Rocka');
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+      await flushPromises();
+      return wrapper.find(`.${BASE}__empty`).text();
+    }
+
+    it('says that no address matches', async () => {
+      const answer = async () => ({ ok: true, json: async () => [] });
+      expect(await searchWith(answer)).toBe('No addresses found');
+    });
+
+    it.each([
+      ['the service answers with an error', async () => ({ ok: false })],
+      ['there is no connection', () => Promise.reject(new TypeError('failed'))],
+    ])('does not blame the address when %s', async (_name, fetchMock) => {
+      expect(await searchWith(fetchMock)).toBe(
+        'Addresses cannot be looked up right now',
+      );
+      expect(await searchWith(fetchMock, { searchErrorText: 'Later' })).toBe(
+        'Later',
+      );
+    });
   });
 });

@@ -15,6 +15,7 @@ export function GTAddressInput({
   label,
   placeholder = 'Enter an address…',
   noResultsText = 'No addresses found',
+  searchErrorText = 'Addresses cannot be looked up right now',
   loadingText,
   disabled = false,
   minChars = 2,
@@ -23,7 +24,7 @@ export function GTAddressInput({
   onSelect,
   accessibilityLabel,
 }: AddressInputProps) {
-  const { results, loading, search, clear } = useDawaAutocomplete({
+  const { results, loading, error, search, clear } = useDawaAutocomplete({
     type,
     minChars,
     debounce,
@@ -62,7 +63,7 @@ export function GTAddressInput({
       disabled={disabled}
       loading={loading}
       minChars={minChars}
-      noResultsText={noResultsText}
+      noResultsText={error ? searchErrorText : noResultsText}
       loadingText={loadingText}
       onChangeText={handleChangeText}
       onSearch={handleSearch}

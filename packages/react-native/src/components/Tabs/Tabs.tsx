@@ -9,10 +9,7 @@ import {
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import { GTIcon } from '../Icon';
 import type { TabsProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export const TabsContext = createContext<{
   activeTab: string;

@@ -14,11 +14,7 @@ import type {
   ButtonSize,
   ButtonRadius,
 } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTButton — pressable button component driven by Grundtone theme tokens.

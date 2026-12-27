@@ -2,10 +2,7 @@ import React from 'react';
 import { Text, Pressable, type TextStyle } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { BackLinkProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTBackLink — back navigation with chevron icon.

@@ -10,11 +10,7 @@ import {
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import { AccordionContext } from './Accordion';
 import type { AccordionItemProps } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export function GTAccordionItem({
   heading,
