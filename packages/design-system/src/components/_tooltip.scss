@@ -107,6 +107,39 @@
     }
   }
 
+  &--left,
+  &--right {
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+
+    &.tooltip--visible {
+      transform: translateY(-50%) scale(1);
+    }
+
+    .tooltip__arrow {
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+    }
+  }
+
+  &--left {
+    right: calc(100% + 0.5rem);
+    transform-origin: center right;
+
+    .tooltip__arrow {
+      right: -0.25rem;
+    }
+  }
+
+  &--right {
+    left: calc(100% + 0.5rem);
+    transform-origin: center left;
+
+    .tooltip__arrow {
+      left: -0.25rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
     transform: none;
@@ -115,6 +148,13 @@
     &--bottom {
       &.tooltip--visible {
         transform: translateX(-50%);
+      }
+    }
+
+    &--left,
+    &--right {
+      &.tooltip--visible {
+        transform: translateY(-50%);
       }
     }
   }

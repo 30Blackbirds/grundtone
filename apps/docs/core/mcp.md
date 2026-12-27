@@ -297,7 +297,7 @@ Arguments: `{ "query": "createFocusTrap" }`
 Creates a focus trap that cycles Tab/Shift+Tab within a container. Call activate() when the container is visible, deactivate() when hidden.
 `import { createFocusTrap } from '@grundtone/utils'`
 ```ts
-createFocusTrap(container: HTMLElement): FocusTrap
+createFocusTrap(container: HTMLElement, options?: FocusTrapOptions): FocusTrap
 ```
 ````
 

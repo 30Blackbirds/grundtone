@@ -89,6 +89,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTRichText`                         | Rich-text editor with a limited set of formats                  |
 | `GTSearchField`                      | Search input and button, sm/md/lg, optional debounce            |
 | `GTSelect`                           | Dropdown select with option groups                              |
+| `GTSkeleton`                         | Placeholder for text, a box or an avatar while it loads         |
 | `GTSkipLink`                         | Jump to the main content with the keyboard                      |
 | `GTSlider`                           | Choose a number or a range by dragging                          |
 | `GTSortableList`                     | Reorder rows by grip drag, move buttons or Alt+Arrow; v-model   |

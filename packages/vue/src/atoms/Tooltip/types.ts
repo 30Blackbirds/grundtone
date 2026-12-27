@@ -1,4 +1,4 @@
-export type TooltipPosition = 'top' | 'bottom';
+export type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
 export type TooltipTrigger = 'click' | 'hover';
 
 export interface TooltipProps {

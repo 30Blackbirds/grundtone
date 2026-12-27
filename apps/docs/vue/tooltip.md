@@ -43,16 +43,19 @@ accessible name.
 
 ```vue
 <GTTooltip content="Info" position="bottom">...</GTTooltip>
+<GTTooltip content="Info" position="right">...</GTTooltip>
 ```
 
-Auto-flips if not enough space in preferred direction.
+Use `left` or `right` for controls in a column, such as a narrow sidebar, so that the tooltip does not
+cover the next one. Without room on the chosen side it opens on the opposite one; without room to the
+left or right it opens above or below.
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `content` | `string` | — | Tooltip text (required) |
-| `position` | `'top' \| 'bottom'` | `'top'` | Preferred position (auto-flips) |
+| `position` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Preferred side (auto-flips) |
 | `trigger` | `'click' \| 'hover'` | `'click'` | Trigger mode |
 | `delay` | `number` | `300` | Hover delay in ms |
 
@@ -66,7 +69,8 @@ Auto-flips if not enough space in preferred direction.
 
 - **Click**: (?) icon toggles tooltip. Outside click or Escape closes.
 - **Hover**: 300ms delay, shows on hover + focus, hides on leave + blur.
-- **Auto-position**: Flips top↔bottom when near viewport edge, and moves sideways to stay inside the window.
+- **Auto-position**: Flips top↔bottom and left↔right when there is no room, and moves along its side to stay
+  inside the window.
 
 ## Accessibility
 

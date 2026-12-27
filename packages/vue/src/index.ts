@@ -81,6 +81,8 @@ export type { PasswordInputProps } from './atoms/PasswordInput';
 export { GTSelect } from './atoms/Select';
 export { GTSlider } from './atoms/Slider';
 export type { SliderProps } from './atoms/Slider';
+export { GTSkeleton } from './atoms/Skeleton';
+export type { SkeletonProps, SkeletonShape } from './atoms/Skeleton';
 export { GTSkipLink } from './atoms/SkipLink';
 export type { SkipLinkProps } from './atoms/SkipLink';
 export { GTTag } from './atoms/Tag';

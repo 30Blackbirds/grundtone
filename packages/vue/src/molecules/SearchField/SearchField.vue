@@ -222,7 +222,7 @@
   .#{$prefix}-search-field {
     display: flex;
     align-items: stretch;
-    min-width: 27ch;
+    min-width: min(27ch, 100%); // not wider than a narrow panel
     max-width: 100%;
 
     &__input {

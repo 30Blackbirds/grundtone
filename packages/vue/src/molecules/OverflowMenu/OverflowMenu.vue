@@ -124,11 +124,30 @@
     else open();
   }
 
+  /** Left and right of what can be seen: the window, less what panels cut off. */
+  function visibleEdges(el: HTMLElement) {
+    let left = 0;
+    let right = document.documentElement.clientWidth;
+    for (
+      let parent = el.parentElement;
+      parent && parent !== document.body;
+      parent = parent.parentElement
+    ) {
+      const { overflowX, position } = getComputedStyle(parent);
+      if (overflowX && overflowX !== 'visible') {
+        const rect = parent.getBoundingClientRect();
+        left = Math.max(left, rect.left);
+        right = Math.min(right, rect.right);
+      }
+      if (position === 'fixed') break;
+    }
+    return { left, right };
+  }
+
   function computePosition() {
     if (!triggerRef.value) return;
     const rect = triggerRef.value.getBoundingClientRect();
     const viewH = window.innerHeight;
-    const viewW = window.innerWidth;
     const style: Record<string, string> = { display: 'block' };
 
     // Vertical: open upward if trigger is in the bottom 40% of viewport
@@ -144,14 +163,18 @@
       style.marginBottom = '0';
     }
 
-    // Horizontal: flip to left-aligned if trigger is in the right 30% of viewport
-    if (props.align === 'left' || rect.left < viewW * 0.3) {
-      style.left = '0';
-      style.right = 'auto';
-    } else {
-      style.right = '0';
-      style.left = 'auto';
-    }
+    // Horizontal: the side `align` asks for, unless the other has more room
+    // and this one is too narrow for the panel.
+    const { left, right } = visibleEdges(triggerRef.value);
+    const room = { right: rect.right - left, left: right - rect.left };
+    const width = panelRef.value?.offsetWidth ?? 0;
+    const other = props.align === 'left' ? 'right' : 'left';
+    const side =
+      room[props.align] < width && room[other] > room[props.align]
+        ? other
+        : props.align;
+    style[side] = '0';
+    style[side === 'left' ? 'right' : 'left'] = 'auto';
 
     panelPosition.value = style;
   }

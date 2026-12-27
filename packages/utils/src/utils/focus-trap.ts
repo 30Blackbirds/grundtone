@@ -6,6 +6,20 @@ export interface FocusTrap {
   deactivate(): void;
 }
 
+export interface FocusTrapOptions {
+  /**
+   * Elements outside the container that Tab also goes through, after the
+   * container, e.g. toasts. Asked for on every Tab, so they can come and go.
+   */
+  also?: () => Iterable<HTMLElement>;
+}
+
+const edge = (items: HTMLElement[], last: boolean) =>
+  items[last ? items.length - 1 : 0]!;
+
+/** The active traps with `also`. Only the last one shares what is outside it. */
+const sharing: symbol[] = [];
+
 /**
  * Creates a focus trap that cycles Tab/Shift+Tab within a container.
  * Call activate() when the container is visible, deactivate() when hidden.
@@ -13,13 +27,31 @@ export interface FocusTrap {
  * Give the container `tabindex="-1"`. A click on text inside it, or on a button
  * in Safari, then leaves focus on the container and not on the page behind it.
  */
-export function createFocusTrap(container: HTMLElement): FocusTrap {
+export function createFocusTrap(
+  container: HTMLElement,
+  options: FocusTrapOptions = {},
+): FocusTrap {
+  const { also } = options;
+  const id = Symbol('focus-trap');
   let handler: ((e: KeyboardEvent) => void) | null = null;
 
-  function getFocusable(): HTMLElement[] {
-    return Array.from(
-      container.querySelectorAll<HTMLElement>(FOCUSABLE),
-    ).filter(el => el.offsetParent !== null);
+  function getFocusable(root: HTMLElement): HTMLElement[] {
+    return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+      el => el.offsetParent !== null,
+    );
+  }
+
+  /** The container and the elements in `also` that have something to focus. */
+  function getStops() {
+    return [container, ...(also?.() ?? [])]
+      .map(root => ({ root, focusable: getFocusable(root) }))
+      .filter(stop => stop.focusable.length > 0);
+  }
+
+  function onDocumentKeydown(e: KeyboardEvent) {
+    if (!handler || sharing[sharing.length - 1] !== id) return;
+    const target = e.target as Node;
+    if ([...also!()].some(root => root.contains(target))) handler(e);
   }
 
   function activate(): void {
@@ -28,19 +60,25 @@ export function createFocusTrap(container: HTMLElement): FocusTrap {
     handler = (e: KeyboardEvent) => {
       if (e.key !== 'Tab') return;
 
-      const focusable = getFocusable();
-      if (focusable.length === 0) {
+      const stops = getStops();
+      if (stops.length === 0) {
         e.preventDefault();
         return;
       }
 
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const target = e.shiftKey ? last : first;
       const active = document.activeElement;
-      const atEdge = e.shiftKey
-        ? active === first || active === container
-        : active === last;
+      const index = stops.findIndex(stop => stop.root.contains(active));
+      const step = e.shiftKey ? -1 : 1;
+      // Nothing to focus in the container it is in: start with the first stop.
+      const next =
+        index < 0
+          ? stops[0]!
+          : stops[(index + step + stops.length) % stops.length]!;
+      const target = edge(next.focusable, e.shiftKey);
+      const atEdge =
+        index < 0 ||
+        active === edge(stops[index]!.focusable, !e.shiftKey) ||
+        (e.shiftKey && active === container);
 
       if (atEdge) {
         e.preventDefault();
@@ -50,23 +88,31 @@ export function createFocusTrap(container: HTMLElement): FocusTrap {
 
       // Safari passes over buttons and links by default, so Tab can leave from
       // an element that is not at the edge. Bring focus back when it has.
+      const { root } = stops[index]!;
       setTimeout(() => {
-        if (handler && !container.contains(document.activeElement)) {
+        if (handler && !root.contains(document.activeElement)) {
           target.focus();
         }
       });
     };
 
     container.addEventListener('keydown', handler);
+    if (also) {
+      sharing.push(id);
+      document.addEventListener('keydown', onDocumentKeydown);
+    }
 
     // The container itself when there is nothing in it to focus
-    (getFocusable()[0] ?? container).focus();
+    (getFocusable(container)[0] ?? container).focus();
   }
 
   function deactivate(): void {
-    if (handler) {
-      container.removeEventListener('keydown', handler);
-      handler = null;
+    if (!handler) return;
+    container.removeEventListener('keydown', handler);
+    handler = null;
+    if (also) {
+      sharing.splice(sharing.indexOf(id), 1);
+      document.removeEventListener('keydown', onDocumentKeydown);
     }
   }
 

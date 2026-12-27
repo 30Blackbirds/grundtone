@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, ref } from 'vue';
+  import { computed, nextTick, ref, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import Toast from './Toast.vue';
   import type { ToastContainerProps, ToastItem } from './types';
@@ -29,6 +29,27 @@
     if (idx >= 0) toastState.toasts.splice(idx, 1);
   }
 
+  // A toast that goes away with focus in it hands focus back to where it came
+  // from, so that the keyboard is not left on the body, outside an open dialog.
+  const containerRef = ref<HTMLElement | null>(null);
+  let cameFrom: HTMLElement | null = null;
+
+  function onFocusin(e: FocusEvent) {
+    const from = e.relatedTarget as HTMLElement | null;
+    if (!containerRef.value?.contains(from)) cameFrom = from;
+  }
+
+  // Runs before the DOM update, while the toast is still there.
+  watch(
+    () => toastState.toasts.length,
+    async () => {
+      if (!containerRef.value?.contains(document.activeElement)) return;
+      await nextTick();
+      const active = document.activeElement;
+      if (!active || active === document.body) cameFrom?.focus();
+    },
+  );
+
   // Gone first, so that an action can show a toast of its own, or fail.
   function act({ id, action }: ToastItem) {
     dismiss(id);
@@ -40,11 +61,13 @@
   <Teleport to="body">
     <div
       v-if="toastState.toasts.length > 0"
+      ref="containerRef"
       :class="[
         base,
         `${base}--${position}`,
         { [`${base}--expanded`]: isExpanded },
       ]"
+      @focusin="onFocusin"
       @mouseenter="isHovered = true"
       @mouseleave="isHovered = false"
     >

@@ -10,6 +10,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, createScrollLock } from '@grundtone/utils';
   import type { FocusTrap } from '@grundtone/utils';
+  import { toastElements } from '../Toast/elements';
   import type { DrawerProps } from './types';
 
   const props = withDefaults(defineProps<DrawerProps>(), {
@@ -62,7 +63,7 @@
       if (!props.modal) return;
       window.requestAnimationFrame(() => {
         if (!panelRef.value) return;
-        focusTrap = createFocusTrap(panelRef.value);
+        focusTrap = createFocusTrap(panelRef.value, { also: toastElements });
         focusTrap.activate();
       });
     } else {
@@ -163,6 +164,12 @@
 
     &-leave-active .#{$prefix}-drawer__scrim {
       animation-name: gt-fade-out;
+    }
+
+    // Closed, only still sliding out: a click is for the page under it.
+    &-leave-active,
+    &-leave-active .#{$prefix}-drawer__panel {
+      pointer-events: none;
     }
 
     &--left.#{$prefix}-drawer-enter-active .#{$prefix}-drawer__panel {

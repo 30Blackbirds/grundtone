@@ -131,6 +131,7 @@
   }
 
   &--leaving {
+    pointer-events: none; // closed: a click is for the page under it
     animation: gt-fade-out var(--duration-fast) var(--ease-in);
   }
 

@@ -24,6 +24,13 @@ Triggered by hover (300ms delay) or focus. For icon descriptions and button labe
 
 ---
 
+## Position
+
+`.tooltip--top`, `.tooltip--bottom`, `.tooltip--left` and `.tooltip--right` place the bubble and its
+arrow. Use left or right for controls in a column.
+
+---
+
 ## Do's and don'ts
 
 <DosDonts>
