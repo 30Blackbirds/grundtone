@@ -14,7 +14,7 @@
  * on the same flag is silent on exactly the state we are trying to catch.
  *
  * 🔴 THE EMPTINESS RULE IS THE ACTION'S OWN, not a guess about file text.
- * changesets/action@a45c4d59 `dist/index.js` computes:
+ * changesets/action `src/index.ts` computes (same in v1.9.0 and v2.1.2):
  *
  *     let {changesets: f} = await readChangesetState(cwd)
  *     m = f.length !== 0                      // hasChangesets

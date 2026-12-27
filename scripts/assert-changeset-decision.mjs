@@ -5,7 +5,7 @@
  *
  * 🔴 REPLACES a bare `changeset status --since=<base>` (riff f9xld6w1).
  * That command has one way to say "no release needed": an EMPTY changeset —
- * the exact file that makes changesets/action@a45c4d59 return before
+ * the exact file that makes changesets/action return before
  * publishing. The gate and the publish path read `.changeset/` with opposite
  * signs, so the cheapest way past the gate switched releases off. Three
  * instances in this repo (#21/#76, #208).

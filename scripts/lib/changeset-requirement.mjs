@@ -5,7 +5,7 @@
  * 🔴 WHY (riff f9xld6w1). The gate asked `changeset status` for a decision on
  * every touched package, and the only way past it for a change that ships
  * nothing was an EMPTY changeset — precisely the file that makes
- * changesets/action@a45c4d59 return before publishing
+ * changesets/action return before publishing
  * (`hasChangesets && !hasNonEmptyChangesets`). The gate and the publish path
  * read `.changeset/` with opposite signs, so the cheapest way past the one
  * switched the other off. Three instances in this repo (#21/#76, #208).

@@ -546,8 +546,8 @@ The npm publish job never sees a Bunny key, and neither Bunny job can mint an np
 
 ### Publish gates are part of the publish command
 
-`changesets/action` runs its `publish` input, `pnpm release`, only in the run that publishes. The
-gates are chained into that command:
+`changesets/action` runs its `publish-script` input, `pnpm release`, only in the run that publishes.
+The gates are chained into that command:
 
 ```text
 release       = pnpm build:packages && pnpm release:gates && changeset publish
@@ -566,12 +566,27 @@ remove one on purpose, declare it in `.api-removals.json` and release a major. A
 
 The workflow only installs the scanner (checksum-verified); pull requests and pushes to `main` keep
 their own vuln-scan reader in `osv-scanner.yml`. `scripts/lib/release-workflow.test.mjs` checks the
-wiring: the publish input is exactly `pnpm release`, gates come before `changeset publish`, every
-link is `&&`, and nothing in the job continues on error. It also reads `changesets/action`'s
+wiring: the publish-script input is exactly `pnpm release`, gates come before `changeset publish`,
+every link is `&&`, and nothing in the job continues on error. It also reads `changesets/action`'s
 contract for the pinned SHA: every `with:` key must be an input and every
 `steps.changesets.outputs.*` an output of that commit's `action.yml`. The runner only warns about an
 undeclared input, and v2 renamed both inputs and outputs, so a pin bump that keeps the v1 names
 would otherwise pass while the action ignores `pnpm release`.
+
+### How the job knows what was published
+
+`changeset publish` writes each published package to the file named in `CHANGESETS_OUTPUT`, and
+`changesets/action` v2 turns that file into its `published` and `published-packages` outputs. Two
+things depend on them:
+
+- `assert-release-published.mjs` reads every named package back from npm. npm can show a new version
+  many minutes after the publish, so it waits up to 20 minutes before the job fails.
+- `email-cdn` runs when `@grundtone/email` is in the list.
+
+Keep the action and `@changesets/cli` on matching majors (action v2 with cli v3). Action v1 looks
+for `New tag:` lines that cli v3 does not print, and then reports `published: false` after a
+successful publish. The action creates no GitHub releases, because our changelog headings carry a
+date and it looks for the version alone. The step after it pushes the tags.
 
 ### Package Security
 
