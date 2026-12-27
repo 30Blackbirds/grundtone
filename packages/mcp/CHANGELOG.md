@@ -1,5 +1,26 @@
 # @grundtone/mcp
 
+## 0.5.18 - 2026-12-27
+
+### Patch Changes
+
+- [#538](https://github.com/30Blackbirds/grundtone/pull/538)
+  [`524df4d`](https://github.com/30Blackbirds/grundtone/commit/524df4d21d0bf2eeeb8a1dd28c3d67e4aa8a5d8d)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTModal`, `GTConfirmDialog`, `GTDrawer` and
+  `GTCommandPalette`: a double-click on a button that closes them no longer also clicks what lies
+  under it on the page.
+
+  `GTOverflowMenu` opens above its trigger when the panel it scrolls in ends before the menu does,
+  and no longer opens up past the top of such a panel.
+
+- [#539](https://github.com/30Blackbirds/grundtone/pull/539)
+  [`1058ced`](https://github.com/30Blackbirds/grundtone/commit/1058ced148ca1d94ec5b3d95798f34204af77f8c)
+  Thanks [@allanasp](https://github.com/allanasp)! - On phones: a long word in a stacked `GTTable`,
+  such as an email address, wraps instead of being cut off, and an open `GTModal`, `GTConfirmDialog`
+  or `GTDrawer` keeps clear of toasts, so they no longer cover its buttons.
+
+  Toasts now go away by themselves when the system asks for reduced motion.
+
 ## 0.5.17 - 2026-12-27
 
 ### Patch Changes
