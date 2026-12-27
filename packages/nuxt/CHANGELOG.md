@@ -1,5 +1,33 @@
 # @grundtone/nuxt
 
+## 3.23.0 - 2026-12-27
+
+### Minor Changes
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - New component `GTSkeleton`: a placeholder for
+  lines of text, a box or an avatar while content loads.
+
+### Patch Changes
+
+- [#521](https://github.com/30Blackbirds/grundtone/pull/521)
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213)
+  Thanks [@allanasp](https://github.com/allanasp)! - The package guides are correct again. The lists
+  in `@grundtone/vue` name every component and composable, and the guides say that CSS classes keep
+  `gt-` when you rename components.
+- Updated dependencies
+  [[`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213),
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)]:
+  - @grundtone/core@3.23.0
+  - @grundtone/vue@3.23.0
+  - @grundtone/design-system@3.23.0
+  - @grundtone/utils@3.23.0
+
 ## 3.22.1 - 2026-12-27
 
 ### Patch Changes

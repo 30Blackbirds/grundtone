@@ -1,5 +1,15 @@
 # @grundtone/core
 
+## 3.23.0 - 2026-12-27
+
+### Patch Changes
+
+- [#521](https://github.com/30Blackbirds/grundtone/pull/521)
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213)
+  Thanks [@allanasp](https://github.com/allanasp)! - The description of `prefix` in
+  `defineGrundtoneConfig` now says what it does: it changes the class names components write, but
+  the built CSS only has `gt-`. To rename components, use the `prefix` option of the Nuxt module.
+
 ## 3.18.2 - 2026-12-26
 
 ### Patch Changes

@@ -1,5 +1,24 @@
 # @grundtone/utils
 
+## 3.23.0 - 2026-12-27
+
+### Minor Changes
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - With a `GTModal` or modal `GTDrawer` open, Tab
+  also reaches the buttons in toasts. A toast that goes away with focus in it hands focus back to
+  where it came from. `createFocusTrap` takes `also`, elements outside the container that Tab goes
+  through too.
+
+### Patch Changes
+
+- [#521](https://github.com/30Blackbirds/grundtone/pull/521)
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213)
+  Thanks [@allanasp](https://github.com/allanasp)! - The package guides are correct again. The lists
+  in `@grundtone/vue` name every component and composable, and the guides say that CSS classes keep
+  `gt-` when you rename components.
+
 ## 3.22.0 - 2026-12-27
 
 ### Minor Changes

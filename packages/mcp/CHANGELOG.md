@@ -1,5 +1,39 @@
 # @grundtone/mcp
 
+## 0.5.15 - 2026-12-27
+
+### Patch Changes
+
+- [#521](https://github.com/30Blackbirds/grundtone/pull/521)
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213)
+  Thanks [@allanasp](https://github.com/allanasp)! - The description of `prefix` in
+  `defineGrundtoneConfig` now says what it does: it changes the class names components write, but
+  the built CSS only has `gt-`. To rename components, use the `prefix` option of the Nuxt module.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - Three fixes. `GTOverflowMenu` keeps the side
+  `align` asks for when there is room, and changes side when the window or a scrolling panel would
+  cut it off. `GTSearchField` fits containers narrower than 27 characters. A click while a `GTModal`
+  or `GTDrawer` closes reaches the page under it.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - New component `GTSkeleton`: a placeholder for
+  lines of text, a box or an avatar while content loads.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - With a `GTModal` or modal `GTDrawer` open, Tab
+  also reaches the buttons in toasts. A toast that goes away with focus in it hands focus back to
+  where it came from. `createFocusTrap` takes `also`, elements outside the container that Tab goes
+  through too.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTooltip` can open to the `left` or `right`,
+  also through `tooltipPosition` on `GTIconButton`. It changes side when there is no room.
+
 ## 0.5.14 - 2026-12-27
 
 ### Patch Changes
