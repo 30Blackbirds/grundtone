@@ -57,6 +57,14 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: 'expo-*'
         update-types: [version-update:semver-major]
+      # An Expo release works with one set of React and React Native versions.
+      # They are raised together with Expo: `npx expo install --fix` in
+      # apps/playground/expo, then the same versions in packages/react-native.
+      # Checked by scripts/expo-playground-versions.test.mjs.
+      - dependency-name: 'react'
+      - dependency-name: 'react-dom'
+      - dependency-name: 'react-native'
+      - dependency-name: 'react-native-*'
     groups:
       # ─── Cross-service stacks — koordineret version på tværs af alle services ───
       otel-stack:
