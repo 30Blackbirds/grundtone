@@ -8,8 +8,7 @@
     "start": "npx expo start",
     "android": "npx expo start --android",
     "ios": "npx expo start --ios",
-    "web": "npx expo start --web",
-    "reset-project": "node ./scripts/reset-project.js"
+    "web": "npx expo start --web"
   },
   "dependencies": {
     "@expo/metro-runtime": "^6.1.2",
@@ -44,7 +43,6 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.4",
-    "jscodeshift": "^17.4.1",
     "typescript": "~5.9.2"
   }
 }
