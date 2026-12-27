@@ -312,6 +312,32 @@ describe('GTWeekCalendar day view', () => {
   });
 });
 
+describe('GTWeekCalendar colour per event', () => {
+  const coloured = events.map((event, i) => ({
+    ...event,
+    color: ['teal', 'var(--color-warning)', undefined][i],
+  }));
+
+  it.each(['day', 'week', 'month'] as const)(
+    'sets the bar of the state for that event only in the %s view',
+    view => {
+      const w = render({ events: coloured, view });
+      const style = (state: string) =>
+        w
+          .findAll<HTMLElement>(`button[class*="__event--${state}"]`)
+          .map(event =>
+            event.element.style.getPropertyValue(
+              `--gt-week-calendar-${state}-bar`,
+            ),
+          );
+      expect(style('pending')).toEqual(['var(--color-warning)']);
+      expect(style('held')).toEqual(['']);
+      // Monday is not in the day view.
+      expect(style('confirmed')).toEqual(view === 'day' ? [] : ['teal']);
+    },
+  );
+});
+
 describe('GTWeekCalendar month view', () => {
   it('lists events per day and opens a day', async () => {
     const w = render({ view: 'month' });

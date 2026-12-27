@@ -21,6 +21,11 @@ export interface WeekCalendarEvent {
   tag?: string;
   /** Default `'confirmed'` */
   state?: WeekCalendarEventState;
+  /**
+   * Any CSS colour, `var(--x)` too, in place of the state's bar colour, e.g. one
+   * per place. Say the same in `title` or `tag`: colour is never the only sign
+   */
+  color?: string;
   /** Shown but not clickable */
   disabled?: boolean;
 }
