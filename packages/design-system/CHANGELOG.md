@@ -1,5 +1,17 @@
 # @grundtone/design-system
 
+## 3.24.2 - 2026-12-27
+
+### Patch Changes
+
+- [#539](https://github.com/30Blackbirds/grundtone/pull/539)
+  [`1058ced`](https://github.com/30Blackbirds/grundtone/commit/1058ced148ca1d94ec5b3d95798f34204af77f8c)
+  Thanks [@allanasp](https://github.com/allanasp)! - On phones: a long word in a stacked `GTTable`,
+  such as an email address, wraps instead of being cut off, and an open `GTModal`, `GTConfirmDialog`
+  or `GTDrawer` keeps clear of toasts, so they no longer cover its buttons.
+
+  Toasts now go away by themselves when the system asks for reduced motion.
+
 ## 3.24.1 - 2026-12-27
 
 ### Patch Changes
