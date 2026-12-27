@@ -237,6 +237,9 @@ for [every dialog](#dialog-defaults).
   that goes away with focus in it hands focus back to the modal. On a phone the modal keeps clear of
   the toasts, so they do not cover its buttons
 - **While closing**: a click during the closing animation reaches the page under the modal
+- **Double-click**: the second click on a button that closes the modal reaches nothing. For half a
+  second after the first, a spot of 24 by 24 px is covered where it was. `GTConfirmDialog`,
+  `GTDrawer` and `GTCommandPalette` do the same
 - **Focus restore**: Focus returns to the trigger element on close
 - **Scroll lock**: Body scroll disabled with scrollbar compensation
 - **Escape**: Closes the modal (standard variant) and stops there, so stacked layers close one at

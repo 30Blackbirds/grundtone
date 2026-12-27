@@ -198,6 +198,11 @@ or to know when it is open. `update:open` is emitted in both cases.
 With `:open` alone the menu only asks: it stays as it is until the parent changes the value. When
 the parent closes the menu while focus is on an item, focus goes back to the trigger.
 
+### Placement
+
+The menu opens under the trigger. It opens above it when the trigger is low in the window, or when
+the window or a panel that scrolls ends before the menu does and there is room above.
+
 ### Links that navigate
 
 Items with `href` are real links: they navigate (including `target`, `rel` and `mailto:`) and still

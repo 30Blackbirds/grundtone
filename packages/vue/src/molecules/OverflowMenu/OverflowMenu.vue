@@ -124,34 +124,49 @@
     else open();
   }
 
-  /** Left and right of what can be seen: the window, less what panels cut off. */
+  /** The edges of what can be seen: the window, less what panels cut off. */
   function visibleEdges(el: HTMLElement) {
     let left = 0;
     let right = document.documentElement.clientWidth;
+    let top = 0;
+    let bottom = window.innerHeight;
     for (
       let parent = el.parentElement;
       parent && parent !== document.body;
       parent = parent.parentElement
     ) {
-      const { overflowX, position } = getComputedStyle(parent);
+      const { overflowX, overflowY, position } = getComputedStyle(parent);
+      const rect = parent.getBoundingClientRect();
       if (overflowX && overflowX !== 'visible') {
-        const rect = parent.getBoundingClientRect();
         left = Math.max(left, rect.left);
         right = Math.min(right, rect.right);
       }
+      if (overflowY && overflowY !== 'visible') {
+        top = Math.max(top, rect.top);
+        bottom = Math.min(bottom, rect.bottom);
+      }
       if (position === 'fixed') break;
     }
-    return { left, right };
+    return { left, right, top, bottom };
   }
+
+  /** Between the trigger and the panel (0.125rem), in px. */
+  const GAP = 2;
 
   function computePosition() {
     if (!triggerRef.value) return;
     const rect = triggerRef.value.getBoundingClientRect();
-    const viewH = window.innerHeight;
+    const { left, right, top, bottom } = visibleEdges(triggerRef.value);
     const style: Record<string, string> = { display: 'block' };
 
-    // Vertical: open upward if trigger is in the bottom 40% of viewport
-    if (rect.bottom > viewH * 0.6) {
+    // Vertical: up in the bottom 40% of the window, or when there is no room
+    // below. Never up past the top of a panel: what is there cannot be
+    // scrolled to, and what is below can.
+    const height = (panelRef.value?.offsetHeight ?? 0) + GAP;
+    const fitsAbove = rect.top - top >= height;
+    const fitsBelow = bottom - rect.bottom >= height;
+    const low = rect.bottom > window.innerHeight * 0.6;
+    if (low ? fitsAbove || top === 0 : fitsAbove && !fitsBelow) {
       style.bottom = '100%';
       style.top = 'auto';
       style.marginBottom = '0.125rem';
@@ -165,7 +180,6 @@
 
     // Horizontal: the side `align` asks for, unless the other has more room
     // and this one is too narrow for the panel.
-    const { left, right } = visibleEdges(triggerRef.value);
     const room = { right: rect.right - left, left: right - rect.left };
     const width = panelRef.value?.offsetWidth ?? 0;
     const other = props.align === 'left' ? 'right' : 'left';

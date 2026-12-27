@@ -14,6 +14,7 @@
   import type { FocusTrap } from '@grundtone/utils';
   import { toastElements } from '../Toast/elements';
   import { GT_DIALOG_DEFAULTS_KEY } from './dialogDefaults';
+  import { useDoubleClickGuard } from './doubleClick';
   import type { ModalProps } from './types';
 
   const props = withDefaults(defineProps<ModalProps>(), {
@@ -81,6 +82,8 @@
     emit('update:open', false);
     emit('close');
   }
+
+  const rememberClick = useDoubleClickGuard(() => props.open);
 
   function handleBackdropClick(e: MouseEvent) {
     if (e.target === e.currentTarget) handleClose();
@@ -152,6 +155,7 @@
       <div
         v-if="open"
         :class="base"
+        @click.capture="rememberClick"
         @click="handleBackdropClick"
         @keydown="handleKeydown"
       >
