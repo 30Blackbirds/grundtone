@@ -1,5 +1,15 @@
 # @grundtone/react-native
 
+## 3.3.0 - 2026-12-27
+
+### Minor Changes
+
+- [#524](https://github.com/30Blackbirds/grundtone/pull/524)
+  [`a0f08b7`](https://github.com/30Blackbirds/grundtone/commit/a0f08b78d03f93ba077d94e85044ac4937fbfd22)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTAddressInput` says so when the address
+  service does not answer, instead of "No addresses found". Change the text with `searchErrorText`.
+  The list no longer shows "No addresses found" for a moment while a newer search is running.
+
 ## 3.2.1 - 2026-12-23
 
 ### Patch Changes
