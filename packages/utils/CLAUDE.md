@@ -134,10 +134,10 @@ import { formatDate, formatRelativeTime, toIsoDate, formatPhoneNumber } from '@g
 
 formatRelativeTime('2027-06-27T12:00:00Z', { now }); // → '3 days ago' (English by default)
 formatDate('2027-06-30'); // → '30. juni 2027' (calendar day, no time-zone shift)
-formatDate(new Date('2027-03-01T23:30:00Z')); // → '2. marts 2027' (Europe/Copenhagen)
+formatDate('2027-03-01T23:30:00Z', { timeZone: 'Europe/Copenhagen' }); // → '2. marts 2027'
 formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // → '1. marts 2027'
-formatDate('2027-06-30T12:30:00Z', { time: true }); // → '30. juni 2027 kl. 14.30'
-formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // → '30 June 2027 at 14:30'
+formatDate('2027-06-30T12:30:00Z', { time: true }); // → '30. juni 2027 kl. 14.30' in Denmark
+formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // → '30 June 2027 at 14:30' in Denmark
 toIsoDate({ day: '5', month: '3', year: '1990' }); // → '1990-03-05' (null if invalid)
 formatPhoneNumber('12345678'); // → '12 34 56 78'
 formatBytes(1536); // → '1,5 KB' (1024-based, one decimal below 10)
@@ -145,6 +145,6 @@ fileMatchesAccept({ name: 'a.pdf', type: '' }, 'image/*,.pdf'); // → true
 formatAccept('image/png,.pdf'); // → 'PNG, PDF' (image/* → 'Billeder'; pass { image: 'Images' })
 ```
 
-`formatDate` reads `Date` instances and full ISO timestamps in `options.timeZone` (default
-`'Europe/Copenhagen'`). A bare `'YYYY-MM-DD'` string is a calendar day and ignores it, and `time`
-too. An invalid date throws a `RangeError`.
+`formatDate` reads `Date` instances and full ISO timestamps in `options.timeZone` (default: the zone
+of the browser or server it runs in; pass it when a server renders the date). A bare `'YYYY-MM-DD'`
+string is a calendar day and ignores it, and `time` too. An invalid date throws a `RangeError`.

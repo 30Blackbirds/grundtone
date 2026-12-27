@@ -45,9 +45,9 @@ Native (`useStore` in `@grundtone/react-native`):
   away. English unless `locale` says otherwise; `dateStyle: 'medium'` writes that date shorter
 - `formatDate(date, options?)` - Format a date in long format (`30. juni 2027`). A bare `YYYY-MM-DD`
   string is a calendar day and is never time-zone shifted. `Date` instances and full ISO timestamps
-  are read in `options.timeZone` (default `Europe/Copenhagen`). `locale` picks the language (default
-  `da-DK`) and `time: true` adds the time of day (`30. juni 2027 kl. 14.30`). Throws a `RangeError`
-  for a date that cannot be parsed
+  are read in `options.timeZone` (default: the zone of the browser or server it runs in). `locale`
+  picks the language (default `da-DK`) and `time: true` adds the time of day
+  (`30. juni 2027 kl. 14.30`). Throws a `RangeError` for a date that cannot be parsed
 - `toIsoDate({ day, month, year })` - Convert date parts to `YYYY-MM-DD`, or `null` if not a valid
   date
 - `formatPhoneNumber(phone)` - Format Danish phone number

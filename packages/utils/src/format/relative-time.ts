@@ -18,7 +18,7 @@ export interface FormatRelativeTimeOptions {
   dateAfterDays?: number;
   /** How that date is written, as in `formatDate`. Defaults to `'long'`. */
   dateStyle?: FormatDateOptions['dateStyle'];
-  /** IANA time zone of that date, as in `formatDate`. */
+  /** IANA time zone of that date, as in `formatDate`. Defaults to the runtime's. */
   timeZone?: string;
 }
 

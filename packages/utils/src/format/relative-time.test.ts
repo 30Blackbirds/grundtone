@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatRelativeTime } from './relative-time';
 
 const now = '2027-06-30T12:00:00Z';
@@ -8,7 +8,12 @@ const DAY = 24 * HOUR;
 /** The moment `ms` after `now`. */
 const at = (ms: number) => new Date(Date.parse(now) + ms);
 
+beforeEach(() => {
+  vi.stubEnv('TZ', 'UTC');
+});
+
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -79,7 +84,9 @@ describe('formatRelativeTime', () => {
 
   it('reads the date in the time zone', () => {
     const late = '2027-03-01T23:30:00Z';
-    expect(formatRelativeTime(late, { now })).toBe('March 2, 2027');
+    expect(
+      formatRelativeTime(late, { now, timeZone: 'Europe/Copenhagen' }),
+    ).toBe('March 2, 2027');
     expect(formatRelativeTime(late, { now, timeZone: 'UTC' })).toBe(
       'March 1, 2027',
     );
