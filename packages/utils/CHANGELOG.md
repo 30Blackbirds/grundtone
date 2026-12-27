@@ -1,5 +1,17 @@
 # @grundtone/utils
 
+## 3.22.0 - 2026-12-27
+
+### Minor Changes
+
+- [#515](https://github.com/30Blackbirds/grundtone/pull/515)
+  [`8fdc1b5`](https://github.com/30Blackbirds/grundtone/commit/8fdc1b529745e0c1a9e3348485e693e5832bef49)
+  Thanks [@allanasp](https://github.com/allanasp)! - `formatDate` and `formatRelativeTime` read a
+  moment in the reader's own time zone by default. The default was `Europe/Copenhagen`.
+
+  To keep Danish time for everyone, or when a server renders the date, pass
+  `timeZone: 'Europe/Copenhagen'`. Bare dates such as `'2027-06-30'` are not affected.
+
 ## 3.20.0 - 2026-12-27
 
 ### Minor Changes

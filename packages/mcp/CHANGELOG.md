@@ -1,5 +1,24 @@
 # @grundtone/mcp
 
+## 0.5.13 - 2026-12-27
+
+### Patch Changes
+
+- [#514](https://github.com/30Blackbirds/grundtone/pull/514)
+  [`15f0106`](https://github.com/30Blackbirds/grundtone/commit/15f010671fda83ab4228306122ca16aa44b45b2a)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTOtpInput` has `name`, which sends the
+  whole code with a form as one value, and `required`, which needs every box filled.
+  - A sticky `GTBulkActionBar` in a pane that scrolls by itself inside a `GTModal` is no longer cut
+    off at the bottom.
+
+- [#515](https://github.com/30Blackbirds/grundtone/pull/515)
+  [`8fdc1b5`](https://github.com/30Blackbirds/grundtone/commit/8fdc1b529745e0c1a9e3348485e693e5832bef49)
+  Thanks [@allanasp](https://github.com/allanasp)! - `formatDate` and `formatRelativeTime` read a
+  moment in the reader's own time zone by default. The default was `Europe/Copenhagen`.
+
+  To keep Danish time for everyone, or when a server renders the date, pass
+  `timeZone: 'Europe/Copenhagen'`. Bare dates such as `'2027-06-30'` are not affected.
+
 ## 0.5.12 - 2026-12-27
 
 ### Patch Changes
