@@ -356,9 +356,10 @@
           </span>
         </li>
       </ul>
-    </div>
 
-    <span class="sr-only" role="status">{{ status }}</span>
+      <!-- Inside the frame, which holds it in place. -->
+      <span class="sr-only" role="status">{{ status }}</span>
+    </div>
   </div>
 </template>
 

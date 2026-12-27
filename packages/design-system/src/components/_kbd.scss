@@ -5,6 +5,7 @@
 // </span><span class="sr-only">Ctrl K</span></kbd>
 
 .kbd {
+  position: relative; // holds the hidden label
   display: inline-flex;
   align-items: center;
   vertical-align: baseline;

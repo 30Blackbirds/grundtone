@@ -7,6 +7,7 @@
 // Modern aesthetic: airy spacing, soft borders, smooth micro-interactions.
 
 .table-wrapper {
+  position: relative; // holds the hidden label
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

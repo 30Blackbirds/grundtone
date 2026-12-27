@@ -8,6 +8,7 @@
   margin: 0;
 
   &__legend {
+    position: relative; // holds the hidden label
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     color: var(--color-text);

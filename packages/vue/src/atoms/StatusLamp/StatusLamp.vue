@@ -62,6 +62,7 @@
   .#{$prefix}-status-lamp {
     --gt-status-lamp-color: #{tokens.color('text-tertiary')};
 
+    position: relative; // holds the hidden label
     display: inline-flex;
     align-items: center;
     gap: tokens.space('sm');

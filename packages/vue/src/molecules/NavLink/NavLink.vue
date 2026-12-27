@@ -228,6 +228,7 @@
     }
 
     &__toggle {
+      position: relative; // holds the hidden label
       display: inline-flex;
       flex-shrink: 0;
       align-items: center;

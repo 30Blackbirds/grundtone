@@ -42,6 +42,7 @@
   }
 
   .#{$prefix}-spinner {
+    position: relative; // holds the hidden label
     display: inline-flex;
     align-items: center;
     gap: tokens.space('sm');
