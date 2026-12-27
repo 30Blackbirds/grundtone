@@ -28,6 +28,18 @@ import { GTOtpInput } from '@grundtone/vue';
 <GTOtpInput v-model="pin" :length="4" label="PIN" />
 ```
 
+### In a form
+
+With `name` the whole code is sent as one value. With `required` the browser stops the form until every
+box is filled.
+
+```vue
+<form method="post" action="/verify">
+  <GTOtpInput v-model="code" label="Code" name="code" required />
+  <GTButton type="submit">Verify</GTButton>
+</form>
+```
+
 ## Danish texts
 
 The built-in text is English. Pass a Danish one as a prop:
@@ -46,7 +58,9 @@ The built-in text is English. Pass a Danish one as a prop:
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
 | `digitLabel` | `(position, length) => string` | `'Digit … of …'` | Accessible name of one box |
-| `disabled` | `boolean` | `false` | Disabled |
+| `name` | `string` | — | Name in a form; the whole code is sent under it |
+| `required` | `boolean` | `false` | Every box must be filled before the form can be sent |
+| `disabled` | `boolean` | `false` | Disabled; the code is not sent with the form |
 | `id` | `string` | auto | HTML `id` prefix of the digit inputs |
 
 ## Events

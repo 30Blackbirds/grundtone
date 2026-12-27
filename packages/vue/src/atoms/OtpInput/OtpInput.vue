@@ -128,10 +128,19 @@
         :aria-label="digitLabel(i + 1, length)"
         :aria-invalid="errorText ? 'true' : undefined"
         :disabled="disabled"
+        :required="required"
+        :aria-required="required || undefined"
         autocomplete="one-time-code"
         @input="handleInput(i, $event)"
         @keydown="handleKeydown($event, i)"
         @paste="handlePaste"
+      />
+      <input
+        v-if="name"
+        type="hidden"
+        :name="name"
+        :value="modelValue"
+        :disabled="disabled"
       />
     </div>
   </div>
