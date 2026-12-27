@@ -44,6 +44,40 @@
   function handleInput(event: Event) {
     emit('update:modelValue', (event.target as HTMLInputElement).value);
   }
+
+  // The same field with and without a prefix or suffix around it.
+  const control = computed(() => ({
+    id: inputId.value,
+    type: props.type,
+    class: [
+      base.value,
+      `${base.value}--${props.size}`,
+      inputWidthClass.value,
+      {
+        [`${base.value}--error`]: !!props.errorText,
+        [`${base.value}--disabled`]: props.disabled,
+        [`${base.value}--readonly`]: props.readonly,
+      },
+    ],
+    style: props.rounded
+      ? { borderRadius: `var(--radius-${props.rounded})` }
+      : undefined,
+    value: props.modelValue,
+    placeholder: props.placeholder,
+    disabled: props.disabled,
+    readonly: props.readonly,
+    required: props.required,
+    name: props.name,
+    autocomplete: props.autocomplete,
+    inputmode: props.inputmode,
+    maxlength: props.maxlength,
+    'aria-invalid': !!props.errorText,
+    'aria-describedby': descriptionId.value,
+    'aria-required': props.required,
+    onInput: handleInput,
+    onFocus: (event: FocusEvent) => emit('focus', event),
+    onBlur: (event: FocusEvent) => emit('blur', event),
+  }));
 </script>
 
 <template>
@@ -90,77 +124,14 @@
       <div v-if="prefix" :class="`${base}-prefix`" aria-hidden="true">
         {{ prefix }}
       </div>
-      <input
-        :id="inputId"
-        :type="type"
-        :class="[
-          base,
-          `${base}--${size}`,
-          inputWidthClass,
-          {
-            [`${base}--error`]: !!errorText,
-            [`${base}--disabled`]: disabled,
-            [`${base}--readonly`]: readonly,
-          },
-        ]"
-        :style="
-          rounded ? { borderRadius: `var(--radius-${rounded})` } : undefined
-        "
-        :value="modelValue"
-        :placeholder="placeholder"
-        :disabled="disabled"
-        :readonly="readonly"
-        :required="required"
-        :name="name"
-        :autocomplete="autocomplete"
-        :inputmode="inputmode"
-        :maxlength="maxlength"
-        :aria-invalid="!!errorText"
-        :aria-describedby="descriptionId"
-        :aria-required="required"
-        @input="handleInput"
-        @focus="emit('focus', $event)"
-        @blur="emit('blur', $event)"
-      />
+      <input v-bind="control" />
       <div v-if="suffix" :class="`${base}-suffix`" aria-hidden="true">
         {{ suffix }}
       </div>
     </div>
 
     <!-- Input without wrapper -->
-    <input
-      v-else
-      :id="inputId"
-      :type="type"
-      :class="[
-        base,
-        `${base}--${size}`,
-        inputWidthClass,
-        {
-          [`${base}--error`]: !!errorText,
-          [`${base}--disabled`]: disabled,
-          [`${base}--readonly`]: readonly,
-        },
-      ]"
-      :style="
-        rounded ? { borderRadius: `var(--radius-${rounded})` } : undefined
-      "
-      :value="modelValue"
-      :placeholder="placeholder"
-      :disabled="disabled"
-      :readonly="readonly"
-      :required="required"
-      :name="name"
-      :autocomplete="autocomplete"
-      :inputmode="inputmode"
-      :maxlength="maxlength"
-      :aria-invalid="!!errorText"
-      :aria-describedby="descriptionId"
-      :aria-required="required"
-      @input="handleInput"
-      @focus="emit('focus', $event)"
-      @blur="emit('blur', $event)"
-    />
+    <input v-else v-bind="control" />
   </div>
 </template>
 

@@ -74,19 +74,19 @@ Built-in texts and screen-reader names are English, and each is a prop. In Danis
 <GTToast message="Gemt" closeLabel="Luk" />
 ```
 
-| Component                     | Props with a default text                                       |
-| ----------------------------- | --------------------------------------------------------------- |
-| `GTAccordion`                 | `toggleAllLabelOpen`, `toggleAllLabelClose`                     |
-| `GTAddressInput`              | `placeholder`, `noResultsText`, `loadingText`                   |
-| `GTAutocomplete`              | `noResultsText`, `loadingText`                                  |
-| `GTBackLink`, `GTBackToTop`   | `accessibilityLabel`                                            |
-| `GTDatePicker`                | `locale`, `placeholder`, `previousMonthLabel`, `nextMonthLabel` |
-| `GTModal`, `GTToast`          | `closeLabel`                                                    |
-| `GTOverflowMenu`, `GTSpinner` | `accessibilityLabel`                                            |
-| `GTSearchField`               | `placeholder`, `accessibilityLabel`, `buttonLabel`              |
-| `GTStepper`                   | `completedLabel`, `errorLabel`                                  |
-| `GTTag`                       | `removeLabel`                                                   |
-| `GTTextarea`                  | `counterText`, `overLimitText`                                  |
+| Component                     | Props with a default text                                        |
+| ----------------------------- | ---------------------------------------------------------------- |
+| `GTAccordion`                 | `toggleAllLabelOpen`, `toggleAllLabelClose`                      |
+| `GTAddressInput`              | `placeholder`, `noResultsText`, `searchErrorText`, `loadingText` |
+| `GTAutocomplete`              | `noResultsText`, `loadingText`                                   |
+| `GTBackLink`, `GTBackToTop`   | `accessibilityLabel`                                             |
+| `GTDatePicker`                | `locale`, `placeholder`, `previousMonthLabel`, `nextMonthLabel`  |
+| `GTModal`, `GTToast`          | `closeLabel`                                                     |
+| `GTOverflowMenu`, `GTSpinner` | `accessibilityLabel`                                             |
+| `GTSearchField`               | `placeholder`, `accessibilityLabel`, `buttonLabel`               |
+| `GTStepper`                   | `completedLabel`, `errorLabel`                                   |
+| `GTTag`                       | `removeLabel`                                                    |
+| `GTTextarea`                  | `counterText`, `overLimitText`                                   |
 
 ## Utilities
 

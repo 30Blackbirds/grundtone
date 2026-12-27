@@ -9,11 +9,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { ModalProps } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTModal — dialog component driven by Grundtone theme tokens.

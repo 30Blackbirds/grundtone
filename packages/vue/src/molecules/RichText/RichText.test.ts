@@ -41,6 +41,31 @@ describe('RichText', () => {
     });
   });
 
+  describe('readonly that changes', () => {
+    it('gets a working editor when it becomes editable', async () => {
+      const wrapper = await mountRT({ readonly: true, modelValue: DOC });
+      await wrapper.setProps({ readonly: false });
+      await flushPromises();
+      expect(wrapper.find('[role="textbox"]').text()).toBe('Hej verden');
+      wrapper.vm.editor!.commands.insertContent('!');
+      expect(wrapper.emitted('update:modelValue')).toHaveLength(1);
+    });
+
+    it('shows the current text and drops the editor when it is locked', async () => {
+      const wrapper = await mountRT({ modelValue: null });
+      const first = wrapper.vm.editor!;
+      await wrapper.setProps({ modelValue: DOC, readonly: true });
+      await flushPromises();
+      expect(wrapper.find('[role="textbox"]').exists()).toBe(false);
+      expect(wrapper.html()).toContain('<strong>');
+      expect(first.isDestroyed).toBe(true);
+
+      await wrapper.setProps({ readonly: false });
+      await flushPromises();
+      expect(wrapper.find('[role="textbox"]').text()).toBe('Hej verden');
+    });
+  });
+
   describe('editable toolbar', () => {
     it('shows the full toolbar by default', async () => {
       const labels = (await mountRT())

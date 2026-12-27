@@ -8,10 +8,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { StepperProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export function GTStepper({
   steps,

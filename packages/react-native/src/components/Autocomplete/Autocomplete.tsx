@@ -10,10 +10,7 @@ import {
 } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { AutocompleteProps, AutocompleteSuggestion } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export function GTAutocomplete({
   value = '',

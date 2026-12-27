@@ -3,10 +3,7 @@ import { Animated, type ViewStyle } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import { TabsContext } from './Tabs';
 import type { TabPanelProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export function GTTabPanel({ id, children }: TabPanelProps) {
   const ctx = useContext(TabsContext);

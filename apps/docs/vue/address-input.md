@@ -85,6 +85,7 @@ pnpm add @grundtone/vue
 | `errorText` | `string` | — | Error message |
 | `placeholder` | `string` | `'Enter an address…'` | Placeholder |
 | `noResultsText` | `string` | `'No addresses found'` | Text when no address matches |
+| `searchErrorText` | `string` | `'Addresses cannot be looked up right now'` | Text when the address service does not answer. The user can still type an address |
 | `required` | `boolean` | `false` | Required field |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `minChars` | `number` | `2` | Min chars before searching |
@@ -130,7 +131,7 @@ For custom integrations, use the composable directly:
 <script setup>
   import { useDawaAutocomplete } from '@grundtone/vue';
 
-  const { query, results, loading, search, clear } = useDawaAutocomplete({
+  const { query, results, loading, error, search, clear } = useDawaAutocomplete({
     type: 'adresse',
     minChars: 2,
     debounce: 250,

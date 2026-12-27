@@ -2,10 +2,7 @@ import React from 'react';
 import { Text, Pressable, type ViewStyle, type TextStyle } from 'react-native';
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import type { BackToTopProps } from './types';
-
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 export function GTBackToTop({
   label,

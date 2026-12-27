@@ -11,11 +11,7 @@ import {
 import { useGrundtoneTheme } from '../../useGrundtoneTheme';
 import { shadowToRN } from '../../shadows';
 import type { CardProps } from './types';
-
-/** Parse rem string to pixel number (base 16) */
-function rem(value: string): number {
-  return parseFloat(value) * 16;
-}
+import { rem } from '../../units';
 
 /**
  * GTCard — content grouping and navigation card driven by Grundtone theme tokens.

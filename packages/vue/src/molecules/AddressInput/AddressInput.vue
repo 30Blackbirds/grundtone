@@ -15,6 +15,7 @@
     errorText: undefined,
     placeholder: 'Enter an address…',
     noResultsText: 'No addresses found',
+    searchErrorText: 'Addresses cannot be looked up right now',
     required: false,
     disabled: false,
     minChars: 2,
@@ -28,7 +29,7 @@
     blur: [event: FocusEvent];
   }>();
 
-  const { results, loading, search, clear } = useDawaAutocomplete({
+  const { results, loading, error, search, clear } = useDawaAutocomplete({
     type: props.type,
     minChars: props.minChars,
     debounce: props.debounce,
@@ -73,7 +74,7 @@
     :disabled="disabled"
     :loading="loading"
     :min-chars="minChars"
-    :no-results-text="noResultsText"
+    :no-results-text="error ? searchErrorText : noResultsText"
     @update:model-value="handleInput"
     @search="handleSearch"
     @select="handleSelect"
