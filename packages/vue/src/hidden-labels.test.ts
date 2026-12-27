@@ -121,6 +121,23 @@ const markup = ([name, props, slots]: Case) =>
     }),
   );
 
+// Parts that scroll what the app puts in them have to hold ITS labels as well.
+const long = () => [
+  h('div', { style: 'height:3000px' }),
+  h('span', { class: 'sr-only', id: 'label' }, names[0]),
+];
+const SCROLLERS: Case[] = [
+  ['GTAppShell', {}, { default: long }],
+  ['GTAppShell', {}, { sidebar: long }],
+  [
+    'GTCard',
+    { variant: 'window', title: names[0], fill: true },
+    { default: long },
+  ],
+  ['GTSplitPane', { label: names[0] }, { start: long }],
+  ['GTSplitPane', { label: names[0] }, { end: long }],
+];
+
 // The coverage run in CI has no browser; the test job has.
 const hasChromium = existsSync(chromium.executablePath());
 if (!hasChromium)
@@ -159,4 +176,29 @@ describe.skipIf(!hasChromium)('a label only for screen readers', () => {
     expect(result.loose).toEqual([]);
     expect(result.pageScrolls).toBe(false);
   });
+
+  it.each(SCROLLERS)(
+    'from the app is held by the part of %s that scrolls %o',
+    async (name, props, slots) => {
+      const html = await renderToString(
+        createSSRApp({
+          render: () => h(grundtone[name] as Component, props, slots),
+        }),
+      );
+      await page.setContent(
+        `<!doctype html><style>${CSS}</style>` +
+          `<div style="height:300px;display:grid">${html}</div>`,
+      );
+      const result = await page.evaluate(() => {
+        const label = document.querySelector<HTMLElement>('#label')!;
+        const holder = label.offsetParent;
+        return {
+          scrolls: !!holder && holder.scrollHeight > holder.clientHeight,
+          pageScrolls:
+            document.documentElement.scrollHeight > window.innerHeight,
+        };
+      });
+      expect(result).toEqual({ scrolls: true, pageScrolls: false });
+    },
+  );
 });

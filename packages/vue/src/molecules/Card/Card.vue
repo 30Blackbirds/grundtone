@@ -253,6 +253,9 @@
       }
 
       > .#{$prefix}-card__content > .#{$prefix}-card__body {
+        // Holds absolute content, such as labels for screen readers: loose, it is
+        // placed against the page and makes that scroll too.
+        position: relative;
         flex: 1 1 0;
         min-height: 0;
         overflow: auto;

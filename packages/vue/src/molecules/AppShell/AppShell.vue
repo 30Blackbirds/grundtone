@@ -158,6 +158,9 @@
     }
 
     &__nav {
+      // Holds absolute content, such as labels for screen readers: loose, it is
+      // placed against the page and makes that scroll too.
+      position: relative;
       block-size: 100%;
       overflow-y: auto;
       padding: tokens.space('md');
@@ -239,6 +242,7 @@
 
     // The single scroll region — sidebar and topbar stay put.
     &__content {
+      position: relative; // as in the sidebar
       flex: 1 1 auto;
       overflow-y: auto;
       padding: tokens.space('lg');

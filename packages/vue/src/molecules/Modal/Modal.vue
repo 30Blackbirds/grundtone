@@ -293,6 +293,9 @@
     }
 
     &__body {
+      // Holds absolute content, such as labels for screen readers: loose, it is
+      // placed against the page and makes that scroll too.
+      position: relative;
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
