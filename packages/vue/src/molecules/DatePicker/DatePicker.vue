@@ -103,11 +103,16 @@
     return checkIsToday(new Date(viewYear.value, viewMonth.value - 1, day));
   }
 
+  function emitDate(d: Date) {
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    emit('update:modelValue', `${d.getFullYear()}-${month}-${day}`);
+  }
+
   function selectDay(day: number) {
     if (isDayDisabled(day)) return;
     const d = new Date(viewYear.value, viewMonth.value - 1, day);
-    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    emit('update:modelValue', iso);
+    emitDate(d);
     returnFocus();
     closeCalendar();
   }
@@ -175,10 +180,7 @@
   function onInputChange(e: Event) {
     const val = (e.target as HTMLInputElement).value;
     const d = parseDate(val);
-    if (d) {
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      emit('update:modelValue', iso);
-    }
+    if (d) emitDate(d);
   }
 
   onBeforeUnmount(() => {
