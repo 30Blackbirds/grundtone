@@ -10,6 +10,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, createScrollLock } from '@grundtone/utils';
   import type { FocusTrap } from '@grundtone/utils';
+  import { useDoubleClickGuard } from '../Modal/doubleClick';
   import { toastElements } from '../Toast/elements';
   import type { DrawerProps } from './types';
 
@@ -37,6 +38,8 @@
     emit('update:open', false);
     emit('close');
   }
+
+  const rememberClick = useDoubleClickGuard(() => props.open);
 
   function handleScrimClick() {
     close();
@@ -94,6 +97,7 @@
       <div
         v-if="open"
         :class="[base, `${base}--${side}`, { [`${base}--modal`]: modal }]"
+        @click.capture="rememberClick"
         @keydown="handleKeydown"
       >
         <div v-if="modal" :class="`${base}__scrim`" @click="handleScrimClick" />

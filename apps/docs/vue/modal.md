@@ -236,6 +236,9 @@ for [every dialog](#dialog-defaults).
 - **Toasts**: while toasts are shown, Tab goes on from the modal to their buttons and back. A toast
   that goes away with focus in it hands focus back to the modal
 - **While closing**: a click during the closing animation reaches the page under the modal
+- **Double-click**: the second click on a button that closes the modal reaches nothing. For half a
+  second after the first, a spot of 24 by 24 px is covered where it was. `GTConfirmDialog`,
+  `GTDrawer` and `GTCommandPalette` do the same
 - **Focus restore**: Focus returns to the trigger element on close
 - **Scroll lock**: Body scroll disabled with scrollbar compensation
 - **Escape**: Closes the modal (standard variant) and stops there, so stacked layers close one at
