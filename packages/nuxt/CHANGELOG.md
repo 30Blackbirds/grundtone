@@ -1,5 +1,25 @@
 # @grundtone/nuxt
 
+## 3.22.0 - 2026-12-27
+
+### Minor Changes
+
+- [#514](https://github.com/30Blackbirds/grundtone/pull/514)
+  [`15f0106`](https://github.com/30Blackbirds/grundtone/commit/15f010671fda83ab4228306122ca16aa44b45b2a)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTOtpInput` has `name`, which sends the
+  whole code with a form as one value, and `required`, which needs every box filled.
+  - A sticky `GTBulkActionBar` in a pane that scrolls by itself inside a `GTModal` is no longer cut
+    off at the bottom.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`15f0106`](https://github.com/30Blackbirds/grundtone/commit/15f010671fda83ab4228306122ca16aa44b45b2a),
+  [`8fdc1b5`](https://github.com/30Blackbirds/grundtone/commit/8fdc1b529745e0c1a9e3348485e693e5832bef49),
+  [`2431dc4`](https://github.com/30Blackbirds/grundtone/commit/2431dc49cea47808814b7174a7ad976a65914638)]:
+  - @grundtone/vue@3.22.0
+  - @grundtone/utils@3.22.0
+
 ## 3.21.0 - 2026-12-27
 
 ### Minor Changes
