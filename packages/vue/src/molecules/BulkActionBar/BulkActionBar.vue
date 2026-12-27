@@ -249,14 +249,13 @@
   }
 
   // Sticky stops at the padding of what scrolls, and the list would show below
-  // the bar. In a modal it goes to the edge.
-  .#{$prefix}-modal__body {
+  // the bar. Directly in a modal it goes to the edge. Set on the bar itself: a
+  // pane inside the modal has its own edge, and must not inherit this one.
+  .#{$prefix}-modal__body > .#{$prefix}-bulk-action-bar--sticky {
     --_bar-edge: var(--space-lg);
 
-    > .#{$prefix}-bulk-action-bar--sticky {
-      margin-inline: calc(-1 * var(--_bar-edge));
-      margin-block-end: calc(-1 * var(--_bar-edge));
-    }
+    margin-inline: calc(-1 * var(--_bar-edge));
+    margin-block-end: calc(-1 * var(--_bar-edge));
   }
 
   // Sliding would lengthen what scrolls around it.

@@ -11,6 +11,10 @@ export interface OtpInputProps {
   errorText?: string;
   /** Accessible name of one box. Default 'Digit {position} of {length}' */
   digitLabel?: (position: number, length: number) => string;
+  /** Name in a form; the whole code is sent under it */
+  name?: string;
+  /** Every box must be filled before the form can be sent */
+  required?: boolean;
   /** Disabled state */
   disabled?: boolean;
   /** HTML id prefix */

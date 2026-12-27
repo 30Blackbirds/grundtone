@@ -14,26 +14,32 @@ const CSS = readFileSync(
   'utf8',
 );
 
-const markup = (width: number, inModal: boolean) =>
+type Place = 'box' | 'modal' | 'pane in a modal';
+
+const markup = (width: number, place: Place) =>
   renderToString(
     createSSRApp({
       render: () =>
         h(
           'div',
-          {
-            id: 'box',
-            class: inModal ? 'gt-modal__body' : '',
-            style: `width:${width}px;height:300px;overflow:auto`,
-          },
-          [
-            h('div', { style: 'height:800px' }),
-            h('div', { id: 'last', style: 'height:20px' }),
-            h(
-              GTBulkActionBar,
-              { position: 'sticky', count: 3, label: '3 selected' },
-              () => h('button', { style: 'flex:none;width:250px' }, 'Delete'),
-            ),
-          ],
+          { class: place === 'pane in a modal' ? 'gt-modal__body' : '' },
+          h(
+            'div',
+            {
+              id: 'box',
+              class: place === 'modal' ? 'gt-modal__body' : '',
+              style: `width:${width}px;height:300px;overflow:auto`,
+            },
+            [
+              h('div', { style: 'height:800px' }),
+              h('div', { id: 'last', style: 'height:20px' }),
+              h(
+                GTBulkActionBar,
+                { position: 'sticky', count: 3, label: '3 selected' },
+                () => h('button', { style: 'flex:none;width:250px' }, 'Delete'),
+              ),
+            ],
+          ),
         ),
     }),
   );
@@ -55,11 +61,9 @@ describe.skipIf(!hasChromium)('a sticky bar in a scrolling box', () => {
     await browser?.close();
   });
 
-  async function measure(width: number, inModal: boolean) {
+  async function measure(width: number, place: Place) {
     const page = await browser.newPage();
-    await page.setContent(
-      `<style>${CSS}</style>${await markup(width, inModal)}`,
-    );
+    await page.setContent(`<style>${CSS}</style>${await markup(width, place)}`);
     const result = await page.evaluate(() => {
       const rect = (s: string) =>
         document.querySelector(s)!.getBoundingClientRect();
@@ -82,13 +86,15 @@ describe.skipIf(!hasChromium)('a sticky bar in a scrolling box', () => {
   }
 
   it.each([
-    [800, false, false],
-    [340, false, true],
-    [340, true, true],
-  ])(
-    'keeps to the bottom edge and covers nothing at %ipx (modal: %s)',
-    async (width, inModal, actionsBelowCount) => {
-      expect(await measure(width, inModal)).toEqual({
+    [800, 'box', false],
+    [340, 'box', true],
+    [340, 'modal', true],
+    [800, 'pane in a modal', false],
+    [340, 'pane in a modal', true],
+  ] as const)(
+    'keeps to the bottom edge and covers nothing at %ipx in a %s',
+    async (width, place, actionsBelowCount) => {
+      expect(await measure(width, place)).toEqual({
         atTop: 0,
         atEnd: 0,
         lastAboveBar: true,
