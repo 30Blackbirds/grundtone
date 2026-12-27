@@ -146,14 +146,14 @@ control, never user-controlled or remote data. Use `name` with a provided regist
 
 ## CSS Classes
 
-Classes use the configurable `$prefix` (default `gt`). See [Component Prefix](/guide/prefix) for customization.
+The names are fixed. See [Component Prefix](/guide/prefix).
 
 | Class | Description |
 | --- | --- |
-| `.{prefix}-icon` | Base styles |
-| `.{prefix}-icon--{size}` | Size modifier |
+| `.gt-icon` | Base styles |
+| `.gt-icon--{size}` | Size modifier |
 
-With the default prefix: `.gt-icon`, `.gt-icon--lg`, etc.
+For example `.gt-icon--lg`.
 
 ## Design System Tokens Used
 

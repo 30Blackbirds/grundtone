@@ -35,7 +35,7 @@ const { light, dark } = createTheme({
 ### Theme
 
 - `createTheme()` - Create light/dark theme configurations
-- `DEFAULT_THEME` - Default theme configuration
+- `defaultTheme` - The light theme with every default
 - Theme presets
 
 ### Types
