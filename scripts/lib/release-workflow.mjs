@@ -57,35 +57,12 @@ function andChain(script) {
  * empty string, so a pin bump that keeps the old names passes every other
  * check here while the action ignores the release command.
  *
- * v2 renamed inputs and outputs (v2.0.0, changesets/action#681). A bump fails
+ * v2 renamed inputs and outputs (v2.0.0, changesets/action#681); `renamed`
+ * lets the message name the new spelling. A bump fails
  * this check until the new SHA's contract is added below: read its action.yml,
  * not the release notes.
  */
 export const CHANGESETS_ACTION_CONTRACTS = {
-  a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d: {
-    version: 'v1.9.0',
-    publishInput: 'publish',
-    inputs: [
-      'github-token',
-      'publish',
-      'version',
-      'cwd',
-      'commit',
-      'title',
-      'setupGitUser',
-      'createGithubReleases',
-      'commitMode',
-      'branch',
-      'prDraft',
-    ],
-    outputs: [
-      'published',
-      'publishedPackages',
-      'hasChangesets',
-      'pullRequestNumber',
-    ],
-    renamed: {},
-  },
   ae32849d5ba541f9ae29e40e22a623bc13562f51: {
     version: 'v2.1.2',
     publishInput: 'publish-script',

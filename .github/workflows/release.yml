@@ -77,7 +77,7 @@ jobs:
       id-token: write # npm OIDC trusted publishing
     outputs:
       published: ${{ steps.changesets.outputs.published }}
-      publishedPackages: ${{ steps.changesets.outputs.publishedPackages }}
+      publishedPackages: ${{ steps.changesets.outputs.published-packages }}
     steps:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -159,20 +159,31 @@ jobs:
       #
       # Bumping the pin: release-workflow.mjs holds each pinned SHA's inputs and
       # outputs (CHANGESETS_ACTION_CONTRACTS) and fails until the new SHA's
-      # action.yml is recorded there. v2 renamed both (publish -> publish-script,
-      # publishedPackages -> published-packages, ...) and also requires
-      # @changesets/cli v3 (riff bcr5y2a63melb4trj4ornnda).
+      # action.yml is recorded there. Keep the action and @changesets/cli on
+      # matching majors: v1 finds published packages by reading `New tag:` lines
+      # in the output, which cli v3 does not print. That pair reported
+      # `published: false` on every release, so email-cdn below never ran. v2
+      # reads the file cli v3 writes to CHANGESETS_OUTPUT instead.
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0 (was a BRANCH, not a tag)
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           # This expects you to have a script called version-packages which runs `changeset version`
-          version: pnpm version-packages
-          publish: pnpm release
-          commit: 'chore(release): version packages'
-          title: 'chore(release): version packages'
+          version-script: pnpm version-packages
+          publish-script: pnpm release
+          commit-message: 'chore(release): version packages'
+          pr-title: 'chore(release): version packages'
+          # Push the version branch with git, as v1 did, not through the API.
+          push-with-git-cli: true
+          # No GitHub releases: the action looks for a changelog heading that is
+          # only the version, and ours carry a date (add-changelog-dates.ts).
+          create-github-releases: false
+          # The next step pushes the tags. The action only warns when a tag push
+          # fails; that step stops the job.
+          push-git-tags: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The action takes its token from the github-token input, which
+          # defaults to this job's token, and passes it to both scripts.
           # Read by assert-osv-ignores-expire.py inside `pnpm release`.
           OSV_EXPECTED: '12'
           # No NPM_TOKEN / NODE_AUTH_TOKEN: publishing goes through GitHub OIDC
@@ -187,12 +198,9 @@ jobs:
           HUSKY: '0'
 
       # Pushes the git tags `changeset publish` created on the runner.
-      # changesets/action only pushes a tag after it reads a `New tag:` line
-      # in the publish output, and @changesets/cli 3 prints `Created git tags.`
-      # instead, so since the upgrade no release tag has reached GitHub. The
-      # checkout fetched every remote tag, so this sends only the new ones
-      # (and nothing when no package was published). The job already holds
-      # contents: write.
+      # The action is told not to (push-git-tags: false above). The checkout
+      # fetched every remote tag, so this sends only the new ones (and nothing
+      # when no package was published). The job already holds contents: write.
       - name: Push release tags
         run: git push origin --tags
 
@@ -205,14 +213,14 @@ jobs:
       - name: Release published, or says why not
         env:
           PUBLISHED: ${{ steps.changesets.outputs.published }}
-          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
-          PULL_REQUEST_NUMBER: ${{ steps.changesets.outputs.pullRequestNumber }}
+          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
+          PULL_REQUEST_NUMBER: ${{ steps.changesets.outputs.pr-number }}
         run: node scripts/assert-release-published.mjs
 
       - name: Generate summary
         if: steps.changesets.outputs.published == 'true'
         env:
-          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
+          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
         run: |
           {
             echo "### Published packages"

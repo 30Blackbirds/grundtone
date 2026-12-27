@@ -132,7 +132,8 @@ const unpublished = describeUnpublished(unpublishedEntries);
 // 🔴 A CLAIMED PUBLISH IS READ BACK, PACKAGE BY PACKAGE (task 1amk32fku63).
 // Release 3.3.0 printed "published 7 package(s)" 2½ and 11 minutes before
 // two of them existed on npm. 20 minutes covers the longest lag measured with
-// room to spare; the job has no timeout of its own (default 360 min).
+// room to spare, and fits in the job's own limit (timeout-minutes: 30, of which
+// everything before this step uses about 2).
 let unconfirmed = [];
 let omitted = [];
 if (process.env.PUBLISHED === 'true') {
