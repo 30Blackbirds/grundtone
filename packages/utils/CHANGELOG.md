@@ -1,5 +1,16 @@
 # @grundtone/utils
 
+## 3.20.0 - 2026-12-27
+
+### Minor Changes
+
+- [#507](https://github.com/30Blackbirds/grundtone/pull/507)
+  [`9534aa7`](https://github.com/30Blackbirds/grundtone/commit/9534aa7ac9e40e94ca09b1ac47c59b2bae791b67)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTOtpInput` takes a whole code from autofill,
+  and its boxes have names and `aria-invalid`. `GTInput` takes `inputmode`. `GTTagInput` tells with
+  `v-model:text` what is typed or refused and not a value yet. `formatDate` and `formatRelativeTime`
+  take `dateStyle`.
+
 ## 3.19.0 - 2026-12-26
 
 ### Minor Changes
