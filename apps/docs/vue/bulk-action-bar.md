@@ -74,8 +74,9 @@ By default the bar lies along the bottom of the window. For a list inside a moda
 write it after the list with `position="sticky"`. It then stays at the bottom of what scrolls around
 it, and covers nothing at the end of the list. Where it is narrow, the actions get a line of their own.
 
-In `GTModal` it reaches the edges when it is written directly in the default slot. In
-a scrolling box of your own, put the padding on the list and not on the box, or the list shows below
+In `GTModal` it reaches the edges when it is written directly in the default slot. In a pane that
+scrolls by itself inside the modal, such as a list beside a folder tree, it stays at the bottom of that
+pane. In a scrolling box of your own, put the padding on the list and not on the box, or the list shows below
 the bar.
 
 ```vue

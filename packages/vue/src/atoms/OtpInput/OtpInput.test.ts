@@ -176,4 +176,54 @@ describe('OtpInput', () => {
       expect(input.attributes('disabled')).toBeDefined();
     });
   });
+
+  describe('in a form', () => {
+    function mountForm(props: Record<string, unknown>) {
+      const form = document.createElement('form');
+      document.body.append(form);
+      mount(OtpInput, {
+        attachTo: form,
+        props: { label: 'Code', length: 4, ...props },
+      });
+      return {
+        sent: () => [...new FormData(form).entries()],
+        valid: () => form.checkValidity(),
+      };
+    }
+
+    it('sends the whole code once, under its name', () => {
+      expect(mountForm({ name: 'code', modelValue: '1234' }).sent()).toEqual([
+        ['code', '1234'],
+      ]);
+    });
+
+    it('sends nothing without a name, or when disabled', () => {
+      expect(mountForm({ modelValue: '1234' }).sent()).toEqual([]);
+      expect(
+        mountForm({ name: 'code', modelValue: '1234', disabled: true }).sent(),
+      ).toEqual([]);
+    });
+
+    it('needs every box filled when required', () => {
+      expect(mountForm({ required: true }).valid()).toBe(false);
+      expect(mountForm({ required: true, modelValue: '123' }).valid()).toBe(
+        false,
+      );
+      expect(mountForm({ required: true, modelValue: '1234' }).valid()).toBe(
+        true,
+      );
+      expect(mountForm({}).valid()).toBe(true);
+    });
+
+    it('tells a screen reader that each box is required', async () => {
+      const wrapper = mount(OtpInput, {
+        attachTo: document.body,
+        props: { label: 'Code', name: 'code', required: true },
+      });
+      wrapper.findAll(`.${BASE}__field`).forEach(box => {
+        expect(box.attributes('aria-required')).toBe('true');
+      });
+      expect(await violations(wrapper.element)).toEqual([]);
+    });
+  });
 });
