@@ -60,6 +60,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTFocusPoint`                    | Image with a focal point set by click or arrow keys             |
 | `GTFolderList`                    | Folders with "All", counts, actions and media drop targets      |
 | `GTIcon`                          | SVG icon renderer                                               |
+| `GTIconButton`                    | Button with only an icon; its required label is the tooltip too |
 | `GTInput`                         | Text input with label, help, error, prefix/suffix               |
 | `GTMediaGrid` / `GTMediaTile`     | Selectable, draggable grid of file tiles (listbox)              |
 | `GTKbd`                           | Keycap for a key combination, platform-aware (⌘ / Ctrl)         |

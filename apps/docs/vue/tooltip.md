@@ -28,6 +28,9 @@ In Nuxt, `GTTooltip` is auto-imported.
 
 ### Hover tooltip (icon descriptions)
 
+For a button with only an icon, use [Icon Button](/vue/icon-button): it has the tooltip and the
+accessible name.
+
 ```vue
 <GTTooltip content="Slet" trigger="hover">
   <GTButton variant="outlined">
@@ -63,7 +66,7 @@ Auto-flips if not enough space in preferred direction.
 
 - **Click**: (?) icon toggles tooltip. Outside click or Escape closes.
 - **Hover**: 300ms delay, shows on hover + focus, hides on leave + blur.
-- **Auto-position**: Flips top↔bottom when near viewport edge.
+- **Auto-position**: Flips top↔bottom when near viewport edge, and moves sideways to stay inside the window.
 
 ## Accessibility
 

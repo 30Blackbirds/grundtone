@@ -59,6 +59,25 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>With an action</h3>
+      <GTButton
+        size="sm"
+        variant="outlined"
+        @click="
+          toast('Deleted the setlist and 2 songs inside it', {
+            duration: 10000,
+            action: {
+              label: 'Undo',
+              onClick: () => toast.success('The setlist is back'),
+            },
+          })
+        "
+      >
+        Delete the setlist
+      </GTButton>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Persistent (no auto-hide)</h3>
       <GTButton
         size="sm"

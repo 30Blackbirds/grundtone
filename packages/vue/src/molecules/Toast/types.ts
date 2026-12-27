@@ -7,6 +7,14 @@ export type ToastPosition =
   | 'bottom-left'
   | 'bottom-center';
 
+/** A button in a toast, such as Undo. */
+export interface ToastAction {
+  /** Text of the button */
+  label: string;
+  /** Called when the button is pressed; the toast then goes away */
+  onClick: () => void;
+}
+
 export interface ToastItem {
   id: string;
   variant: ToastVariant;
@@ -16,6 +24,7 @@ export interface ToastItem {
   duration: number;
   dismissible: boolean;
   closeLabel?: string;
+  action?: ToastAction;
 }
 
 export interface ToastProps {
@@ -31,6 +40,8 @@ export interface ToastProps {
   duration?: number;
   /** Show close button */
   dismissible?: boolean;
+  /** Text of a button in the toast, such as Undo. Emits `action` */
+  actionLabel?: string;
   /** Rich color background */
   rich?: boolean;
   /** Stack index (for stacking transforms) */
@@ -59,4 +70,6 @@ export interface ToastOptions {
   dismissible?: boolean;
   /** Accessible label for this toast's close button. Default 'Close' */
   closeLabel?: string;
+  /** A button in the toast, such as Undo */
+  action?: ToastAction;
 }

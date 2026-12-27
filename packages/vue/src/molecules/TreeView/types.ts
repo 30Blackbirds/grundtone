@@ -37,6 +37,12 @@ export interface TreeViewProps {
   expanded?: readonly TreeId[] | ReadonlySet<TreeId>;
   /** Id of the selected node (v-model:selected) */
   selected?: TreeId | null;
+  /**
+   * What opens and closes a parent. `row`: a click, Enter and Space choose it
+   * and fold it. `chevron`: they only choose it; the chevron and the arrow
+   * keys fold it. Default 'row'
+   */
+  toggleOn?: 'row' | 'chevron';
   /** Accessible name of the tree */
   label?: string;
   /** Screen-reader text for the modified dot */

@@ -13,6 +13,9 @@
   const base = computed(() => `${p.value}-tooltip`);
   const tooltipId = `tooltip-${useId()}`;
 
+  /** Least room between the tooltip and the side of the window, in px. */
+  const EDGE = 8;
+
   const visible = ref(false);
   const actualPosition = ref(props.position);
   const triggerRef = ref<HTMLElement | null>(null);
@@ -34,9 +37,23 @@
     }
   }
 
+  /** How far the tooltip moves sideways to stay inside the window, in px. */
+  const shift = ref(0);
+
+  async function keepInside() {
+    shift.value = 0;
+    await nextTick();
+    const rect = tooltipRef.value?.getBoundingClientRect();
+    if (!rect?.width) return;
+    const start = EDGE - rect.left;
+    const end = document.documentElement.clientWidth - EDGE - rect.right;
+    shift.value = Math.max(start, 0) || Math.min(end, 0);
+  }
+
   function show() {
     computePosition();
     visible.value = true;
+    void keepInside();
     if (props.trigger === 'click') {
       nextTick(() => {
         document.addEventListener('click', onOutsideClick);
@@ -127,6 +144,7 @@
       :id="tooltipId"
       ref="tooltipRef"
       :class="[base, `${base}--${actualPosition}`, `${base}--visible`]"
+      :style="{ '--gt-tooltip-shift': `${shift}px` }"
       role="tooltip"
     >
       <span :class="`${base}__arrow`" />
@@ -174,6 +192,8 @@
   .#{$prefix}-tooltip {
     position: absolute;
     z-index: tokens.z-index('tooltip');
+    // Not the width of the trigger, which can be a single icon.
+    width: max-content;
     max-width: 250px;
     padding: tokens.space('xs') tokens.space('sm');
     background: tokens.color('text');
@@ -206,7 +226,7 @@
 
     &--top {
       bottom: calc(100% + 0.5rem);
-      left: 50%;
+      left: calc(50% + var(--gt-tooltip-shift, 0px));
       transform-origin: bottom center;
       transform: translateX(-50%) scale(0.95);
 
@@ -216,14 +236,14 @@
 
       .#{$prefix}-tooltip__arrow {
         bottom: -0.25rem;
-        left: 50%;
+        left: calc(50% - var(--gt-tooltip-shift, 0px));
         transform: translateX(-50%) rotate(45deg);
       }
     }
 
     &--bottom {
       top: calc(100% + 0.5rem);
-      left: 50%;
+      left: calc(50% + var(--gt-tooltip-shift, 0px));
       transform-origin: top center;
       transform: translateX(-50%) scale(0.95);
 
@@ -233,7 +253,7 @@
 
       .#{$prefix}-tooltip__arrow {
         top: -0.25rem;
-        left: 50%;
+        left: calc(50% - var(--gt-tooltip-shift, 0px));
         transform: translateX(-50%) rotate(45deg);
       }
     }

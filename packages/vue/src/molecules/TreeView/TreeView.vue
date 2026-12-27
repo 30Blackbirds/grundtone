@@ -15,6 +15,7 @@
   const props = withDefaults(defineProps<TreeViewProps>(), {
     expanded: undefined,
     selected: undefined,
+    toggleOn: 'row',
     label: 'Files',
     modifiedLabel: 'modified',
     favouriteLabel: 'favourite',
@@ -83,10 +84,11 @@
     emit('select', node);
   }
 
-  /** Enter, Space and a click: select, and open or close a parent. */
+  /** Enter, Space and a click: select, and fold a parent as `toggleOn` says. */
   function activate(node: TreeNode) {
     select(node);
-    if (isParent(node)) setOpen([node], !isExpanded(node.id));
+    if (props.toggleOn === 'row' && isParent(node))
+      setOpen([node], !isExpanded(node.id));
   }
 
   // ── Roving tab stop ───────────────────────────────────────────────────────

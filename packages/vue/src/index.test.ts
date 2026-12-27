@@ -55,6 +55,7 @@ describe('package entry', () => {
     'GTTreeView',
     'GTSortableList',
     'GTCopyButton',
+    'GTIconButton',
     'GTCopyBox',
     'GTTagInput',
     'useDownload',

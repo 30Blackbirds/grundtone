@@ -369,6 +369,7 @@ export default defineConfig({
             { text: 'Folder List', link: '/vue/folder-list' },
             { text: 'Hero', link: '/vue/hero' },
             { text: 'Icon', link: '/vue/icon' },
+            { text: 'Icon Button', link: '/vue/icon-button' },
             { text: 'Kbd', link: '/vue/kbd' },
             { text: 'Media Grid', link: '/vue/media-grid' },
             { text: 'Menu Bar', link: '/vue/menu-bar' },

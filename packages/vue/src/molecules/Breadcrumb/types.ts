@@ -5,6 +5,11 @@ export interface BreadcrumbItem {
   href?: string;
   /** Vue Router destination (alternative to href for SPA) */
   to?: string | Record<string, unknown>;
+  /**
+   * Makes the item a button that emits `select`, for a path that chooses
+   * something on the same page. `href` and `to` come first.
+   */
+  value?: string | number;
 }
 
 export interface BreadcrumbProps {

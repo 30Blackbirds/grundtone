@@ -71,6 +71,7 @@ export const componentGroups: ComponentGroup[] = [
       ['button', 'Button'],
       ['command-palette', 'Command Palette'],
       ['copy-button', 'Copy Button'],
+      ['icon-button', 'Icon Button'],
       ['menu-bar', 'Menu Bar'],
       ['nav-link', 'Nav Link'],
       ['overflow-menu', 'Overflow Menu'],

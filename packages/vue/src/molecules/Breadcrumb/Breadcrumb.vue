@@ -8,11 +8,19 @@
     ariaLabel: 'Breadcrumb',
   });
 
+  const emit = defineEmits<{
+    /** An item with a `value` was pressed. */
+    select: [item: BreadcrumbItem, index: number];
+  }>();
+
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-breadcrumb`);
 
   function isCurrentPage(item: BreadcrumbItem, index: number): boolean {
-    return index === props.items.length - 1 || (!item.href && !item.to);
+    return (
+      index === props.items.length - 1 ||
+      (!item.href && !item.to && item.value === undefined)
+    );
   }
 </script>
 
@@ -25,10 +33,21 @@
         </span>
 
         <template v-if="isCurrentPage(item, i)">
-          <span :class="`${base}__current`" aria-current="page">
+          <span
+            :class="`${base}__current`"
+            :aria-current="item.value === undefined ? 'page' : 'location'"
+          >
             {{ item.label }}
           </span>
         </template>
+        <button
+          v-else-if="!item.href && !item.to"
+          type="button"
+          :class="[`${base}__link`, `${base}__link--button`]"
+          @click="emit('select', item, i)"
+        >
+          {{ item.label }}
+        </button>
         <template v-else>
           <component
             :is="item.to ? 'router-link' : 'a'"
@@ -76,6 +95,20 @@
       &:hover,
       &:focus-visible {
         text-decoration: underline;
+      }
+    }
+
+    &__link--button {
+      min-height: 1.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: tokens.radius('xs');
+      background: none;
+      font: inherit;
+      cursor: pointer;
+
+      &:focus-visible {
+        @include tokens.focus;
       }
     }
 

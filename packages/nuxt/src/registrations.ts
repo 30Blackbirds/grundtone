@@ -61,6 +61,7 @@ export const COMPONENT_NAMES = [
   'GTFolderList',
   'GTHero',
   'GTIcon',
+  'GTIconButton',
   'GTInput',
   'GTKbd',
   'GTMediaGrid',
