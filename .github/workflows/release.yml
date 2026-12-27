@@ -185,7 +185,7 @@ jobs:
           # The action takes its token from the github-token input, which
           # defaults to this job's token, and passes it to both scripts.
           # Read by assert-osv-ignores-expire.py inside `pnpm release`.
-          OSV_EXPECTED: '12'
+          OSV_EXPECTED: '10'
           # No NPM_TOKEN / NODE_AUTH_TOKEN: publishing goes through GitHub OIDC
           # trusted publishing (id-token: write on this job + a trusted publisher
           # on npmjs per package). An empty NODE_AUTH_TOKEN here would
