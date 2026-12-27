@@ -28,6 +28,14 @@ import { GTOtpInput } from '@grundtone/vue';
 <GTOtpInput v-model="pin" :length="4" label="PIN" />
 ```
 
+## Danish texts
+
+The built-in text is English. Pass a Danish one as a prop:
+
+```vue
+<GTOtpInput label="Kode" :digit-label="(position, length) => `Ciffer ${position} af ${length}`" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -37,6 +45,7 @@ import { GTOtpInput } from '@grundtone/vue';
 | `label` | `string` | — | Label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
+| `digitLabel` | `(position, length) => string` | `'Digit … of …'` | Accessible name of one box |
 | `disabled` | `boolean` | `false` | Disabled |
 | `id` | `string` | auto | HTML `id` prefix of the digit inputs |
 
@@ -53,7 +62,14 @@ import { GTOtpInput } from '@grundtone/vue';
 - **Auto-advance**: typing a digit moves focus to next field
 - **Backspace**: deletes digit and moves focus to previous field
 - **Paste**: distributes pasted code across all fields
+- **Autofill**: a phone or a password manager can write the whole code in one box; it is spread across all
+- **Filled box**: a new digit replaces the one that is there
 - **Numeric only**: non-digit characters filtered
 - `inputmode="numeric"` for numeric keyboard
 - `autocomplete="one-time-code"` for SMS autofill
 - Filled fields get subtle primary background tint
+
+## Accessibility
+
+- The boxes are a group with the label as its name, and each box has its own: "Digit 1 of 6"
+- With `errorText` each box has `aria-invalid`, and the group is described by the error

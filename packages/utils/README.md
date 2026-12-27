@@ -42,7 +42,7 @@ Native (`useStore` in `@grundtone/react-native`):
 
 - `formatCurrency(amount, currency?)` - Format as Danish currency
 - `formatRelativeTime(date, options?)` - `3 days ago`, `in 2 hours`, `now`; the date from seven days
-  away. English unless `locale` says otherwise
+  away. English unless `locale` says otherwise; `dateStyle: 'medium'` writes that date shorter
 - `formatDate(date, options?)` - Format a date in long format (`30. juni 2027`). A bare `YYYY-MM-DD`
   string is a calendar day and is never time-zone shifted. `Date` instances and full ISO timestamps
   are read in `options.timeZone` (default `Europe/Copenhagen`). `locale` picks the language (default

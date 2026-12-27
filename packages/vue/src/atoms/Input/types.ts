@@ -46,6 +46,19 @@ export interface InputProps {
   id?: string;
   /** Autocomplete attribute — recommended for a11y (WCAG 2.1 SC 1.3.5) */
   autocomplete?: string;
+  /**
+   * Keyboard on a phone, without the checks and arrows of a `type`: `numeric`
+   * for a code, `decimal` for an amount
+   */
+  inputmode?:
+    | 'none'
+    | 'text'
+    | 'decimal'
+    | 'numeric'
+    | 'tel'
+    | 'search'
+    | 'email'
+    | 'url';
   /** Maximum character length */
   maxlength?: number;
   /** Prefix text (e.g. "kr.") — aria-hidden, so also describe in label or helpText */

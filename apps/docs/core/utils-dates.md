@@ -15,12 +15,13 @@ Checks on dates held as day, month and year strings (`isValidDate`, `isDateInPas
 
 ### `formatDate(date, options?)`
 
-Formats a date in long format, in Danish unless `locale` says otherwise. `options` is a `FormatDateOptions` object:
+Formats a date, in long format and in Danish unless `options` say otherwise. `options` is a `FormatDateOptions` object:
 
 | Option     | Type     | Default              | Meaning                                                       |
 | ---------- | -------- | -------------------- | ------------------------------------------------------------- |
 | `timeZone` | `string` | `'Europe/Copenhagen'` | IANA time zone used to read the calendar day of an instant    |
 | `locale` | `string` | `'da-DK'` | BCP 47 locale the date is written in |
+| `dateStyle` | `'full' \| 'long' \| 'medium' \| 'short'` | `'long'` | How much is written: `30. juni 2027` or `30. jun. 2027` |
 | `time` | `boolean` | `false` | Add hours and minutes; ignored for a bare `'YYYY-MM-DD'` |
 
 - A bare `'YYYY-MM-DD'` string is a calendar day. It is formatted as it is, whatever the time zone
@@ -33,6 +34,7 @@ formatDate('2027-06-30'); // '30. juni 2027'
 formatDate(new Date('2027-03-01T23:30:00Z')); // '2. marts 2027'
 formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // '1. marts 2027'
 formatDate('2027-06-30', { locale: 'en-GB' }); // '30 June 2027'
+formatDate('2027-06-30', { dateStyle: 'medium' }); // '30. jun. 2027'
 formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30'
 ```
 
@@ -47,6 +49,7 @@ away it writes the date with `formatDate`. `options` is a `FormatRelativeTimeOpt
 | `locale` | `string` | `'en'` | BCP 47 locale of the text and the date |
 | `style` | `'long' \| 'short' \| 'narrow'` | `'long'` | `3 minutes ago`, `3 min. ago` or `3m ago` |
 | `dateAfterDays` | `number` | `7` | From this many days away the date is written; `Infinity` for never |
+| `dateStyle` | `'full' \| 'long' \| 'medium' \| 'short'` | `'long'` | How that date is written |
 | `timeZone` | `string` | `'Europe/Copenhagen'` | Time zone of that date |
 
 ```ts
@@ -56,6 +59,7 @@ formatRelativeTime('2027-06-27T12:00:00Z', { now }); // '3 days ago'
 formatRelativeTime('2027-06-30T14:00:00Z', { now }); // 'in 2 hours'
 formatRelativeTime('2027-06-27T12:00:00Z', { now, locale: 'da-DK' }); // 'for 3 dage siden'
 formatRelativeTime('2027-05-01T12:00:00Z', { now }); // 'May 1, 2027'
+formatRelativeTime('2027-01-01T12:00:00Z', { now, dateStyle: 'medium' }); // 'Jan 1, 2027'
 ```
 
 - It counts whole units that have passed, not calendar days: 47 hours ago is "1 day ago".

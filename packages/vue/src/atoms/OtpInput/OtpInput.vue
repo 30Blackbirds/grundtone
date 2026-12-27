@@ -8,6 +8,8 @@
     modelValue: '',
     length: 6,
     disabled: false,
+    digitLabel: (position: number, length: number) =>
+      `Digit ${position} of ${length}`,
   });
 
   const emit = defineEmits<{
@@ -38,15 +40,30 @@
     if (el) fieldRefs.value[i] = el as HTMLInputElement;
   }
 
-  function updateDigit(index: number, value: string) {
-    const filtered = value.replace(/\D/g, '').slice(0, 1);
-    const arr = [...digits.value];
-    arr[index] = filtered;
-    emit('update:modelValue', arr.join(''));
+  const focusField = (index: number) =>
+    nextTick(() => fieldRefs.value[Math.min(index, props.length - 1)]?.focus());
 
-    if (filtered && index < props.length - 1) {
-      nextTick(() => fieldRefs.value[index + 1]?.focus());
-    }
+  /**
+   * A phone or a password manager writes the whole code in one box, so a box
+   * takes more than one digit and hands them on.
+   */
+  function handleInput(index: number, event: Event) {
+    const input = event.target as HTMLInputElement;
+    const before = digits.value[index]!;
+    let typed = input.value.replace(/\D/g, '');
+    // Typing in a filled box replaces its digit.
+    if (before && typed.length === 2) typed = typed.replace(before, '');
+
+    const start = typed.length >= props.length ? 0 : index;
+    const next = [...digits.value];
+    if (typed) next.splice(start, typed.length, ...typed);
+    else next[index] = '';
+    next.length = props.length;
+
+    // Vue leaves the box alone when its digit is the same as before.
+    input.value = next[index]!;
+    emit('update:modelValue', next.join(''));
+    if (typed) focusField(start + typed.length);
   }
 
   function handleKeydown(e: Event, index: number) {
@@ -56,7 +73,7 @@
       const arr = [...digits.value];
       arr[index - 1] = '';
       emit('update:modelValue', arr.join(''));
-      nextTick(() => fieldRefs.value[index - 1]?.focus());
+      focusField(index - 1);
     }
   }
 
@@ -67,16 +84,13 @@
       .replace(/\D/g, '')
       .slice(0, props.length);
     emit('update:modelValue', pasted);
-    nextTick(() => {
-      const focusIdx = Math.min(pasted.length, props.length - 1);
-      fieldRefs.value[focusIdx]?.focus();
-    });
+    focusField(pasted.length);
   }
 </script>
 
 <template>
   <div :class="`${inputBase}-field`">
-    <label v-if="label" :class="`${inputBase}-label`">
+    <label v-if="label" :for="`${baseId}-0`" :class="`${inputBase}-label`">
       {{ label }}
     </label>
 
@@ -110,11 +124,12 @@
         type="text"
         inputmode="numeric"
         pattern="[0-9]*"
-        maxlength="1"
         :value="digit"
+        :aria-label="digitLabel(i + 1, length)"
+        :aria-invalid="errorText ? 'true' : undefined"
         :disabled="disabled"
         autocomplete="one-time-code"
-        @input="updateDigit(i, ($event.target as HTMLInputElement).value)"
+        @input="handleInput(i, $event)"
         @keydown="handleKeydown($event, i)"
         @paste="handlePaste"
       />

@@ -7,6 +7,11 @@ export interface TagInputProps {
   /** The values (v-model), in the order they were added */
   modelValue?: string[];
   /**
+   * What is in the field and not a value yet (v-model:text): still being typed,
+   * or refused by `validate` or `max`. Do not save while it is not empty
+   */
+  text?: string;
+  /**
    * Checks one value before it is added. Return the error text for a value that
    * is wrong; it then stays in the field. Return nothing for one that is right.
    */

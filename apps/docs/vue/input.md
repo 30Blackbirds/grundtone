@@ -143,6 +143,15 @@ Use `autocomplete` on inputs for personal information to speed up form completio
 <GTInput label="Postal code" autocomplete="postal-code" :char-width="4" />
 ```
 
+### Keyboard on a phone
+
+`inputmode` picks the keyboard and nothing else. For codes and numbers that are not amounts, prefer it
+to `type="number"`, which adds arrows and drops leading zeros.
+
+```vue
+<GTInput label="Code" inputmode="numeric" autocomplete="one-time-code" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -167,6 +176,7 @@ Use `autocomplete` on inputs for personal information to speed up form completio
 | `name` | `string` | — | HTML name attribute |
 | `id` | `string` | auto | HTML id (auto-generated for label association) |
 | `autocomplete` | `string` | — | Autocomplete attribute |
+| `inputmode` | `'numeric' \| 'decimal' \| 'tel' \| 'email' \| …` | — | Keyboard on a phone |
 | `maxlength` | `number` | — | Maximum character length |
 
 ## Events
