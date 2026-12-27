@@ -1,5 +1,23 @@
 # @grundtone/mcp
 
+## 0.5.12 - 2026-12-27
+
+### Patch Changes
+
+- [#512](https://github.com/30Blackbirds/grundtone/pull/512)
+  [`5bbd823`](https://github.com/30Blackbirds/grundtone/commit/5bbd8237697911d405df82310bfb0f6c651c6645)
+  Thanks [@allanasp](https://github.com/allanasp)! - Controls for editors.
+
+  - New `GTIconButton`: a button with only an icon, whose required `label` is its accessible name
+    and its tooltip.
+  - `useToast` takes an `action` (`{ label, onClick }`), a button in the toast such as Undo.
+    `GTToast` has `actionLabel` and emits `action`.
+  - `GTBreadcrumb`: an item with a `value` is a button that emits `select`, for a path that chooses
+    something on the same page. `.breadcrumb__link` also works on a `<button>`.
+  - `GTTreeView` has `toggleOn`: with `chevron`, choosing a row does not open or close it.
+  - `GTTooltip` is as wide as its text, up to 250 px, instead of as narrow as what it sits on, and
+    stays inside the window.
+
 ## 0.5.11 - 2026-12-27
 
 ### Patch Changes
