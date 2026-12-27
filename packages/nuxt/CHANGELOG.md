@@ -1,5 +1,13 @@
 # @grundtone/nuxt
 
+## 3.20.1 - 2026-12-27
+
+### Patch Changes
+
+- Updated dependencies
+  [[`d5e4f78`](https://github.com/30Blackbirds/grundtone/commit/d5e4f78a0cfabf6d7b67fe73c746b65782dcc33d)]:
+  - @grundtone/vue@3.20.1
+
 ## 3.20.0 - 2026-12-27
 
 ### Patch Changes
