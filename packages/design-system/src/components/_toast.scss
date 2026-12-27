@@ -10,6 +10,14 @@
   }
 }
 
+// Stands still for as long: the toast goes away when the animation ends.
+@keyframes toast-countdown-still {
+  from,
+  to {
+    width: 100%;
+  }
+}
+
 @keyframes toast-enter {
   from {
     opacity: 0;
@@ -252,8 +260,7 @@
       animation: none;
     }
     .toast__countdown {
-      animation: none;
-      width: 100%;
+      animation-name: toast-countdown-still;
     }
   }
 

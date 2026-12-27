@@ -163,5 +163,29 @@ describe.skipIf(!hasChromium)(
       );
       expect(await headerHidden(html, c.tableAt), `${c.tableAt}px`).toBe(false);
     });
+
+    it('wraps a value and a label too long for the card', async () => {
+      const long = people[0].fullName.replaceAll(' ', '.').repeat(6);
+      const page = await browser.newPage({
+        viewport: { width: 375, height: 600 },
+      });
+      await page.setContent(
+        `<style>${CSS}</style>` +
+          (await markup({
+            responsive: true,
+            columns: [
+              { key: 'name', label: 'Name' },
+              { key: 'role', label: 'A label with far more words than usual' },
+            ],
+            rows: [{ name: long, role: long }],
+          })),
+      );
+      const widths = await page.$eval('.table-wrapper', el => [
+        el.scrollWidth,
+        el.clientWidth,
+      ]);
+      expect(widths[0]).toBe(widths[1]);
+      await page.close();
+    });
   },
 );
