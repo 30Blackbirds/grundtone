@@ -66,6 +66,17 @@ describe('formatRelativeTime', () => {
     expect(formatRelativeTime(at(-800 * DAY), never)).toBe('2 years ago');
   });
 
+  it('writes the date in the chosen style', () => {
+    const away = { now, dateStyle: 'medium' } as const;
+    expect(formatRelativeTime('2027-01-01T12:00:00Z', away)).toBe(
+      'Jan 1, 2027',
+    );
+    expect(
+      formatRelativeTime('2027-01-01T12:00:00Z', { ...away, locale: 'da-DK' }),
+    ).toBe('1. jan. 2027');
+    expect(formatRelativeTime(at(-DAY), away)).toBe('1 day ago');
+  });
+
   it('reads the date in the time zone', () => {
     const late = '2027-03-01T23:30:00Z';
     expect(formatRelativeTime(late, { now })).toBe('March 2, 2027');

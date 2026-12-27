@@ -255,6 +255,14 @@ describe('Input', () => {
   });
 
   // Maxlength
+  it('passes inputmode, with and without a prefix', () => {
+    for (const prefix of [undefined, 'kr.']) {
+      const wrapper = mount(Input, { props: { inputmode: 'numeric', prefix } });
+      expect(wrapper.get('input').attributes('inputmode')).toBe('numeric');
+    }
+    expect(mount(Input).get('input').attributes('inputmode')).toBeUndefined();
+  });
+
   it('passes maxlength attribute', () => {
     const wrapper = mount(Input, { props: { maxlength: 100 } });
     expect(wrapper.find('input').attributes('maxlength')).toBe('100');

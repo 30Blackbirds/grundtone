@@ -1,4 +1,4 @@
-import { formatDate } from '../utils/format';
+import { formatDate, type FormatDateOptions } from '../utils/format';
 
 /** Options for {@link formatRelativeTime}. */
 export interface FormatRelativeTimeOptions {
@@ -16,6 +16,8 @@ export interface FormatRelativeTimeOptions {
    * Defaults to `7`; `Infinity` never writes the date.
    */
   dateAfterDays?: number;
+  /** How that date is written, as in `formatDate`. Defaults to `'long'`. */
+  dateStyle?: FormatDateOptions['dateStyle'];
   /** IANA time zone of that date, as in `formatDate`. */
   timeZone?: string;
 }
@@ -51,6 +53,7 @@ const UNITS = [
  * formatRelativeTime('2027-06-30T14:00:00Z', { now }); // 'in 2 hours'
  * formatRelativeTime('2027-06-27T12:00:00Z', { now, locale: 'da-DK' }); // 'for 3 dage siden'
  * formatRelativeTime('2027-05-01T12:00:00Z', { now }); // 'May 1, 2027'
+ * formatRelativeTime('2027-01-01T12:00:00Z', { now, dateStyle: 'medium' }); // 'Jan 1, 2027'
  */
 export const formatRelativeTime = (
   date: Date | string,
@@ -61,6 +64,7 @@ export const formatRelativeTime = (
     locale = 'en',
     style = 'long',
     dateAfterDays = 7,
+    dateStyle,
     timeZone,
   } = options;
   const distance = new Date(date).getTime() - new Date(now).getTime();
@@ -68,7 +72,7 @@ export const formatRelativeTime = (
 
   const away = Math.abs(distance);
   if (away >= dateAfterDays * DAY || !('RelativeTimeFormat' in Intl)) {
-    return formatDate(date, { locale, timeZone });
+    return formatDate(date, { locale, timeZone, dateStyle });
   }
 
   const [unit, size] = UNITS.find(([, length]) => away >= length) ?? [

@@ -60,6 +60,20 @@ describe('formatDate', () => {
     expect(formatDate(new Date('2027-06-30T12:00:00Z'))).toBe('30. juni 2027');
   });
 
+  it('writes the date in the chosen style, with or without the time', () => {
+    const medium = { dateStyle: 'medium', locale: 'en-GB' } as const;
+    expect(formatDate('2027-06-30', medium)).toBe('30 Jun 2027');
+    expect(formatDate('2027-06-30', { ...medium, time: true })).toBe(
+      '30 Jun 2027',
+    );
+    expect(
+      formatDate('2027-06-30T12:30:00Z', { ...medium, time: true }),
+    ).toMatch(/^30 Jun 2027,? .*14:30$/);
+    expect(formatDate('2027-06-30', { dateStyle: 'long' })).toBe(
+      formatDate('2027-06-30'),
+    );
+  });
+
   it('writes the date in the given locale', () => {
     const date = '2027-06-30';
     expect(formatDate(date, { locale: 'da-DK' })).toBe(formatDate(date));

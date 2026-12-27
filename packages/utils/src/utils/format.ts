@@ -23,6 +23,12 @@ export interface FormatDateOptions {
   /** BCP 47 locale the date is written in. Defaults to `'da-DK'`. */
   locale?: string;
   /**
+   * How much is written: `'30 June 2027'` (`'long'`), `'30 Jun 2027'`
+   * (`'medium'`), `'30/06/2027'` (`'short'`), or with the weekday (`'full'`).
+   * Defaults to `'long'`.
+   */
+  dateStyle?: Intl.DateTimeFormatOptions['dateStyle'];
+  /**
    * Add the time of day (hours and minutes, in the clock the locale uses).
    * Ignored for bare `YYYY-MM-DD` strings, which have no time.
    */
@@ -50,6 +56,7 @@ const BARE_ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
  * formatDate('2027-06-30'); // '30. juni 2027'
  * formatDate(new Date('2027-03-01T23:30:00Z')); // '2. marts 2027'
  * formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // '1. marts 2027'
+ * formatDate('2027-06-30', { dateStyle: 'medium' }); // '30. jun. 2027'
  * formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30'
  * formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // '30 June 2027 at 14:30'
  */
@@ -72,8 +79,11 @@ export const formatDate = (
   // Intl does not mix a time style with separate date fields. The long date
   // style writes the same date as the fields do.
   const fields: Intl.DateTimeFormatOptions =
-    options.time && !bare
-      ? { dateStyle: 'long', timeStyle: 'short' }
+    options.dateStyle || (options.time && !bare)
+      ? {
+          dateStyle: options.dateStyle ?? 'long',
+          timeStyle: options.time && !bare ? 'short' : undefined,
+        }
       : { year: 'numeric', month: 'long', day: 'numeric' };
   return new Intl.DateTimeFormat(options.locale ?? DEFAULT_LOCALE, {
     ...fields,

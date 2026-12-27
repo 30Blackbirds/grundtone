@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, useId } from 'vue';
+  import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTTag } from '../../atoms/Tag';
   import type { AutocompleteSuggestion } from '../../atoms/Autocomplete/types';
@@ -11,6 +11,7 @@
 
   const props = withDefaults(defineProps<TagInputProps>(), {
     modelValue: () => [],
+    text: undefined,
     validate: undefined,
     max: undefined,
     separator: () => /[,;\t\r\n]+/,
@@ -34,6 +35,7 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: string[]];
+    'update:text': [value: string];
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
@@ -50,9 +52,19 @@
 
   const rootRef = ref<HTMLElement | null>(null);
   const inputRef = ref<HTMLInputElement | null>(null);
-  const text = ref('');
+  const text = ref(props.text ?? '');
   const ownErrors = ref<string[]>([]);
   const status = ref('');
+
+  watch(
+    () => props.text,
+    value => {
+      if (value === undefined || value === text.value) return;
+      text.value = value;
+      ownErrors.value = [];
+    },
+  );
+  watch(text, value => emit('update:text', value));
 
   const errors = computed(() =>
     props.errorText ? [props.errorText] : ownErrors.value,

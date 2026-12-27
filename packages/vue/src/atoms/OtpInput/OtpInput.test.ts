@@ -1,8 +1,37 @@
-import { describe, it, expect } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { afterEach, describe, it, expect } from 'vitest';
+import { nextTick } from 'vue';
+import { enableAutoUnmount, mount } from '@vue/test-utils';
+import { violations } from '../../../test/axe';
 import OtpInput from './OtpInput.vue';
 
 const BASE = 'gt-otp-input';
+
+enableAutoUnmount(afterEach);
+
+/** The field with a v-model that works. */
+function mountModel(props: { modelValue?: string; length?: number } = {}) {
+  const wrapper = mount(OtpInput, {
+    attachTo: document.body,
+    props: {
+      label: 'Code',
+      ...props,
+      'onUpdate:modelValue': (modelValue: string) =>
+        wrapper.setProps({ modelValue }),
+    },
+  });
+  const boxes = wrapper.findAll<HTMLInputElement>('input');
+  return {
+    wrapper,
+    boxes,
+    type: async (index: number, text: string) => {
+      await boxes[index]!.setValue(text);
+      await nextTick();
+    },
+    shown: () => boxes.map(box => box.element.value).join('|'),
+    focused: () =>
+      boxes.findIndex(box => box.element === document.activeElement),
+  };
+}
 
 function mountOtp(props = {}) {
   return mount(OtpInput, { props });
@@ -26,11 +55,73 @@ describe('OtpInput', () => {
     });
   });
 
-  it('all inputs have maxlength="1"', () => {
-    const wrapper = mountOtp();
-    wrapper.findAll('input').forEach(input => {
-      expect(input.attributes('maxlength')).toBe('1');
+  describe('more than one digit in a box, as autofill writes it', () => {
+    it('spreads a whole code, whichever box it is written in', async () => {
+      for (const index of [0, 3]) {
+        const { wrapper, type, shown, focused } = mountModel();
+        await type(index, '123456');
+        expect(wrapper.props('modelValue')).toBe('123456');
+        expect(shown()).toBe('1|2|3|4|5|6');
+        expect(focused()).toBe(5);
+        wrapper.unmount();
+      }
     });
+
+    it('drops what is not a digit and what there is no room for', async () => {
+      const { type, shown } = mountModel({ length: 4 });
+      await type(0, '12 34-56');
+      expect(shown()).toBe('1|2|3|4');
+    });
+
+    it('spreads a part of a code from the box it is written in', async () => {
+      const { type, shown, focused } = mountModel({ modelValue: '1' });
+      await type(1, '234');
+      expect(shown()).toBe('1|2|3|4||');
+      expect(focused()).toBe(4);
+    });
+  });
+
+  it('replaces the digit of a filled box, before or after it', async () => {
+    const { type, shown, focused } = mountModel({ modelValue: '123456' });
+    await type(1, '27');
+    expect(shown()).toBe('1|7|3|4|5|6');
+    expect(focused()).toBe(2);
+    await type(1, '97');
+    expect(shown()).toBe('1|9|3|4|5|6');
+    await type(1, '99');
+    expect(shown()).toBe('1|9|3|4|5|6');
+  });
+
+  it('shows no letter', async () => {
+    const { type, shown } = mountModel();
+    await type(0, 'a');
+    expect(shown()).toBe('|||||');
+  });
+
+  it('names each box, in your words too', () => {
+    const names = (props = {}) =>
+      mountOtp({ length: 2, ...props })
+        .findAll('input')
+        .map(input => input.attributes('aria-label'));
+    expect(names()).toEqual(['Digit 1 of 2', 'Digit 2 of 2']);
+    expect(
+      names({ digitLabel: (n: number, of: number) => `Ciffer ${n} af ${of}` }),
+    ).toEqual(['Ciffer 1 af 2', 'Ciffer 2 af 2']);
+  });
+
+  it('marks the boxes as invalid only with an error', async () => {
+    const wrapper = mountOtp();
+    const invalid = () =>
+      wrapper.findAll('input').map(i => i.attributes('aria-invalid'));
+    expect(new Set(invalid())).toEqual(new Set([undefined]));
+    await wrapper.setProps({ errorText: 'Wrong code' });
+    expect(new Set(invalid())).toEqual(new Set(['true']));
+  });
+
+  it('has no accessibility violations', async () => {
+    const { wrapper } = mountModel({ modelValue: '12' });
+    await wrapper.setProps({ errorText: 'Wrong code' });
+    expect(await violations(wrapper.element)).toEqual([]);
   });
 
   it('has autocomplete="one-time-code"', () => {
