@@ -43,6 +43,24 @@ describe('Vue component docs cover the public API', () => {
   });
 });
 
+describe('the overviews in packages/vue', () => {
+  const names = [
+    ...catalog.components.map(component => component.name),
+    ...readFileSync(
+      resolve(root, 'packages/vue/src/index.ts'),
+      'utf8',
+    ).matchAll(/^export \{ (use\w+)/gm),
+  ].map(name => (typeof name === 'string' ? name : name[1]!));
+
+  it.each(['README.md', 'CLAUDE.md'])('name everything in %s', file => {
+    const text = readFileSync(resolve(root, 'packages/vue', file), 'utf8');
+    const missing = names.filter(
+      name => !new RegExp(`\\b${name}\\b`).test(text),
+    );
+    expect(missing, `add to packages/vue/${file}`).toEqual([]);
+  });
+});
+
 describe('componentGaps', () => {
   const component = (name: string): ComponentDoc => {
     const doc = catalog.components.find(c => c.name === name);

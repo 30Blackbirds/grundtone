@@ -15,7 +15,7 @@ npm install @grundtone/design-system
 
 ## SCSS Token API
 
-Available via `@use '@grundtone/design-system/src/lib.scss' as tokens;`
+Available via `@use '@grundtone/design-system/scss/lib' as tokens;`
 
 ```scss
 // Colors
@@ -65,8 +65,8 @@ colour token.
 
 ## Component CSS Classes
 
-All components use BEM naming. Classes are unprefixed in SCSS source but some use configurable
-prefix in Vue.
+All components use BEM naming. Classes have no prefix here; most Vue components write the same names
+with `gt-`.
 
 | Component     | Base Class       | Modifiers                                                                                                                         |
 | ------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |

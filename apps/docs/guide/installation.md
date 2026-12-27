@@ -131,7 +131,6 @@ export default defineNuxtConfig({
     }),
     components: true,
     composables: true,
-    prefix: 'Grundtone',
   },
 });
 ```
@@ -143,7 +142,7 @@ Components and composables are auto-imported. Grid utilities are included – se
 
 ```vue
 <template>
-  <GrundtoneButton>Click me</GrundtoneButton>
+  <GTButton>Click me</GTButton>
 </template>
 ```
 

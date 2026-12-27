@@ -1,14 +1,13 @@
 export interface GrundtoneConfig {
   /**
-   * Prefix for component names in auto-import contexts (Nuxt).
-   * Also used as CSS class prefix for all components.
+   * Start of the class names that components write, in lower case (`.gt-btn`).
+   *
+   * Leave it at the default unless you write all the component CSS yourself:
+   * the CSS in `@grundtone/vue` is built with `gt-`, and components with
+   * another prefix have no styles. To rename the components in Nuxt, use the
+   * module's own `prefix` option.
    *
    * @default 'GT'
-   *
-   * @example
-   * // Default: <GTButton>, .gt-btn
-   * // Custom:  <KHButton>, .kh-btn
-   * defineGrundtoneConfig({ prefix: 'KH' })
    */
   prefix: string;
 
@@ -40,7 +39,7 @@ let currentConfig: GrundtoneConfig = { ...defaultConfig };
  * import { defineGrundtoneConfig } from '@grundtone/core';
  *
  * defineGrundtoneConfig({
- *   prefix: 'KH', // Components become <KHButton>, CSS becomes .kh-btn
+ *   iconColor: 'var(--color-text-secondary)',
  * });
  */
 export function defineGrundtoneConfig(

@@ -138,14 +138,14 @@ before any component renders.
 | --------------------------------- | ------------------------------------------------------------------- |
 | `defineGrundtoneConfig(config)`   | Sets the config and returns it                                      |
 | `getGrundtoneConfig()`            | The current `GrundtoneConfig`                                       |
-| `getClassPrefix()`                | The prefix in lower case, used for CSS classes                      |
+| `getClassPrefix()`                | The prefix in lower case, as components write it in class names      |
 | `getIconColor()`                  | The default icon colour                                             |
 
 `GrundtoneConfig` has two fields:
 
 | Field       | Type     | Default          | Meaning                                                              |
 | ----------- | -------- | ---------------- | -------------------------------------------------------------------- |
-| `prefix`    | `string` | `'GT'`           | Component prefix (`<GTButton>`); lower-cased for CSS (`.gt-btn`)     |
+| `prefix`    | `string` | `'GT'`           | Start of the class names components write. Leave it: the CSS has `gt-` |
 | `iconColor` | `string` | `'currentColor'` | Default icon colour, any CSS colour value                            |
 
 ```ts
@@ -161,7 +161,8 @@ Each call starts from the defaults and then applies what you pass; it does not a
 call. After a second call `defineGrundtoneConfig({ iconColor: 'var(--color-primary)' })` the prefix is
 back to `'GT'`. Put both fields in one call.
 
-How the prefix reaches components, Nuxt and SCSS is on [Component Prefix](/guide/prefix).
+The built CSS only has `gt-` classes, so another prefix leaves components without styles. To rename the
+components instead, see [Component Prefix](/guide/prefix).
 
 ## Branding
 

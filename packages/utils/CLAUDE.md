@@ -117,7 +117,7 @@ if (!isTypingTarget(e.target) && matchesKeys(e, 'mod+k', isApplePlatform())) ope
 ```typescript
 import { generateId, getSystemThemeMode } from '@grundtone/utils';
 
-generateId('input'); // → 'input-a1b2c3' (unique)
+generateId('input'); // → 'input-1', then 'input-2' (unique on the page)
 getSystemThemeMode(); // → 'light' | 'dark' (from prefers-color-scheme)
 ```
 

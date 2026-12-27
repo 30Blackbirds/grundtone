@@ -1,67 +1,16 @@
 # Component Prefix
 
-All Grundtone components use a configurable prefix for their names and CSS classes. The default prefix is **GT**, giving you components like `<GTButton>` and CSS classes like `.gt-btn`.
+Every Grundtone component starts with **GT**, such as `<GTButton>`, and most of their CSS classes start with
+`gt-`, such as `.gt-btn`. You can rename the components. The classes stay as they are.
 
-## Why a prefix?
+The prefix avoids collisions with other libraries and shows which components belong to the design
+system.
 
-- Avoids naming collisions with other libraries
-- Makes it immediately clear which components belong to your design system
-- When self-hosting, you can rebrand the entire component library with one change
+## Rename the components
 
-## Default behavior
+### Nuxt
 
-Out of the box, no configuration needed:
-
-```vue
-<!-- Vue: import and use with GT prefix -->
-<script setup>
-import { GTButton } from '@grundtone/vue';
-</script>
-<template>
-  <GTButton variant="primary">Submit</GTButton>
-</template>
-```
-
-```vue
-<!-- Nuxt: auto-imported with GT prefix -->
-<template>
-  <GTButton variant="primary">Submit</GTButton>
-</template>
-```
-
-CSS classes use the lowercase prefix:
-
-```html
-<button class="gt-btn gt-btn--primary gt-btn--md">Submit</button>
-```
-
-## Custom prefix
-
-Use `defineGrundtoneConfig()` from `@grundtone/core` to set your own prefix. Call it once at app startup, before any components are rendered.
-
-### Vue 3
-
-```ts
-// main.ts
-import { createApp } from 'vue';
-import { defineGrundtoneConfig } from '@grundtone/core';
-import App from './App.vue';
-
-defineGrundtoneConfig({ prefix: 'KH' });
-
-createApp(App).mount('#app');
-```
-
-Components now use your prefix:
-
-```html
-<!-- Rendered output -->
-<button class="kh-btn kh-btn--primary kh-btn--md">Submit</button>
-```
-
-### Nuxt 3
-
-Configure the prefix in `nuxt.config.ts`:
+Set `prefix` in `nuxt.config.ts`. It changes the names of the auto-imported components:
 
 ```ts
 // nuxt.config.ts
@@ -73,49 +22,41 @@ export default defineNuxtConfig({
 });
 ```
 
-Components are auto-imported with your prefix:
-
 ```vue
 <template>
   <KHButton variant="primary">Submit</KHButton>
 </template>
 ```
 
-### SCSS prefix
+The HTML is the same as before, so the styles still apply:
 
-The CSS class prefix defaults to `'gt'`. To change it when self-hosting, override the SCSS variable in your Vite config:
-
-```ts
-// vite.config.ts
-css: {
-  preprocessorOptions: {
-    scss: {
-      additionalData: `
-        $prefix: 'kh';
-        @use "@grundtone/design-system/scss/lib" as tokens;
-      `,
-    },
-  },
-},
+```html
+<button class="gt-btn gt-btn--primary gt-btn--md">Submit</button>
 ```
 
-## Self-hosting example
+### Vue
 
-When you fork Grundtone for your own organization, change the prefix to match your brand:
+Choose the name where you import the component:
 
-```ts
-// @your-org/core (your fork)
-import { defineGrundtoneConfig } from '@grundtone/core';
+```vue
+<script setup>
+import { GTButton as KHButton } from '@grundtone/vue';
+</script>
 
-defineGrundtoneConfig({ prefix: 'KH' });
+<template>
+  <KHButton variant="primary">Submit</KHButton>
+</template>
 ```
 
-Now every component across your entire application uses your branding:
+## CSS classes keep `gt-`
 
-| Default | Self-hosted |
-| --- | --- |
-| `<GTButton>` | `<KHButton>` |
-| `.gt-btn` | `.kh-btn` |
-| `.gt-btn--primary` | `.kh-btn--primary` |
+::: warning Do not change the class prefix
+`defineGrundtoneConfig({ prefix: 'KH' })` from `@grundtone/core` changes the class names that components
+write, for example to `kh-btn`. The CSS in `@grundtone/vue` is built with `gt-`, so those components lose
+their styles. A Sass variable in your own build cannot change CSS that is already built.
+:::
 
-The prefix flows from `@grundtone/core` through all packages — one config, consistent everywhere.
+Leave that `prefix` at its default unless you write all the component CSS yourself. To change how
+components look, use [the theme](/guide/theme-configuration) and not the class names.
+
+Some components, such as `GTTable`, `GTHero` and `GTCarousel`, have classes without a prefix.
