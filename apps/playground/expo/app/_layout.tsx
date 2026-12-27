@@ -15,7 +15,7 @@ const { light, dark } = createTheme({
 });
 
 function InnerLayout() {
-  const { theme } = useGrundtoneTheme();
+  const { theme, isDark } = useGrundtoneTheme();
 
   return (
     <>
@@ -28,7 +28,7 @@ function InnerLayout() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
-      <StatusBar style="auto" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
     </>
   );
 }

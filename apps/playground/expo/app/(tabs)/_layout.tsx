@@ -19,7 +19,7 @@ export default function TabLayout() {
         options={{
           title: 'Components',
           tabBarIcon: ({ color }) => (
-            <GTIcon name="check" size="md" color={color} />
+            <GTIcon name="check" size="md" color={String(color)} />
           ),
         }}
       />
@@ -28,7 +28,7 @@ export default function TabLayout() {
         options={{
           title: 'Icons',
           tabBarIcon: ({ color }) => (
-            <GTIcon name="search" size="md" color={color} />
+            <GTIcon name="search" size="md" color={String(color)} />
           ),
         }}
       />

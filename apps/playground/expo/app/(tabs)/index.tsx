@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ScrollView, View, Text } from 'react-native';
+import { ScrollView, View, Text, type TextStyle } from 'react-native';
 import {
   GTAccordion,
   GTAccordionItem,
@@ -78,7 +78,7 @@ export default function ComponentsScreen() {
 
   const titleStyle = {
     fontSize: rem(theme.typography.fontSize['2xl']),
-    fontWeight: theme.typography.fontWeight.bold as '700',
+    fontWeight: theme.typography.fontWeight.bold as TextStyle['fontWeight'],
     marginBottom: rem(theme.spacing.xl),
     color: theme.colors.text,
     fontFamily: theme.typography.fontFamily.base,
@@ -86,7 +86,7 @@ export default function ComponentsScreen() {
 
   const headingStyle = {
     fontSize: rem(theme.typography.fontSize.lg),
-    fontWeight: theme.typography.fontWeight.semibold as '600',
+    fontWeight: theme.typography.fontWeight.semibold as TextStyle['fontWeight'],
     marginTop: rem(theme.spacing.xl),
     marginBottom: rem(theme.spacing.md),
     color: theme.colors.text,
@@ -237,68 +237,70 @@ export default function ComponentsScreen() {
           </Text>
         </GTTabPanel>
       </GTTabs>
-      <GTTabs
-        variant="segment"
-        tabs={[
-          { id: 'vue', label: 'Vue' },
-          { id: 'rn', label: 'React Native' },
-        ]}
-        style={{ marginTop: 16 }}
-      >
-        <GTTabPanel id="vue">
-          <Text
-            style={{
-              color: theme.colors.text,
-              fontFamily: theme.typography.fontFamily.base,
-              fontSize: rem(theme.typography.fontSize.sm),
-            }}
-          >
-            Vue 3.
-          </Text>
-        </GTTabPanel>
-        <GTTabPanel id="rn">
-          <Text
-            style={{
-              color: theme.colors.text,
-              fontFamily: theme.typography.fontFamily.base,
-              fontSize: rem(theme.typography.fontSize.sm),
-            }}
-          >
-            React Native.
-          </Text>
-        </GTTabPanel>
-      </GTTabs>
-      <GTTabs
-        variant="pill"
-        tabs={[
-          { id: 'all', label: 'All' },
-          { id: 'atoms', label: 'Atoms' },
-        ]}
-        style={{ marginTop: 16 }}
-      >
-        <GTTabPanel id="all">
-          <Text
-            style={{
-              color: theme.colors.text,
-              fontFamily: theme.typography.fontFamily.base,
-              fontSize: rem(theme.typography.fontSize.sm),
-            }}
-          >
-            All components.
-          </Text>
-        </GTTabPanel>
-        <GTTabPanel id="atoms">
-          <Text
-            style={{
-              color: theme.colors.text,
-              fontFamily: theme.typography.fontFamily.base,
-              fontSize: rem(theme.typography.fontSize.sm),
-            }}
-          >
-            Badge, Button, Input...
-          </Text>
-        </GTTabPanel>
-      </GTTabs>
+      <View style={{ marginTop: 16 }}>
+        <GTTabs
+          variant="segment"
+          tabs={[
+            { id: 'vue', label: 'Vue' },
+            { id: 'rn', label: 'React Native' },
+          ]}
+        >
+          <GTTabPanel id="vue">
+            <Text
+              style={{
+                color: theme.colors.text,
+                fontFamily: theme.typography.fontFamily.base,
+                fontSize: rem(theme.typography.fontSize.sm),
+              }}
+            >
+              Vue 3.
+            </Text>
+          </GTTabPanel>
+          <GTTabPanel id="rn">
+            <Text
+              style={{
+                color: theme.colors.text,
+                fontFamily: theme.typography.fontFamily.base,
+                fontSize: rem(theme.typography.fontSize.sm),
+              }}
+            >
+              React Native.
+            </Text>
+          </GTTabPanel>
+        </GTTabs>
+      </View>
+      <View style={{ marginTop: 16 }}>
+        <GTTabs
+          variant="pill"
+          tabs={[
+            { id: 'all', label: 'All' },
+            { id: 'atoms', label: 'Atoms' },
+          ]}
+        >
+          <GTTabPanel id="all">
+            <Text
+              style={{
+                color: theme.colors.text,
+                fontFamily: theme.typography.fontFamily.base,
+                fontSize: rem(theme.typography.fontSize.sm),
+              }}
+            >
+              All components.
+            </Text>
+          </GTTabPanel>
+          <GTTabPanel id="atoms">
+            <Text
+              style={{
+                color: theme.colors.text,
+                fontFamily: theme.typography.fontFamily.base,
+                fontSize: rem(theme.typography.fontSize.sm),
+              }}
+            >
+              Badge, Button, Input...
+            </Text>
+          </GTTabPanel>
+        </GTTabs>
+      </View>
 
       <Text style={headingStyle}>Address Input</Text>
       <View style={{ zIndex: 20 }}>
