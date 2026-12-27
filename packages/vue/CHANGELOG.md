@@ -1,5 +1,50 @@
 # @grundtone/vue
 
+## 3.23.0 - 2026-12-27
+
+### Minor Changes
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - New component `GTSkeleton`: a placeholder for
+  lines of text, a box or an avatar while content loads.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - With a `GTModal` or modal `GTDrawer` open, Tab
+  also reaches the buttons in toasts. A toast that goes away with focus in it hands focus back to
+  where it came from. `createFocusTrap` takes `also`, elements outside the container that Tab goes
+  through too.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTooltip` can open to the `left` or `right`,
+  also through `tooltipPosition` on `GTIconButton`. It changes side when there is no room.
+
+### Patch Changes
+
+- [#521](https://github.com/30Blackbirds/grundtone/pull/521)
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213)
+  Thanks [@allanasp](https://github.com/allanasp)! - The package guides are correct again. The lists
+  in `@grundtone/vue` name every component and composable, and the guides say that CSS classes keep
+  `gt-` when you rename components.
+
+- [#522](https://github.com/30Blackbirds/grundtone/pull/522)
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)
+  Thanks [@allanasp](https://github.com/allanasp)! - Three fixes. `GTOverflowMenu` keeps the side
+  `align` asks for when there is room, and changes side when the window or a scrolling panel would
+  cut it off. `GTSearchField` fits containers narrower than 27 characters. A click while a `GTModal`
+  or `GTDrawer` closes reaches the page under it.
+- Updated dependencies
+  [[`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213),
+  [`0a2a3d4`](https://github.com/30Blackbirds/grundtone/commit/0a2a3d4a8c16ed186fbc0d0dfd2f696382b9d213),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f),
+  [`65ae26e`](https://github.com/30Blackbirds/grundtone/commit/65ae26eb6594afb90dc3cafccf90e55f340d875f)]:
+  - @grundtone/core@3.23.0
+  - @grundtone/design-system@3.23.0
+  - @grundtone/utils@3.23.0
+
 ## 3.22.1 - 2026-12-27
 
 ### Patch Changes

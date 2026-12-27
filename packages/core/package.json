@@ -1,6 +1,6 @@
 {
   "name": "@grundtone/core",
-  "version": "3.18.2",
+  "version": "3.23.0",
   "description": "Core types and utilities for Grundtone",
   "license": "MIT",
   "private": false,
