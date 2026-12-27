@@ -72,6 +72,11 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+### More tabs than there is room for
+
+A row that is too narrow scrolls sideways. The chosen tab is always scrolled into view: when the row is
+first shown, and when `v-model` changes. Only the row scrolls, not the page.
+
 ### With icons
 
 ```vue
