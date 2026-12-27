@@ -1,5 +1,14 @@
 # @grundtone/vue
 
+## 3.20.1 - 2026-12-27
+
+### Patch Changes
+
+- [#510](https://github.com/30Blackbirds/grundtone/pull/510)
+  [`d5e4f78`](https://github.com/30Blackbirds/grundtone/commit/d5e4f78a0cfabf6d7b67fe73c746b65782dcc33d)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTabs` scrolls its list so that the chosen
+  tab is in view, when it is first shown and when the choice changes.
+
 ## 3.20.0 - 2026-12-27
 
 ### Minor Changes
