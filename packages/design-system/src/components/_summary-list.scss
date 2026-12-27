@@ -47,6 +47,7 @@
   }
 
   &__action {
+    position: relative; // holds the hidden label
     display: inline;
     background: none;
     border: none;

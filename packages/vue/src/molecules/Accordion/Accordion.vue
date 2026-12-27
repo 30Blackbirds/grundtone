@@ -89,6 +89,7 @@
     }
 
     &__item {
+      position: relative; // holds the hidden label
       border-top: 1px solid tokens.color('border-light');
 
       &:last-child {

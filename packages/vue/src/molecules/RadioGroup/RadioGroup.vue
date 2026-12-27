@@ -119,6 +119,7 @@
     }
 
     &__legend {
+      position: relative; // holds the hidden label
       font-size: tokens.font-size('sm');
       font-weight: tokens.font-weight('medium');
       color: tokens.color('text');

@@ -448,6 +448,7 @@
     }
 
     &__retry {
+      position: relative; // holds the hidden label
       flex-shrink: 0;
       padding: tokens.space('xs') tokens.space('sm');
       border: 1px solid tokens.color('border-medium');

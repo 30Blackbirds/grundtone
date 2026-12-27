@@ -216,6 +216,7 @@
   $prefix: 'gt' !default;
 
   .#{$prefix}-countdown {
+    position: relative; // holds the hidden label
     font-variant-numeric: tabular-nums;
   }
 </style>

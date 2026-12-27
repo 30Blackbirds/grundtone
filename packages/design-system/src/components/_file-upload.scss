@@ -199,6 +199,7 @@
   }
 
   &__retry {
+    position: relative; // holds the hidden label
     flex-shrink: 0;
     padding: var(--space-xs) var(--space-sm);
     border: 1px solid var(--color-border-medium);

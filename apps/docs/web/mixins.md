@@ -126,6 +126,10 @@ Visually hidden but available to screen readers.
 .skip-link { @include gt.sr-only; }
 ```
 
+The hidden element is `position: absolute`, so give the element around it
+`position: relative`. Without it, a hidden label far down a scrolling list is
+placed against the page and makes the whole page taller.
+
 ### `sr-only-focusable`
 
 Combine with `sr-only` to make an element visible when focused (e.g. skip links).

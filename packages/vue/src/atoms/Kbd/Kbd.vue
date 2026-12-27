@@ -52,6 +52,7 @@
   $prefix: 'gt' !default;
 
   .#{$prefix}-kbd {
+    position: relative; // holds the hidden label
     display: inline-flex;
     align-items: center;
     vertical-align: baseline;

@@ -817,6 +817,7 @@
       transparent
     );
 
+    position: relative; // holds the hidden label
     container: gt-week-calendar / inline-size;
     display: flex;
     flex-direction: column;
@@ -851,6 +852,7 @@
     }
 
     &__scroller {
+      position: relative; // holds the hidden label
       min-width: 0;
       overflow-x: auto;
       overscroll-behavior-x: contain;

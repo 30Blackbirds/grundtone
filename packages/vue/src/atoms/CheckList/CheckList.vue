@@ -77,6 +77,7 @@
     }
 
     &__item {
+      position: relative; // holds the hidden label
       display: flex;
       align-items: flex-start;
       gap: tokens.space('sm');
