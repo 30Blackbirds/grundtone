@@ -1,5 +1,16 @@
 # @grundtone/design-system
 
+## 3.20.0 - 2026-12-27
+
+### Patch Changes
+
+- [#506](https://github.com/30Blackbirds/grundtone/pull/506)
+  [`c2dc116`](https://github.com/30Blackbirds/grundtone/commit/c2dc116cb1f2a09d120cf8e2b34d5846f1c5f338)
+  Thanks [@allanasp](https://github.com/allanasp)! - A checked and disabled checkbox or radio shows
+  its mark again. `GTSelect` takes `aria-label` when it has no visible label. `GTBulkActionBar` can
+  lie in a modal or a panel with `position="sticky"`. In `GTMediaGrid`, `click-mode="toggle"` lets
+  people pick several files by click or tap, and `enter-mode="only"` makes Enter select one file.
+
 ## 3.18.2 - 2026-12-26
 
 ### Patch Changes

@@ -1,5 +1,29 @@
 # @grundtone/mcp
 
+## 0.5.10 - 2026-12-27
+
+### Patch Changes
+
+- [#507](https://github.com/30Blackbirds/grundtone/pull/507)
+  [`9534aa7`](https://github.com/30Blackbirds/grundtone/commit/9534aa7ac9e40e94ca09b1ac47c59b2bae791b67)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTOtpInput` takes a whole code from autofill,
+  and its boxes have names and `aria-invalid`. `GTInput` takes `inputmode`. `GTTagInput` tells with
+  `v-model:text` what is typed or refused and not a value yet. `formatDate` and `formatRelativeTime`
+  take `dateStyle`.
+
+- [#506](https://github.com/30Blackbirds/grundtone/pull/506)
+  [`c2dc116`](https://github.com/30Blackbirds/grundtone/commit/c2dc116cb1f2a09d120cf8e2b34d5846f1c5f338)
+  Thanks [@allanasp](https://github.com/allanasp)! - A checked and disabled checkbox or radio shows
+  its mark again. `GTSelect` takes `aria-label` when it has no visible label. `GTBulkActionBar` can
+  lie in a modal or a panel with `position="sticky"`. In `GTMediaGrid`, `click-mode="toggle"` lets
+  people pick several files by click or tap, and `enter-mode="only"` makes Enter select one file.
+
+- [#508](https://github.com/30Blackbirds/grundtone/pull/508)
+  [`f81ab5f`](https://github.com/30Blackbirds/grundtone/commit/f81ab5f133201d1cbed50e2408606c34e05143f2)
+  Thanks [@allanasp](https://github.com/allanasp)! - Events in `GTWeekCalendar` take a `color`, for
+  example one per place. It colours the bar in all three views; the dashed outline and the stripes
+  still show the state.
+
 ## 0.5.9 - 2026-12-26
 
 ### Patch Changes
