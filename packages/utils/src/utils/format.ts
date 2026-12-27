@@ -15,9 +15,9 @@ export const formatCurrency = (amount: number, currency = 'DKK'): string => {
 export interface FormatDateOptions {
   /**
    * IANA time zone used to read the calendar day of a `Date` instance or a
-   * full ISO timestamp. Defaults to `'Europe/Copenhagen'` (the library is
-   * Danish-first). Ignored for bare `YYYY-MM-DD` strings, which are calendar
-   * days and are never shifted.
+   * full ISO timestamp. Defaults to the zone of the runtime: the reader's in
+   * a browser, the server's on a server. Ignored for bare `YYYY-MM-DD`
+   * strings, which are calendar days and are never shifted.
    */
   timeZone?: string;
   /** BCP 47 locale the date is written in. Defaults to `'da-DK'`. */
@@ -36,7 +36,6 @@ export interface FormatDateOptions {
 }
 
 const DEFAULT_LOCALE = 'da-DK';
-const DEFAULT_TIME_ZONE = 'Europe/Copenhagen';
 const BARE_ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /**
@@ -47,25 +46,26 @@ const BARE_ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
  *   without any time-zone shift, whatever the process time zone is.
  * - A `Date` or any other date string (e.g. a full ISO timestamp) is an
  *   instant: the calendar day is read in `options.timeZone`, default
- *   `'Europe/Copenhagen'`, summer time included.
+ *   the runtime's own zone, summer time included. Pass it when a server renders
+ *   the date, or the server and the browser can write different days.
  *
  * @throws {RangeError} For a date that cannot be parsed, an unknown time zone or
  *   an invalid locale.
  *
  * @example
  * formatDate('2027-06-30'); // '30. juni 2027'
- * formatDate(new Date('2027-03-01T23:30:00Z')); // '2. marts 2027'
+ * formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'Europe/Copenhagen' }); // '2. marts 2027'
  * formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // '1. marts 2027'
  * formatDate('2027-06-30', { dateStyle: 'medium' }); // '30. jun. 2027'
- * formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30'
- * formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // '30 June 2027 at 14:30'
+ * formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30' in Denmark
+ * formatDate('2027-06-30T12:30:00Z', { time: true, locale: 'en-GB' }); // '30 June 2027 at 14:30' in Denmark
  */
 export const formatDate = (
   date: Date | string,
   options: FormatDateOptions = {},
 ): string => {
   let instant: Date;
-  let timeZone = options.timeZone ?? DEFAULT_TIME_ZONE;
+  let timeZone = options.timeZone;
 
   const bare = typeof date === 'string' ? BARE_ISO_DATE.exec(date) : null;
   if (bare) {

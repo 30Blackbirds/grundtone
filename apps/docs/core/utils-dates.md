@@ -19,7 +19,7 @@ Formats a date, in long format and in Danish unless `options` say otherwise. `op
 
 | Option     | Type     | Default              | Meaning                                                       |
 | ---------- | -------- | -------------------- | ------------------------------------------------------------- |
-| `timeZone` | `string` | `'Europe/Copenhagen'` | IANA time zone used to read the calendar day of an instant    |
+| `timeZone` | `string` | the reader's | IANA time zone used to read the calendar day of an instant    |
 | `locale` | `string` | `'da-DK'` | BCP 47 locale the date is written in |
 | `dateStyle` | `'full' \| 'long' \| 'medium' \| 'short'` | `'long'` | How much is written: `30. juni 2027` or `30. jun. 2027` |
 | `time` | `boolean` | `false` | Add hours and minutes; ignored for a bare `'YYYY-MM-DD'` |
@@ -28,14 +28,17 @@ Formats a date, in long format and in Danish unless `options` say otherwise. `op
   of the process or `timeZone` is.
 - A `Date`, or any other date string such as a full ISO timestamp, is an instant. The calendar day is
   read in `timeZone`.
+- Without `timeZone` the runtime's own zone is used: the reader's in a browser, the server's on a
+  server. Pass it on a page a server renders, or the two can write different dates and times. Pass it
+  too when a time belongs to a place, such as when a concert starts.
 
 ```ts
 formatDate('2027-06-30'); // '30. juni 2027'
-formatDate(new Date('2027-03-01T23:30:00Z')); // '2. marts 2027'
+formatDate('2027-03-01T23:30:00Z', { timeZone: 'Europe/Copenhagen' }); // '2. marts 2027'
 formatDate(new Date('2027-03-01T23:30:00Z'), { timeZone: 'UTC' }); // '1. marts 2027'
 formatDate('2027-06-30', { locale: 'en-GB' }); // '30 June 2027'
 formatDate('2027-06-30', { dateStyle: 'medium' }); // '30. jun. 2027'
-formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30'
+formatDate('2027-06-30T12:30:00Z', { time: true }); // '30. juni 2027 kl. 14.30' for a reader in Denmark
 ```
 
 ### `formatRelativeTime(date, options?)`
@@ -50,7 +53,7 @@ away it writes the date with `formatDate`. `options` is a `FormatRelativeTimeOpt
 | `style` | `'long' \| 'short' \| 'narrow'` | `'long'` | `3 minutes ago`, `3 min. ago` or `3m ago` |
 | `dateAfterDays` | `number` | `7` | From this many days away the date is written; `Infinity` for never |
 | `dateStyle` | `'full' \| 'long' \| 'medium' \| 'short'` | `'long'` | How that date is written |
-| `timeZone` | `string` | `'Europe/Copenhagen'` | Time zone of that date |
+| `timeZone` | `string` | the reader's | Time zone of that date |
 
 ```ts
 const now = '2027-06-30T12:00:00Z';

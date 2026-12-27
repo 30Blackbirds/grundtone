@@ -1,7 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { formatBytes, formatDate, toIsoDate } from './format';
 
 const originalTZ = process.env.TZ;
+
+beforeEach(() => {
+  process.env.TZ = 'UTC';
+});
 
 afterEach(() => {
   if (originalTZ === undefined) delete process.env.TZ;
@@ -36,25 +40,28 @@ describe('formatDate', () => {
     );
   });
 
+  it.each([
+    ['America/New_York', '1. marts 2027'],
+    ['UTC', '1. marts 2027'],
+    ['Europe/Copenhagen', '2. marts 2027'],
+    ['Pacific/Auckland', '2. marts 2027'],
+  ])('reads an instant in the zone of the runtime, %s', (zone, day) => {
+    process.env.TZ = zone;
+    expect(formatDate('2027-03-01T23:30:00Z')).toBe(day);
+    expect(formatDate(new Date('2027-03-01T23:30:00Z'))).toBe(day);
+  });
+
   it.each(processZones)(
-    'uses Europe/Copenhagen by default for a Date in TZ=%s',
+    'reads an instant in the given time zone in TZ=%s',
     zone => {
       process.env.TZ = zone;
-      const d = new Date('2027-03-01T23:30:00Z');
-      expect(formatDate(d)).toBe('2. marts 2027');
-      expect(formatDate(d, { timeZone: 'UTC' })).toBe('1. marts 2027');
+      const at = (timeZone: string) =>
+        formatDate('2027-03-01T23:30:00Z', { timeZone });
+      expect(at('Europe/Copenhagen')).toBe('2. marts 2027');
+      expect(at('UTC')).toBe('1. marts 2027');
+      expect(at('America/New_York')).toBe('1. marts 2027');
     },
   );
-
-  it('applies the time zone to full ISO timestamps', () => {
-    expect(formatDate('2027-03-01T23:30:00Z')).toBe('2. marts 2027');
-    expect(formatDate('2027-03-01T23:30:00Z', { timeZone: 'UTC' })).toBe(
-      '1. marts 2027',
-    );
-    expect(
-      formatDate('2027-03-01T23:30:00Z', { timeZone: 'America/New_York' }),
-    ).toBe('1. marts 2027');
-  });
 
   it('keeps the single-argument signature working', () => {
     expect(formatDate(new Date('2027-06-30T12:00:00Z'))).toBe('30. juni 2027');
@@ -67,7 +74,11 @@ describe('formatDate', () => {
       '30 Jun 2027',
     );
     expect(
-      formatDate('2027-06-30T12:30:00Z', { ...medium, time: true }),
+      formatDate('2027-06-30T12:30:00Z', {
+        ...medium,
+        time: true,
+        timeZone: 'Europe/Copenhagen',
+      }),
     ).toMatch(/^30 Jun 2027,? .*14:30$/);
     expect(formatDate('2027-06-30', { dateStyle: 'long' })).toBe(
       formatDate('2027-06-30'),
@@ -86,19 +97,27 @@ describe('formatDate', () => {
     const summer = '2027-06-30T12:30:00Z';
     const winter = '2027-01-05T07:05:00Z';
 
-    it.each(processZones)('uses Danish time by default in TZ=%s', zone => {
+    it.each([
+      ['Europe/Copenhagen', '14.30', '08.05'],
+      ['UTC', '12.30', '07.05'],
+      ['America/New_York', '08.30', '02.05'],
+    ])('uses the time of the runtime, %s', (zone, inSummer, inWinter) => {
       process.env.TZ = zone;
       expect(formatDate(summer, { time: true })).toBe(
-        '30. juni 2027 kl. 14.30',
+        `30. juni 2027 kl. ${inSummer}`,
       );
       expect(formatDate(new Date(winter), { time: true })).toBe(
-        '5. januar 2027 kl. 08.05',
+        `5. januar 2027 kl. ${inWinter}`,
       );
     });
 
     it('switches between winter and summer time at the right minute', () => {
       const at = (iso: string) =>
-        formatDate(iso, { time: true, locale: 'en-GB' });
+        formatDate(iso, {
+          time: true,
+          locale: 'en-GB',
+          timeZone: 'Europe/Copenhagen',
+        });
       expect(at('2027-03-28T00:59:00Z')).toBe('28 March 2027 at 01:59');
       expect(at('2027-03-28T01:00:00Z')).toBe('28 March 2027 at 03:00');
       expect(at('2027-10-31T00:59:00Z')).toBe('31 October 2027 at 02:59');
