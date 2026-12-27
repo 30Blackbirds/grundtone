@@ -9,6 +9,8 @@ export interface OtpInputProps {
   helpText?: string;
   /** Error message */
   errorText?: string;
+  /** Accessible name of one box. Default 'Digit {position} of {length}' */
+  digitLabel?: (position: number, length: number) => string;
   /** Disabled state */
   disabled?: boolean;
   /** HTML id prefix */

@@ -65,6 +65,20 @@ const check = code =>
 
 `validate` and `max` apply to what is added in the field. Check the whole list again where you save it.
 
+### With a save button
+
+What is refused is not in the value, so a form that saves only the value would leave it out without a
+word. `v-model:text` holds what is in the field and not a value yet. Do not save while it is not empty:
+
+```vue
+<GTTagInput v-model="languages" v-model:text="unsaved" label="Languages" :validate="check" />
+<GTButton @click="unsaved || save()">Save</GTButton>
+```
+
+A click on the button leaves the field first, so text that is right has become a value by then. The
+field shows the error itself, which moves what is below it. Keep the button where it does not move, such
+as in the footer of a modal, or the first click can miss it. Set `unsaved` to `''` to empty the field.
+
 ### Suggestions
 
 ```vue
@@ -98,6 +112,7 @@ The built-in texts are English. Pass Danish ones as props:
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `modelValue` | `string[]` | `[]` | The values (v-model), in order |
+| `text` | `string` | `''` | What is in the field and not a value yet (v-model:text) |
 | `validate` | `(value: string) => string \| undefined` | — | Returns the error text for a wrong value |
 | `max` | `number` | — | The most values the field takes |
 | `separator` | `RegExp` | comma, semicolon, tab, new line | What separates values in typed and pasted text |
@@ -123,6 +138,7 @@ The built-in texts are English. Pass Danish ones as props:
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:modelValue` | `string[]` | A value was added or removed |
+| `update:text` | `string` | What is typed or refused changed; `''` when nothing is left |
 | `focus` | `FocusEvent` | The field was entered |
 | `blur` | `FocusEvent` | The field was left, after what was typed is added |
 

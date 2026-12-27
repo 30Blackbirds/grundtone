@@ -278,6 +278,37 @@ describe('GTTagInput', () => {
     expect(remove('da').element.disabled).toBe(true);
   });
 
+  describe('v-model:text', () => {
+    const last = (wrapper: ReturnType<typeof field>['wrapper']) =>
+      wrapper.emitted<[string]>('update:text')?.at(-1)?.[0];
+
+    it('tells what is typed, and nothing once it is a value', async () => {
+      const { wrapper, input, enter } = field();
+      await input.setValue('d');
+      expect(last(wrapper)).toBe('d');
+      await enter('da');
+      expect(last(wrapper)).toBe('');
+    });
+
+    it('tells what is refused, by validate and by max', async () => {
+      const { wrapper, paste, values } = field({ validate: isCode, max: 2 });
+      await paste('da, english, en, sv');
+      expect(values()).toEqual(['da', 'en']);
+      expect(last(wrapper)).toBe('english, sv');
+    });
+
+    it('takes text from outside, and can be emptied with its error', async () => {
+      const { wrapper, input, enter, error } = field({ validate: isCode });
+      await enter('english');
+      expect(error().exists()).toBe(true);
+      await wrapper.setProps({ text: 'english' });
+      expect(error().exists()).toBe(true);
+      await wrapper.setProps({ text: '' });
+      expect(input.element.value).toBe('');
+      expect(error().exists()).toBe(false);
+    });
+  });
+
   it('puts only the remove buttons and the input in the tab order', () => {
     const { wrapper } = field({ modelValue: ['da', 'en'] });
     expect(wrapper.findAll('[tabindex="0"]')).toHaveLength(0);

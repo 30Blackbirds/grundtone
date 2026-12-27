@@ -17,17 +17,17 @@ Use for entering one-time codes received via SMS, email, or authenticator app. D
   <label class="input-label">Bekræftelseskode</label>
   <div class="otp-input" role="group" aria-label="Bekræftelseskode">
     <input class="otp-input__field" type="text" inputmode="numeric"
-      pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" />
+      pattern="[0-9]*" aria-label="Ciffer 1 af 6" autocomplete="one-time-code" />
     <input class="otp-input__field" type="text" inputmode="numeric"
-      pattern="[0-9]*" maxlength="1" />
+      pattern="[0-9]*" aria-label="Ciffer 2 af 6" />
     <input class="otp-input__field" type="text" inputmode="numeric"
-      pattern="[0-9]*" maxlength="1" />
+      pattern="[0-9]*" aria-label="Ciffer 3 af 6" />
     <input class="otp-input__field" type="text" inputmode="numeric"
-      pattern="[0-9]*" maxlength="1" />
+      pattern="[0-9]*" aria-label="Ciffer 4 af 6" />
     <input class="otp-input__field" type="text" inputmode="numeric"
-      pattern="[0-9]*" maxlength="1" />
+      pattern="[0-9]*" aria-label="Ciffer 5 af 6" />
     <input class="otp-input__field" type="text" inputmode="numeric"
-      pattern="[0-9]*" maxlength="1" />
+      pattern="[0-9]*" aria-label="Ciffer 6 af 6" />
   </div>
 </div>
 ```
@@ -47,8 +47,10 @@ Use for entering one-time codes received via SMS, email, or authenticator app. D
 
 ## Accessibility
 
-- `role="group"` with `aria-label` on container
+- `role="group"` with `aria-label` on container, and an `aria-label` on each field
 - `inputmode="numeric"` for numeric keyboard
-- `autocomplete="one-time-code"` for SMS autofill
+- `autocomplete="one-time-code"` for SMS autofill. It writes the whole code in one field, so leave out
+  `maxlength` and spread the digits in your script
+- `aria-invalid="true"` on each field when the code is wrong
 - Auto-advance on digit entry, backspace returns to previous
 - Paste distributes code across fields
