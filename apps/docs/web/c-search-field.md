@@ -55,7 +55,7 @@ Do not use on very small solutions or single-page sites where search is unnecess
 | `.search-field--md` | Medium size |
 | `.search-field--lg` | Large size |
 | `.search-field--disabled` | Disabled state |
-| `.search-field__input` | Search input (min 27ch) |
+| `.search-field__input` | Search input (min 27ch, less in a narrower container) |
 | `.search-field__button` | Submit button with magnifying glass icon |
 | `.search-field__suggestions` | Optional autocomplete dropdown |
 | `.search-field__suggestion` | Suggestion item |

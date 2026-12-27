@@ -90,3 +90,5 @@ pnpm add @grundtone/vue
 - Escape closes the drawer; in a modal drawer a click on the scrim does too
 - Focus moves into the panel on open and returns to the element that opened it on close
 - A modal drawer traps focus and locks page scroll; a non-modal one does neither
+- Tab goes on from a modal drawer to the buttons of [toasts](/vue/toast) that are shown, and back
+- A click while the drawer slides out reaches the page under it

@@ -379,6 +379,7 @@ export default defineConfig({
             { text: 'Overflow Menu', link: '/vue/overflow-menu' },
             { text: 'Page Header', link: '/vue/page-header' },
             { text: 'Pagination', link: '/vue/pagination' },
+            { text: 'Skeleton', link: '/vue/skeleton' },
             { text: 'Skip Link', link: '/vue/skip-link' },
             { text: 'Sortable List', link: '/vue/sortable-list' },
             { text: 'Spinner', link: '/vue/spinner' },

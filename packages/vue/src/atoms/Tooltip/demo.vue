@@ -28,6 +28,21 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Position left and right</h3>
+      <div class="flex gap-2">
+        <GTTooltip
+          v-for="position in ['left', 'right'] as const"
+          :key="position"
+          :content="`Opens to the ${position}`"
+          :position="position"
+          trigger="hover"
+        >
+          <GTButton variant="outlined" size="sm">{{ position }}</GTButton>
+        </GTTooltip>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Hover tooltip (icons)</h3>
       <div class="flex gap-2">
         <GTTooltip content="Slet" trigger="hover">

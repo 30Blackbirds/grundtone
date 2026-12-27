@@ -230,7 +230,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `items` | `OverflowMenuItem[]` | `[]` | Menu items (ignored when `groups` has entries) |
 | `groups` | `OverflowMenuGroup[]` | — | Grouped items `{ label?, items }[]` |
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
-| `align` | `'left' \| 'right'` | `'right'` | Panel alignment |
+| `align` | `'left' \| 'right'` | `'right'` | Side of the trigger the panel lines up with. When the window, or a panel that scrolls, has no room for it there, it uses the other side |
 | `ariaLabel` | `string` | `'More options'` | Screen reader label for trigger |
 | `dotLabel` | `string` | `'new activity'` | Screen reader text for the dot on an item and on the trigger |
 | `triggerDot` | `boolean` | `false` | Also show the dot on the closed trigger while any item has one |

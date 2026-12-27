@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import type { TooltipProps } from './types';
+  import type { TooltipPosition, TooltipProps } from './types';
 
   const props = withDefaults(defineProps<TooltipProps>(), {
     position: 'top',
@@ -13,11 +13,11 @@
   const base = computed(() => `${p.value}-tooltip`);
   const tooltipId = `tooltip-${useId()}`;
 
-  /** Least room between the tooltip and the side of the window, in px. */
+  /** Least room between the tooltip and the edge of the window, in px. */
   const EDGE = 8;
 
   const visible = ref(false);
-  const actualPosition = ref(props.position);
+  const actualPosition = ref<TooltipPosition>(props.position);
   const triggerRef = ref<HTMLElement | null>(null);
   const tooltipRef = ref<HTMLElement | null>(null);
   let hoverTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -37,17 +37,42 @@
     }
   }
 
-  /** How far the tooltip moves sideways to stay inside the window, in px. */
+  const OPPOSITE = { left: 'right', right: 'left' } as const;
+  const isSide = (position: TooltipPosition): position is 'left' | 'right' =>
+    position === 'left' || position === 'right';
+
+  /** The asked side, else the other, else above or below, by width in px. */
+  function sideWithRoom(side: 'left' | 'right', width: number) {
+    const rect = triggerRef.value!.getBoundingClientRect();
+    const room = {
+      left: rect.left,
+      right: document.documentElement.clientWidth - rect.right,
+    };
+    const needed = width + 2 * EDGE;
+    if (room[side] >= needed) return side;
+    if (room[OPPOSITE[side]] >= needed) return OPPOSITE[side];
+    return rect.top < 80 ? 'bottom' : 'top';
+  }
+
+  /** How far the tooltip moves along its side to stay in the window, in px. */
   const shift = ref(0);
 
   async function keepInside() {
     shift.value = 0;
     await nextTick();
-    const rect = tooltipRef.value?.getBoundingClientRect();
+    let rect = tooltipRef.value?.getBoundingClientRect();
     if (!rect?.width) return;
-    const start = EDGE - rect.left;
-    const end = document.documentElement.clientWidth - EDGE - rect.right;
-    shift.value = Math.max(start, 0) || Math.min(end, 0);
+    if (isSide(props.position)) {
+      actualPosition.value = sideWithRoom(props.position, rect.width);
+      await nextTick();
+      rect = tooltipRef.value?.getBoundingClientRect();
+      if (!rect) return;
+    }
+    const { clientWidth, clientHeight } = document.documentElement;
+    const [from, to, size] = isSide(actualPosition.value)
+      ? [rect.top, rect.bottom, clientHeight]
+      : [rect.left, rect.right, clientWidth];
+    shift.value = Math.max(EDGE - from, 0) || Math.min(size - EDGE - to, 0);
   }
 
   function show() {
@@ -142,6 +167,7 @@
     <div
       v-if="visible"
       :id="tooltipId"
+      :key="actualPosition"
       ref="tooltipRef"
       :class="[base, `${base}--${actualPosition}`, `${base}--visible`]"
       :style="{ '--gt-tooltip-shift': `${shift}px` }"
@@ -255,6 +281,39 @@
         top: -0.25rem;
         left: calc(50% - var(--gt-tooltip-shift, 0px));
         transform: translateX(-50%) rotate(45deg);
+      }
+    }
+
+    &--left,
+    &--right {
+      top: calc(50% + var(--gt-tooltip-shift, 0px));
+      transform: translateY(-50%) scale(0.95);
+
+      &.#{$prefix}-tooltip--visible {
+        transform: translateY(-50%) scale(1);
+      }
+
+      .#{$prefix}-tooltip__arrow {
+        top: calc(50% - var(--gt-tooltip-shift, 0px));
+        transform: translateY(-50%) rotate(45deg);
+      }
+    }
+
+    &--left {
+      right: calc(100% + 0.5rem);
+      transform-origin: center right;
+
+      .#{$prefix}-tooltip__arrow {
+        right: -0.25rem;
+      }
+    }
+
+    &--right {
+      left: calc(100% + 0.5rem);
+      transform-origin: center left;
+
+      .#{$prefix}-tooltip__arrow {
+        left: -0.25rem;
       }
     }
 

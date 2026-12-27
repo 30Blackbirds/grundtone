@@ -74,7 +74,7 @@ export interface OverflowMenuProps {
   groups?: OverflowMenuGroup[];
   /** Trigger label text (optional — icon-only by default) */
   label?: string;
-  /** Panel alignment relative to trigger */
+  /** Side of the trigger the panel lines up with. The other side when there is no room */
   align?: 'left' | 'right';
   /** Accessible label for the trigger. Default 'More options' */
   ariaLabel?: string;

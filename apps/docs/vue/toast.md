@@ -77,7 +77,8 @@ function remove(grid) {
 Give people time to read the text and reach the button: use a longer `duration` than the default five
 seconds, or `0`. The countdown stands still while the pointer or focus is in the toast. A toast must
 not be the only way to do something, since it goes away; keep Undo in a menu or on a shortcut too. The
-button goes away with focus on it, so move focus in `onClick`, for example to what was restored.
+button goes away with focus on it, and focus goes back to where it came from. Move it in `onClick` when
+another place is better, for example what was restored.
 
 ### Persistent (no auto-hide)
 
@@ -153,6 +154,8 @@ toast.dismissAll();
 
 - **Stacking**: 3D scale effect, expand on hover
 - **Countdown bar**: Visual timer, pauses on hover/focus
+- **Keyboard**: with a [modal](/vue/modal) or modal [drawer](/vue/drawer) open, Tab goes from it to the
+  buttons of the toasts and back. A toast that goes away hands focus back to where it came from
 - **Rich colors**: Optional filled backgrounds per variant
 - **WCAG**: Correct aria-live per variant, timing adjustable
 

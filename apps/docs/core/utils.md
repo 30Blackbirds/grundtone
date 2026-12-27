@@ -204,7 +204,7 @@ stop();
 These two helpers need the DOM. Create them in the browser (for example in `onMounted`), not while
 rendering on the server.
 
-### `createFocusTrap(container)`
+### `createFocusTrap(container, options?)`
 
 Keeps `Tab` and `Shift+Tab` inside `container`, for dialogs and drawers. It returns a `FocusTrap`
 with two methods:
@@ -220,6 +220,16 @@ anything with a `tabindex` other than `-1`. Hidden elements are skipped.
 Give the container `tabindex="-1"`. A click on text inside it, or on a button in Safari, then leaves
 focus on the container and not on the page behind it, so `Tab` and `Escape` keep working. It also gets
 the focus when there is nothing else in it to focus.
+
+`options.also` returns elements outside the container that `Tab` goes through too, after the container.
+It is called on every `Tab`, so they can come and go. With several traps active, only the last one with
+`also` shares them:
+
+```ts
+createFocusTrap(dialogElement, {
+  also: () => document.querySelectorAll<HTMLElement>('.toasts'),
+});
+```
 
 ```ts
 const trap = createFocusTrap(dialogElement);

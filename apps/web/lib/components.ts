@@ -52,6 +52,7 @@ export const componentGroups: ComponentGroup[] = [
       ['kbd', 'Kbd'],
       ['media-grid', 'Media Grid'],
       ['meter', 'Meter'],
+      ['skeleton', 'Skeleton'],
       ['sortable-list', 'Sortable List'],
       ['status-lamp', 'Status Lamp'],
       ['summary-list', 'Summary List'],

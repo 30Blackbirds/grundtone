@@ -56,7 +56,7 @@ Attributes go to the button. Keep the label the same, and let `aria-pressed` say
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | As high as a Button of the same size |
 | `disabled` | `boolean` | `false` | Disables the button |
 | `loading` | `boolean` | `false` | Disables the button and shows a spinner |
-| `tooltipPosition` | `'top' \| 'bottom'` | `'top'` | Preferred side of the tooltip |
+| `tooltipPosition` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Preferred side of the tooltip |
 
 Other props of Button (`as`, `rounded`, `raised`) and attributes such as `id`, `class` and
 `aria-expanded` go to the button.

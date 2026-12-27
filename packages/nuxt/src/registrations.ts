@@ -80,6 +80,7 @@ export const COMPONENT_NAMES = [
   'GTRichText',
   'GTSearchField',
   'GTSelect',
+  'GTSkeleton',
   'GTSkipLink',
   'GTSlider',
   'GTSortableList',

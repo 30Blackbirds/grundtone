@@ -12,6 +12,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { createFocusTrap, createScrollLock } from '@grundtone/utils';
   import type { FocusTrap } from '@grundtone/utils';
+  import { toastElements } from '../Toast/elements';
   import { GT_DIALOG_DEFAULTS_KEY } from './dialogDefaults';
   import type { ModalProps } from './types';
 
@@ -107,7 +108,9 @@
 
       window.requestAnimationFrame(() => {
         if (dialogRef.value) {
-          focusTrap = createFocusTrap(dialogRef.value);
+          focusTrap = createFocusTrap(dialogRef.value, {
+            also: toastElements,
+          });
           focusTrap.activate();
           if (props.initialFocus) {
             dialogRef.value
@@ -336,6 +339,11 @@
 
     &__dialog--title-center &__header {
       @include tokens.window-titlebar-centered('.#{$prefix}-modal__title');
+    }
+
+    // Closed, only still fading: a click is for the page under it.
+    &[class*='-leave-active'] {
+      pointer-events: none;
     }
 
     // Vue Transition classes per animation type

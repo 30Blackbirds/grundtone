@@ -363,7 +363,8 @@ describe('mcp catalog', () => {
       expect(exports.get('createFocusTrap')).toMatchObject({
         kind: 'function',
         importPath: '@grundtone/utils',
-        signature: '(container: HTMLElement): FocusTrap',
+        signature:
+          '(container: HTMLElement, options?: FocusTrapOptions): FocusTrap',
       });
       expect(exports.get('useTheme')).toMatchObject({
         kind: 'function',

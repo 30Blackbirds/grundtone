@@ -18,7 +18,8 @@ In Nuxt, `GTSearchField` is auto-imported.
 
 ## When to use
 
-Use when users need to search for content by keyword. Minimum 27 characters wide.
+Use when users need to search for content by keyword. At least 27 characters wide, or the
+full width of a narrower container.
 
 Do not use on single-page sites or where search is unnecessary.
 

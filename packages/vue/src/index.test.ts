@@ -50,6 +50,7 @@ describe('package entry', () => {
     'GTPagination',
     'GTStack',
     'GTMenuBar',
+    'GTSkeleton',
     'GTStatusLamp',
     'GTSplitPane',
     'GTTreeView',

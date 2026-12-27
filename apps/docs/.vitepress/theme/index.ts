@@ -78,6 +78,7 @@ import MediaGridDemo from '../../../../packages/vue/src/molecules/MediaGrid/demo
 import MenuBarDemo from '../../../../packages/vue/src/molecules/MenuBar/demo.vue';
 import SortableListDemo from '../../../../packages/vue/src/molecules/SortableList/demo.vue';
 import WeekCalendarDemo from '../../../../packages/vue/src/molecules/WeekCalendar/demo.vue';
+import SkeletonDemo from '../../../../packages/vue/src/atoms/Skeleton/demo.vue';
 import StatusLampDemo from '../../../../packages/vue/src/atoms/StatusLamp/demo.vue';
 import SplitPaneDemo from '../../../../packages/vue/src/molecules/SplitPane/demo.vue';
 import TreeViewDemo from '../../../../packages/vue/src/molecules/TreeView/demo.vue';
@@ -178,6 +179,7 @@ export default {
     app.component('MenuBarDemo', MenuBarDemo);
     app.component('SortableListDemo', SortableListDemo);
     app.component('WeekCalendarDemo', WeekCalendarDemo);
+    app.component('SkeletonDemo', SkeletonDemo);
     app.component('StatusLampDemo', StatusLampDemo);
     app.component('SplitPaneDemo', SplitPaneDemo);
     app.component('TreeViewDemo', TreeViewDemo);
