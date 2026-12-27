@@ -21,36 +21,6 @@
 # den ene, skal den anden med.
 
 [[IgnoredVulns]]
-id = "GHSA-5p2g-fcmc-qvqq"
-ignoreUntil = 2027-01-28T00:00:00Z
-reason = """
-image-size DoS in the ICNS parser. A fix exists in the 2.x line
-(>= 2.0.3). The lockfile holds image-size 1.2.1, and the 1.x line will not be
-patched; moving to 2.x is a major-version change with API changes for its
-consumer. Reachable only through apps/playground/expo -> expo -> @expo/metro
--> metro: a playground that is never shipped and only parses images committed
-to this repository. The date is a forced re-check, not the exit condition: the
-accept falls away when (a) metro moves to image-size >= 2.0.3 (or 1.x gets a
-patch), OR (b) the expo playground is removed.
-Re-checked 2026-11-27: OSV and GitHub both list 2.0.3 as fixed; lockfile still
-image-size 1.2.1 only via metro. Renewed 30 days, to 2026-12-30.
-Re-checked 2026-12-23: OSV and GitHub still list 2.0.3 as the only fix; the lockfile still
-holds image-size 1.2.1 only via metro. Renewed by the maintainer to 2027-01-28.
-"""
-
-[[IgnoredVulns]]
-id = "GHSA-w3rx-r6r6-pgpr"
-ignoreUntil = 2027-01-28T00:00:00Z
-reason = """
-Same package and same reachability as GHSA-5p2g-fcmc-qvqq, but the JXL/HEIF
-parser. Fixed in 2.x (>= 2.0.3), not on the 1.x line the lockfile holds; only
-reachable through the expo playground. Same exit condition.
-Re-checked 2026-11-27: unchanged. Renewed 30 days, to 2026-12-30.
-Re-checked 2026-12-23: OSV record unchanged, the 3.x range still has no upper bound; GitHub's
-advisory unchanged; the lockfile holds only nuxt 4.6.4, the patched release. Renewed by the maintainer to 2027-01-28.
-"""
-
-[[IgnoredVulns]]
 id = "GHSA-vjh5-4x84-xrqp"
 ignoreUntil = 2027-01-28T00:00:00Z
 reason = """

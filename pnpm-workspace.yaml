@@ -45,7 +45,7 @@ overrides:
   # them into the single effective set downgrades react-native 0.87.1 -> 0.81.5
   # and drags a whole jest-preset chain in (64 packages out, 52 in). A pin
   # nobody has been running for months is not a floor we can raise silently;
-  # the expo playground declares 0.87.1 itself.
+  # the expo playground declares the version that its Expo release asks for.
   '@eslint/plugin-kit@<0.3.4': '>=0.3.4'
   '@octokit/plugin-paginate-rest@>=1.0.0 <9.2.2': '>=9.2.2'
   '@octokit/request-error@>=1.0.0 <5.1.1': '>=5.1.1'
@@ -126,7 +126,6 @@ overrides:
   html-minifier: 'npm:html-minifier-terser@^7.2.0'
   js-cookie: '>=3.0.7'
   defu: '>=6.1.5'
-  '@xmldom/xmldom': '>=0.8.13'
   simple-git: '>=3.36.0'
   fast-uri: '>=4.1.3 <5'
   devalue: '>=5.9.3 <6'
@@ -174,7 +173,10 @@ overrides:
   # GHSA-27r3-jxmh-p828 (high). Transitive via packages/mcp >
   # @modelcontextprotocol/sdk > express. Patched 2.4.0, bounded to 2.x.
   'body-parser@>=2.0.0 <2.4.0': '^2.4.0'
-  '@xmldom/xmldom@<0.9.12': '>=0.9.12'
+  # Both lines are patched. Expo reads plist files with 0.8 and cannot use 0.9:
+  # its parser call has no mime type, which 0.9 rejects.
+  '@xmldom/xmldom@<0.8.15': '^0.8.15'
+  '@xmldom/xmldom@>=0.9.0 <0.9.12': '^0.9.12'
   'decode-uri-component@<0.5.1': '>=0.5.1 <0.6'
   '@humanfs/node@<0.16.8': '>=0.16.8'
   'js-yaml@<3.15.2': '^3.15.2'
@@ -240,29 +242,6 @@ auditConfig:
     # GHSA-vfj7-8cjw-p6xm stood here until GitHub withdrew it on 2026-10-23.
     # happy-dom GHSA-834v stood here until @tiptap/html 3.32.2 allowed happy-dom
     # ^21.0.4; packages/vue now declares it.)
-    # GHSA-5p2g-fcmc-qvqq · GHSA-w3rx-r6r6-pgpr — image-size DoS in the ICNS
-    # and JXL/HEIF parsers. A fix exists in the 2.x line (>= 2.0.3). The
-    # lockfile holds image-size 1.2.1, and the 1.x line will not be patched.
-    # Moving it to 2.x is a major-version change with API changes for its
-    # consumer, so it is not done as an override here.
-    #
-    # Reachability: only through apps/playground/expo -> expo -> @expo/metro
-    # -> metro. A playground that is never shipped and only parses images that
-    # are committed to this repository.
-    #
-    # 🔴 EXIT: falls away when (a) metro moves to image-size >= 2.0.3 (or 1.x
-    # gets a patch), OR (b) the expo playground is removed.
-    #
-    # 🔴 DEADLINE: 2027-01-28T00:00:00Z. It is set in `osv-scanner.toml`
-    # (`ignoreUntil` on both GHSAs) and enforced by
-    # `.github/scripts/assert-osv-ignores-expire.py` as its own job, and
-    # osv-scanner enforces it too (measured 2026-10-22, see osv-scanner.toml's
-    # header). `scripts/assert-vuln-accepts-in-sync.mjs` binds the two lists, so
-    # when the deadline passes, CI fails the accept HERE as well. This list has
-    # no expiry of its own; the forced re-check lives in the other file.
-    # If you change the date, change it in BOTH places.
-    - GHSA-5p2g-fcmc-qvqq
-    - GHSA-w3rx-r6r6-pgpr
     # GHSA-vjh5-4x84-xrqp — a FALSE POSITIVE in OSV's data on nuxt /
     # @nuxt/nitro-server 4.6.2 (OSV dropped the `< 4.0.0` bound on the unpatched
     # 3.x range; GitHub's advisory, which `pnpm audit` reads, is correct). Listed
