@@ -53,6 +53,11 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.4",
+    "expo": "~58.1.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-svg": "15.16.0",
     "tsup": "^9.0.0",
     "typescript": "^5.0.0"
   }
