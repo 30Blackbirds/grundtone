@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, provide, watch } from 'vue';
+  import { computed, nextTick, onMounted, ref, provide, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../../atoms/Icon';
   import type { TabItem, TabsProps } from './types';
@@ -42,6 +42,32 @@
       choice++;
       activeTab.value = val;
     },
+  );
+
+  const listRef = ref<HTMLElement | null>(null);
+
+  /**
+   * Scrolls the list, when it does not show all of the chosen tab. Never the
+   * page, as `scrollIntoView` would.
+   */
+  function showActiveTab() {
+    const list = listRef.value;
+    const tab = list?.querySelector('[aria-selected="true"]');
+    if (!list || !tab) return;
+    const box = list.getBoundingClientRect();
+    const { left, right, top, bottom } = tab.getBoundingClientRect();
+    list.scrollLeft +=
+      Math.min(left - box.left, 0) || Math.max(right - box.right, 0);
+    list.scrollTop +=
+      Math.min(top - box.top, 0) || Math.max(bottom - box.bottom, 0);
+  }
+
+  onMounted(showActiveTab);
+  // The tab can also come after its id, when the tabs are loaded.
+  watch(
+    [activeTab, () => props.tabs.some(({ id }) => id === activeTab.value)],
+    showActiveTab,
+    { flush: 'post' },
   );
 
   const slideDirection = ref<'left' | 'right'>('right');
@@ -114,6 +140,7 @@
     ]"
   >
     <div
+      ref="listRef"
       :class="`${base}__list`"
       role="tablist"
       :aria-label="ariaLabel"
