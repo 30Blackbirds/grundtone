@@ -263,6 +263,9 @@
     }
 
     &__pane {
+      // Holds absolute content, such as labels for screen readers: loose, it is
+      // placed against the page and makes that scroll too.
+      position: relative;
       min-width: 0;
       min-height: 0;
       overflow: auto;
@@ -288,6 +291,7 @@
 
     &__divider {
       position: relative;
+      z-index: 1; // its focus ring stays above the panes
       flex: 0 0 var(--gt-split-pane-divider);
       touch-action: none;
       cursor: col-resize;
