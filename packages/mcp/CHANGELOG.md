@@ -1,5 +1,17 @@
 # @grundtone/mcp
 
+## 0.5.14 - 2026-12-27
+
+### Patch Changes
+
+- [#518](https://github.com/30Blackbirds/grundtone/pull/518)
+  [`f504dd5`](https://github.com/30Blackbirds/grundtone/commit/f504dd54106871c59eb07fa1044ac1581c53d8fa)
+  Thanks [@allanasp](https://github.com/allanasp)! - A long list no longer makes the whole page
+  scroll because of labels that only screen readers get. The label is now held by its component in
+  GTStatusLamp, GTCheckList, GTCountdown, GTFileUpload, GTKbd, GTSpinner, GTAccordion,
+  GTCheckboxGroup, GTNavLink, GTSummaryList, GTTable, GTTagInput and GTWeekCalendar, and in the same
+  design-system classes.
+
 ## 0.5.13 - 2026-12-27
 
 ### Patch Changes
