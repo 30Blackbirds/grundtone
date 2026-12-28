@@ -9,13 +9,19 @@ const ON_FRAME = /^(class|style|hidden|inert|data-.*|on[A-Z].*)$/;
  *
  * The component must set `inheritAttrs: false`. These are functions to call in
  * the template and not computed: Vue does not track attributes added later.
+ *
+ * @param alsoOnFrame Names that belong to the frame in this component too.
  */
-export function useControlAttrs() {
+export function useControlAttrs(
+  alsoOnFrame: (name: string) => boolean = () => false,
+) {
   const attrs = useAttrs();
 
   const pick = (frame: boolean) =>
     Object.fromEntries(
-      Object.entries(attrs).filter(([name]) => ON_FRAME.test(name) === frame),
+      Object.entries(attrs).filter(
+        ([name]) => (ON_FRAME.test(name) || alsoOnFrame(name)) === frame,
+      ),
     );
 
   return {

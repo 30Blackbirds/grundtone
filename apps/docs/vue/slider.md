@@ -73,6 +73,22 @@ const price = ref<[number, number]>([200, 800]);
 </template>
 ```
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `autofocus`, `aria-describedby` and `aria-valuetext`, go to the
+thumb, which is what takes focus. `id`, `class`, `style`, `hidden`, `inert`, `data-*` and event
+listeners stay on the element around the slider. `form` goes to the inputs that send the value.
+
+```vue
+<GTSlider v-model="volume" aria-label="Volume" :aria-valuetext="`${volume} percent`" />
+```
+
+With `range` both thumbs get them, except what has to tell the two apart:
+
+- `aria-label` is used in place of `label`, so the thumbs are called "Price minimum" and "Price maximum".
+- `aria-labelledby` names the slider as a group.
+- `aria-valuetext` has no effect.
+
 ---
 
 ## CSS classes

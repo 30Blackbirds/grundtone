@@ -23,10 +23,12 @@ value, e.g. `removeLabel`, `counterText`). `locale` (default `en`): `GTDatePicke
 
 ## Attributes on fields
 
-On `GTInput`, `GTTextarea`, `GTSelect`, `GTPasswordInput`, `GTAutocomplete` (and `GTAddressInput`)
-and `GTCheckbox`, attributes that are not props (`pattern`, `form`, `aria-*`) go to the control.
-`class`, `style`, `hidden`, `inert`, `data-*` and listeners stay on the frame. New fields with one
-control: `inheritAttrs: false` and `useControlAttrs`, and a row in `field-attributes.test.ts`.
+On `GTInput`, `GTTextarea`, `GTSelect`, `GTPasswordInput`, `GTAutocomplete` (and `GTAddressInput`),
+`GTCheckbox`, `GTToggle`, `GTSearchField` and `GTSlider`, attributes that are not props (`pattern`,
+`form`, `aria-*`) go to the control. `class`, `style`, `hidden`, `inert`, `data-*` and listeners
+stay on the frame. New fields with one control: `inheritAttrs: false` and `useControlAttrs`, and a
+row in `field-attributes.test.ts`. A search field also keeps `action` and the landmark's name on its
+form; a slider keeps `id` on its frame.
 
 ## Components
 

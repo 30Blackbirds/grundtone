@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { computed, useId } from 'vue';
+  import { computed, useAttrs, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { ToggleProps } from './types';
 
   const props = withDefaults(defineProps<ToggleProps>(), {
@@ -14,6 +15,11 @@
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const formId = () => attrs.form as string | undefined;
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-toggle`);
@@ -31,18 +37,22 @@
 </script>
 
 <template>
-  <div :class="[`${base}-field`, { [`${base}-field--message`]: !!descId }]">
+  <div
+    :class="[`${base}-field`, { [`${base}-field--message`]: !!descId }]"
+    v-bind="frameAttrs()"
+  >
     <label v-if="label" :for="toggleId" :class="`${base}-label`">
       {{ label }}
     </label>
     <button
+      v-bind="controlAttrs()"
       :id="toggleId"
       type="button"
       role="switch"
       :name="name"
       :aria-checked="!!modelValue"
       :aria-invalid="errorText ? true : undefined"
-      :aria-describedby="descId"
+      :aria-describedby="describedBy(descId)"
       :class="[
         base,
         `${base}--${size}`,
@@ -71,7 +81,8 @@
       v-if="name && modelValue"
       type="hidden"
       :name="name"
-      value="on"
+      :value="attrs.value ?? 'on'"
+      :form="formId()"
       :disabled="disabled"
     />
   </div>
