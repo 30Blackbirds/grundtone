@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
+  import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { AutocompleteSuggestion } from '../Autocomplete/types';
   import type { TextareaProps } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
@@ -34,16 +35,8 @@
     suggestion?: (props: { suggestion: AutocompleteSuggestion }) => unknown;
   }>();
 
-  // Attributes describe the text area and go to it. What is about the whole
-  // field stays on the frame; listeners there hear what bubbles up.
   defineOptions({ inheritAttrs: false });
-  const attrs = useAttrs();
-  const onFrame = (name: string) =>
-    /^(class|style|hidden|inert|data-.*|on[A-Z].*)$/.test(name);
-  const pickAttrs = (frame: boolean) =>
-    Object.fromEntries(
-      Object.entries(attrs).filter(([name]) => onFrame(name) === frame),
-    );
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-input`); // reuse input-field pattern
@@ -54,12 +47,6 @@
   const textareaId = computed(() => props.id ?? autoId);
   const descriptionId = computed(() =>
     props.errorText || props.helpText ? `${textareaId.value}-desc` : undefined,
-  );
-  const describedBy = computed(
-    () =>
-      [descriptionId.value, attrs['aria-describedby']]
-        .filter(Boolean)
-        .join(' ') || undefined,
   );
 
   const charsRemaining = computed(() => {
@@ -181,9 +168,8 @@
   }
 
   // A text area may not be a `combobox`; as a text box it can have a list.
-  // Not computed: Vue does not track attributes that are added later.
-  const controlAttrs = () => ({
-    ...pickAttrs(false),
+  const textareaAttrs = () => ({
+    ...controlAttrs(),
     ...(props.suggestions && {
       'aria-autocomplete': 'list' as const,
       'aria-haspopup': 'listbox' as const,
@@ -198,7 +184,7 @@
 <template>
   <div
     :class="[`${base}-field`, { [`${base}-field--block`]: block }]"
-    v-bind="pickAttrs(true)"
+    v-bind="frameAttrs()"
   >
     <!-- Label -->
     <label v-if="label" :for="textareaId" :class="`${base}-label`">
@@ -227,7 +213,7 @@
 
     <!-- Textarea -->
     <textarea
-      v-bind="controlAttrs()"
+      v-bind="textareaAttrs()"
       ref="textareaRef"
       :id="textareaId"
       :class="[
@@ -246,7 +232,7 @@
       :name="name"
       :rows="rows"
       :aria-invalid="!!errorText || isOverLimit"
-      :aria-describedby="describedBy"
+      :aria-describedby="describedBy(descriptionId)"
       :aria-required="required"
       @input="handleInput"
       @keydown="handleKeydown"

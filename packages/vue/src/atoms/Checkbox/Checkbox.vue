@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { CheckboxProps } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
 
@@ -15,6 +16,9 @@
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-choice`);
@@ -44,8 +48,11 @@
       },
     ]"
     :for="inputId"
+    v-bind="frameAttrs()"
   >
     <input
+      :aria-labelledby="errorText && label ? labelId : undefined"
+      v-bind="controlAttrs()"
       :id="inputId"
       :class="`${base}__input`"
       type="checkbox"
@@ -54,8 +61,7 @@
       :name="name"
       :required="required"
       :aria-invalid="errorText ? true : undefined"
-      :aria-labelledby="errorText && label ? labelId : undefined"
-      :aria-describedby="errorText ? errorId : undefined"
+      :aria-describedby="describedBy(errorText ? errorId : undefined)"
       @change="handleChange"
       @focus="emit('focus', $event)"
       @blur="emit('blur', $event)"

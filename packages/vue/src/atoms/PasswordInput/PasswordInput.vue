@@ -2,6 +2,7 @@
   import { computed, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../Icon';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { PasswordInputProps } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
@@ -23,6 +24,9 @@
   }>();
 
   const { onFocusin, onFocusout } = useControlFocus(emit);
+
+  defineOptions({ inheritAttrs: false });
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const inputBase = computed(() => `${p.value}-input`);
@@ -47,6 +51,7 @@
 <template>
   <div
     :class="`${inputBase}-field`"
+    v-bind="frameAttrs()"
     @focusin="onFocusin"
     @focusout="onFocusout"
   >
@@ -66,6 +71,9 @@
          the field. -->
     <div :class="base" tabindex="-1">
       <input
+        spellcheck="false"
+        autocapitalize="off"
+        v-bind="controlAttrs()"
         :id="inputId"
         :type="showPassword ? 'text' : 'password'"
         :class="[
@@ -78,10 +86,8 @@
         :required="required"
         :name="name"
         :autocomplete="autocomplete"
-        spellcheck="false"
-        autocapitalize="off"
         :aria-invalid="!!errorText"
-        :aria-describedby="descId"
+        :aria-describedby="describedBy(descId)"
         :aria-required="required"
         @input="handleInput"
       />

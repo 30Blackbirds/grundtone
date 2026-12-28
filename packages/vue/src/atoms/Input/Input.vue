@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { InputProps } from './types';
   import { RequiredMark } from './RequiredMark';
 
@@ -25,6 +26,9 @@
     blur: [event: FocusEvent];
   }>();
 
+  defineOptions({ inheritAttrs: false });
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-input`);
 
@@ -47,7 +51,8 @@
   }
 
   // The same field with and without a prefix or suffix around it.
-  const control = computed(() => ({
+  const control = () => ({
+    ...controlAttrs(),
     id: inputId.value,
     type: props.type,
     class: [
@@ -73,16 +78,19 @@
     inputmode: props.inputmode,
     maxlength: props.maxlength,
     'aria-invalid': !!props.errorText,
-    'aria-describedby': descriptionId.value,
+    'aria-describedby': describedBy(descriptionId.value),
     'aria-required': props.required,
     onInput: handleInput,
     onFocus: (event: FocusEvent) => emit('focus', event),
     onBlur: (event: FocusEvent) => emit('blur', event),
-  }));
+  });
 </script>
 
 <template>
-  <div :class="[`${base}-field`, { [`${base}-field--block`]: block }]">
+  <div
+    :class="[`${base}-field`, { [`${base}-field--block`]: block }]"
+    v-bind="frameAttrs()"
+  >
     <!-- Label -->
     <label v-if="label" :for="inputId" :class="`${base}-label`">
       {{ label }}
@@ -126,14 +134,14 @@
       <div v-if="prefix" :class="`${base}-prefix`" aria-hidden="true">
         {{ prefix }}
       </div>
-      <input v-bind="control" />
+      <input v-bind="control()" />
       <div v-if="suffix" :class="`${base}-suffix`" aria-hidden="true">
         {{ suffix }}
       </div>
     </div>
 
     <!-- Input without wrapper -->
-    <input v-else v-bind="control" />
+    <input v-else v-bind="control()" />
   </div>
 </template>
 

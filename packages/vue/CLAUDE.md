@@ -21,6 +21,13 @@ All built-in texts are English by default, each overridable by a prop (functions
 value, e.g. `removeLabel`, `counterText`). `locale` (default `en`): `GTDatePicker`, `GTFileUpload`,
 `GTTable`. The MCP server reads the defaults from `withDefaults`.
 
+## Attributes on fields
+
+On `GTInput`, `GTTextarea`, `GTSelect`, `GTPasswordInput`, `GTAutocomplete` (and `GTAddressInput`)
+and `GTCheckbox`, attributes that are not props (`pattern`, `form`, `aria-*`) go to the control.
+`class`, `style`, `hidden`, `inert`, `data-*` and listeners stay on the frame. New fields with one
+control: `inheritAttrs: false` and `useControlAttrs`, and a row in `field-attributes.test.ts`.
+
 ## Components
 
 ### Atoms

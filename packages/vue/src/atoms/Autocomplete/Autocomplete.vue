@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { AutocompleteProps, AutocompleteSuggestion } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
 
@@ -29,6 +30,9 @@
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-autocomplete`);
@@ -137,7 +141,7 @@
 </script>
 
 <template>
-  <div :class="[base, `${inputBase}-field`]">
+  <div :class="[base, `${inputBase}-field`]" v-bind="frameAttrs()">
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}
       <RequiredMark v-if="required" />
@@ -157,6 +161,8 @@
 
     <div style="position: relative">
       <input
+        autocomplete="off"
+        v-bind="controlAttrs()"
         ref="inputRef"
         :id="inputId"
         type="text"
@@ -172,13 +178,12 @@
         :disabled="disabled"
         :required="required"
         :aria-invalid="errorText ? 'true' : undefined"
-        :aria-describedby="descriptionId"
+        :aria-describedby="describedBy(descriptionId)"
         :aria-required="required || undefined"
         :aria-expanded="showDropdown"
         :aria-controls="showDropdown ? listboxId : undefined"
         :aria-activedescendant="activeDescendant"
         aria-autocomplete="list"
-        autocomplete="off"
         @input="handleInput"
         @keydown="handleKeydown"
         @focus="handleFocus"

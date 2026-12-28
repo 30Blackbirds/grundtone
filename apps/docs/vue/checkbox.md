@@ -37,6 +37,13 @@ With `required` the browser stops the form until the box is checked. Show your o
 />
 ```
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `value`, `form` and `aria-*`, go to the `<input>`. `class`,
+`style`, `hidden`, `inert` and `data-*` stay on the element around the whole field, and so do event
+listeners. An `aria-describedby` is added to the field's own.
+A `title` goes there too, so it shows over the box and not over the label.
+
 ## Props
 
 | Prop | Type | Default | Description |
