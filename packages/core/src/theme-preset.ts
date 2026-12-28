@@ -464,6 +464,8 @@ export interface CreateThemeOverrides {
    * `shadowDefinitions.hard` is overridden.
    */
   shadowHard?: Partial<ThemeShadowHard>;
+  /** Z-index layers */
+  zIndex?: Partial<Theme['zIndex']>;
 }
 
 const OVERRIDE_KEYS = [
@@ -475,6 +477,7 @@ const OVERRIDE_KEYS = [
   'borderWidth',
   'shadowDefinitions',
   'shadowHard',
+  'zIndex',
 ] as const;
 
 /**
@@ -540,7 +543,7 @@ function buildTheme(
     radius: { ...defaultRadius, ...overrides.radius },
     borderWidth: { ...defaultBorderWidth, ...overrides.borderWidth },
     transitions: mergeTransitions(defaultTransitions, overrides.transitions),
-    zIndex: { ...defaultZIndex },
+    zIndex: { ...defaultZIndex, ...overrides.zIndex },
   };
 }
 
@@ -548,12 +551,12 @@ function buildTheme(
  * Create a theme with your brand. Each mode takes either a bare colour preset
  * (`{ light: { primary } }`) or an override object
  * (`{ light: { colors, typography, radius, spacing, transitions, borderWidth,
- * shadowDefinitions } }`).
+ * shadowDefinitions, shadowHard, zIndex } }`).
  * Override only what you need – the rest uses standard defaults.
  *
  * An object with any of `colors`, `typography`, `radius`, `spacing`,
- * `transitions`, `borderWidth`, `shadowDefinitions` or `shadowHard` as a key (even
- * undefined) is read entirely as the override form, and colour keys at its
+ * `transitions`, `borderWidth`, `shadowDefinitions`, `shadowHard` or `zIndex` as a
+ * key (even undefined) is read entirely as the override form, and colour keys at its
  * top level are ignored without an error, as in
  * 2.22.0: `{ light: { primary, radius } }` drops `primary`. Write
  * `{ light: { colors: { primary }, radius } }` instead.

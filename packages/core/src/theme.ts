@@ -1,4 +1,5 @@
 import type { InjectionKey, Ref } from 'vue';
+import type { CreateThemeOverrides } from './theme-preset';
 
 export type ThemeMode = 'light' | 'dark' | 'auto';
 
@@ -256,11 +257,18 @@ export const THEME_INJECTION_KEY: InjectionKey<ThemeProviderContext> =
   Symbol('grundtone-theme');
 
 /**
- * Theme configuration: either a single partial theme (applies to both modes)
- * or separate light/dark overrides for proper dark mode support.
+ * Theme configuration: separate light and dark overrides, for example what
+ * `createTheme()` returns, or a single set of overrides. A single set applies to
+ * both modes, except its `colors`, which apply to light only. Every group is
+ * merged with the defaults. `shadows` is not read: set `shadowDefinitions`.
  */
 export type ThemeConfig =
-  Partial<Theme> | { light?: Partial<Theme>; dark?: Partial<Theme> };
+  | Partial<Theme>
+  | CreateThemeOverrides
+  | {
+      light?: Partial<Theme> | CreateThemeOverrides;
+      dark?: Partial<Theme> | CreateThemeOverrides;
+    };
 
 export interface ThemeProviderProps {
   mode?: ThemeMode;

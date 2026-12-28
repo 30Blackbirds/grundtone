@@ -68,7 +68,8 @@ See [Colors](/web/colors) for the full token reference with swatches.
 ## `createTheme()`
 
 All packages use `createTheme()` from `@grundtone/core` to build themes. Override only the colors
-you need; everything else (spacing, typography, shadows, radius, transitions, z-index) uses defaults.
+you need; everything else (spacing, typography, shadows, radius, transitions, z-index) uses defaults,
+unless you [override that too](#override-object-form).
 
 ```ts
 import { createTheme } from '@grundtone/core';
@@ -122,9 +123,28 @@ const { light, dark } = createTheme({
 | `transitions`       | `defaultTransitions`     |
 | `borderWidth`       | `defaultBorderWidth`     |
 | `shadowDefinitions` | `defaultShadowDefinitions` (per shadow key; `theme.shadows` is derived from the result) |
+| `shadowHard`        | `defaultShadowHard`      |
+| `zIndex`            | `defaultZIndex`          |
 
 Any of these keys makes the whole object the override form: colour keys at its top level are then
 ignored. Put colours under `colors`.
+
+In Vue, pass the result to `GrundtoneThemeProvider`, or pass the overrides themselves. It writes every
+group as CSS variables on `<html>`:
+
+```vue
+<GrundtoneThemeProvider
+  :theme="{
+    light: { colors: { primary: '#0a7d5a' }, radius: { lg: '0' } },
+    dark: { colors: { primary: '#5fd3a8' }, radius: { lg: '0' } },
+  }"
+>
+  <App />
+</GrundtoneThemeProvider>
+```
+
+A single set without `light` and `dark`, such as `{ radius: { lg: '0' } }`, applies to both modes.
+Only its `colors` apply to light mode alone: light colours cannot be read on the dark defaults.
 
 ---
 
@@ -176,7 +196,7 @@ To change only the colour or the offset, set `shadowHard` (`x`, `y`, `color`, al
 `--shadow-hard-x`, `--shadow-hard-y` and `--shadow-hard-color`, from which `--shadow-hard` is built.
 `shadowDefinitions.hard` wins when you set it. React Native reads `shadowDefinitions.hard`.
 
-Apply each theme with `applyThemeToDOM()` (or `GTThemeProvider`) when its mode is active. Without
+Apply each theme with `applyThemeToDOM()` (or `GrundtoneThemeProvider`) when its mode is active. Without
 overrides both modes keep the default `borderStrong` shadow.
 
 The `theme.shadows` object contains pre-built CSS `box-shadow` strings derived from these
@@ -195,7 +215,8 @@ React Native converts structured layers to native shadow styles via
 
 ## Non-Color Tokens
 
-The following token groups use sensible defaults. To customise them for a self-hosted fork, edit the
+The following token groups use sensible defaults. Override them per app with
+[`createTheme()`](#override-object-form). To change the defaults in a self-hosted fork, edit the
 corresponding export in `packages/core/src/theme-preset.ts` and rebuild:
 
 | Export                        | Controls                              |
