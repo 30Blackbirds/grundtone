@@ -1,20 +1,8 @@
 <script setup lang="ts">
-  import {
-    computed,
-    inject,
-    nextTick,
-    onBeforeUnmount,
-    onMounted,
-    ref,
-    useId,
-    watch,
-  } from 'vue';
+  import { computed, inject, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { createFocusTrap, createScrollLock } from '@grundtone/utils';
-  import type { FocusTrap } from '@grundtone/utils';
-  import { toastElements } from '../Toast/elements';
+  import { useOverlay } from '../../composables/useOverlay';
   import { GT_DIALOG_DEFAULTS_KEY } from './dialogDefaults';
-  import { useDoubleClickGuard } from './doubleClick';
   import type { ModalProps } from './types';
 
   const props = withDefaults(defineProps<ModalProps>(), {
@@ -73,9 +61,6 @@
   const titleId = computed(() => autoId);
 
   const dialogRef = ref<HTMLElement | null>(null);
-  let focusTrap: FocusTrap | null = null;
-  const scrollLock = createScrollLock();
-  let previousFocus: HTMLElement | null = null;
 
   function handleClose() {
     if (props.persistent) return;
@@ -83,66 +68,16 @@
     emit('close');
   }
 
-  const rememberClick = useDoubleClickGuard(() => props.open);
+  const { onKeydown, onClick } = useOverlay({
+    isOpen: () => props.open,
+    element: dialogRef,
+    initialFocus: () => props.initialFocus,
+    onEscape: handleClose,
+  });
 
   function handleBackdropClick(e: MouseEvent) {
     if (e.target === e.currentTarget) handleClose();
   }
-
-  // Escape belongs to the topmost layer. Stopping it here means a modal opened
-  // from another modal (or from a drawer, or inside anything that listens on
-  // the document) closes alone, one layer per press. A persistent modal keeps
-  // it too, so Escape never reaches a layer underneath it.
-  function handleKeydown(e: Event) {
-    if ((e as { key?: string }).key !== 'Escape') return;
-    e.stopPropagation();
-    handleClose();
-  }
-
-  function onOpenChange(isOpen: boolean) {
-    if (isOpen) {
-      previousFocus = document.activeElement as HTMLElement;
-      scrollLock.lock();
-
-      // The dialog itself as soon as it is there, so that Escape is heard from
-      // the start. Not a button in it yet: the key press that opened the modal
-      // may still be under way and would click it.
-      void nextTick(() => dialogRef.value?.focus());
-
-      window.requestAnimationFrame(() => {
-        if (dialogRef.value) {
-          focusTrap = createFocusTrap(dialogRef.value, {
-            also: toastElements,
-          });
-          focusTrap.activate();
-          if (props.initialFocus) {
-            dialogRef.value
-              .querySelector<HTMLElement>(props.initialFocus)
-              ?.focus();
-          }
-        }
-      });
-    } else {
-      focusTrap?.deactivate();
-      focusTrap = null;
-      scrollLock.unlock();
-      if (previousFocus) previousFocus.focus();
-    }
-  }
-
-  watch(() => props.open, onOpenChange);
-
-  // A modal that is already open when it mounts (e.g. rendered with
-  // open=true) gets its focus trap and scroll lock too. Not in setup, so the
-  // server never touches the document.
-  onMounted(() => {
-    if (props.open) onOpenChange(true);
-  });
-
-  onBeforeUnmount(() => {
-    focusTrap?.deactivate();
-    scrollLock.unlock();
-  });
 </script>
 
 <template>
@@ -155,9 +90,9 @@
       <div
         v-if="open"
         :class="base"
-        @click.capture="rememberClick"
+        @click.capture="onClick"
         @click="handleBackdropClick"
-        @keydown="handleKeydown"
+        @keydown="onKeydown"
       >
         <div
           ref="dialogRef"
