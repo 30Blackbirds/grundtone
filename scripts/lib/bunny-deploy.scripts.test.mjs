@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
  * and the log showed nothing after `BUNNY_DOCS_STORAGE_ZONE:`. So this cell
  * asks the script exactly that: what is the exit code when the value is empty?
  *
- * Both scripts decide deploy/skip/fail BEFORE touching build output, so the
+ * All of them decide deploy/skip/fail BEFORE touching build output, so the
  * cell needs neither a built site nor a network.
  */
 
@@ -95,12 +95,21 @@ const SCRIPTS = [
     path: 'apps/docs/scripts/publish-bunny.ts',
     zone: 'BUNNY_DOCS_STORAGE_ZONE',
     key: 'BUNNY_DOCS_STORAGE_API_KEY',
+    uploader: 'scripts/lib/bunny-site.mjs',
+  },
+  {
+    label: 'publish-bunny (web)',
+    path: 'apps/web/scripts/publish-bunny.ts',
+    zone: 'BUNNY_WEB_STORAGE_ZONE',
+    key: 'BUNNY_WEB_STORAGE_API_KEY',
+    uploader: 'scripts/lib/bunny-site.mjs',
   },
   {
     label: 'publish-cdn (email)',
     path: 'packages/email/scripts/publish-cdn.ts',
     zone: 'BUNNY_STORAGE_ZONE',
     key: 'BUNNY_STORAGE_API_KEY',
+    uploader: 'packages/email/scripts/publish-cdn.ts',
   },
 ];
 
@@ -145,7 +154,7 @@ describe('every Bunny publisher wires the 401 diagnosis', () => {
    * It exists anyway because the failure it guards against is a lib function
    * with no caller: a capability armed against nothing.
    */
-  it.each(SCRIPTS.map(s => [s.label, s.path]))(
+  it.each(SCRIPTS.map(s => [s.label, s.uploader]))(
     '%s carries the status and classifies it',
     (_label, path) => {
       const source = readFileSync(join(repoRoot, path), 'utf8');
@@ -161,18 +170,10 @@ describe('every Bunny publisher wires the 401 diagnosis', () => {
   );
 
   it('names every publisher in this repo, so a new one cannot be forgotten', () => {
-    // The nevner: a cell that checks two scripts is worthless if a third
-    // exists. apps/web/scripts/publish-bunny.ts is deliberately NOT in SCRIPTS
-    // — it does not import the shared module at all and gates its secrets in
-    // deploy-web.yml instead. That divergence is real and is recorded in the
-    // riff; this assertion fails the day someone adds a fourth.
+    // A test of these scripts is worth nothing if there is one more.
     const publishers = globSync('{apps/*,packages/*}/scripts/publish-*.ts', {
       cwd: repoRoot,
     }).sort();
-    expect(publishers).toEqual([
-      'apps/docs/scripts/publish-bunny.ts',
-      'apps/web/scripts/publish-bunny.ts',
-      'packages/email/scripts/publish-cdn.ts',
-    ]);
+    expect(publishers).toEqual(SCRIPTS.map(s => s.path).sort());
   });
 });

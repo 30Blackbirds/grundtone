@@ -139,8 +139,7 @@ describe('every Bunny publisher wires the redaction', () => {
   // Greps, so it says what it cannot see: that Sentry.init is reached. The
   // SDK cells above measure that the hooks work once they are passed.
   it.each([
-    'apps/docs/scripts/publish-bunny.ts',
-    'apps/web/scripts/publish-bunny.ts',
+    'scripts/lib/bunny-site.mjs',
     'packages/email/scripts/publish-cdn.ts',
   ])('%s', path => {
     const source = readFileSync(join(repoRoot, path), 'utf8');

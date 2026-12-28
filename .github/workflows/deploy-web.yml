@@ -3,11 +3,9 @@
 # uden at vente paa changesets-toget, og et roedt docs-/npm-trin maa ikke
 # holde en tekstrettelse paa forsiden tilbage.
 #
-# 🔴 FAIL-LOUD, ikke skip. publish-bunny.ts exiter 0 med en advarsel naar
-# BUNNY_WEB_STORAGE_*-secrets mangler — rigtigt for et lokalt `pnpm build`,
-# forkert i et deploy-job: et groent "deploy" der ikke uploadede noget er den
-# stille-200-klasse vi har betalt for foer. Derfor asserterer jobbet at
-# secrets FINDES foer buildet overhovedet startes.
+# 🔴 FAIL-LOUD. publish-bunny.ts fails without the BUNNY_WEB_STORAGE_*
+# secrets. The job also checks for them before the build starts, so that it
+# fails at once and says why.
 #
 # Forudsaetninger UDEN FOR repoet ([infra] provisionerer, status 2026-08-19):
 #   - Bunny storage-zone + pull-zone for grundtone.com (findes IKKE endnu)
