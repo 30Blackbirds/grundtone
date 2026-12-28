@@ -53,10 +53,10 @@ describe('an outlined badge in the published CSS', () => {
   const css = readFileSync(CSS_PATH, 'utf8');
 
   it.each(PREFIXES)('.%s--outlined comes after the fills it removes', p => {
-    const at = css.lastIndexOf(`.${p}--outlined{`);
+    const at = css.indexOf(`}.${p}--outlined{`);
     expect(at).toBeGreaterThan(-1);
     for (const v of VARIANTS)
-      expect(at).toBeGreaterThan(css.lastIndexOf(`.${p}--${v}{`));
+      expect(at).toBeGreaterThan(css.lastIndexOf(`}.${p}--${v}{`));
   });
 });
 
