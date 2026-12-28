@@ -1,5 +1,45 @@
 # @grundtone/mcp
 
+## 0.5.20 - 2026-12-28
+
+### Patch Changes
+
+- [#548](https://github.com/30Blackbirds/grundtone/pull/548)
+  [`f5934b1`](https://github.com/30Blackbirds/grundtone/commit/f5934b1724986e406b3f849af8e0320a02929aa2)
+  Thanks [@allanasp](https://github.com/allanasp)! - Every field with `required` has a star after
+  its label. Until now only `GTSelect`, `GTAutocomplete` and `GTCheckboxGroup` had one. New in
+  `GTInput`, `GTTextarea`, `GTPasswordInput`, `GTDateInput`, `GTDatePicker`, `GTOtpInput`,
+  `GTFileUpload`, `GTTagInput`, `GTRadioGroup`, `GTCheckbox` and `GTAddressInput`.
+
+  If you write a star in the label yourself, remove it. To have no stars in a form, hide
+  `.gt-input-label__required`.
+
+- [#549](https://github.com/30Blackbirds/grundtone/pull/549)
+  [`9c0303e`](https://github.com/30Blackbirds/grundtone/commit/9c0303ecf430227225022d49b1fc6c64cf73718f)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GrundtoneThemeProvider` applies every token
+  group of its `theme`: radius, typography, spacing, border widths, shadows, transitions and
+  z-index, not only colours. The others were dropped without a warning. Check your theme if it has
+  such groups: they take effect now.
+
+  - A single set of overrides, without `light` and `dark`, applies to both modes. Its `colors` still
+    apply to light mode only.
+  - `createTheme()` accepts `zIndex`, and `ThemeConfig` accepts partial groups such as
+    `{ radius: { lg: '0' } }`.
+
+- [#547](https://github.com/30Blackbirds/grundtone/pull/547)
+  [`bead13d`](https://github.com/30Blackbirds/grundtone/commit/bead13dcaef66da064191ed787a4cbc20fe38b2a)
+  Thanks [@allanasp](https://github.com/allanasp)! - The design system's own classes look like the
+  Vue components in six places where they did not:
+
+  - `.input-help` and `.input-error` stand close to their field.
+  - `.check-list` and `.nav-list` have the same space between all items.
+  - `.accordion__summary` has a line of its own under the heading.
+  - `.tooltip` is as wide as its text, not as its trigger.
+  - `.toggle` has the same focus ring as other controls.
+
+  A disabled `GTToggle` shows that it cannot be clicked, and a click on it does not reach what is
+  behind it, for example a table row.
+
 ## 0.5.19 - 2026-12-28
 
 ### Patch Changes

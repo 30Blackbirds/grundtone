@@ -1,5 +1,27 @@
 # @grundtone/design-system
 
+## 3.26.0 - 2026-12-28
+
+### Patch Changes
+
+- [#547](https://github.com/30Blackbirds/grundtone/pull/547)
+  [`bead13d`](https://github.com/30Blackbirds/grundtone/commit/bead13dcaef66da064191ed787a4cbc20fe38b2a)
+  Thanks [@allanasp](https://github.com/allanasp)! - The design system's own classes look like the
+  Vue components in six places where they did not:
+
+  - `.input-help` and `.input-error` stand close to their field.
+  - `.check-list` and `.nav-list` have the same space between all items.
+  - `.accordion__summary` has a line of its own under the heading.
+  - `.tooltip` is as wide as its text, not as its trigger.
+  - `.toggle` has the same focus ring as other controls.
+
+  A disabled `GTToggle` shows that it cannot be clicked, and a click on it does not reach what is
+  behind it, for example a table row.
+
+- Updated dependencies
+  [[`9c0303e`](https://github.com/30Blackbirds/grundtone/commit/9c0303ecf430227225022d49b1fc6c64cf73718f)]:
+  - @grundtone/core@3.26.0
+
 ## 3.25.0 - 2026-12-28
 
 ### Patch Changes
