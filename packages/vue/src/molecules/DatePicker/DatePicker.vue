@@ -227,6 +227,14 @@
           @change="onInputChange"
           @focus="!isOpen && toggleCalendar()"
         />
+        <!-- The field shows the date as `format`; a form gets the ISO date. -->
+        <input
+          v-if="name"
+          type="hidden"
+          :name="name"
+          :value="modelValue"
+          :disabled="disabled"
+        />
         <button
           ref="buttonRef"
           type="button"

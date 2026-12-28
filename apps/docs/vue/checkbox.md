@@ -22,6 +22,21 @@ import { GTCheckbox } from '@grundtone/vue';
   help-text="Vi sender maks én email om ugen" />
 ```
 
+### Required, with an error
+
+With `required` the browser stops the form until the box is checked. Show your own message with
+`error-text`.
+
+```vue
+<GTCheckbox
+  v-model="accepted"
+  label="I accept the terms"
+  name="terms"
+  required
+  :error-text="tried && !accepted ? 'Accept the terms to continue' : undefined"
+/>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -29,6 +44,8 @@ import { GTCheckbox } from '@grundtone/vue';
 | `modelValue` | `boolean` | `false` | Checked state (v-model) |
 | `label` | `string` | — | Label text |
 | `helpText` | `string` | — | Help text below label |
+| `errorText` | `string` | — | Error message; shown instead of the help text |
+| `required` | `boolean` | `false` | Must be checked before the form can be sent; adds no visible mark |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `name` | `string` | — | HTML name attribute |
 | `id` | `string` | auto | HTML id |

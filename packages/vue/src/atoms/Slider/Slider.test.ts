@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Slider from './Slider.vue';
+import { mountInForm } from '../../../test/form';
 
 describe('GTSlider', () => {
   it('renders with default props', () => {
@@ -113,5 +114,20 @@ describe('GTSlider', () => {
       props: { range: true, modelValue: [0, 100] },
     });
     expect(w.find('.slider').classes()).toContain('slider--range');
+  });
+
+  it('sends its value with a form, and both values of a range', () => {
+    expect(mountInForm(Slider, { modelValue: 60, name: 'v' }).sent()).toEqual([
+      ['v', '60'],
+    ]);
+    const range = { modelValue: [20, 80], range: true, name: 'v' };
+    expect(mountInForm(Slider, range).sent()).toEqual([
+      ['v', '20'],
+      ['v', '80'],
+    ]);
+    expect(mountInForm(Slider, { ...range, disabled: true }).sent()).toEqual(
+      [],
+    );
+    expect(mountInForm(Slider, { modelValue: 60 }).sent()).toEqual([]);
   });
 });

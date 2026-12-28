@@ -66,6 +66,7 @@
     :model-value="modelValue"
     :suggestions="suggestions"
     :size="size"
+    :name="name"
     :label="label"
     :help-text="helpText"
     :error-text="errorText"

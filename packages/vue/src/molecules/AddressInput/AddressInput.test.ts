@@ -1,6 +1,7 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import AddressInput from './AddressInput.vue';
+import { mountInForm } from '../../../test/form';
 
 const BASE = 'gt-autocomplete';
 
@@ -95,5 +96,13 @@ describe('AddressInput', () => {
         'Later',
       );
     });
+  });
+
+  it('sends its text with a form, under its name', () => {
+    const { sent } = mountInForm(AddressInput, {
+      modelValue: 'Abbey Road 3',
+      name: 'address',
+    });
+    expect(sent()).toEqual([['address', 'Abbey Road 3']]);
   });
 });

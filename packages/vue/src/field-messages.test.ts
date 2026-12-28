@@ -17,6 +17,7 @@ import {
   GTRadioGroup,
   GTSelect,
   GTTextarea,
+  GTToggle,
 } from './index';
 import { builtCss, rulesBySelector } from './built-css-rules';
 
@@ -42,11 +43,12 @@ const FIELDS: Array<[string, Component, object]> = [
   ['GTDateInput', GTDateInput, {}],
   ['GTDatePicker', GTDatePicker, {}],
   ['GTFileUpload', GTFileUpload, {}],
+  ['GTCheckbox', GTCheckbox, {}],
+  ['GTToggle', GTToggle, {}],
   ['GTCheckboxGroup', GTCheckboxGroup, { options }],
   ['GTRadioGroup', GTRadioGroup, { options }],
 ];
 const HELP_ONLY: Array<[string, Component, object]> = [
-  ['GTCheckbox', GTCheckbox, {}],
   ['GTFocusPoint', GTFocusPoint, { src: '/photo.jpg', hint: HELP }],
 ];
 

@@ -270,6 +270,17 @@
         @pointerup="onPointerUp"
       />
     </div>
+
+    <template v-if="name">
+      <input
+        v-for="(value, i) in range ? [lowValue, highValue] : [lowValue]"
+        :key="i"
+        type="hidden"
+        :name="name"
+        :value="value"
+        :disabled="disabled"
+      />
+    </template>
   </div>
 </template>
 

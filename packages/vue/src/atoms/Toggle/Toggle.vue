@@ -20,6 +20,10 @@
   const autoId = `toggle-${useId()}`;
   const toggleId = computed(() => props.id ?? autoId);
 
+  const descId = computed(() =>
+    props.errorText || props.helpText ? `${toggleId.value}-desc` : undefined,
+  );
+
   function toggle() {
     if (props.disabled) return;
     emit('update:modelValue', !props.modelValue);
@@ -27,7 +31,7 @@
 </script>
 
 <template>
-  <div :class="`${base}-field`">
+  <div :class="[`${base}-field`, { [`${base}-field--message`]: !!descId }]">
     <label v-if="label" :for="toggleId" :class="`${base}-label`">
       {{ label }}
     </label>
@@ -37,6 +41,8 @@
       role="switch"
       :name="name"
       :aria-checked="!!modelValue"
+      :aria-invalid="errorText ? true : undefined"
+      :aria-describedby="descId"
       :class="[
         base,
         `${base}--${size}`,
@@ -54,6 +60,20 @@
       <span :class="`${base}__track`" />
       <span :class="`${base}__thumb`" />
     </button>
+    <p v-if="errorText" :id="descId" :class="`${p}-input-error`" role="alert">
+      {{ errorText }}
+    </p>
+    <p v-else-if="helpText" :id="descId" :class="`${p}-input-hint`">
+      {{ helpText }}
+    </p>
+    <!-- A button sends nothing with a form; this sends what a checkbox does. -->
+    <input
+      v-if="name && modelValue"
+      type="hidden"
+      :name="name"
+      value="on"
+      :disabled="disabled"
+    />
   </div>
 </template>
 
@@ -64,6 +84,23 @@
     display: flex;
     align-items: center;
     gap: tokens.space('sm');
+
+    // Label and switch side by side, the message on a line of its own.
+    &--message {
+      display: grid;
+      // The last column takes the rest, or a long message widens the other two.
+      grid-template-columns: auto auto minmax(0, 1fr);
+      gap: tokens.space('xs') 0;
+
+      // Not a column gap: the empty last column would get one too.
+      .#{$prefix}-toggle-label {
+        margin-inline-end: tokens.space('sm');
+      }
+
+      > p {
+        grid-column: 1 / -1;
+      }
+    }
   }
 
   .#{$prefix}-toggle-label {
