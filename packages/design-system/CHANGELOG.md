@@ -1,5 +1,17 @@
 # @grundtone/design-system
 
+## 3.25.0 - 2026-12-28
+
+### Patch Changes
+
+- [#545](https://github.com/30Blackbirds/grundtone/pull/545)
+  [`1bf3734`](https://github.com/30Blackbirds/grundtone/commit/1bf373454c9bf51d8fdbcd5d08460a4d02bc1514)
+  Thanks [@allanasp](https://github.com/allanasp)! - - A toast keeps its time in an app that
+  switches off all animations, for example with `* { animation-duration: 1ms !important }` for
+  reduced motion. It went away at once, or never.
+  - An impatient click on a button that works for a while before it closes a dialog no longer
+    reaches the page when the dialog closes.
+
 ## 3.24.2 - 2026-12-27
 
 ### Patch Changes
