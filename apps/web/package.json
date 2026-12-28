@@ -13,8 +13,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource/inter": "5.3.0",
-    "@fontsource/space-grotesk": "5.3.0",
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
     "@grundtone/core": "workspace:*",
     "@grundtone/icons": "workspace:*",
     "@grundtone/nuxt": "workspace:*",
