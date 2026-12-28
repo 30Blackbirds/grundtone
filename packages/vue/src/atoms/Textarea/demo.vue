@@ -1,9 +1,16 @@
 <script setup lang="ts">
   import { ref } from 'vue';
+  import { people } from '../../../../../fixtures/rockfaker';
   import GTTextarea from './Textarea.vue';
 
   const comment = ref('');
   const limited = ref('');
+  const mention = ref('');
+  const members = people.slice(0, 8).map(({ fullName, email }) => ({
+    value: email,
+    label: fullName,
+    description: email,
+  }));
 </script>
 
 <template>
@@ -28,6 +35,20 @@
           label="Kort beskrivelse"
           placeholder="Maks 60 tegn..."
           :max-chars="60"
+        />
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Suggestions</h3>
+      <div class="gt-demo__stack">
+        <GTTextarea
+          v-model="mention"
+          label="Comment"
+          help-text="Write @ to mention someone"
+          :suggestions="members"
+          suggestions-label="People you can mention"
+          :max-chars="200"
         />
       </div>
     </section>

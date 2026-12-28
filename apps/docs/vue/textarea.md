@@ -56,6 +56,52 @@ The counter is English by default; `counterText` and `overLimitText` set it in y
 <GTTextarea v-model="text" label="Detaljer" :rows="8" />
 ```
 
+### Suggestions while writing {#suggestions}
+
+With `suggestions`, writing `@` opens a list to choose from, for example the people one can mention:
+
+```vue
+<script setup>
+const people = [
+  { value: 'u1', label: 'Debbie Harry', description: 'Vocals' },
+  { value: 'u2', label: 'Clem Burke', description: 'Drums' },
+];
+const mentioned = ref([]);
+</script>
+
+<template>
+  <GTTextarea
+    v-model="comment"
+    label="Comment"
+    :suggestions="people"
+    suggestions-label="People you can mention"
+    @select="person => mentioned.push(person.value)"
+  />
+</template>
+```
+
+- The list narrows to labels with a word that starts with what is written after `@`. In the middle of a
+  word, as in a mail address, `@` does not open it.
+- The chosen label is put into the text after the `@`, followed by a space. `select` gives you the
+  whole suggestion. The text holds only the label, so keep the `value` yourself if you need it.
+- `trigger` sets another sign, such as `#`.
+- The `suggestion` slot draws one row, for example with an [avatar](/vue/avatar):
+
+```vue
+<GTTextarea v-model="comment" label="Comment" :suggestions="people">
+  <template #suggestion="{ suggestion }">{{ suggestion.label }}</template>
+</GTTextarea>
+```
+
+To send with Enter, listen for `keydown` and leave the event when the list has used it:
+`if (event.defaultPrevented) return;`.
+
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `maxlength`, `spellcheck`, `autocomplete` and `aria-*`, go to the
+`<textarea>`. `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the whole
+field, and so do event listeners. An `aria-describedby` is added to the field's own.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:
@@ -83,6 +129,9 @@ The built-in texts are English. Pass Danish ones as props:
 | `name` | `string` | — | HTML name |
 | `id` | `string` | auto | HTML id |
 | `block` | `boolean` | `false` | Full-width |
+| `suggestions` | `AutocompleteSuggestion[]` | — | `{ value, label, description? }` to choose from after `trigger` |
+| `trigger` | `string` | `'@'` | What opens the list, and stands before the chosen one |
+| `suggestionsLabel` | `string` | `'Suggestions'` | Accessible name of the list |
 
 ## Events
 
@@ -91,6 +140,13 @@ The built-in texts are English. Pass Danish ones as props:
 | `update:modelValue` | `string` | Input change |
 | `focus` | `FocusEvent` | Focus |
 | `blur` | `FocusEvent` | Blur |
+| `select` | `AutocompleteSuggestion` | A suggestion was chosen |
+
+## Slots
+
+| Slot | Props | Description |
+|------|-------|-------------|
+| `suggestion` | `{ suggestion }` | One row of the list. Default the label and the description |
 
 ## Accessibility
 
@@ -99,5 +155,7 @@ The built-in texts are English. Pass Danish ones as props:
 - `aria-describedby` for help/error text
 - `aria-required` when required
 - Character count uses `aria-live="polite"`
+- Suggestions: the focus stays in the text. Arrow keys choose, Enter and Tab put the name in, Escape
+  closes the list and not a dialog around it. Shift+Enter is still a new line
 
 See [Textarea (Design System)](/web/c-textarea) for full CSS reference.

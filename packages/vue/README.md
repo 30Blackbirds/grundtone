@@ -103,7 +103,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTTabs` / `GTTabPanel`              | Tabbed content (underline, segment, pill)                       |
 | `GTTag`                              | Removable or selectable keyword or filter                       |
 | `GTTagInput`                         | A list of short values that are typed or pasted, each checked   |
-| `GTTextarea`                         | Multi-line text with an optional counter                        |
+| `GTTextarea`                         | Multi-line text with an optional counter and suggestions        |
 | `GTToastContainer` / `GTToast`       | Short messages, shown with `useToast`                           |
 | `GTToggle`                           | On/off switch                                                   |
 | `GTTooltip`                          | Short text on hover and focus                                   |

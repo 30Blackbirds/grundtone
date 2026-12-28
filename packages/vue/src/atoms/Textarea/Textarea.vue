@@ -1,6 +1,7 @@
 <script setup lang="ts">
-  import { computed, useId } from 'vue';
+  import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import type { AutocompleteSuggestion } from '../Autocomplete/types';
   import type { TextareaProps } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
 
@@ -16,22 +17,49 @@
       `${remaining} ${remaining === 1 ? 'character' : 'characters'} remaining`,
     overLimitText: (over: number) =>
       `${over} ${over === 1 ? 'character' : 'characters'} over the limit`,
+    suggestions: undefined,
+    trigger: '@',
+    suggestionsLabel: 'Suggestions',
   });
 
   const emit = defineEmits<{
     'update:modelValue': [value: string];
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
+    select: [suggestion: AutocompleteSuggestion];
   }>();
+
+  defineSlots<{
+    /** One suggestion in the list. Default its label and description */
+    suggestion?(props: { suggestion: AutocompleteSuggestion }): unknown;
+  }>();
+
+  // Attributes describe the text area and go to it. What is about the whole
+  // field stays on the frame; listeners there hear what bubbles up.
+  defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
+  const onFrame = (name: string) =>
+    /^(class|style|hidden|inert|data-.*|on[A-Z].*)$/.test(name);
+  const pickAttrs = (frame: boolean) =>
+    Object.fromEntries(
+      Object.entries(attrs).filter(([name]) => onFrame(name) === frame),
+    );
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-input`); // reuse input-field pattern
+  const listBase = computed(() => `${p.value}-autocomplete`); // and its list
   const ta = computed(() => `${p.value}-textarea`);
 
   const autoId = `textarea-${useId()}`;
   const textareaId = computed(() => props.id ?? autoId);
   const descriptionId = computed(() =>
     props.errorText || props.helpText ? `${textareaId.value}-desc` : undefined,
+  );
+  const describedBy = computed(
+    () =>
+      [descriptionId.value, attrs['aria-describedby']]
+        .filter(Boolean)
+        .join(' ') || undefined,
   );
 
   const charsRemaining = computed(() => {
@@ -45,11 +73,133 @@
 
   function handleInput(event: Event) {
     emit('update:modelValue', (event.target as HTMLInputElement).value);
+    readCaret();
   }
+
+  // ── Suggestions ──────────────────────────────────────────────────────────
+
+  const textareaRef = ref<HTMLTextAreaElement | null>(null);
+  /** Where the cursor is; null when the field does not have the focus. */
+  const caret = ref<number | null>(null);
+  /** The text before the cursor when Escape closed the list. */
+  const closedAt = ref<string | null>(null);
+  const activeIndex = ref(0);
+
+  function readCaret() {
+    caret.value = textareaRef.value?.selectionStart ?? null;
+  }
+
+  const before = computed(() => props.modelValue.slice(0, caret.value ?? 0));
+
+  /** Where the word that searches starts, or -1. Not in a mail address. */
+  const queryStart = computed(() => {
+    if (!props.trigger || props.readonly || closedAt.value === before.value)
+      return -1;
+    const at = before.value.lastIndexOf(props.trigger);
+    if (at < 0 || /[\p{L}\p{N}]$/u.test(before.value.slice(0, at))) return -1;
+    const start = at + props.trigger.length;
+    return /\s/.test(before.value.slice(start)) ? -1 : start;
+  });
+
+  const matches = computed(() => {
+    if (!props.suggestions || queryStart.value < 0) return [];
+    const query = before.value.slice(queryStart.value).toLowerCase();
+    return props.suggestions.filter(({ label }) =>
+      label
+        .toLowerCase()
+        .split(/\s+/)
+        .some(word => word.startsWith(query)),
+    );
+  });
+
+  const listboxId = computed(() => `${textareaId.value}-listbox`);
+  const optionId = (index: number) => `${textareaId.value}-opt-${index}`;
+
+  // Another word searched for starts from the top; a new array alone does not.
+  watch(
+    () => matches.value.map(({ value }) => value).join('\n'),
+    () => (activeIndex.value = 0),
+    { flush: 'sync' },
+  );
+  watch(
+    () => matches.value.length > 0 && optionId(activeIndex.value),
+    id => {
+      if (id)
+        document.getElementById(id)?.scrollIntoView?.({ block: 'nearest' });
+    },
+    { flush: 'post' },
+  );
+
+  async function choose(suggestion: AutocompleteSuggestion) {
+    const start = `${before.value.slice(0, queryStart.value)}${suggestion.label} `;
+    // The space that is there already is the one after the word.
+    const end = props.modelValue.slice(before.value.length).replace(/^ /, '');
+    emit('update:modelValue', start + end);
+    emit('select', suggestion);
+    await nextTick();
+    textareaRef.value?.setSelectionRange(start.length, start.length);
+    readCaret();
+  }
+
+  function handleKeydown(event: KeyboardEvent) {
+    const count = matches.value.length;
+    if (!count || event.isComposing) return;
+    // Shift+Enter is a new line and Shift+Tab goes back, also with the list open.
+    if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
+      return;
+    switch (event.key) {
+      case 'ArrowDown':
+        activeIndex.value = (activeIndex.value + 1) % count;
+        break;
+      case 'ArrowUp':
+        activeIndex.value = (activeIndex.value - 1 + count) % count;
+        break;
+      case 'Enter':
+      case 'Tab':
+        void choose(matches.value[activeIndex.value]!);
+        break;
+      case 'Escape':
+        // Closes the list only, not a modal around the field.
+        event.stopPropagation();
+        closedAt.value = before.value;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+  }
+
+  function handleFocus(event: FocusEvent) {
+    readCaret();
+    emit('focus', event);
+  }
+
+  function handleBlur(event: FocusEvent) {
+    caret.value = null;
+    closedAt.value = null;
+    emit('blur', event);
+  }
+
+  // A text area may not be a `combobox`; as a text box it can have a list.
+  // Not computed: Vue does not track attributes that are added later.
+  const controlAttrs = () => ({
+    ...pickAttrs(false),
+    ...(props.suggestions && {
+      'aria-autocomplete': 'list' as const,
+      'aria-haspopup': 'listbox' as const,
+      'aria-controls': matches.value.length ? listboxId.value : undefined,
+      'aria-activedescendant': matches.value.length
+        ? optionId(activeIndex.value)
+        : undefined,
+    }),
+  });
 </script>
 
 <template>
-  <div :class="[`${base}-field`, { [`${base}-field--block`]: block }]">
+  <div
+    :class="[`${base}-field`, { [`${base}-field--block`]: block }]"
+    v-bind="pickAttrs(true)"
+  >
     <!-- Label -->
     <label v-if="label" :for="textareaId" :class="`${base}-label`">
       {{ label }}
@@ -77,6 +227,8 @@
 
     <!-- Textarea -->
     <textarea
+      v-bind="controlAttrs()"
+      ref="textareaRef"
       :id="textareaId"
       :class="[
         ta,
@@ -94,12 +246,50 @@
       :name="name"
       :rows="rows"
       :aria-invalid="!!errorText || isOverLimit"
-      :aria-describedby="descriptionId"
+      :aria-describedby="describedBy"
       :aria-required="required"
       @input="handleInput"
-      @focus="emit('focus', $event)"
-      @blur="emit('blur', $event)"
+      @keydown="handleKeydown"
+      @keyup="readCaret"
+      @click="readCaret"
+      @focus="handleFocus"
+      @blur="handleBlur"
     />
+
+    <!-- Suggestions, over what is below the text area -->
+    <div v-if="matches.length" :class="`${ta}-suggestions`">
+      <ul
+        :id="listboxId"
+        :class="`${listBase}__dropdown`"
+        role="listbox"
+        :aria-label="suggestionsLabel"
+      >
+        <li
+          v-for="(suggestion, i) in matches"
+          :id="optionId(i)"
+          :key="suggestion.value"
+          :class="[
+            `${listBase}__option`,
+            { [`${listBase}__option--active`]: i === activeIndex },
+          ]"
+          role="option"
+          :aria-selected="i === activeIndex"
+          @mousedown.prevent="choose(suggestion)"
+        >
+          <slot name="suggestion" :suggestion="suggestion">
+            <span :class="`${listBase}__option-label`">
+              {{ suggestion.label }}
+            </span>
+            <span
+              v-if="suggestion.description"
+              :class="`${listBase}__option-description`"
+            >
+              {{ suggestion.description }}
+            </span>
+          </slot>
+        </li>
+      </ul>
+    </div>
 
     <!-- Character count -->
     <p
@@ -169,6 +359,13 @@
       background-color: tokens.color('surface-alt');
       cursor: default;
     }
+  }
+
+  // Takes no room: the list lies over what is below the text area.
+  .#{$prefix}-textarea-suggestions {
+    position: relative;
+    height: 0;
+    margin-top: calc(-1 * #{tokens.space('xs')}); // the gap of the field
   }
 
   .#{$prefix}-textarea-count {

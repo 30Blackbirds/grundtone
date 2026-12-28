@@ -1,3 +1,5 @@
+import type { AutocompleteSuggestion } from '../Autocomplete/types';
+
 export interface TextareaProps {
   /** Bound value (v-model) */
   modelValue?: string;
@@ -29,4 +31,10 @@ export interface TextareaProps {
   id?: string;
   /** Full-width textarea */
   block?: boolean;
+  /** What can be put into the text: typing `trigger` opens them as a list. The words of a label are searched */
+  suggestions?: AutocompleteSuggestion[];
+  /** What opens the list of suggestions, and stands before the one chosen. Default '@' */
+  trigger?: string;
+  /** Accessible name of the list of suggestions. Default 'Suggestions' */
+  suggestionsLabel?: string;
 }
