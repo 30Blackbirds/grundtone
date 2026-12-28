@@ -1,5 +1,20 @@
 # @grundtone/vue
 
+## 3.28.0 - 2026-12-28
+
+### Minor Changes
+
+- [#553](https://github.com/30Blackbirds/grundtone/pull/553)
+  [`d55b01e`](https://github.com/30Blackbirds/grundtone/commit/d55b01e1feda51588b929b5aca02d7727825a9da)
+  Thanks [@allanasp](https://github.com/allanasp)! - Attributes that are not props now reach the
+  control in `GTInput`, `GTSelect`, `GTPasswordInput`, `GTAutocomplete`, `GTAddressInput` and
+  `GTCheckbox`, as they do in `GTTextarea`. Before, `pattern`, `minlength`, `form`, `autofocus`,
+  `aria-*` and the like landed on the element around the field, where they did nothing. `class`,
+  `style`, `hidden`, `inert`, `data-*` and listeners stay where they were.
+
+  An attribute that had no effect before has one now, and tests that look for it on the outer
+  element must look at the control.
+
 ## 3.27.0 - 2026-12-28
 
 ### Minor Changes
