@@ -210,6 +210,14 @@ export const componentExamples: Record<string, string> = {
   <span class="badge badge--error badge--md">Afvist</span>
 </div>`,
 
+  'c-badge-outlined': `<div class="flex flex-wrap items-center gap-2">
+  <span class="badge badge--neutral badge--outlined badge--md">Draft</span>
+  <span class="badge badge--info badge--outlined badge--md">In review</span>
+  <span class="badge badge--success badge--outlined badge--md">Published</span>
+  <span class="badge badge--warning badge--outlined badge--md">Changed</span>
+  <span class="badge badge--error badge--outlined badge--md">Rejected</span>
+</div>`,
+
   'c-badge-dot': `<div class="flex flex-wrap items-center gap-2">
   <span class="badge badge--success badge--md"><span class="badge__dot" aria-hidden="true"></span>Aktiv</span>
   <span class="badge badge--warning badge--md"><span class="badge__dot" aria-hidden="true"></span>Afventer</span>

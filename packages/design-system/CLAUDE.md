@@ -72,7 +72,7 @@ with `gt-`.
 | ------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Accordion     | `.accordion`     | `--bordered`, `--card`                                                                                                            |
 | Alert         | `.alert`         | `--info`, `--success`, `--warning`, `--error`                                                                                     |
-| Badge         | `.badge`         | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--sm`, `--md`                                                        |
+| Badge         | `.badge`         | `--info`, `--success`, `--warning`, `--error`, `--neutral`, `--outlined`, `--sm`, `--md`                                          |
 | Card          | `.card`          | `--bordered`, `--flat`, `--window`, `--nav`, `--horizontal`, `__titlebar`                                                         |
 | Date Input    | `.date-input`    | `__field`, `__label`, `__input--day`, `__input--month`, `__input--year`                                                           |
 | Details       | `.details`       | `--default`, `--subtle`, `--card`                                                                                                 |

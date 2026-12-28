@@ -48,6 +48,16 @@ describe('Badge', () => {
     }
   });
 
+  it('is outlined with any variant, and only when asked', () => {
+    expect(mount(Badge).classes()).not.toContain(`${BASE}--outlined`);
+    const wrapper = mount(Badge, {
+      props: { outlined: true, variant: 'warning' },
+    });
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining([`${BASE}--outlined`, `${BASE}--warning`]),
+    );
+  });
+
   it('renders sm size', () => {
     const wrapper = mount(Badge, {
       props: { size: 'sm' },

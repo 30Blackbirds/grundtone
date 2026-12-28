@@ -6,6 +6,7 @@
 
   withDefaults(defineProps<BadgeProps>(), {
     variant: 'neutral',
+    outlined: false,
     size: 'md',
     icon: undefined,
     dot: false,
@@ -18,7 +19,12 @@
 
 <template>
   <span
-    :class="[base, `${base}--${variant}`, `${base}--${size}`]"
+    :class="[
+      base,
+      `${base}--${variant}`,
+      `${base}--${size}`,
+      { [`${base}--outlined`]: outlined },
+    ]"
     :aria-label="ariaLabel"
   >
     <span v-if="dot" :class="`${base}__dot`" aria-hidden="true" />
@@ -111,6 +117,20 @@
 
       .#{$prefix}-badge__dot {
         background: tokens.color('error');
+      }
+    }
+
+    // An outline and not a border: the badge keeps its size, so filled and
+    // outlined ones line up. After the variants, to win over their fill.
+    &--outlined {
+      background: transparent;
+      outline: 1px solid tokens.color('border-medium');
+      outline-offset: -1px;
+
+      @each $status in info, success, warning, error {
+        &.#{$prefix}-badge--#{$status} {
+          outline-color: tokens.color($status);
+        }
       }
     }
   }
