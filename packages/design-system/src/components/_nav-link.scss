@@ -14,6 +14,13 @@
   list-style: none;
 }
 
+// The gap instead of the base item margin.
+.nav-link {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .nav-link__sub {
   margin-top: 0.125rem;
   padding-left: var(--space-lg);

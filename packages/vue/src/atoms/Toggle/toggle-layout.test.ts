@@ -53,4 +53,24 @@ describe.skipIf(!hasChromium)('a switch with a message', () => {
     expect(await switchAt({ label, helpText: LONG }, width)).toEqual(alone);
     expect(await switchAt({ label, errorText: LONG }, width)).toEqual(alone);
   });
+
+  // For example in a table row that opens something.
+  it('keeps a click to itself when it is disabled', async () => {
+    const html = await renderToString(
+      createSSRApp(GTToggle, { label: 'Sound', disabled: true }),
+    );
+    const page = await browser.newPage();
+    await page.setContent(
+      `<style>${CSS}</style><div onclick="document.title = 'clicked'">${html}</div>`,
+    );
+    const { x, y } = (await page.locator('.gt-toggle').boundingBox())!;
+    await page.mouse.click(x + 10, y + 10);
+    expect(await page.title()).toBe('');
+    expect(
+      await page
+        .locator('.gt-toggle')
+        .evaluate(toggle => getComputedStyle(toggle).pointerEvents),
+    ).toBe('auto');
+    await page.close();
+  });
 });

@@ -37,6 +37,9 @@
 .tooltip {
   position: absolute;
   z-index: var(--z-tooltip);
+
+  // Not the width of the trigger, which can be a single icon.
+  width: max-content;
   max-width: 250px;
   padding: var(--space-xs) var(--space-sm);
   background: var(--color-text);
