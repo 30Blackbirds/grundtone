@@ -1,5 +1,41 @@
 # @grundtone/nuxt
 
+## 3.26.0 - 2026-12-28
+
+### Minor Changes
+
+- [#548](https://github.com/30Blackbirds/grundtone/pull/548)
+  [`f5934b1`](https://github.com/30Blackbirds/grundtone/commit/f5934b1724986e406b3f849af8e0320a02929aa2)
+  Thanks [@allanasp](https://github.com/allanasp)! - Every field with `required` has a star after
+  its label. Until now only `GTSelect`, `GTAutocomplete` and `GTCheckboxGroup` had one. New in
+  `GTInput`, `GTTextarea`, `GTPasswordInput`, `GTDateInput`, `GTDatePicker`, `GTOtpInput`,
+  `GTFileUpload`, `GTTagInput`, `GTRadioGroup`, `GTCheckbox` and `GTAddressInput`.
+
+  If you write a star in the label yourself, remove it. To have no stars in a form, hide
+  `.gt-input-label__required`.
+
+### Patch Changes
+
+- [#549](https://github.com/30Blackbirds/grundtone/pull/549)
+  [`9c0303e`](https://github.com/30Blackbirds/grundtone/commit/9c0303ecf430227225022d49b1fc6c64cf73718f)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GrundtoneThemeProvider` applies every token
+  group of its `theme`: radius, typography, spacing, border widths, shadows, transitions and
+  z-index, not only colours. The others were dropped without a warning. Check your theme if it has
+  such groups: they take effect now.
+
+  - A single set of overrides, without `light` and `dark`, applies to both modes. Its `colors` still
+    apply to light mode only.
+  - `createTheme()` accepts `zIndex`, and `ThemeConfig` accepts partial groups such as
+    `{ radius: { lg: '0' } }`.
+
+- Updated dependencies
+  [[`f5934b1`](https://github.com/30Blackbirds/grundtone/commit/f5934b1724986e406b3f849af8e0320a02929aa2),
+  [`9c0303e`](https://github.com/30Blackbirds/grundtone/commit/9c0303ecf430227225022d49b1fc6c64cf73718f),
+  [`bead13d`](https://github.com/30Blackbirds/grundtone/commit/bead13dcaef66da064191ed787a4cbc20fe38b2a)]:
+  - @grundtone/vue@3.26.0
+  - @grundtone/core@3.26.0
+  - @grundtone/design-system@3.26.0
+
 ## 3.25.0 - 2026-12-28
 
 ### Minor Changes

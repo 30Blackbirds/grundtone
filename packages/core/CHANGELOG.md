@@ -1,5 +1,21 @@
 # @grundtone/core
 
+## 3.26.0 - 2026-12-28
+
+### Minor Changes
+
+- [#549](https://github.com/30Blackbirds/grundtone/pull/549)
+  [`9c0303e`](https://github.com/30Blackbirds/grundtone/commit/9c0303ecf430227225022d49b1fc6c64cf73718f)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GrundtoneThemeProvider` applies every token
+  group of its `theme`: radius, typography, spacing, border widths, shadows, transitions and
+  z-index, not only colours. The others were dropped without a warning. Check your theme if it has
+  such groups: they take effect now.
+
+  - A single set of overrides, without `light` and `dark`, applies to both modes. Its `colors` still
+    apply to light mode only.
+  - `createTheme()` accepts `zIndex`, and `ThemeConfig` accepts partial groups such as
+    `{ radius: { lg: '0' } }`.
+
 ## 3.23.0 - 2026-12-27
 
 ### Patch Changes
