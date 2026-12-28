@@ -220,11 +220,6 @@
   }
 
   // Disabled label (label comes before toggle in DOM)
-  .#{$prefix}-toggle--disabled,
-  .#{$prefix}-toggle:disabled {
-    pointer-events: none;
-  }
-
   .#{$prefix}-toggle-field:has(.#{$prefix}-toggle--disabled)
     .#{$prefix}-toggle-label,
   .#{$prefix}-toggle-field:has(.#{$prefix}-toggle:disabled)

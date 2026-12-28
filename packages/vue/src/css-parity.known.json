@@ -11,7 +11,6 @@
   ".gt-accordion__icon:before": ["transition"],
   ".gt-accordion__panel--fade": ["transition"],
   ".gt-accordion__panel--slide": ["transition"],
-  ".gt-accordion__summary": ["display"],
   ".gt-anchor-links__link": ["transition"],
   ".gt-avatar": ["font-family"],
   ".gt-breadcrumb": [
@@ -24,7 +23,6 @@
     "padding"
   ],
   ".gt-breadcrumb__item": ["margin", "margin-top", "padding"],
-  ".gt-check-list__item": ["margin", "padding"],
   ".gt-cluster": ["align-items", "gap"],
   ".gt-date-picker__grid": ["gap"],
   ".gt-details__arrow": ["transition"],
@@ -33,8 +31,6 @@
   ".gt-file-upload__file-icon": ["font-size"],
   ".gt-file-upload__icon": ["font-size"],
   ".gt-folder-list .gt-nav-link__label": ["flex", "min-width"],
-  ".gt-input-error": ["margin"],
-  ".gt-input-help": ["margin"],
   ".gt-modal": ["flex-direction"],
   ".gt-modal__body": ["flex", "min-height", "overflow-y", "position"],
   ".gt-modal__dialog": [
@@ -68,13 +64,9 @@
     "width"
   ],
   ".gt-stack": ["gap"],
-  ".gt-stepper": ["counter-reset"],
   ".gt-tabs__tab": ["flex-shrink"],
-  ".gt-toggle--disabled": ["pointer-events"],
   ".gt-toggle-label": ["font-family"],
-  ".gt-toggle:disabled": ["pointer-events"],
-  ".gt-toggle:focus-visible": ["outline", "outline-offset"],
-  ".gt-tooltip": ["transform", "width"],
+  ".gt-tooltip": ["transform"],
   ".gt-tooltip--bottom": ["left"],
   ".gt-tooltip--bottom .gt-tooltip__arrow": ["left"],
   ".gt-tooltip--bottom.gt-tooltip--visible": ["transform"],
