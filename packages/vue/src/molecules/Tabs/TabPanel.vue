@@ -17,10 +17,14 @@
     computed(() => 'right'),
   );
   const isActive = computed(() => activeTab.value === props.id);
+
+  // Gone at once: while it faded it would push the new panel, and the page
+  // below, down by its own height.
+  const leaveAtOnce = (_panel: Element, done: () => void) => done();
 </script>
 
 <template>
-  <Transition :name="`${base}__slide-${slideDirection}`" mode="out-in">
+  <Transition :name="`${base}__slide-${slideDirection}`" @leave="leaveAtOnce">
     <div
       v-if="isActive"
       :key="id"

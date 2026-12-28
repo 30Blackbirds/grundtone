@@ -84,6 +84,8 @@ const mentioned = ref([]);
   word, as in a mail address, `@` does not open it.
 - The chosen label is put into the text after the `@`, followed by a space. `select` gives you the
   whole suggestion. The text holds only the label, so keep the `value` yourself if you need it.
+- The list opens above the text when there is no room below, and becomes lower when neither side has room
+  for all of it. The active option follows the arrow keys and the mouse.
 - `trigger` sets another sign, such as `#`.
 - The `suggestion` slot draws one row, for example with an [avatar](/vue/avatar):
 

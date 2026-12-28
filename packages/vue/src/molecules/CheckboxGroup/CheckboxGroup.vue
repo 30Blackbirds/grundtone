@@ -64,8 +64,8 @@
     @focusout="onFocusout"
   >
     <legend v-if="label" :class="`${group}__legend`">
-      {{ label }}
-      <template v-if="required">
+      {{ label
+      }}<template v-if="required">
         <RequiredMark />
         <span class="sr-only">, {{ requiredLabel }}</span>
       </template>

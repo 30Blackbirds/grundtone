@@ -93,8 +93,7 @@
   >
     <!-- Label -->
     <label v-if="label" :for="inputId" :class="`${base}-label`">
-      {{ label }}
-      <RequiredMark v-if="required" />
+      {{ label }}<RequiredMark v-if="required" />
       <span
         v-if="optionalLabel && !required"
         :class="`${base}-label__optional`"
@@ -172,6 +171,12 @@
     &__required {
       margin-left: 0.125em;
       color: tokens.color('error');
+
+      // Drawn here, so that the text of the label is the label alone. An element
+      // with its own star keeps that.
+      &:empty::before {
+        content: ' *';
+      }
     }
   }
 

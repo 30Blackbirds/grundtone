@@ -32,7 +32,7 @@ describe('CheckboxGroup', () => {
   it('says in the legend that a choice is required', () => {
     const wrapper = mountCbGroup({ label: 'Nationalitet', required: true });
     const legend = wrapper.find('legend');
-    expect(legend.find('[aria-hidden="true"]').text()).toBe('*');
+    expect(legend.find('[class$="__required"]').exists()).toBe(true);
     expect(legend.find('.sr-only').text()).toContain(
       'at least one must be selected',
     );

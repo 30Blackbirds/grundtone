@@ -335,6 +335,18 @@ describe('Textarea — suggestions', () => {
     expect(list.find('b').text()).toBe(first.value);
   });
 
+  it('has one active option, which follows the mouse', async () => {
+    const { type, press, wrapper, active, el } = field();
+    await type('@');
+    await wrapper.findAll('[role="option"]')[2]!.trigger('mousemove');
+    expect(wrapper.findAll('[aria-selected="true"]')).toHaveLength(1);
+    expect(active().text()).toContain(suggestions[2]!.label);
+    await press('ArrowUp');
+    expect(active().text()).toContain(second.label);
+    await press('Enter');
+    expect(el.value).toBe(`@${second.label} `);
+  });
+
   it('is a plain text area without suggestions, and when it is read only', async () => {
     const plain = field({ suggestions: undefined });
     await plain.type('@');

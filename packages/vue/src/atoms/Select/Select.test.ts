@@ -75,7 +75,7 @@ describe('Select', () => {
       props: { options, label: 'Region', required: true },
     });
     expect(wrapper.find('select').attributes('aria-required')).toBe('true');
-    expect(wrapper.text()).toContain('*');
+    expect(wrapper.find('.gt-input-label__required').exists()).toBe(true);
   });
 
   it('renders optional label', () => {

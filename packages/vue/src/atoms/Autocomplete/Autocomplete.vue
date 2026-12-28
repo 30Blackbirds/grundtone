@@ -143,8 +143,7 @@
 <template>
   <div :class="[base, `${inputBase}-field`]" v-bind="frameAttrs()">
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
-      {{ label }}
-      <RequiredMark v-if="required" />
+      {{ label }}<RequiredMark v-if="required" />
     </label>
 
     <p
@@ -270,8 +269,11 @@
         background: tokens.color('surface-alt');
       }
 
+      // A bar too, as in GTCommandPalette: not colour alone.
       &--active {
         color: tokens.color('primary');
+        box-shadow: inset tokens.border-width('thick') 0 0
+          tokens.color('primary');
       }
     }
 

@@ -69,8 +69,7 @@
     <span :class="`${base}__indicator`" aria-hidden="true" />
     <span v-if="label || helpText || errorText" :class="`${base}__body`">
       <span v-if="label" :id="labelId" :class="`${base}__label`">
-        {{ label }}
-        <RequiredMark v-if="required" />
+        {{ label }}<RequiredMark v-if="required" />
       </span>
       <span
         v-if="errorText"

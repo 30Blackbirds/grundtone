@@ -20,6 +20,12 @@
   &__required {
     color: var(--color-error);
     margin-left: 0.125em;
+
+    // Drawn here, so that the text of the label is the label alone. An element
+    // with its own star keeps that.
+    &:empty::before {
+      content: ' *';
+    }
   }
 }
 

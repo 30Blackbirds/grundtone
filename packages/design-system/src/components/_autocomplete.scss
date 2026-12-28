@@ -37,8 +37,10 @@
     background: var(--color-surface-alt);
   }
 
+  // A bar too, as in the command palette: not colour alone.
   &--active {
     color: var(--color-primary);
+    box-shadow: inset var(--border-width-thick) 0 0 var(--color-primary);
   }
 }
 

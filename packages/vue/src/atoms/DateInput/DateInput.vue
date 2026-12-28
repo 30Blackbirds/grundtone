@@ -96,8 +96,7 @@
   >
     <!-- Label -->
     <label v-if="label" :id="labelId" :class="`${inputBase}-label`">
-      {{ label }}
-      <RequiredMark v-if="required" />
+      {{ label }}<RequiredMark v-if="required" />
     </label>
 
     <!-- Help text -->

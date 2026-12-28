@@ -195,6 +195,61 @@ describe.skipIf(!installed)('placement', () => {
     expect(option.bottom).toBeLessThanOrEqual(600);
   });
 
+  describe('GTTextarea without room for its suggestions below', () => {
+    const suggestions = bands
+      .slice(0, 6)
+      .map(({ name }) => ({ value: name, label: name }));
+    async function open(box: string, height = 600) {
+      await show(
+        'GTTextarea',
+        { label: 'Comment', modelValue: '@', maxChars: 200, suggestions },
+        box,
+      );
+      await page.setViewportSize({ width: 1000, height });
+      await page.focus('textarea');
+      return {
+        area: await rect('textarea'),
+        list: await rect('[role="listbox"]'),
+        whole: await page.$eval(
+          '[role="listbox"]',
+          el => el.scrollHeight <= el.clientHeight,
+        ),
+      };
+    }
+
+    it('opens them above, whole and next to the text', async () => {
+      const { area, list, whole } = await open(
+        'position: absolute; bottom: 0; width: 300px',
+      );
+      expect(area.top - list.bottom).toBeGreaterThanOrEqual(0);
+      expect(area.top - list.bottom).toBeLessThan(8);
+      expect([list.left, list.right]).toEqual([area.left, area.right]);
+      expect(whole).toBe(true);
+      expect(list.top).toBeGreaterThanOrEqual(0);
+    });
+
+    it('opens them above in a panel that would cut them off', async () => {
+      const { area, list } = await open(
+        'position: absolute; top: 40px; width: 300px; height: 480px; ' +
+          'overflow: auto; padding-top: 320px; box-sizing: border-box',
+      );
+      expect(list.bottom).toBeLessThanOrEqual(area.top);
+      expect(list.top).toBeGreaterThanOrEqual(40);
+    });
+
+    it('makes the list as high as the room there is', async () => {
+      const { area, list, whole } = await open('width: 300px', 270);
+      expect(list.top).toBeGreaterThanOrEqual(area.bottom);
+      expect(list.bottom).toBeLessThanOrEqual(270);
+      expect(whole).toBe(false);
+      // The keyboard still reaches the last one, inside the list.
+      await page.keyboard.press('ArrowUp');
+      const last = await rect('[aria-selected="true"]');
+      expect(last.bottom).toBeLessThanOrEqual(list.bottom);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    });
+  });
+
   it('GTSearchField fits a panel narrower than 27 characters', async () => {
     await show('GTSearchField', {}, 'width: 180px');
     const narrow = await rect('.gt-search-field');

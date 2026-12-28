@@ -153,6 +153,11 @@ The `after-list` slot goes right after the list, under it when vertical. It is o
 </GTTabs>
 ```
 
+### When the panel changes
+
+The old panel is gone at once and the new one slides in, so what is below the tabs moves once, straight to
+its place. There is nothing to wait for before the next click.
+
 ### Ask before leaving a tab {#before-change}
 
 `before-change` is asked before another tab is chosen, with the wanted and the current id. Return

@@ -164,6 +164,17 @@ to `type="number"`, which adds arrows and drops leading zeros.
 <GTInput label="Code" inputmode="numeric" autocomplete="one-time-code" />
 ```
 
+### The star on a field of your own {#required-mark}
+
+`required` puts a star after the label. A native field can have the same one with the class
+`gt-input-label__required`. Leave the element empty: the style draws the star, so the text of the label is
+the label alone, and a test finds the field by "Name". Write it right after the text, without a space.
+
+```vue
+<label class="gt-input-label" for="name">Name<span class="gt-input-label__required" aria-hidden="true" /></label>
+<input id="name" required />
+```
+
 ### Other attributes {#attributes}
 
 Attributes that are not props, such as `pattern`, `min`, `max`, `list`, `autofocus` and `aria-*`, go
