@@ -43,7 +43,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTAvatar`                           | Photo or initials, circle or square, with fallback              |
 | `GTBackLink`                         | Link back to the previous page or step                          |
 | `GTBackToTop`                        | Button that scrolls to the top of a long page                   |
-| `GTBadge`                            | Status labels with dot/icon                                     |
+| `GTBadge`                            | Status labels with dot/icon, also outlined                      |
 | `GTBreadcrumb`                       | Navigation trail                                                |
 | `GTBulkActionBar`                    | Actions for the selected rows, fixed or in a pane               |
 | `GTButton`                           | Primary, secondary, outlined, negative, link                    |

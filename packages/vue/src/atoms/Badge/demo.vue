@@ -16,6 +16,17 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Outlined</h3>
+      <div class="flex flex-wrap items-center gap-2">
+        <GTBadge outlined>Draft</GTBadge>
+        <GTBadge outlined variant="info">In review</GTBadge>
+        <GTBadge outlined variant="success" dot>Published</GTBadge>
+        <GTBadge outlined variant="warning">Changed</GTBadge>
+        <GTBadge outlined variant="error">Rejected</GTBadge>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>With dot</h3>
       <div class="flex flex-wrap items-center gap-2">
         <GTBadge variant="success" dot>Aktiv</GTBadge>

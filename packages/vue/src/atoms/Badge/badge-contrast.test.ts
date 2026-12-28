@@ -49,6 +49,17 @@ describe('🔴 badge variants meet WCAG AA in the published CSS', () => {
   });
 });
 
+describe('an outlined badge in the published CSS', () => {
+  const css = readFileSync(CSS_PATH, 'utf8');
+
+  it.each(PREFIXES)('.%s--outlined comes after the fills it removes', p => {
+    const at = css.lastIndexOf(`.${p}--outlined{`);
+    expect(at).toBeGreaterThan(-1);
+    for (const v of VARIANTS)
+      expect(at).toBeGreaterThan(css.lastIndexOf(`.${p}--${v}{`));
+  });
+});
+
 describe('the instrument itself', () => {
   it('reproduces the published 3.2.1 defect: the status token as its own text fails', () => {
     // Positive control for the calculator, from [quality]'s measurement on

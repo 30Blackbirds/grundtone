@@ -43,6 +43,18 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+### Outlined
+
+A thin line and no fill, for places where a filled badge is too heavy, such as a narrow tree or a dense
+table. It has the size of a filled badge and works with every variant.
+
+```vue
+<template>
+  <GTBadge outlined size="sm">Draft</GTBadge>
+  <GTBadge outlined size="sm" variant="warning">Changed</GTBadge>
+</template>
+```
+
 ### With dot indicator
 
 ```vue
@@ -89,6 +101,7 @@ pnpm add @grundtone/vue
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `'info' \| 'success' \| 'warning' \| 'error' \| 'neutral'` | `'neutral'` | Visual variant |
+| `outlined` | `boolean` | `false` | A thin line and no fill |
 | `size` | `'sm' \| 'md'` | `'md'` | Size |
 | `icon` | `string` | — | Icon name from the registry (renders `GTIcon`) |
 | `dot` | `boolean` | `false` | Show a colored dot indicator |
@@ -121,6 +134,7 @@ pnpm add @grundtone/vue
 | `.gt-badge--success` | Success variant |
 | `.gt-badge--warning` | Warning variant |
 | `.gt-badge--error` | Error variant |
+| `.gt-badge--outlined` | Thin line and no fill, with any variant |
 | `.gt-badge--sm` | Small size |
 | `.gt-badge--md` | Medium size |
 | `.gt-badge__dot` | Dot indicator |
