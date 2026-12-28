@@ -15,14 +15,9 @@ await publishSite(
     name: 'grundtone.dev',
     packageName: '@grundtone/web',
     dist: fileURLToPath(new URL('../.output/public', import.meta.url)),
-    zone: {
-      name: 'BUNNY_WEB_STORAGE_ZONE',
-      value: process.env.BUNNY_WEB_STORAGE_ZONE,
-    },
-    apiKey: {
-      name: 'BUNNY_WEB_STORAGE_API_KEY',
-      value: process.env.BUNNY_WEB_STORAGE_API_KEY,
-    },
+    envPrefix: 'BUNNY_WEB_STORAGE',
+    zone: process.env.BUNNY_WEB_STORAGE_ZONE,
+    apiKey: process.env.BUNNY_WEB_STORAGE_API_KEY,
     region: process.env.BUNNY_WEB_STORAGE_REGION,
     prefix: process.env.BUNNY_WEB_STORAGE_PATH_PREFIX,
   },

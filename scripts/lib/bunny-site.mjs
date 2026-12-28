@@ -161,8 +161,9 @@ export function createZone({
  * @property {string} name         where it is served, for messages
  * @property {string} packageName  for Sentry
  * @property {string} dist         the built site, as an absolute path
- * @property {{name: string, value: string|undefined}} zone    the secret, by name and value
- * @property {{name: string, value: string|undefined}} apiKey  likewise
+ * @property {string} envPrefix    names the two secrets in messages: `<envPrefix>_ZONE` and `_API_KEY`
+ * @property {string|undefined} zone
+ * @property {string|undefined} apiKey
  * @property {string} [region]
  * @property {string} [prefix]     folder in the zone, to share it with others
  */
@@ -183,8 +184,7 @@ export async function publishSite(
   site,
   { Sentry, fetchImpl, wait, io = console, exit = process.exit },
 ) {
-  const zone = site.zone.value;
-  const apiKey = site.apiKey.value;
+  const { zone, apiKey } = site;
   const region = site.region?.trim();
   const prefix = site.prefix?.trim().replace(/^\/+|\/+$/g, '') ?? '';
 
@@ -204,7 +204,10 @@ export async function publishSite(
   }
 
   const decision = resolveDeployMode({
-    required: [site.zone, site.apiKey],
+    required: [
+      { name: `${site.envPrefix}_ZONE`, value: zone },
+      { name: `${site.envPrefix}_API_KEY`, value: apiKey },
+    ],
     label: LABEL,
   });
   applyDeployMode(decision, { warn: io.warn, error: io.error, exit });

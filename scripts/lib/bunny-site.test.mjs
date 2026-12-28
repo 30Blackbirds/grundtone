@@ -90,8 +90,9 @@ async function publish(bunny, site = {}) {
       name: 'example.test',
       packageName: '@example/site',
       dist,
-      zone: { name: 'THE_ZONE', value: 'zone' },
-      apiKey: { name: 'THE_KEY', value: 'secret-key' },
+      envPrefix: 'THE',
+      zone: 'zone',
+      apiKey: 'secret-key',
       ...site,
     },
     { Sentry, fetchImpl: bunny.fetchImpl, wait: async () => {}, io, exit },
@@ -169,10 +170,10 @@ describe('publishSite', () => {
       build('index.html');
       const bunny = fakeBunny();
       const { exit, said } = await publish(bunny, {
-        apiKey: { name: 'THE_KEY', value },
+        apiKey: value,
       });
       expect(exit).toHaveBeenCalledWith(1);
-      expect(said).toContain('THE_KEY');
+      expect(said).toContain('THE_API_KEY');
       expect(bunny.calls).toEqual([]);
     },
   );
