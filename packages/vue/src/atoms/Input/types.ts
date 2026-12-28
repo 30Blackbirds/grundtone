@@ -26,7 +26,7 @@ export interface InputProps {
   disabled?: boolean;
   /** Readonly state */
   readonly?: boolean;
-  /** Required field — adds text indicator and aria-required */
+  /** Required field — puts a star after the label and sets aria-required */
   required?: boolean;
   /**
    * Label suffix for optional fields. Shown when required=false and optionalLabel is set.

@@ -73,7 +73,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message (replaces helpText) |
 | `placeholder` | `string` | — | Placeholder text |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `readonly` | `boolean` | `false` | Readonly state |
 | `rows` | `number` | `4` | Visible rows |

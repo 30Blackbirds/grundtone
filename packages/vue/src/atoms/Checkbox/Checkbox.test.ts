@@ -79,7 +79,9 @@ describe('Checkbox', () => {
     });
     const input = wrapper.find('input');
     const text = (attribute: string) =>
-      document.getElementById(input.attributes(attribute)!)!.textContent;
+      document
+        .getElementById(input.attributes(attribute)!)!
+        .textContent!.trim();
     expect(wrapper.text()).not.toContain('Read them');
     expect(wrapper.classes()).toContain('gt-choice--error');
     expect(input.attributes('aria-invalid')).toBe('true');

@@ -119,7 +119,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `helpText` | `string` | — | Help text between label and fields |
 | `errorText` | `string` | — | Error message (replaces helpText) |
 | `name` | `string` | — | Name in a form (e.g. `"born"` → `born-day`, `born-month`, `born-year`) |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `id` | `string` | auto | ID prefix for sub-fields |
 | `dayLabel` | `string` | `'Day'` | Label for day field |

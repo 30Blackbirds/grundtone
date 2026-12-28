@@ -2,6 +2,7 @@
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { InputProps } from './types';
+  import { RequiredMark } from './RequiredMark';
 
   const props = withDefaults(defineProps<InputProps>(), {
     type: 'text',
@@ -85,6 +86,7 @@
     <!-- Label -->
     <label v-if="label" :for="inputId" :class="`${base}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
       <span
         v-if="optionalLabel && !required"
         :class="`${base}-label__optional`"

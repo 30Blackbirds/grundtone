@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { OtpInputProps } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<OtpInputProps>(), {
     modelValue: '',
@@ -92,6 +93,7 @@
   <div :class="`${inputBase}-field`">
     <label v-if="label" :for="`${baseId}-0`" :class="`${inputBase}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
     </label>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">

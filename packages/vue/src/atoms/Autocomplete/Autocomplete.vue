@@ -2,6 +2,7 @@
   import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { AutocompleteProps, AutocompleteSuggestion } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<AutocompleteProps>(), {
     modelValue: '',
@@ -139,12 +140,7 @@
   <div :class="[base, `${inputBase}-field`]">
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}
-      <span
-        v-if="required"
-        :class="`${inputBase}-label__required`"
-        aria-hidden="true"
-        >*</span
-      >
+      <RequiredMark v-if="required" />
     </label>
 
     <p

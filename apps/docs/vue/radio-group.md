@@ -97,7 +97,7 @@ Show extra fields when a specific option is selected:
 | `label` | `string` | — | Group legend |
 | `helpText` | `string` | — | Group help text |
 | `errorText` | `string` | — | Group error message |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disable all options |
 | `id` | `string` | auto | ID prefix |
 

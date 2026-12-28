@@ -104,7 +104,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `maxSize` | `number` | — | Max file size in bytes |
 | `multiple` | `boolean` | `false` | Allow multiple files |
 | `disabled` | `boolean` | `false` | Disabled state |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `id` | `string` | auto | HTML id |
 | `removeFileLabel` | `(fileName) => string` | `'Remove …'` | Accessible name of a file's remove button |
 | `dropText` | `string` | `'Drag files here or'` | Drop zone text before the browse action |

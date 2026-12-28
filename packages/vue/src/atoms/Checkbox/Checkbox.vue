@@ -2,6 +2,7 @@
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { CheckboxProps } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<CheckboxProps>(), {
     modelValue: false,
@@ -61,9 +62,10 @@
     />
     <span :class="`${base}__indicator`" aria-hidden="true" />
     <span v-if="label || helpText || errorText" :class="`${base}__body`">
-      <span v-if="label" :id="labelId" :class="`${base}__label`">{{
-        label
-      }}</span>
+      <span v-if="label" :id="labelId" :class="`${base}__label`">
+        {{ label }}
+        <RequiredMark v-if="required" />
+      </span>
       <span
         v-if="errorText"
         :id="errorId"

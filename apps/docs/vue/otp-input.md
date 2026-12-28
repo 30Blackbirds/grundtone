@@ -59,7 +59,7 @@ The built-in text is English. Pass a Danish one as a prop:
 | `errorText` | `string` | — | Error message |
 | `digitLabel` | `(position, length) => string` | `'Digit … of …'` | Accessible name of one box |
 | `name` | `string` | — | Name in a form; the whole code is sent under it |
-| `required` | `boolean` | `false` | Every box must be filled before the form can be sent |
+| `required` | `boolean` | `false` | Every box must be filled before the form can be sent; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled; the code is not sent with the form |
 | `id` | `string` | auto | HTML `id` prefix of the digit inputs |
 

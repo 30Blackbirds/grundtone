@@ -4,6 +4,7 @@
   import { GTIcon } from '../Icon';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { PasswordInputProps } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<PasswordInputProps>(), {
     modelValue: '',
@@ -51,6 +52,7 @@
   >
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
     </label>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">

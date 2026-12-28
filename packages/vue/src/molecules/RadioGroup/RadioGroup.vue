@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { RadioGroupProps } from './types';
+  import { RequiredMark } from '../../atoms/Input/RequiredMark';
 
   const props = withDefaults(defineProps<RadioGroupProps>(), {
     modelValue: undefined,
@@ -51,7 +52,10 @@
     @focusin="onFocusin"
     @focusout="onFocusout"
   >
-    <legend v-if="label" :class="`${group}__legend`">{{ label }}</legend>
+    <legend v-if="label" :class="`${group}__legend`">
+      {{ label }}
+      <RequiredMark v-if="required" />
+    </legend>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${group}__hint`">
       {{ helpText }}

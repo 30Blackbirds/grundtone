@@ -46,7 +46,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
 | `size` | `'sm'\|'md'\|'lg'` | `'md'` | Size |
-| `required` | `boolean` | `false` | Required |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled |
 | `autocomplete` | `'new-password' \| 'current-password'` | `'current-password'` | Autocomplete hint |
 | `showLabel` | `string` | `'Show'` | Show button text |

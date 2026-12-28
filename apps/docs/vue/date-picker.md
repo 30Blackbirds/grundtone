@@ -57,7 +57,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `initialDate` | `string` | — | Calendar starts at this month |
 | `name` | `string` | — | Name in a form; the ISO date is sent under it, whatever `format` shows |
 | `disabled` | `boolean` | `false` | Disabled |
-| `required` | `boolean` | `false` | Required |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `locale` | `string` | `'en'` | Language of month and weekday names (`en` or `da`) |
 | `id` | `string` | auto | HTML `id` of the input |
 | `previousMonthLabel` | `string` | `'Previous month'` | Accessible label for the previous-month button |

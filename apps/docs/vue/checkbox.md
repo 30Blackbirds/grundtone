@@ -45,7 +45,7 @@ With `required` the browser stops the form until the box is checked. Show your o
 | `label` | `string` | — | Label text |
 | `helpText` | `string` | — | Help text below label |
 | `errorText` | `string` | — | Error message; shown instead of the help text |
-| `required` | `boolean` | `false` | Must be checked before the form can be sent; adds no visible mark |
+| `required` | `boolean` | `false` | Must be checked before the form can be sent; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `name` | `string` | — | HTML name attribute |
 | `id` | `string` | auto | HTML id |

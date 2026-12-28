@@ -13,6 +13,7 @@
   } from '@grundtone/utils';
   import { GTIcon } from '../../atoms/Icon';
   import type { DatePickerProps } from './types';
+  import { RequiredMark } from '../../atoms/Input/RequiredMark';
 
   const props = withDefaults(defineProps<DatePickerProps>(), {
     previousMonthLabel: 'Previous month',
@@ -196,6 +197,7 @@
   >
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
     </label>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">

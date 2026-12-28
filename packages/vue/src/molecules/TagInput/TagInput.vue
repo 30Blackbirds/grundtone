@@ -8,6 +8,7 @@
     type ControlFocusEmit,
   } from '../../composables/useControlFocus';
   import type { TagInputProps } from './types';
+  import { RequiredMark } from '../../atoms/Input/RequiredMark';
 
   const props = withDefaults(defineProps<TagInputProps>(), {
     modelValue: () => [],
@@ -248,6 +249,7 @@
   >
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
     </label>
 
     <div
