@@ -30,7 +30,7 @@ Newest toast on top. Max 3 visible by default — older toasts stack behind with
 
 ## Countdown bar
 
-A thin colored bar at the bottom that shrinks over the duration. Pauses on hover and focus (WCAG 2.2.1 Timing Adjustable). Hidden when duration is 0 (persistent).
+A thin colored bar at the bottom that shrinks over the duration. Pauses on hover and focus (WCAG 2.2.1 Timing Adjustable). Hidden when duration is 0 (persistent). The toast goes away when the bar's animation ends. If your app switches off all animations with `!important`, write the duration as `style="animation-duration: 5000ms !important"`.
 
 ---
 

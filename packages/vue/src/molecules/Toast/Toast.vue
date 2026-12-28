@@ -84,7 +84,7 @@
     <div
       v-if="duration > 0"
       :class="`${base}__countdown`"
-      :style="{ animationDuration: `${duration}ms` }"
+      :style="{ animationDuration: `${duration}ms !important` }"
       @animationend="onCountdownEnd"
     />
   </div>
@@ -234,12 +234,15 @@
       left: 0;
       height: 2px;
       border-radius: 0 0 tokens.radius('lg') tokens.radius('lg');
+      // The toast goes away when this ends. Important, or an app that switches off all
+      // animations (`* { animation: none !important }`) changes how long it stays.
       animation: gt-toast-countdown linear forwards;
+      animation-name: gt-toast-countdown !important;
     }
 
     &:hover &__countdown,
     &:focus-within &__countdown {
-      animation-play-state: paused;
+      animation-play-state: paused !important;
     }
 
     &--success &__countdown {
@@ -313,7 +316,7 @@
       }
 
       .#{$prefix}-toast__countdown {
-        animation-name: gt-toast-countdown-still;
+        animation-name: gt-toast-countdown-still !important;
       }
     }
 
