@@ -31,7 +31,7 @@
 
   defineSlots<{
     /** One suggestion in the list. Default its label and description */
-    suggestion?(props: { suggestion: AutocompleteSuggestion }): unknown;
+    suggestion?: (props: { suggestion: AutocompleteSuggestion }) => unknown;
   }>();
 
   // Attributes describe the text area and go to it. What is about the whole
