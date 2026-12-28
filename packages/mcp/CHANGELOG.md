@@ -1,5 +1,15 @@
 # @grundtone/mcp
 
+## 0.5.23 - 2026-12-28
+
+### Patch Changes
+
+- [#555](https://github.com/30Blackbirds/grundtone/pull/555)
+  [`c6f257b`](https://github.com/30Blackbirds/grundtone/commit/c6f257bbcca7dc329efed170dde27d6711c74565)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTBadge` can be `outlined`: a thin line and no
+  fill, for places where a filled badge is too heavy. It works with every variant and keeps the
+  size. Without Vue it is the class `.badge--outlined`.
+
 ## 0.5.22 - 2026-12-28
 
 ### Patch Changes
