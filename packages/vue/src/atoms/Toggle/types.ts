@@ -8,9 +8,13 @@ export interface ToggleProps {
   label?: string;
   /** Size preset */
   size?: ToggleSize;
+  /** Help text under the switch */
+  helpText?: string;
+  /** Error message; shown instead of the help text */
+  errorText?: string;
   /** Disabled state */
   disabled?: boolean;
-  /** HTML name attribute */
+  /** Name in a form; `on` is sent under it while the switch is on */
   name?: string;
   /** HTML id (auto-generated if not provided) */
   id?: string;

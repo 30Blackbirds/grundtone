@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import DatePicker from './DatePicker.vue';
+import { mountInForm } from '../../../test/form';
 
 const BASE = 'gt-date-picker';
 const stubs = { GTIcon: true };
@@ -118,5 +119,20 @@ describe('DatePicker', () => {
     expect(document.activeElement).toBe(button.element);
     expect(wrapper.emitted('blur')).toBeUndefined();
     wrapper.unmount();
+  });
+
+  it('sends the ISO date with a form, not the text in the field', () => {
+    const props = { modelValue: '2026-12-28', format: 'DD/MM/YYYY' };
+    const named = mountInForm(DatePicker, { ...props, name: 'concert' });
+    expect(named.wrapper.find('input').element.value).toBe('28/12/2026');
+    expect(named.sent()).toEqual([['concert', '2026-12-28']]);
+    expect(mountInForm(DatePicker, props).sent()).toEqual([]);
+    expect(
+      mountInForm(DatePicker, {
+        ...props,
+        name: 'concert',
+        disabled: true,
+      }).sent(),
+    ).toEqual([]);
   });
 });

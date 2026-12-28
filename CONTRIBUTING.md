@@ -53,6 +53,13 @@ pnpm lint             # lint everything
 
 The README's "Development" section has the full command table.
 
+## Styles live in two places
+
+Most components are styled twice: in the Vue component (`.gt-modal`) and in
+`packages/design-system/src/components` (`.modal`). Change both. `css-parity.test.ts` in
+`packages/vue/src` compares them in the built CSS and fails on a new difference. If you mean the
+difference, add it to `css-parity.known.json`; if you remove one, take it off the list.
+
 ## Commits and pull requests
 
 - Conventional commits (`feat:`, `fix:`, `docs:`, `chore:` …). The commit hook enforces the format.

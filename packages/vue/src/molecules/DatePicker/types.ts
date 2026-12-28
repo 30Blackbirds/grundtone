@@ -17,6 +17,8 @@ export interface DatePickerProps {
   max?: string;
   /** Calendar opens showing this month (ISO) */
   initialDate?: string;
+  /** Name in a form; the ISO date is sent under it, whatever `format` shows */
+  name?: string;
   /** Disabled state */
   disabled?: boolean;
   /** Required field */

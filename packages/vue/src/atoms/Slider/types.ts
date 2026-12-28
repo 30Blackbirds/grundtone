@@ -11,6 +11,8 @@ export interface SliderProps {
   range?: boolean;
   /** Slider orientation */
   orientation?: 'horizontal' | 'vertical';
+  /** Name in a form; with `range` both values are sent under it, the lowest first */
+  name?: string;
   /** Disabled state */
   disabled?: boolean;
   /** Accessible label */

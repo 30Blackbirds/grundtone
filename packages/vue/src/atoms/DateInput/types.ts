@@ -17,6 +17,8 @@ export interface DateInputProps {
   helpText?: string;
   /** Error message displayed between label and fields (replaces helpText) */
   errorText?: string;
+  /** Name in a form — "born" sends born-day, born-month and born-year */
+  name?: string;
   /** Required field — adds aria-required on all inputs */
   required?: boolean;
   /** Disabled state */

@@ -131,6 +131,7 @@
         }}</label>
         <input
           :id="`${baseId}-day`"
+          :name="name ? `${name}-day` : undefined"
           ref="dayRef"
           :class="[
             inputBase,
@@ -158,6 +159,7 @@
         }}</label>
         <input
           :id="`${baseId}-month`"
+          :name="name ? `${name}-month` : undefined"
           ref="monthRef"
           :class="[
             inputBase,
@@ -185,6 +187,7 @@
         }}</label>
         <input
           :id="`${baseId}-year`"
+          :name="name ? `${name}-year` : undefined"
           ref="yearRef"
           :class="[
             inputBase,

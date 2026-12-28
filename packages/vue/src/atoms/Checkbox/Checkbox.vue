@@ -5,6 +5,7 @@
 
   const props = withDefaults(defineProps<CheckboxProps>(), {
     modelValue: false,
+    required: false,
     disabled: false,
   });
 
@@ -19,6 +20,11 @@
   const autoId = `checkbox-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
 
+  // The label holds the messages too, so with an error the input is named by the
+  // label text alone and described by the error; otherwise it is read twice.
+  const labelId = computed(() => `${inputId.value}-label`);
+  const errorId = computed(() => `${inputId.value}-error`);
+
   function handleChange() {
     if (props.disabled) return;
     emit('update:modelValue', !props.modelValue);
@@ -30,7 +36,11 @@
     :class="[
       base,
       `${base}--checkbox`,
-      { [`${base}--checked`]: modelValue, [`${base}--disabled`]: disabled },
+      {
+        [`${base}--checked`]: modelValue,
+        [`${base}--disabled`]: disabled,
+        [`${base}--error`]: !!errorText,
+      },
     ]"
     :for="inputId"
   >
@@ -41,14 +51,27 @@
       :checked="modelValue"
       :disabled="disabled"
       :name="name"
+      :required="required"
+      :aria-invalid="errorText ? true : undefined"
+      :aria-labelledby="errorText && label ? labelId : undefined"
+      :aria-describedby="errorText ? errorId : undefined"
       @change="handleChange"
       @focus="emit('focus', $event)"
       @blur="emit('blur', $event)"
     />
     <span :class="`${base}__indicator`" aria-hidden="true" />
-    <span v-if="label || helpText" :class="`${base}__body`">
-      <span v-if="label" :class="`${base}__label`">{{ label }}</span>
-      <span v-if="helpText" :class="`${base}__hint`">{{ helpText }}</span>
+    <span v-if="label || helpText || errorText" :class="`${base}__body`">
+      <span v-if="label" :id="labelId" :class="`${base}__label`">{{
+        label
+      }}</span>
+      <span
+        v-if="errorText"
+        :id="errorId"
+        :class="`${p}-input-error`"
+        role="alert"
+        >{{ errorText }}</span
+      >
+      <span v-else-if="helpText" :class="`${base}__hint`">{{ helpText }}</span>
     </span>
   </label>
 </template>

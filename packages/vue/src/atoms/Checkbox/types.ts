@@ -5,6 +5,10 @@ export interface CheckboxProps {
   label?: string;
   /** Help text */
   helpText?: string;
+  /** Error message; shown instead of the help text */
+  errorText?: string;
+  /** Must be checked before the form can be sent */
+  required?: boolean;
   /** Disabled state */
   disabled?: boolean;
   /** HTML name attribute */
