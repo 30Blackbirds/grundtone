@@ -18,8 +18,9 @@ const ENTRY = `
   import { createApp, h } from 'vue';
   import GTOverflowMenu from '${file('./molecules/OverflowMenu/OverflowMenu.vue')}';
   import GTSearchField from '${file('./molecules/SearchField/SearchField.vue')}';
+  import GTTextarea from '${file('./atoms/Textarea/Textarea.vue')}';
   import GTTooltip from '${file('./atoms/Tooltip/Tooltip.vue')}';
-  const components = { GTOverflowMenu, GTSearchField, GTTooltip };
+  const components = { GTOverflowMenu, GTSearchField, GTTextarea, GTTooltip };
   window.show = (name, props) => {
     createApp({
       render: () => h(components[name], props,
@@ -166,6 +167,32 @@ describe.skipIf(!installed)('placement', () => {
       const bottom = await hover('right', 'left: 400px; bottom: 0');
       expect(bottom.tip.bottom).toBeLessThanOrEqual(592.5);
     });
+  });
+
+  it('GTTextarea opens its suggestions over what is below, and in view', async () => {
+    const suggestions = bands
+      .slice(0, 6)
+      .map(({ name }) => ({ value: name, label: name }));
+    await show(
+      'GTTextarea',
+      { label: 'Comment', modelValue: '@', maxChars: 200, suggestions },
+      'width: 300px; height: 190px; overflow: auto; position: absolute; bottom: 0',
+    );
+    const before = await rect('.gt-textarea-count');
+    await page.focus('textarea');
+    const area = await rect('textarea');
+    const list = await rect('[role="listbox"]');
+    expect(list.top - area.bottom).toBeGreaterThanOrEqual(0);
+    expect(list.top - area.bottom).toBeLessThan(8);
+    expect([list.left, list.right]).toEqual([area.left, area.right]);
+    // Nothing moves but the panel, which scrolls to the option.
+    const scrolled = await page.$eval('#box', box => box.scrollTop);
+    expect((await rect('.gt-textarea-count')).top).toBeCloseTo(
+      before.top - scrolled,
+      0,
+    );
+    const option = await rect('[aria-selected="true"]');
+    expect(option.bottom).toBeLessThanOrEqual(600);
   });
 
   it('GTSearchField fits a panel narrower than 27 characters', async () => {
