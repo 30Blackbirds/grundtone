@@ -55,6 +55,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `min` | `string` | — | Earliest date (ISO) |
 | `max` | `string` | — | Latest date (ISO) |
 | `initialDate` | `string` | — | Calendar starts at this month |
+| `name` | `string` | — | Name in a form; the ISO date is sent under it, whatever `format` shows |
 | `disabled` | `boolean` | `false` | Disabled |
 | `required` | `boolean` | `false` | Required |
 | `locale` | `string` | `'en'` | Language of month and weekday names (`en` or `da`) |

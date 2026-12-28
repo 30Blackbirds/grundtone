@@ -18,6 +18,7 @@ Range input component with single and dual-thumb modes.
 | `step` | `number` | `1` | Step increment |
 | `range` | `boolean` | `false` | Enable dual-thumb range |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction |
+| `name` | `string` | — | Name in a form; with `range` both values are sent under it, the lowest first |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `label` | `string` | — | Accessible label |
 | `showValue` | `boolean` | `false` | Show current value |

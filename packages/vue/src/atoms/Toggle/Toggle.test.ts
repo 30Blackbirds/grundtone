@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Toggle from './Toggle.vue';
+import { violations } from '../../../test/axe';
+import { mountInForm } from '../../../test/form';
 
 const BASE = 'gt-toggle';
 
@@ -96,5 +98,36 @@ describe('Toggle', () => {
   it('sets name attribute', () => {
     const wrapper = mount(Toggle, { props: { name: 'darkMode' } });
     expect(wrapper.find('button').attributes('name')).toBe('darkMode');
+  });
+
+  it('sends what a checkbox does with a form', () => {
+    const on = { name: 'sound', modelValue: true };
+    expect(mountInForm(Toggle, on).sent()).toEqual([['sound', 'on']]);
+    expect(mountInForm(Toggle, { name: 'sound' }).sent()).toEqual([]);
+    expect(mountInForm(Toggle, { ...on, disabled: true }).sent()).toEqual([]);
+    expect(mountInForm(Toggle, { modelValue: true }).sent()).toEqual([]);
+  });
+
+  it('describes the switch by its help text, or by its error', async () => {
+    const wrapper = mount(Toggle, {
+      attachTo: document.body,
+      props: { label: 'Sound', helpText: 'Plays at once' },
+    });
+    const button = wrapper.find('button');
+    const description = () =>
+      document
+        .getElementById(button.attributes('aria-describedby')!)!
+        .textContent!.trim();
+    expect(description()).toBe('Plays at once');
+    expect(button.attributes('aria-invalid')).toBeUndefined();
+
+    await wrapper.setProps({ errorText: 'No speaker found' });
+    expect(description()).toBe('No speaker found');
+    expect(wrapper.text()).not.toContain('Plays at once');
+    expect(button.attributes('aria-invalid')).toBe('true');
+    expect(await violations(wrapper.element)).toEqual([]);
+
+    await wrapper.setProps({ errorText: undefined, helpText: undefined });
+    expect(button.attributes('aria-describedby')).toBeUndefined();
   });
 });

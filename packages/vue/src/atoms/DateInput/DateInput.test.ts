@@ -4,6 +4,7 @@ import { h } from 'vue';
 import { required } from '@grundtone/utils';
 import { useDateField } from '../../composables/useDateField';
 import DateInput from './DateInput.vue';
+import { mountInForm } from '../../../test/form';
 
 const BASE = 'gt-input';
 
@@ -279,5 +280,17 @@ describe('DateInput', () => {
       });
       expect(wrapper.text()).toContain('Missing');
     });
+  });
+
+  it('sends the three parts with a form, under its name', () => {
+    const modelValue = { day: '27', month: '03', year: '1990' };
+    expect(mountInForm(DateInput, { modelValue, name: 'born' }).sent()).toEqual(
+      [
+        ['born-day', '27'],
+        ['born-month', '03'],
+        ['born-year', '1990'],
+      ],
+    );
+    expect(mountInForm(DateInput, { modelValue }).sent()).toEqual([]);
   });
 });

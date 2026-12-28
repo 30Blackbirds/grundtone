@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import Checkbox from './Checkbox.vue';
+import { violations } from '../../../test/axe';
+import { mountInForm } from '../../../test/form';
 
 describe('Checkbox', () => {
   it('renders with label', () => {
@@ -56,5 +58,38 @@ describe('Checkbox', () => {
     });
     await wrapper.find('input').trigger('change');
     expect(wrapper.emitted('update:modelValue')).toBeFalsy();
+  });
+
+  it('has to be checked before the form is sent when required', () => {
+    expect(mountInForm(Checkbox, { required: true }).valid()).toBe(false);
+    expect(
+      mountInForm(Checkbox, { required: true, modelValue: true }).valid(),
+    ).toBe(true);
+    expect(mountInForm(Checkbox, {}).valid()).toBe(true);
+  });
+
+  it('shows an error instead of the help text, and reads it once', async () => {
+    const wrapper = mount(Checkbox, {
+      attachTo: document.body,
+      props: {
+        label: 'Terms',
+        helpText: 'Read them',
+        errorText: 'Accept them',
+      },
+    });
+    const input = wrapper.find('input');
+    const text = (attribute: string) =>
+      document.getElementById(input.attributes(attribute)!)!.textContent;
+    expect(wrapper.text()).not.toContain('Read them');
+    expect(wrapper.classes()).toContain('gt-choice--error');
+    expect(input.attributes('aria-invalid')).toBe('true');
+    expect(text('aria-labelledby')).toBe('Terms');
+    expect(text('aria-describedby')).toBe('Accept them');
+    expect(await violations(wrapper.element)).toEqual([]);
+
+    await wrapper.setProps({ errorText: undefined });
+    for (const name of ['invalid', 'labelledby', 'describedby'])
+      expect(input.attributes(`aria-${name}`)).toBeUndefined();
+    expect(wrapper.text()).toContain('Read them');
   });
 });
