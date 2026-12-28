@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { SelectProps, SelectOptionGroup } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
 
@@ -24,6 +25,9 @@
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-select`);
@@ -51,7 +55,7 @@
 </script>
 
 <template>
-  <div :class="`${inputBase}-field`">
+  <div :class="`${inputBase}-field`" v-bind="frameAttrs()">
     <label v-if="label" :for="selectId" :class="`${inputBase}-label`">
       {{ label }}
       <RequiredMark v-if="required" />
@@ -73,6 +77,7 @@
     </p>
 
     <select
+      v-bind="controlAttrs()"
       :id="selectId"
       :class="[
         `${base}`,
@@ -86,7 +91,7 @@
       :value="modelValue"
       :aria-label="ariaLabel"
       :aria-invalid="errorText ? 'true' : undefined"
-      :aria-describedby="descriptionId"
+      :aria-describedby="describedBy(descriptionId)"
       :aria-required="required || undefined"
       @change="handleChange"
       @focus="emit('focus', $event)"

@@ -73,6 +73,11 @@ pnpm add @grundtone/vue
 
 ---
 
+### Other attributes {#attributes}
+
+They go where they go on [Autocomplete](/vue/autocomplete#attributes): those that are not props to the
+`<input>`, and `class`, `style` and `data-*` to the element around the field.
+
 ## Props
 
 | Prop | Type | Default | Description |

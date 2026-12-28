@@ -164,6 +164,16 @@ to `type="number"`, which adds arrows and drops leading zeros.
 <GTInput label="Code" inputmode="numeric" autocomplete="one-time-code" />
 ```
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `pattern`, `min`, `max`, `list`, `autofocus` and `aria-*`, go
+to the `<input>`. `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the
+whole field, and so do event listeners. An `aria-describedby` is added to the field's own.
+
+```vue
+<GTInput v-model="phone" label="Phone" type="tel" pattern="[0-9]{8}" title="Eight digits" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |

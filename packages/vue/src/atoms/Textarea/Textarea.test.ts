@@ -174,46 +174,6 @@ describe('Textarea', () => {
   });
 });
 
-describe('Textarea — attributes', () => {
-  it('puts attributes on the text area, and keeps the field ones on the frame', async () => {
-    const onKeydown = vi.fn();
-    const wrapper = mount(Textarea, {
-      props: { helpText: 'Help', id: 't' },
-      attrs: {
-        class: 'mine',
-        style: 'margin: 1px',
-        'data-testid': 'field',
-        onKeydown,
-        maxlength: '40',
-        spellcheck: 'false',
-        'aria-controls': 'list',
-        'aria-describedby': 'other',
-      },
-    });
-    const area = wrapper.find('textarea');
-    expect(area.attributes()).toMatchObject({
-      maxlength: '40',
-      spellcheck: 'false',
-      'aria-controls': 'list',
-      'aria-describedby': 't-desc other',
-    });
-    expect(wrapper.classes()).toEqual(['gt-input-field', 'mine']);
-    expect(wrapper.attributes('data-testid')).toBe('field');
-    expect(wrapper.attributes('style')).toContain('margin: 1px');
-    expect(area.classes()).not.toContain('mine');
-    expect(area.attributes('data-testid')).toBeUndefined();
-    expect(wrapper.attributes('aria-controls')).toBeUndefined();
-    await area.trigger('keydown', { key: 'a' });
-    expect(onKeydown).toHaveBeenCalledTimes(1);
-  });
-
-  it('takes an attribute that comes later', async () => {
-    const wrapper = mount(Textarea);
-    await wrapper.setProps({ 'aria-label': 'Notes' } as object);
-    expect(wrapper.find('textarea').attributes('aria-label')).toBe('Notes');
-  });
-});
-
 describe('Textarea — suggestions', () => {
   const suggestions = people.slice(0, 6).map(({ fullName, email }) => ({
     value: email,

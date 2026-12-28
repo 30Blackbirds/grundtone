@@ -59,6 +59,14 @@ pnpm add @grundtone/vue
 
 ---
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `maxlength`, `autofocus` and `aria-*`, go to the `<input>`.
+`class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the whole field, and so
+do event listeners. An `aria-describedby` is added to the field's own.
+The browser's own list is off, as it would lie over the suggestions; `autocomplete` sets it if you
+need it. The `role` and the `aria-*` that make the list work cannot be changed.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:

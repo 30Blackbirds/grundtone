@@ -98,6 +98,12 @@ A select is as high as a `GTInput` of the same size, so the two line up in a row
 
 ---
 
+## Other attributes {#attributes}
+
+Attributes that are not props, such as `form`, `autofocus` and `aria-*`, go to the `<select>`.
+`class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the whole field, and so
+do event listeners. An `aria-describedby` is added to the field's own.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:
