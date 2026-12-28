@@ -1,17 +1,7 @@
 <script setup lang="ts">
-  import {
-    computed,
-    nextTick,
-    onBeforeUnmount,
-    onMounted,
-    ref,
-    watch,
-  } from 'vue';
+  import { computed, ref } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import { createFocusTrap, createScrollLock } from '@grundtone/utils';
-  import type { FocusTrap } from '@grundtone/utils';
-  import { useDoubleClickGuard } from '../Modal/doubleClick';
-  import { toastElements } from '../Toast/elements';
+  import { useOverlay } from '../../composables/useOverlay';
   import type { DrawerProps } from './types';
 
   const props = withDefaults(defineProps<DrawerProps>(), {
@@ -30,64 +20,18 @@
   const base = computed(() => `${p.value}-drawer`);
 
   const panelRef = ref<HTMLElement | null>(null);
-  let focusTrap: FocusTrap | null = null;
-  const scrollLock = createScrollLock();
-  let previousFocus: HTMLElement | null = null;
 
   function close() {
     emit('update:open', false);
     emit('close');
   }
 
-  const rememberClick = useDoubleClickGuard(() => props.open);
-
-  function handleScrimClick() {
-    close();
-  }
-
-  // Escape belongs to the topmost layer, as in GTModal: it closes one per press.
-  function handleKeydown(e: Event) {
-    if ((e as { key?: string }).key !== 'Escape') return;
-    e.stopPropagation();
-    close();
-  }
-
-  function onOpenChange(isOpen: boolean) {
-    if (isOpen) {
-      // Remember the opener so focus returns there on close — the trigger is
-      // whatever had focus (hamburger, a detail-row button, …), not hard-wired.
-      previousFocus = document.activeElement as HTMLElement | null;
-      // Only a modal drawer owns the page: lock scroll + trap focus. A
-      // non-modal panel leaves the page usable, so we just move focus in.
-      if (props.modal) scrollLock.lock();
-      // The panel itself as soon as it is there, so that Escape is heard from
-      // the start; the first control in it a frame later, as in GTModal.
-      void nextTick(() => panelRef.value?.focus());
-      if (!props.modal) return;
-      window.requestAnimationFrame(() => {
-        if (!panelRef.value) return;
-        focusTrap = createFocusTrap(panelRef.value, { also: toastElements });
-        focusTrap.activate();
-      });
-    } else {
-      focusTrap?.deactivate();
-      focusTrap = null;
-      scrollLock.unlock();
-      previousFocus?.focus();
-    }
-  }
-
-  watch(() => props.open, onOpenChange);
-
-  // Already open when it mounts, e.g. under a `v-if`. Not in setup, so the
-  // server never touches the document.
-  onMounted(() => {
-    if (props.open) onOpenChange(true);
-  });
-
-  onBeforeUnmount(() => {
-    focusTrap?.deactivate();
-    scrollLock.unlock();
+  const { onKeydown, onClick } = useOverlay({
+    isOpen: () => props.open,
+    element: panelRef,
+    // A panel beside the page leaves the page usable.
+    isModal: () => props.modal,
+    onEscape: close,
   });
 </script>
 
@@ -97,10 +41,10 @@
       <div
         v-if="open"
         :class="[base, `${base}--${side}`, { [`${base}--modal`]: modal }]"
-        @click.capture="rememberClick"
-        @keydown="handleKeydown"
+        @click.capture="onClick"
+        @keydown="onKeydown"
       >
-        <div v-if="modal" :class="`${base}__scrim`" @click="handleScrimClick" />
+        <div v-if="modal" :class="`${base}__scrim`" @click="close" />
         <div
           ref="panelRef"
           :class="`${base}__panel`"
