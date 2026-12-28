@@ -381,8 +381,9 @@ Use them in your styles:
 
 **Where:** `ThemeProvider` in `App.vue`
 
-**How:** Pass `createTheme()` to the `theme` prop. Override only the colors you need — the rest uses
-defaults.
+**How:** Pass `createTheme()` to the `theme` prop. Override only what you need: colors, and also
+radius, typography, spacing and the [other token groups](/guide/theme-configuration#override-object-form).
+The rest uses defaults.
 
 ```vue
 <template>
@@ -412,7 +413,8 @@ defaults.
 </script>
 ```
 
-**Alternative: single partial theme** (same overrides for both modes):
+**Alternative: a single set of overrides.** It applies to both modes, except `colors`, which apply to
+light mode only. Use `light` and `dark` to change the colors of both:
 
 ```vue
 <template>
@@ -430,6 +432,7 @@ defaults.
       primaryLight: '#f06292',
       primaryDark: '#c2185b',
     },
+    radius: { md: '0', lg: '0' },
   };
 </script>
 ```

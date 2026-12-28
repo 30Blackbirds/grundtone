@@ -49,7 +49,7 @@ or in a theme: `createTheme({ light: { shadowHard: { color: 'rgba(28,32,36,0.14)
 (keys `x`, `y`, `color`, all optional).
 
 The `:root` rule above works when no theme is applied at run time. `applyThemeToDOM()` and
-`GTThemeProvider` write `--shadow-hard-x`, `-y` and `-color` as inline styles on the element they
+`GrundtoneThemeProvider` write `--shadow-hard-x`, `-y` and `-color` as inline styles on the element they
 theme, and inline styles win over a stylesheet rule for the same element. With a theme, set
 `shadowHard` in the theme instead.
 

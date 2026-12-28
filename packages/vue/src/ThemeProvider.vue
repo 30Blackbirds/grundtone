@@ -3,6 +3,7 @@
   import {
     THEME_INJECTION_KEY,
     createTheme,
+    type CreateThemeOverrides,
     type Theme,
     type ThemeMode,
     type ThemeProviderContext,
@@ -25,23 +26,29 @@
 
   // Resolve theme config into light/dark Theme objects
   const themes = computed(() => {
-    if (!props.theme) return createTheme({});
-
-    if ('light' in props.theme || 'dark' in props.theme) {
-      const cfg = props.theme as {
-        light?: Partial<Theme>;
-        dark?: Partial<Theme>;
-      };
+    const config = props.theme ?? {};
+    if ('light' in config || 'dark' in config) {
       return createTheme({
-        light: cfg.light?.colors,
-        dark: cfg.dark?.colors,
+        light: withColors(config.light),
+        dark: withColors(config.dark),
       });
     }
 
-    // Single partial theme — apply to light only
-    const partial = props.theme as Partial<Theme>;
-    return createTheme({ light: partial.colors });
+    // One set for both modes. Its colours are for light: a light background
+    // or text colour cannot be read on the dark defaults.
+    const single = withColors(config as CreateThemeOverrides);
+    return createTheme({
+      light: single,
+      dark: { ...single, colors: undefined },
+    });
   });
+
+  /** With a `colors` key, createTheme() never reads the object as colours. */
+  function withColors(
+    overrides: CreateThemeOverrides = {},
+  ): CreateThemeOverrides {
+    return { ...overrides, colors: overrides.colors };
+  }
 
   // Internal mode state — initialized from persisted or prop
   const internalMode = ref<ThemeMode>(

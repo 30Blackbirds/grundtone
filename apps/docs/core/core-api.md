@@ -18,7 +18,7 @@ depth. Mode helpers (`resolveThemeMode` and friends) live in `@grundtone/utils`;
 
 Builds a light and a dark theme from your overrides. Each mode takes either a bare colour preset or an
 override object with any of `colors`, `typography`, `radius`, `spacing`, `transitions`, `borderWidth`,
-`shadowDefinitions` and `shadowHard`. Everything you leave out uses the defaults. It returns
+`shadowDefinitions`, `shadowHard` and `zIndex`. Everything you leave out uses the defaults. It returns
 `{ light, dark }`, two complete `Theme` objects.
 
 ```ts
