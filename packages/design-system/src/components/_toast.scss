@@ -198,13 +198,16 @@
     left: 0;
     height: 2px;
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    // The toast goes away when this ends. Important, or an app that switches off all
+    // animations (`* { animation: none !important }`) changes how long it stays.
     animation: toast-countdown linear forwards;
+    animation-name: toast-countdown !important;
   }
 
   // Pause countdown on hover/focus
   &:hover &__countdown,
   &:focus-within &__countdown {
-    animation-play-state: paused;
+    animation-play-state: paused !important;
   }
 
   // Variant countdown colors
@@ -260,7 +263,7 @@
       animation: none;
     }
     .toast__countdown {
-      animation-name: toast-countdown-still;
+      animation-name: toast-countdown-still !important;
     }
   }
 

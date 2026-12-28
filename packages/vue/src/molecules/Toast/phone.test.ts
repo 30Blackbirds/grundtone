@@ -146,5 +146,29 @@ for (const [name, engine] of Object.entries(engines)) {
           .waitFor({ state: 'detached', timeout: 3000 });
       },
     );
+
+    // What many apps have for reduced motion. The toast ends with the
+    // animation, so it must keep its time.
+    it.each(['animation-duration: 1ms', 'animation: none'])(
+      'a toast stays as long in an app with * { %s !important }',
+      async declaration => {
+        await show(['none', 0], { reducedMotion: 'reduce' });
+        await page.addStyleTag({
+          content: `*, ::before, ::after { ${declaration} !important }`,
+        });
+        await toast(1200);
+        await page.waitForTimeout(500);
+        expect(await page.locator('.gt-toast').count()).toBe(1);
+
+        await page.locator('.gt-toast').hover();
+        await page.waitForTimeout(1200);
+        expect(await page.locator('.gt-toast').count()).toBe(1);
+
+        await page.mouse.move(0, 0);
+        await page
+          .locator('.gt-toast')
+          .waitFor({ state: 'detached', timeout: 3000 });
+      },
+    );
   });
 }

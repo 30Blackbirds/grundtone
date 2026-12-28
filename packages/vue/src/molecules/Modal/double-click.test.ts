@@ -21,6 +21,12 @@ const shown = {
   }),
   modal: (p, close) => h(GTModal, { ...p, title: '${bands[0]!.name}' },
     () => h('button', { onClick: close }, 'Yes')),
+  // Works for a while with the button disabled, so later clicks are not heard.
+  slow: (p, close) => h(GTModal, { ...p, title: '${bands[0]!.name}' },
+    () => h('button', { onClick: e => {
+      e.target.disabled = true;
+      setTimeout(close, 800);
+    } }, 'Yes')),
   drawer: (p, close) => h(GTDrawer, { ...p, ariaLabel: '${bands[0]!.name}' },
     () => h('button', { onClick: close }, 'Yes')),
 };
@@ -85,9 +91,10 @@ describe.each(['chromium', 'webkit'] as const)('a double-click in %s', name => {
       .boundingBox())!;
     const spot = [box.x + box.width / 2, box.y + box.height / 2] as const;
     await page.mouse.click(...spot);
-    await page
-      .getByRole('button', { name: 'Yes' })
-      .waitFor({ state: 'detached' });
+    // In every frame: a locator looks only twice a second after a while.
+    await page.waitForFunction(
+      () => !document.querySelector('[role="dialog"], [role="alertdialog"]'),
+    );
     return spot;
   }
   const hits = () =>
@@ -100,6 +107,14 @@ describe.each(['chromium', 'webkit'] as const)('a double-click in %s', name => {
     ['modal', true],
   ])('that closes a %s hits nothing under it (v-if: %s)', async (...args) => {
     const spot = await clickYes(...args);
+    await page.mouse.click(...spot);
+    expect(await hits()).toBe(0);
+    await page.close();
+  });
+
+  it('is covered from the moment the dialog closes, however slow', async () => {
+    const spot = await clickYes('slow');
+    await page.waitForTimeout(150);
     await page.mouse.click(...spot);
     expect(await hits()).toBe(0);
     await page.close();

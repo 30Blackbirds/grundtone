@@ -8,8 +8,11 @@ const SIZE = 24;
 /**
  * Keeps a double-click on a button that closes a dialog away from the page.
  * A dialog lets clicks through as soon as it closes, so the second click would
- * land on what lies under the button. The clicked spot is covered until a
- * double-click there is over; clicks anywhere else go through.
+ * land on what lies under the button. The spot of the last click is covered for
+ * as long as a double-click takes; clicks anywhere else go through.
+ *
+ * The time runs from the closing, not from that click: a button that is disabled
+ * while it works gives no clicks, so later ones on it are not known here.
  *
  * It covers the spot rather than stops the event: a click on a frame in the
  * page never reaches this document.
@@ -17,19 +20,17 @@ const SIZE = 24;
  * @returns the handler for every click in the dialog, in the capture phase.
  */
 export function useDoubleClickGuard(isOpen: () => boolean) {
-  let last: { x: number; y: number; at: number } | null = null;
+  let last: { x: number; y: number } | null = null;
 
   function onClick(e: MouseEvent) {
     // The keyboard and scripts click without a count, and at no spot.
-    if (e.detail) last = { x: e.clientX, y: e.clientY, at: performance.now() };
+    if (e.detail) last = { x: e.clientX, y: e.clientY };
   }
 
   function cover() {
     if (!last) return;
-    const { x, y, at } = last;
+    const { x, y } = last;
     last = null;
-    const left = at + DOUBLE_CLICK_MS - performance.now();
-    if (left <= 0) return;
 
     const spot = document.createElement('div');
     spot.setAttribute('aria-hidden', 'true');
@@ -47,7 +48,7 @@ export function useDoubleClickGuard(isOpen: () => boolean) {
     // Nor is it a click outside a menu, or anything else on the page.
     spot.addEventListener('click', click => click.stopPropagation());
     document.body.append(spot);
-    setTimeout(() => spot.remove(), left);
+    setTimeout(() => spot.remove(), DOUBLE_CLICK_MS);
   }
 
   watch(isOpen, open => {
