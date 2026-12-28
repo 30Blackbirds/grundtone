@@ -126,15 +126,25 @@ describe('deployScripts', () => {
 });
 
 describe('deployProtection', () => {
-  // The measured state of this repo, and the reason this guard exists: the two
-  // script-layer ones were celled, the workflow-layer one was not.
-  it('classifies each real script by the mechanism that protects it', () => {
-    const byPath = Object.fromEntries(
-      deployProtection(scripts, workflows).map(r => [r.path, r.protection]),
+  it('finds that each real script refuses to run without its secrets', () => {
+    const protections = deployProtection(scripts, workflows).map(
+      r => r.protection,
     );
-    expect(byPath['apps/docs/scripts/publish-bunny.ts']).toBe('script');
-    expect(byPath['packages/email/scripts/publish-cdn.ts']).toBe('script');
-    expect(byPath['apps/web/scripts/publish-bunny.ts']).toBe('workflow');
+    expect(protections).toEqual(['script', 'script', 'script']);
+  });
+
+  it('accepts a script that skips when its workflow checks the secrets', () => {
+    const skips = {
+      path: 'apps/new/scripts/ship.ts',
+      source:
+        'const z = process.env.BUNNY_NEW_STORAGE_ZONE;\n' +
+        'if (!z) { process.exit(0); }\n',
+    };
+    const checks = {
+      path: 'w.yml',
+      source: 'run: \'[ -n "$BUNNY_NEW_STORAGE_ZONE" ] || exit 1\'\n',
+    };
+    expect(deployProtection([skips], [checks])[0].protection).toBe('workflow');
   });
 
   // 🔴 THE ASSERTION THAT ACTUALLY GUARDS THE REPO, as opposed to pinning a

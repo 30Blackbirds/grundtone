@@ -75,31 +75,41 @@ jobs:
 // publish scripts and release.yml mapped it nowhere, so the escape hatch could
 // never open. These assert the real files, not a fixture.
 describe('the Bunny publish steps map every env var their scripts read', () => {
-  const releaseYml = read('.github/workflows/release.yml');
   const RUNNER_SUPPLIED = ['CI', 'HOME', 'GITHUB_ACTIONS', 'NODE_ENV'];
 
   it.each([
     [
+      'release.yml',
       'pnpm --filter @grundtone/docs publish:bunny',
-      '/apps/docs/scripts/publish-bunny.ts',
+      ['/apps/docs/scripts/publish-bunny.ts', '/scripts/lib/bunny-site.mjs'],
     ],
     [
-      'pnpm --filter @grundtone/email publish:cdn',
-      '/packages/email/scripts/publish-cdn.ts',
+      'deploy-web.yml',
+      'pnpm --filter @grundtone/web publish:bunny',
+      ['/apps/web/scripts/publish-bunny.ts', '/scripts/lib/bunny-site.mjs'],
     ],
-  ])('%s', (command, scriptPath) => {
-    const mapped = envNamesMapped(releaseYml, command);
+    [
+      'release.yml',
+      'pnpm --filter @grundtone/email publish:cdn',
+      ['/packages/email/scripts/publish-cdn.ts'],
+    ],
+  ])('%s: %s', (workflow, command, sources) => {
+    const mapped = envNamesMapped(
+      read(`.github/workflows/${workflow}`),
+      command,
+    );
     expect(mapped.length, `no env block found for: ${command}`).toBeGreaterThan(
       0,
     );
 
     const missing = unmappedNames(
-      envNamesRead(read(scriptPath)),
+      envNamesRead(sources.map(read).join('\n')),
       mapped,
       RUNNER_SUPPLIED,
     );
-    expect(missing, `${scriptPath} reads names the step does not map`).toEqual(
-      [],
-    );
+    expect(
+      missing,
+      `${sources.join(' + ')} reads names the step does not map`,
+    ).toEqual([]);
   });
 });

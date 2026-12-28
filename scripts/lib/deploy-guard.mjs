@@ -4,21 +4,9 @@
  *
  * 🔴 WHY IT DERIVES FROM THE HAZARD, NOT FROM THE CURE (riff KH-1101). The
  * fail-closed cell in bunny-deploy.scripts.test.mjs listed two scripts by
- * hand. Measured 2026-09-19, the repo has THREE files in a `scripts` folder
- * that read a Bunny zone/key secret:
- *
- *   apps/docs/scripts/publish-bunny.ts      — fails closed IN THE SCRIPT (celled)
- *   packages/email/scripts/publish-cdn.ts   — fails closed IN THE SCRIPT (celled)
- *   apps/web/scripts/publish-bunny.ts       — exits 0 on missing secrets, and was
- *                                             covered by NO cell
- *
- * The third one was the "what if someone adds a third deploy script" case, and
- * it already existed. It is not a defect on its own: `deploy-web.yml` asserts
- * both secrets are non-empty BEFORE the build, so the exit-0 path cannot
- * produce a false green there — a deliberate, documented design, because
- * exiting 0 is right for a local `pnpm build`. But that protection lives in a
- * DIFFERENT mechanism than the other two, and measured the same day it had no
- * cell either.
+ * hand, and there was a third: the website's, which exited 0 without its
+ * secrets and was protected only by a check in its workflow. All three now
+ * fail in the script itself, but a new one may not.
  *
  * 🔴 SO THE QUESTION IS PER-SCRIPT AND PER-MECHANISM: is this script protected
  * in itself, or by its workflow? A script protected by NEITHER is the failure

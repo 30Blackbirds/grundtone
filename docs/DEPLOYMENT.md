@@ -542,7 +542,11 @@ and each runs in a GitHub environment whose deployment branch policy allows `mai
 | `email-cdn` | `email-deploy`  | `contents: read`                                             | `BUNNY_EMAIL_STORAGE_*`     |
 
 The npm publish job never sees a Bunny key, and neither Bunny job can mint an npm OIDC token.
-`email-cdn` runs only when `@grundtone/email` was among the packages the `release` job published.
+
+The docs and the website are uploaded by the same code, `scripts/lib/bunny-site.mjs`. Each app's
+`scripts/publish-bunny.ts` only says which folder goes to which storage zone, and fails when a
+secret is missing. `email-cdn` runs only when `@grundtone/email` was among the packages the
+`release` job published.
 
 ### Publish gates are part of the publish command
 
