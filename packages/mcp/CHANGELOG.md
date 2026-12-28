@@ -1,5 +1,25 @@
 # @grundtone/mcp
 
+## 0.5.19 - 2026-12-28
+
+### Patch Changes
+
+- [#543](https://github.com/30Blackbirds/grundtone/pull/543)
+  [`fc1691e`](https://github.com/30Blackbirds/grundtone/commit/fc1691e936390400b644f4070cd2d801a5ed2bfa)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTDateInput`, `GTDatePicker` and `GTSlider`
+  have `name`, so a form sends their value.
+  - `GTToggle` with `name` now sends `on` with a form while it is on, as a checkbox does. Before,
+    `name` sent nothing.
+  - `GTCheckbox` has `errorText` and `required`, and `GTToggle` has `helpText` and `errorText`.
+
+- [#545](https://github.com/30Blackbirds/grundtone/pull/545)
+  [`1bf3734`](https://github.com/30Blackbirds/grundtone/commit/1bf373454c9bf51d8fdbcd5d08460a4d02bc1514)
+  Thanks [@allanasp](https://github.com/allanasp)! - - A toast keeps its time in an app that
+  switches off all animations, for example with `* { animation-duration: 1ms !important }` for
+  reduced motion. It went away at once, or never.
+  - An impatient click on a button that works for a while before it closes a dialog no longer
+    reaches the page when the dialog closes.
+
 ## 0.5.18 - 2026-12-27
 
 ### Patch Changes
