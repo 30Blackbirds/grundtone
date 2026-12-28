@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { DateInputProps } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<DateInputProps>(), {
     size: 'md',
@@ -96,6 +97,7 @@
     <!-- Label -->
     <label v-if="label" :id="labelId" :class="`${inputBase}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
     </label>
 
     <!-- Help text -->

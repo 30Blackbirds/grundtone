@@ -121,7 +121,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message; shown instead of the field's own |
 | `placeholder` | `string` | — | Placeholder while there are no values |
-| `required` | `boolean` | `false` | At least one value is required |
+| `required` | `boolean` | `false` | At least one value is required; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `shape` | `'pill' \| 'square'` | `'pill'` | Corner shape of the tags |

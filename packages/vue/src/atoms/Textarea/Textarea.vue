@@ -2,6 +2,7 @@
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { TextareaProps } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<TextareaProps>(), {
     modelValue: '',
@@ -52,6 +53,7 @@
     <!-- Label -->
     <label v-if="label" :for="textareaId" :class="`${base}-label`">
       {{ label }}
+      <RequiredMark v-if="required" />
     </label>
 
     <!-- Help text -->

@@ -87,7 +87,7 @@ pnpm add @grundtone/vue
 | `noResultsText` | `string` | `'No addresses found'` | Text when no address matches |
 | `searchErrorText` | `string` | `'Addresses cannot be looked up right now'` | Text when the address service does not answer. The user can still type an address |
 | `name` | `string` | — | Name in a form; the text in the input is sent under it |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `minChars` | `number` | `2` | Min chars before searching |
 | `debounce` | `number` | `250` | Debounce delay (ms) |

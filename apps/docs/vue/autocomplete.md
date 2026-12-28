@@ -78,7 +78,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `label` | `string` | — | Visible label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Show loading indicator |
 | `minChars` | `number` | `2` | Min chars before showing suggestions |

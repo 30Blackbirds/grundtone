@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { CheckboxGroupProps } from './types';
+  import { RequiredMark } from '../../atoms/Input/RequiredMark';
 
   const props = withDefaults(defineProps<CheckboxGroupProps>(), {
     modelValue: () => [],
@@ -65,7 +66,7 @@
     <legend v-if="label" :class="`${group}__legend`">
       {{ label }}
       <template v-if="required">
-        <span aria-hidden="true"> *</span>
+        <RequiredMark />
         <span class="sr-only">, {{ requiredLabel }}</span>
       </template>
     </legend>

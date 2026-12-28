@@ -2,6 +2,7 @@
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { SelectProps, SelectOptionGroup } from './types';
+  import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<SelectProps>(), {
     modelValue: undefined,
@@ -53,12 +54,7 @@
   <div :class="`${inputBase}-field`">
     <label v-if="label" :for="selectId" :class="`${inputBase}-label`">
       {{ label }}
-      <span
-        v-if="required"
-        :class="`${inputBase}-label__required`"
-        aria-hidden="true"
-        >*</span
-      >
+      <RequiredMark v-if="required" />
       <span v-if="!required && optionalLabel" class="text-xs text-secondary">
         {{ optionalLabel }}
       </span>

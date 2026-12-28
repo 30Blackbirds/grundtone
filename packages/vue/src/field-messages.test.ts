@@ -16,6 +16,7 @@ import {
   GTPasswordInput,
   GTRadioGroup,
   GTSelect,
+  GTTagInput,
   GTTextarea,
   GTToggle,
 } from './index';
@@ -80,14 +81,22 @@ describe('help and error lines of field components are styled', () => {
     expectStyled(c, { errorText: ERROR, ...props }, ERROR),
   );
 
+  // GTToggle has no `required`: off is an answer too.
   it.each([
-    ['GTSelect', GTSelect, { options }],
-    ['GTAutocomplete', GTAutocomplete, {}],
-  ] as const)('%s: required mark', (_name, c, props) => {
-    const mark = mount(c as Component, {
-      props: { label: LABEL, required: true, ...props },
-    }).get('label [aria-hidden="true"]');
-    for (const name of mark.classes())
-      expect(rules.get(`.${name}`), `.${name} has no rule`).toBeDefined();
+    ...FIELDS.filter(([name]) => name !== 'GTToggle'),
+    ['GTTagInput', GTTagInput, {}] as [string, Component, object],
+  ])('%s: a mark at the label when it is required', (_name, c, props) => {
+    const marks = (required: boolean) =>
+      mount(c, { props: { label: LABEL, required, ...props } }).findAll(
+        '[class$="__required"]',
+      );
+    expect(marks(false)).toHaveLength(0);
+    const [mark, ...more] = marks(true);
+    expect(more).toHaveLength(0);
+    expect(mark!.text()).toBe('*');
+    expect(mark!.element.parentElement!.textContent).toContain(LABEL);
+    // The control says it is required, so the star is not read too.
+    expect(mark!.attributes('aria-hidden')).toBe('true');
+    expect(rules.get(`.${mark!.classes()[0]}`)!.has('color')).toBe(true);
   });
 });

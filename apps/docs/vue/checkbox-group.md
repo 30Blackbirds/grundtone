@@ -80,7 +80,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `label` | `string` | — | Group legend |
 | `helpText` | `string` | — | Group help text |
 | `errorText` | `string` | — | Group error message |
-| `required` | `boolean` | `false` | At least one must be selected |
+| `required` | `boolean` | `false` | At least one must be selected; puts a star after the label |
 | `requiredLabel` | `string` | `'at least one must be selected'` | Screen-reader text added to the legend when `required` is set |
 | `disabled` | `boolean` | `false` | Disable all options |
 | `id` | `string` | auto | ID prefix |

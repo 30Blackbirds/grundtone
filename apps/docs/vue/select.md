@@ -119,7 +119,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `helpText` | `string` | — | Help text below label |
 | `errorText` | `string` | — | Error message (replaces helpText) |
 | `disabled` | `boolean` | `false` | Disabled state |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `optionalLabel` | `string` | — | Label suffix for optional fields |
 | `name` | `string` | — | HTML name attribute |
 | `id` | `string` | auto | HTML id |

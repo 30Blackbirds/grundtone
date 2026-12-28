@@ -82,18 +82,30 @@ Disabled fields lack sufficient contrast, cannot receive focus, and are difficul
 
 Avoid optional fields where possible. If a field is optional, consider whether it is necessary at all.
 
-When most fields in a form are **required**, mark only the optional ones:
+A field with `required` has a star after its label. All field components do this in the same way. Say
+once at the top of the form what the star means. The star is hidden from screen readers: they read that
+the field is required from the field itself.
 
-```vue
-<GTInput label="Name" required />
-<GTInput label="Phone" optional-label="(valgfrit)" type="tel" />
-```
-
-When most fields are **optional**, mark the required ones instead:
+When most fields are **optional**, the stars are enough:
 
 ```vue
 <GTInput label="CPR" required />
 <GTInput label="Notes" />
+```
+
+When most fields are **required**, mark the optional ones and leave out the stars:
+
+```vue
+<form class="no-stars">
+  <GTInput label="Name" required />
+  <GTInput label="Phone" optional-label="(optional)" type="tel" />
+</form>
+
+<style>
+.no-stars .gt-input-label__required {
+  display: none;
+}
+</style>
 ```
 
 If an optional field has a significant positive effect (e.g. shortens processing time), explain this in the help text.
@@ -166,7 +178,7 @@ to `type="number"`, which adds arrows and drops leading zeros.
 | `errorText` | `string` | — | Error message between label and input (replaces helpText) |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `readonly` | `boolean` | `false` | Readonly state |
-| `required` | `boolean` | `false` | Required field |
+| `required` | `boolean` | `false` | Required field; puts a star after the label |
 | `optionalLabel` | `string` | — | Text for optional fields, e.g. `"(valgfrit)"` |
 | `block` | `boolean` | `false` | Full-width input |
 | `width` | `InputWidth` | — | Fixed width: xxs (8rem), xs (16rem), s (24rem), m (32rem), l (40rem), xl (48rem) |
@@ -190,7 +202,7 @@ to `type="number"`, which adds arrows and drops leading zeros.
 ## Accessibility
 
 - Label associated with input via `for`/`id`
-- `aria-required` set when `required` is true
+- `aria-required` set when `required` is true. The star is `aria-hidden`
 - `aria-invalid` set when `errorText` is present
 - `aria-describedby` links input to help or error text
 - Error text uses `role="alert"` for screen reader announcement
@@ -265,6 +277,7 @@ See [Composables](/vue/composables) for full documentation.
 | `gt-input-field--block` | Full-width wrapper |
 | `gt-input-label` | Label text |
 | `gt-input-label__optional` | Optional field indicator text |
+| `gt-input-label__required` | The star after the label of a required field |
 | `gt-input-hint` | Help text |
 | `gt-input-error` | Error text |
 | `gt-input-wrapper` | Prefix/suffix container |
