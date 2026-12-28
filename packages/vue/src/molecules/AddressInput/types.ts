@@ -26,6 +26,8 @@ export interface AddressInputProps {
   noResultsText?: string;
   /** Text when the address service does not answer. Default 'Addresses cannot be looked up right now' */
   searchErrorText?: string;
+  /** Name in a form; the text in the input is sent under it */
+  name?: string;
   /** Required field */
   required?: boolean;
   /** Disabled state */
