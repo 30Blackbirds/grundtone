@@ -1,5 +1,19 @@
 # @grundtone/vue
 
+## 3.27.0 - 2026-12-28
+
+### Minor Changes
+
+- [#551](https://github.com/30Blackbirds/grundtone/pull/551)
+  [`aa7ddd4`](https://github.com/30Blackbirds/grundtone/commit/aa7ddd42e838e3f2161a1730df523edc9571dcaa)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTextarea` can offer suggestions while
+  writing: with `suggestions`, `@` opens a list of, for example, people to mention. New props
+  `suggestions`, `trigger` and `suggestionsLabel`, event `select` and slot `suggestion`.
+
+  Attributes that are not props, such as `maxlength` and `aria-*`, now go to the `<textarea>` and
+  not to the element around it. `class`, `style`, `hidden`, `inert`, `data-*` and listeners stay
+  where they were.
+
 ## 3.26.0 - 2026-12-28
 
 ### Minor Changes
