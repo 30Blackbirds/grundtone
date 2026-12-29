@@ -30,5 +30,12 @@ export function useControlAttrs(
     /** The field's own help or error text, and what the consumer points at. */
     describedBy: (own?: string) =>
       [own, attrs['aria-describedby']].filter(Boolean).join(' ') || undefined,
+    /**
+     * The field's own error first, then what the consumer says.
+     *
+     * @param otherwise What the field has when neither says anything.
+     */
+    invalid: (own: boolean, otherwise?: 'false') =>
+      own ? 'true' : (attrs['aria-invalid'] ?? otherwise),
   };
 }

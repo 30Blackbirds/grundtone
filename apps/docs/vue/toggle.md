@@ -68,7 +68,8 @@ text on the page with `aria-labelledby`.
 Attributes that are not props, such as `autofocus`, `title` and `aria-*`, go to the switch. `class`,
 `style`, `hidden`, `inert`, `data-*` and event listeners stay on the element around the whole field. An
 `aria-describedby` is added to the field's own. With `name`, a `form` and a `value` also reach what is
-sent: the `value` in place of `on`.
+sent: the `value` in place of `on`. An `aria-invalid` marks it for screen readers; `errorText` marks it
+for everyone and wins.
 
 ## Guidelines
 

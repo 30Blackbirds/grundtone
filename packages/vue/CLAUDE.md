@@ -29,7 +29,8 @@ On `GTInput`, `GTTextarea`, `GTSelect`, `GTPasswordInput`, `GTAutocomplete` (and
 `class`, `style`, `hidden`, `inert`, `data-*` and listeners stay on the frame. New fields with one
 control: `inheritAttrs: false` and `useControlAttrs`, and a row in `field-attributes.test.ts`. A
 search field also keeps `action` and the landmark's name on its form; a slider keeps `id` on its
-frame; a file upload keeps `name`, as its input is always empty.
+frame; a file upload keeps `name`, as its input is always empty. Set `aria-invalid` with `invalid()`
+from `useControlAttrs`: the field's own error wins, then the consumer's.
 
 ## Components
 
@@ -37,7 +38,7 @@ frame; a file upload keeps `name`, as its input is always empty.
 
 | Component         | v-model                      | Key Props                                                                                                                                                                                                                         |
 | ----------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GTAutocomplete`  | `string`                     | `suggestions`, `size`, `label`, `helpText`, `errorText`, `loading`, `minChars`, `noResultsText`, `loadingText`                                                                                                                    |
+| `GTAutocomplete`  | `string`                     | `suggestions`, `size`, `label`, `helpText`, `errorText`, `loading`, `minChars`, `noResultsText`, `loadingText`. Slot `suggestion`                                                                                                 |
 | `GTAvatar`        | —                            | `name`, `initials`, `src`, `alt`, `size` (xs/sm/md/lg/xl), `shape` (circle/square), `decorative`. Falls back to initials if the photo fails                                                                                       |
 | `GTBackLink`      | —                            | `href`, `label` (both required)                                                                                                                                                                                                   |
 | `GTBackToTop`     | —                            | `label`, `threshold` (viewport heights), `smooth`                                                                                                                                                                                 |

@@ -157,9 +157,9 @@ listener) do not close on the same press. A persistent modal also keeps Escape t
 ### Initial focus
 
 Focus goes to the dialog itself as soon as it opens, so Escape works at once, and a frame later to
-the first focusable element. With `initial-focus` on a text field, that field has the focus at once, so
-nothing written is lost. `initial-focus` takes a CSS selector inside
-the dialog, e.g. a search field:
+the first focusable element. When that is a text field, it has the focus at once, so nothing written is
+lost. `initial-focus` picks another element, with a CSS selector inside the dialog, e.g. a search field
+after the close button:
 
 ```vue
 <GTModal v-model:open="show" title="Søg" initial-focus="#search">

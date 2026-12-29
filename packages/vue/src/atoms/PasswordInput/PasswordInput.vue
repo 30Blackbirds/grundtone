@@ -26,7 +26,7 @@
   const { onFocusin, onFocusout } = useControlFocus(emit);
 
   defineOptions({ inheritAttrs: false });
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const inputBase = computed(() => `${p.value}-input`);
@@ -85,7 +85,7 @@
         :required="required"
         :name="name"
         :autocomplete="autocomplete"
-        :aria-invalid="!!errorText"
+        :aria-invalid="invalid(!!errorText, 'false')"
         :aria-describedby="describedBy(descId)"
         :aria-required="required"
         @input="handleInput"

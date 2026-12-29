@@ -85,6 +85,25 @@ describe.each(fields)('attributes on %s', (_name, field, needed, control) => {
   });
 });
 
+describe.each(fields)('aria-invalid on %s', (_name, field, needed, control) => {
+  const invalid = (props: object, attrs: object) =>
+    mount(field, { props: { ...needed, ...props }, attrs })
+      .find(control)
+      .attributes('aria-invalid');
+
+  it('is kept when the field has no error of its own', () => {
+    expect(invalid({}, { 'aria-invalid': 'true' })).toBe('true');
+    expect(invalid({}, { 'aria-invalid': 'grammar' })).toBe('grammar');
+    expect(invalid({}, {})).not.toBe('true');
+  });
+
+  // GTFileUpload does not mark its input itself.
+  it.skipIf(field === GTFileUpload)('gives way to its own error', () => {
+    const own = { errorText: 'Wrong' };
+    expect(invalid(own, { 'aria-invalid': 'false' })).toBe('true');
+  });
+});
+
 describe.each([...fields, ...plain])('attributes on %s', (...row) => {
   const [, field, needed, control] = row;
   it('may come later, change and go', async () => {

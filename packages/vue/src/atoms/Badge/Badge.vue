@@ -124,6 +124,8 @@
     // outlined ones line up. After the variants, to win over their fill.
     &--outlined {
       background: transparent;
+      // No fill, so the text lies on what is around it, e.g. a selected row.
+      color: inherit;
       outline: 1px solid tokens.color('border-medium');
       outline-offset: -1px;
 

@@ -31,8 +31,13 @@
     blur: [event: FocusEvent];
   }>();
 
+  defineSlots<{
+    /** One suggestion in the list. Default its label and description */
+    suggestion?: (props: { suggestion: AutocompleteSuggestion }) => unknown;
+  }>();
+
   defineOptions({ inheritAttrs: false });
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-autocomplete`);
@@ -176,7 +181,7 @@
         :name="name"
         :disabled="disabled"
         :required="required"
-        :aria-invalid="errorText ? 'true' : undefined"
+        :aria-invalid="invalid(!!errorText)"
         :aria-describedby="describedBy(descriptionId)"
         :aria-required="required || undefined"
         :aria-expanded="showDropdown"
@@ -218,13 +223,17 @@
           :aria-selected="index === activeIndex"
           @mousedown.prevent="handleSelect(suggestion)"
         >
-          <span :class="`${base}__option-label`">{{ suggestion.label }}</span>
-          <span
-            v-if="suggestion.description"
-            :class="`${base}__option-description`"
-          >
-            {{ suggestion.description }}
-          </span>
+          <slot name="suggestion" :suggestion="suggestion">
+            <span :class="`${base}__option-label`">
+              {{ suggestion.label }}
+            </span>
+            <span
+              v-if="suggestion.description"
+              :class="`${base}__option-description`"
+            >
+              {{ suggestion.description }}
+            </span>
+          </slot>
         </li>
       </ul>
     </div>
@@ -270,9 +279,11 @@
       }
 
       // A bar too, as in GTCommandPalette: not colour alone.
+      // --gt-autocomplete-bar is its width, for lists that mark it otherwise.
       &--active {
         color: tokens.color('primary');
-        box-shadow: inset tokens.border-width('thick') 0 0
+        box-shadow: inset
+          var(--gt-autocomplete-bar, #{tokens.border-width('thick')}) 0 0
           tokens.color('primary');
       }
     }

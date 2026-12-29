@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
+import { h } from 'vue';
 import Autocomplete from './Autocomplete.vue';
 
 const BASE = 'gt-autocomplete';
@@ -164,5 +165,21 @@ describe('Autocomplete', () => {
   it('defaults to md size', () => {
     const wrapper = mount(Autocomplete);
     expect(wrapper.find('input').classes()).toContain(`${INPUT}--md`);
+  });
+
+  it('draws a suggestion with the slot, and still chooses it', async () => {
+    const wrapper = mount(Autocomplete, {
+      props: { suggestions, modelValue: 'Ve' },
+      slots: { suggestion: ({ suggestion }) => h('b', suggestion.value) },
+    });
+    await wrapper.find('input').trigger('focus');
+    const options = wrapper.findAll('[role="option"]');
+    expect(options.map(o => o.element.innerHTML)).toEqual([
+      '<b>1</b>',
+      '<b>2</b>',
+      '<b>3</b>',
+    ]);
+    await options[1]!.trigger('mousedown');
+    expect(wrapper.emitted('select')).toEqual([[suggestions[1]]]);
   });
 });

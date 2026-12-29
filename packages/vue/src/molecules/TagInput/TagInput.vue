@@ -44,7 +44,7 @@
 
   defineOptions({ inheritAttrs: false });
   const attrs = useAttrs();
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
   const formId = () => attrs.form as string | undefined;
   /** The tags and the suggestions have the same name as the input. */
   const listName = () => ({
@@ -332,7 +332,7 @@
         :disabled="disabled"
         :required="required && !modelValue.length"
         :aria-required="required || undefined"
-        :aria-invalid="errors.length ? 'true' : undefined"
+        :aria-invalid="invalid(errors.length > 0)"
         :aria-describedby="describedBy(described ? descId : undefined)"
         :role="suggestions.length ? 'combobox' : undefined"
         :aria-autocomplete="suggestions.length ? 'list' : undefined"

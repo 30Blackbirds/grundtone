@@ -17,6 +17,8 @@ Input with dropdown suggestion list (combobox pattern).
 | `.autocomplete__empty` | No results message |
 | `.autocomplete__loading` | Loading indicator |
 
+`--gt-autocomplete-bar` sets the width of the bar on the active item (default `--border-width-thick`).
+
 Reuses `.input`, `.input-field`, `.input-label`, `.input-help`, `.input-error` for the input field.
 
 ---

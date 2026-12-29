@@ -27,7 +27,7 @@
   }>();
 
   defineOptions({ inheritAttrs: false });
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-input`);
@@ -77,7 +77,7 @@
     autocomplete: props.autocomplete,
     inputmode: props.inputmode,
     maxlength: props.maxlength,
-    'aria-invalid': !!props.errorText,
+    'aria-invalid': invalid(!!props.errorText, 'false'),
     'aria-describedby': describedBy(descriptionId.value),
     'aria-required': props.required,
     onInput: handleInput,

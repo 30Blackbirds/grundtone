@@ -38,9 +38,11 @@
   }
 
   // A bar too, as in the command palette: not colour alone.
+  // --gt-autocomplete-bar is its width, for lists that mark it otherwise.
   &--active {
     color: var(--color-primary);
-    box-shadow: inset var(--border-width-thick) 0 0 var(--color-primary);
+    box-shadow: inset var(--gt-autocomplete-bar, var(--border-width-thick)) 0 0
+      var(--color-primary);
   }
 }
 

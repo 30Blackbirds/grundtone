@@ -14,6 +14,16 @@ export interface FocusTrapOptions {
   also?: () => Iterable<HTMLElement>;
 }
 
+/**
+ * The elements in `container` that take focus, in document order. Hidden ones
+ * are left out.
+ */
+export function getFocusable(container: HTMLElement): HTMLElement[] {
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    el => el.offsetParent !== null,
+  );
+}
+
 const edge = (items: HTMLElement[], last: boolean) =>
   items[last ? items.length - 1 : 0]!;
 
@@ -34,12 +44,6 @@ export function createFocusTrap(
   const { also } = options;
   const id = Symbol('focus-trap');
   let handler: ((e: KeyboardEvent) => void) | null = null;
-
-  function getFocusable(root: HTMLElement): HTMLElement[] {
-    return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-      el => el.offsetParent !== null,
-    );
-  }
 
   /** The container and the elements in `also` that have something to focus. */
   function getStops() {

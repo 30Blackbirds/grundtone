@@ -46,7 +46,7 @@
 
   defineOptions({ inheritAttrs: false });
   const attrs = useAttrs();
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
   const formId = () => attrs.form as string | undefined;
 
   const p = computed(() => getClassPrefix());
@@ -237,7 +237,7 @@
           :placeholder="placeholder"
           :disabled="disabled"
           :required="required"
-          :aria-invalid="!!errorText"
+          :aria-invalid="invalid(!!errorText, 'false')"
           :aria-describedby="describedBy(descId)"
           :aria-required="required"
           @change="onInputChange"

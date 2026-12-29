@@ -46,7 +46,8 @@ pnpm add @grundtone/vue
 ### Outlined
 
 A thin line and no fill, for places where a filled badge is too heavy, such as a narrow tree or a dense
-table. It has the size of a filled badge and works with every variant.
+table. It has the size of a filled badge and works with every variant. The text takes the colour of the
+text around it, so it stays readable on a selected row with a colour of its own.
 
 ```vue
 <template>

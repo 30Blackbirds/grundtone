@@ -180,6 +180,8 @@ the label alone, and a test finds the field by "Name". Write it right after the 
 Attributes that are not props, such as `pattern`, `min`, `max`, `list`, `autofocus` and `aria-*`, go
 to the `<input>`. `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the
 whole field, and so do event listeners. An `aria-describedby` is added to the field's own.
+An `aria-invalid` marks the field for screen readers; `errorText` marks it for
+everyone and wins.
 
 ```vue
 <GTInput v-model="phone" label="Phone" type="tel" pattern="[0-9]{8}" title="Eight digits" />

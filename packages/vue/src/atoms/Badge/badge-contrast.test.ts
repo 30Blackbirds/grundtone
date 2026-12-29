@@ -57,6 +57,8 @@ describe('an outlined badge in the published CSS', () => {
     expect(at).toBeGreaterThan(-1);
     for (const v of VARIANTS)
       expect(at).toBeGreaterThan(css.lastIndexOf(`}.${p}--${v}{`));
+    // Its text lies on what is around it, so it takes the colour from there.
+    expect(css.slice(at, css.indexOf('}', at + 1))).toContain('color:inherit');
   });
 });
 

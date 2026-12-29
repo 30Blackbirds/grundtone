@@ -34,6 +34,8 @@ import { GTPasswordInput } from '@grundtone/vue';
 Attributes that are not props, such as `minlength`, `maxlength`, `placeholder` and `aria-*`, go to
 the `<input>`. `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the whole
 field, and so do event listeners. An `aria-describedby` is added to the field's own.
+An `aria-invalid` marks the field for screen readers; `errorText` marks it for
+everyone and wins.
 
 ```vue
 <GTPasswordInput v-model="password" label="New password" autocomplete="new-password" minlength="12" />
