@@ -1,5 +1,20 @@
 # @grundtone/mcp
 
+## 0.5.26 - 2026-12-29
+
+### Patch Changes
+
+- [#565](https://github.com/30Blackbirds/grundtone/pull/565)
+  [`29ac0e8`](https://github.com/30Blackbirds/grundtone/commit/29ac0e8ea61c3cb324183350e6d0c1aea42a72fe)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTAutocomplete` has a `suggestion` slot for
+  what a row shows, as `GTTextarea` has.
+  - `--gt-autocomplete-bar` sets the width of the bar on the active suggestion.
+  - An `aria-invalid` on a field is kept when the field has no error of its own.
+  - An outlined badge takes the text colour around it, so it can be read on a selected row.
+  - A dialog or drawer whose first control is a text field focuses it at once, so nothing written is
+    lost.
+  - `getFocusable` in `@grundtone/utils` finds what takes focus in an element.
+
 ## 0.5.25 - 2026-12-29
 
 ### Patch Changes
