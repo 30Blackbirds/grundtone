@@ -1,5 +1,26 @@
 # @grundtone/vue
 
+## 3.35.1 - 2026-12-29
+
+### Patch Changes
+
+- [#574](https://github.com/30Blackbirds/grundtone/pull/574)
+  [`05e6103`](https://github.com/30Blackbirds/grundtone/commit/05e61039743680d52b6b811bc5b311e02c04e132)
+  Thanks [@allanasp](https://github.com/allanasp)! - The classes without Vue look like the Vue
+  components in more places:
+
+  - `.modal__body` scrolls when it is too tall, and the title and buttons stay in view. Before, the
+    whole dialog scrolled. The dialog can now use the full height between the margins, also on a
+    phone with a browser bar.
+  - `.nav-link__link` fades its background and has a line height of its own, and so do
+    `.tree-view__row` and `.divider--labelled`.
+  - `.avatar` and `.toggle-label` use the base font.
+  - `.anchor-links__link` and `.details__arrow` move at the speed of the theme.
+
+- Updated dependencies
+  [[`05e6103`](https://github.com/30Blackbirds/grundtone/commit/05e61039743680d52b6b811bc5b311e02c04e132)]:
+  - @grundtone/design-system@3.35.1
+
 ## 3.35.0 - 2026-12-29
 
 ### Minor Changes
