@@ -5,6 +5,7 @@
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { PasswordInputProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<PasswordInputProps>(), {
@@ -33,9 +34,7 @@
   const base = computed(() => `${p.value}-password-input`);
   const autoId = `password-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${inputId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, inputId.value));
 
   const showPassword = ref(false);
 
@@ -59,12 +58,7 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">
-      {{ helpText }}
-    </p>
-    <p v-if="errorText" :id="descId" :class="`${inputBase}-error`" role="alert">
-      {{ errorText }}
-    </p>
+    <FieldMessage :id="descId" :help-text="helpText" :error-text="errorText" />
 
     <!-- tabindex: Safari does not focus a button on click, and focus would leave
          the field. -->

@@ -1,6 +1,8 @@
 export interface DatePickerProps {
   /** Selected date in ISO format YYYY-MM-DD (v-model) */
   modelValue?: string;
+  /** Size preset, as GTInput. Default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Visible label */
   label?: string;
   /** Help text */

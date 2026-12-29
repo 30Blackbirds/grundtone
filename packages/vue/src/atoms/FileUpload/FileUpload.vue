@@ -11,6 +11,7 @@
     FileUploadProps,
     SelectedFile,
   } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<FileUploadProps>(), {
@@ -87,9 +88,7 @@
   const inputBase = computed(() => `${p.value}-input`);
   const autoId = `file-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${inputId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, inputId.value));
 
   const files = ref<SelectedFile[]>([]);
   const inputRef = ref<HTMLInputElement | null>(null);
@@ -149,12 +148,7 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">
-      {{ helpText }}
-    </p>
-    <p v-if="errorText" :id="descId" :class="`${inputBase}-error`" role="alert">
-      {{ errorText }}
-    </p>
+    <FieldMessage :id="descId" :help-text="helpText" :error-text="errorText" />
 
     <div
       :class="[

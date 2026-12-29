@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { DateInputProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<DateInputProps>(), {
@@ -29,9 +30,7 @@
   const autoId = `date-${useId()}`;
   const baseId = computed(() => props.id ?? autoId);
   const labelId = computed(() => `${baseId.value}-label`);
-  const descriptionId = computed(() =>
-    props.errorText || props.helpText ? `${baseId.value}-desc` : undefined,
-  );
+  const descriptionId = computed(() => fieldMessageId(props, baseId.value));
 
   const dayRef = ref<HTMLInputElement | null>(null);
   const monthRef = ref<HTMLInputElement | null>(null);
@@ -99,24 +98,11 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <!-- Help text -->
-    <p
-      v-if="helpText && !errorText"
+    <FieldMessage
       :id="descriptionId"
-      :class="`${inputBase}-hint`"
-    >
-      {{ helpText }}
-    </p>
-
-    <!-- Error text -->
-    <p
-      v-if="errorText"
-      :id="descriptionId"
-      :class="`${inputBase}-error`"
-      role="alert"
-    >
-      {{ errorText }}
-    </p>
+      :help-text="helpText"
+      :error-text="errorText"
+    />
 
     <!-- Date input group -->
     <div

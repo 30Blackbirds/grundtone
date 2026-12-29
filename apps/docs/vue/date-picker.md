@@ -55,6 +55,7 @@ The built-in texts are English. Pass Danish ones as props:
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string` | `''` | ISO date YYYY-MM-DD (v-model) |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the field, as [GTInput](/vue/input). The calendar stays the same |
 | `label` | `string` | — | Label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message |

@@ -119,6 +119,7 @@ The built-in texts are English. Pass Danish ones as props:
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string` | `''` | Bound value (v-model) |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size, as [GTInput](/vue/input) |
 | `label` | `string` | — | Visible label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message (replaces helpText) |
