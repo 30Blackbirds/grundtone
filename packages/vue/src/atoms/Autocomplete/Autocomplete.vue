@@ -17,6 +17,7 @@
     disabled: false,
     loading: false,
     minChars: 2,
+    autoHighlight: false,
     noResultsText: 'No results',
     loadingText: 'Searching…',
     name: undefined,
@@ -64,6 +65,15 @@
       : undefined,
   );
 
+  /** Where a list starts: at none, or at the first with `autoHighlight`. */
+  const firstIndex = () =>
+    props.autoHighlight && !props.loading && props.suggestions.length ? 0 : -1;
+
+  function open() {
+    isOpen.value = true;
+    activeIndex.value = firstIndex();
+  }
+
   function handleInput(event: Event) {
     const value = (event.target as HTMLInputElement).value;
     emit('update:modelValue', value);
@@ -80,7 +90,16 @@
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (!showDropdown.value) return;
+    // Enter and the arrows belong to an input method while it is in use.
+    if (event.isComposing) return;
+    if (!showDropdown.value) {
+      // Closed by Escape or a choice: an arrow opens it again.
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      if (props.modelValue.length < props.minChars) return;
+      event.preventDefault();
+      open();
+      return;
+    }
 
     switch (event.key) {
       case 'ArrowDown':
@@ -113,9 +132,7 @@
 
   function handleFocus(event: FocusEvent) {
     emit('focus', event);
-    if (props.modelValue.length >= props.minChars) {
-      isOpen.value = true;
-    }
+    if (props.modelValue.length >= props.minChars) open();
   }
 
   function handleBlur(event: FocusEvent) {
@@ -136,13 +153,11 @@
     });
   }
 
-  // Reset active index when suggestions change
-  watch(
-    () => props.suggestions,
-    () => {
-      activeIndex.value = -1;
-    },
-  );
+  // Another list starts from the top. With `autoHighlight` also when a search
+  // ends without a new list.
+  watch([() => props.suggestions, () => props.loading], () => {
+    activeIndex.value = firstIndex();
+  });
 </script>
 
 <template>

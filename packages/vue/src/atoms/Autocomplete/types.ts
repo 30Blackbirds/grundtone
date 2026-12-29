@@ -32,6 +32,8 @@ export interface AutocompleteProps {
   loading?: boolean;
   /** Minimum characters before showing suggestions */
   minChars?: number;
+  /** The first suggestion is active at once, so that Enter chooses it */
+  autoHighlight?: boolean;
   /** Text shown when no results match. Default 'No results' */
   noResultsText?: string;
   /** Text while loading. Default 'Searching…' */

@@ -74,6 +74,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTIcon`                             | SVG icon renderer                                               |
 | `GTIconButton`                       | Button with only an icon; its required label is the tooltip too |
 | `GTInput`                            | Text input with label, help, error, prefix/suffix               |
+| `GTItemPicker`                       | Choose one or several items, in order, by searching for them    |
 | `GTKbd`                              | Keycap for a key combination, platform-aware (⌘ / Ctrl)         |
 | `GTMediaGrid` / `GTMediaTile`        | Selectable, draggable grid of file tiles (listbox)              |
 | `GTMenuBar`                          | Desktop menu bar (menubar pattern): shortcuts, checks, hover    |

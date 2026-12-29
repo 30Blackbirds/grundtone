@@ -20,6 +20,7 @@ Input field with dropdown suggestion list. Follows the ARIA combobox pattern for
 
 - 5–15 fixed options — use [Select](/vue/select)
 - Fewer than 5 options — use radio buttons
+- A choice that is a thing of its own, such as a page, and not a text — use [Item Picker](/vue/item-picker)
 - Multiple selections — use [Checkbox Group](/vue/checkbox-group), or [Tag Input](/vue/tag-input) for values people write
 
 ---
@@ -123,6 +124,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Show loading indicator |
 | `minChars` | `number` | `2` | Min chars before showing suggestions |
+| `autoHighlight` | `boolean` | `false` | The first suggestion is active at once, so that Enter chooses it |
 | `noResultsText` | `string` | `'No results'` | Empty state text |
 | `loadingText` | `string` | `'Searching…'` | Text while loading |
 | `name` | `string` | — | HTML `name` attribute of the input |
@@ -150,7 +152,8 @@ The built-in texts are English. Pass Danish ones as props:
 
 - `role="combobox"` on input with `aria-expanded`, `aria-controls`, `aria-activedescendant`
 - `role="listbox"` on dropdown, `role="option"` on each item
-- Keyboard: Arrow up/down navigates, Enter selects, Escape closes
+- Keyboard: Arrow up/down navigates, Enter selects, Escape closes. An arrow opens a closed list again
+- Enter and the arrows are left to an input method (e.g. for Japanese) while it is in use
 - `autocomplete="off"` to prevent browser interference
 - Loading and empty states are `role="presentation"`
 

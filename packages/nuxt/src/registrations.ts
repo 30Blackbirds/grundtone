@@ -63,6 +63,7 @@ export const COMPONENT_NAMES = [
   'GTIcon',
   'GTIconButton',
   'GTInput',
+  'GTItemPicker',
   'GTKbd',
   'GTMediaGrid',
   'GTMediaTile',

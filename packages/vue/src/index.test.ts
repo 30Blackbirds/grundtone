@@ -38,6 +38,7 @@ describe('package entry', () => {
     'GTEmptyState',
     'GTNavLink',
     'GTNavList',
+    'GTItemPicker',
     'GTKbd',
     'GTCommandPalette',
     'useCommandPaletteShortcut',

@@ -27,7 +27,7 @@ In Nuxt, `GTTagInput` is auto-imported.
 - A few fixed options — use [Checkbox Group](/vue/checkbox-group)
 - One value with suggestions — use [Autocomplete](/vue/autocomplete)
 - Showing or filtering by tags — use [Tag](/vue/tag)
-- The order is changed often — use [Sortable List](/vue/sortable-list)
+- The order is changed often, or only things that exist can be chosen — use [Item Picker](/vue/item-picker)
 
 ## Usage
 

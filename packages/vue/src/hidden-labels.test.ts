@@ -94,6 +94,15 @@ const CASES: Case[] = [
       rows: [{ id: 1, name: names[0] }],
     },
   ],
+  [
+    'GTItemPicker',
+    {
+      label: names[0],
+      required: true,
+      multiple: true,
+      modelValue: names.map(name => ({ value: name, label: name })),
+    },
+  ],
   ['GTTagInput', { label: names[0], modelValue: names }],
   [
     'GTTreeView',

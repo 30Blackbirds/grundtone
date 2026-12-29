@@ -182,4 +182,48 @@ describe('Autocomplete', () => {
     await options[1]!.trigger('mousedown');
     expect(wrapper.emitted('select')).toEqual([[suggestions[1]]]);
   });
+
+  it('opens again with an arrow after Escape', async () => {
+    const wrapper = mount(Autocomplete, {
+      props: { suggestions, modelValue: 'Ve' },
+    });
+    const input = wrapper.find('input');
+    const list = () => wrapper.find(`.${BASE}__dropdown`).exists();
+    await input.trigger('focus');
+    await input.trigger('keydown', { key: 'Escape' });
+    expect(list()).toBe(false);
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    expect(list()).toBe(true);
+    await input.trigger('keydown', { key: 'Escape' });
+    await wrapper.setProps({ modelValue: '' });
+    await input.trigger('keydown', { key: 'ArrowDown' });
+    expect(list()).toBe(false);
+  });
+
+  it('starts at the first suggestion with autoHighlight, not while loading', async () => {
+    const wrapper = mount(Autocomplete, {
+      props: { suggestions, minChars: 0, autoHighlight: true },
+    });
+    const input = wrapper.find('input');
+    const active = () => input.attributes('aria-activedescendant');
+    await input.trigger('focus');
+    expect(active()).toMatch(/-opt-0$/);
+    await wrapper.setProps({ loading: true });
+    expect(active()).toBeUndefined();
+    await wrapper.setProps({ loading: false });
+    expect(active()).toMatch(/-opt-0$/);
+    await input.trigger('keydown', { key: 'Enter' });
+    expect(wrapper.emitted('select')).toEqual([[suggestions[0]]]);
+  });
+
+  it('leaves Enter to an input method', async () => {
+    const wrapper = mount(Autocomplete, {
+      props: { suggestions, minChars: 0, autoHighlight: true },
+    });
+    await wrapper.find('input').trigger('focus');
+    await wrapper
+      .find('input')
+      .trigger('keydown', { key: 'Enter', isComposing: true });
+    expect(wrapper.emitted('select')).toBeUndefined();
+  });
 });
