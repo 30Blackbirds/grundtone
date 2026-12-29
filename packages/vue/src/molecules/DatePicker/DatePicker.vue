@@ -1,6 +1,14 @@
 <script setup lang="ts">
-  import { computed, nextTick, onBeforeUnmount, ref, useId } from 'vue';
+  import {
+    computed,
+    nextTick,
+    onBeforeUnmount,
+    ref,
+    useAttrs,
+    useId,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import { useControlFocus } from '../../composables/useControlFocus';
   import {
     getCalendarGrid,
@@ -35,6 +43,11 @@
   }>();
 
   const { onFocusin, onFocusout } = useControlFocus(emit);
+
+  defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const formId = () => attrs.form as string | undefined;
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-date-picker`);
@@ -191,6 +204,7 @@
   <div
     :class="`${inputBase}-field`"
     ref="calendarRef"
+    v-bind="frameAttrs()"
     @keydown="onKeydown"
     @focusin="onFocusin"
     @focusout="onFocusout"
@@ -211,6 +225,7 @@
     <div :class="base" tabindex="-1">
       <div :class="`${base}__trigger`">
         <input
+          v-bind="controlAttrs()"
           :id="inputId"
           :class="[
             inputBase,
@@ -223,7 +238,7 @@
           :disabled="disabled"
           :required="required"
           :aria-invalid="!!errorText"
-          :aria-describedby="descId"
+          :aria-describedby="describedBy(descId)"
           :aria-required="required"
           @change="onInputChange"
           @focus="!isOpen && toggleCalendar()"
@@ -234,6 +249,7 @@
           type="hidden"
           :name="name"
           :value="modelValue"
+          :form="formId()"
           :disabled="disabled"
         />
         <button

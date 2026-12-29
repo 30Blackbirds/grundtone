@@ -93,6 +93,14 @@ tag. Values outside the list are still accepted; refuse them in `validate` if th
 With a `name`, every value is sent under that name, as checkboxes are. Enter adds while there is text
 in the field, and submits the form when it is empty.
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `maxlength`, `inputmode`, `autocapitalize` and `aria-*`, go to
+the input. `class`, `style`, `hidden`, `inert`, `data-*` and event listeners stay on the element
+around the whole field. An `aria-describedby` is added to the field's own. An `aria-label` or
+`aria-labelledby` also names the list of values and the suggestions, and a `form` reaches the values
+that are sent.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:

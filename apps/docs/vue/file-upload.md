@@ -85,6 +85,19 @@ Sizes (the max-size hint, the error and the file list) are written with `formatB
 `@grundtone/utils`: 1024-based, one decimal below 10, written in `locale` (`1.5 MB`, with `da-DK` `1,5 MB`). Dropping uses
 the same `useFileDrop` logic as [`GTDropZone`](/vue/drop-zone): only file drags highlight the area.
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `capture`, `title` and `aria-*`, go to the file input. `class`,
+`style`, `hidden`, `inert`, `data-*` and event listeners stay on the element around the whole field.
+An `aria-describedby` is added to the field's own. Without a `label`, name the field with
+`aria-label`:
+
+```vue
+<GTFileUpload aria-label="Photo" accept="image/*" capture="environment" />
+```
+
+The files are not sent with a form, so a `name` has no effect. Take them from `change`.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:

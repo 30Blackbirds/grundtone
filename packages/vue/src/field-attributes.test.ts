@@ -9,11 +9,14 @@ import {
   GTAddressInput,
   GTAutocomplete,
   GTCheckbox,
+  GTDatePicker,
+  GTFileUpload,
   GTInput,
   GTPasswordInput,
   GTSearchField,
   GTSelect,
   GTSlider,
+  GTTagInput,
   GTTextarea,
   GTToggle,
 } from './index';
@@ -31,6 +34,9 @@ const fields: [string, Component, object, string][] = [
   ['GTAddressInput', GTAddressInput, {}, 'input'],
   ['GTCheckbox', GTCheckbox, {}, 'input'],
   ['GTToggle', GTToggle, {}, 'button'],
+  ['GTFileUpload', GTFileUpload, {}, 'input'],
+  ['GTTagInput', GTTagInput, {}, 'input'],
+  ['GTDatePicker', GTDatePicker, {}, 'input'],
 ];
 
 /** Without messages of their own; what differs is tested further down. */
@@ -285,5 +291,90 @@ describe('GTToggle', () => {
       type: 'button',
       'aria-label': 'Sound',
     });
+  });
+});
+
+describe('GTFileUpload', () => {
+  it('lets the camera open, and keeps the parts that make it work', () => {
+    const wrapper = mount(GTFileUpload, {
+      props: { accept: 'image/*' },
+      attrs: { capture: 'environment', 'aria-label': 'Photo', type: 'text' },
+    });
+    expect(wrapper.find('input').attributes()).toMatchObject({
+      type: 'file',
+      accept: 'image/*',
+      capture: 'environment',
+      'aria-label': 'Photo',
+    });
+  });
+
+  it('does not send an empty file under a name', () => {
+    const wrapper = mount(GTFileUpload, { attrs: { name: 'photo' } });
+    expect(wrapper.find('input').attributes()).not.toHaveProperty('name');
+  });
+});
+
+describe('GTTagInput', () => {
+  const bands = { modelValue: ['Blondie'], name: 'bands' };
+
+  it('names its lists as its input', async () => {
+    const wrapper = mount(GTTagInput, {
+      props: {
+        ...bands,
+        suggestions: [{ value: 'Ramones', label: 'Ramones' }],
+      },
+      attrs: {
+        'aria-label': 'Bands',
+        role: 'textbox',
+        'aria-expanded': 'true',
+      },
+    });
+    const input = wrapper.find('input[type="text"]');
+    expect(input.attributes()).toMatchObject({
+      role: 'combobox',
+      'aria-expanded': 'false',
+      'aria-label': 'Bands',
+    });
+    await input.setValue('ram');
+    for (const role of ['list', 'listbox'])
+      expect(wrapper.find(`[role="${role}"]`).attributes('aria-label')).toBe(
+        'Bands',
+      );
+  });
+
+  it('sends its values with the form it names', () => {
+    const wrapper = mount(GTTagInput, {
+      props: bands,
+      attrs: { form: 'elsewhere' },
+    });
+    const inputs = wrapper.findAll('input').map(i => i.attributes('form'));
+    expect(inputs).toEqual(['elsewhere', 'elsewhere']);
+  });
+
+  it('gives way where it only has a default', () => {
+    const typing = (attrs: object) =>
+      mount(GTTagInput, { attrs }).find('input').attributes();
+    const off = { autocomplete: 'off', autocapitalize: 'off' };
+    expect(typing({})).toMatchObject({ ...off, spellcheck: 'false' });
+    expect(
+      typing({ autocapitalize: 'words', spellcheck: 'true' }),
+    ).toMatchObject({ autocapitalize: 'words', spellcheck: 'true' });
+  });
+});
+
+describe('GTDatePicker', () => {
+  it('sends its date with the form it names', () => {
+    const wrapper = mount(GTDatePicker, {
+      props: { modelValue: '1978-09-23', name: 'date' },
+      attrs: { form: 'elsewhere', 'aria-label': 'Released' },
+    });
+    const [shown, sent] = wrapper.findAll('input').map(i => i.attributes());
+    expect(shown).toMatchObject({
+      form: 'elsewhere',
+      'aria-label': 'Released',
+    });
+    expect(shown).not.toHaveProperty('name');
+    expect(sent).toMatchObject({ form: 'elsewhere', name: 'date' });
+    expect(sent).not.toHaveProperty('aria-label');
   });
 });

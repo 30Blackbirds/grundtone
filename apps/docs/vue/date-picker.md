@@ -34,6 +34,13 @@ import { GTDatePicker } from '@grundtone/vue';
 <GTDatePicker v-model="date" label="Start" initial-date="2025-12-01" />
 ```
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `autocomplete`, `title` and `aria-*`, go to the input. `class`,
+`style`, `hidden`, `inert`, `data-*` and event listeners stay on the element around the whole field.
+An `aria-describedby` is added to the field's own. With `name`, a `form` also reaches the date that is
+sent.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:
