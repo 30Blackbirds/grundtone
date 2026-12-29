@@ -41,6 +41,7 @@
 
 .tree-view__row {
   display: flex;
+  line-height: var(--line-height-normal);
   align-items: center;
   gap: var(--space-xs);
   min-height: 2rem;

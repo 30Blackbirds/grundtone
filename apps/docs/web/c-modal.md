@@ -101,11 +101,14 @@ Set `data-transition` on `.modal`: `scale` (default), `fade`, `slide-up`, `slide
 | `.modal__header` | Title + close button row |
 | `.modal__title` | Heading text |
 | `.modal__close` | Close button (hidden in persistent) |
-| `.modal__body` | Content area |
+| `.modal__body` | Content area. Scrolls when it is taller than the screen; the title and the buttons stay |
 | `.modal__footer` | Action buttons area |
 | `.modal--persistent` | Hides close button, blocks escape/backdrop close |
 | `.modal--entering` | Enter animation state |
 | `.modal--leaving` | Exit animation state |
+
+With a `<form>` around `.modal__body` and `.modal__footer`, the whole dialog scrolls instead. Put the
+`<form>` in `.modal__body` and give the submit button its id in `form` to keep the buttons in view.
 
 ---
 
