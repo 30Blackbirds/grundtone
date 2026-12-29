@@ -1,5 +1,21 @@
 # @grundtone/vue
 
+## 3.31.0 - 2026-12-29
+
+### Minor Changes
+
+- [#562](https://github.com/30Blackbirds/grundtone/pull/562)
+  [`68993f2`](https://github.com/30Blackbirds/grundtone/commit/68993f23fa83e62639d3ef64b0a53184912bcea4)
+  Thanks [@allanasp](https://github.com/allanasp)! - Attributes that are not props now reach the
+  control in `GTFileUpload`, `GTTagInput` and `GTDatePicker`, as in the other fields.
+
+  - `aria-label`, `aria-describedby`, `title`, `autofocus` and the like go to the input. `class`,
+    `style`, `hidden`, `inert`, `data-*` and listeners stay on the element around it.
+  - `GTFileUpload`: `capture` opens the camera on a phone.
+  - `GTTagInput`: `maxlength`, `inputmode` and `autocapitalize` work. An `aria-label` also names the
+    list of values and the suggestions.
+  - `GTTagInput` and `GTDatePicker`: `form` reaches what is sent.
+
 ## 3.30.0 - 2026-12-29
 
 ### Minor Changes
