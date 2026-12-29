@@ -1,5 +1,18 @@
 # @grundtone/mcp
 
+## 0.5.29 - 2026-12-29
+
+### Patch Changes
+
+- [#571](https://github.com/30Blackbirds/grundtone/pull/571)
+  [`42b6d20`](https://github.com/30Blackbirds/grundtone/commit/42b6d202edd7b25723e8a7b5542432540a619f6b)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTextarea`, `GTOtpInput` and `GTDatePicker`
+  have `size`: `sm`, `md` or `lg`, as the other fields. The classes are `.textarea--sm`,
+  `.textarea--lg`, `.otp-input--sm` and `.otp-input--lg`. The optional text of `GTSelect` looks as
+  that of `GTInput`.
+
+  Fixed: a space was missing between the label and the optional text of `GTInput` and `GTSelect`.
+
 ## 0.5.28 - 2026-12-29
 
 ### Patch Changes

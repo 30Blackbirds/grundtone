@@ -1,5 +1,24 @@
 # @grundtone/vue
 
+## 3.35.0 - 2026-12-29
+
+### Minor Changes
+
+- [#571](https://github.com/30Blackbirds/grundtone/pull/571)
+  [`42b6d20`](https://github.com/30Blackbirds/grundtone/commit/42b6d202edd7b25723e8a7b5542432540a619f6b)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTTextarea`, `GTOtpInput` and `GTDatePicker`
+  have `size`: `sm`, `md` or `lg`, as the other fields. The classes are `.textarea--sm`,
+  `.textarea--lg`, `.otp-input--sm` and `.otp-input--lg`. The optional text of `GTSelect` looks as
+  that of `GTInput`.
+
+  Fixed: a space was missing between the label and the optional text of `GTInput` and `GTSelect`.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`42b6d20`](https://github.com/30Blackbirds/grundtone/commit/42b6d202edd7b25723e8a7b5542432540a619f6b)]:
+  - @grundtone/design-system@3.35.0
+
 ## 3.34.0 - 2026-12-29
 
 ### Minor Changes

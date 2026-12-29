@@ -1,5 +1,15 @@
 # @grundtone/react-native
 
+## 3.3.1 - 2026-12-29
+
+### Patch Changes
+
+- [#572](https://github.com/30Blackbirds/grundtone/pull/572)
+  [`6cf4c4b`](https://github.com/30Blackbirds/grundtone/commit/6cf4c4b9668081791f75113440252067700695ca)
+  Thanks [@allanasp](https://github.com/allanasp)! - The area behind `GTModal` and the calendar of
+  `GTDatePicker` has the theme's `modalBackdrop` colour. It was the same black in every theme. In
+  the default themes it is darker behind the calendar, and behind both in dark mode.
+
 ## 3.3.0 - 2026-12-27
 
 ### Minor Changes
