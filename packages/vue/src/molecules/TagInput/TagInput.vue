@@ -1,8 +1,9 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, useId, watch } from 'vue';
+  import { computed, nextTick, ref, useAttrs, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTTag } from '../../atoms/Tag';
   import type { AutocompleteSuggestion } from '../../atoms/Autocomplete/types';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import {
     useControlFocus,
     type ControlFocusEmit,
@@ -40,6 +41,16 @@
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const formId = () => attrs.form as string | undefined;
+  /** The tags and the suggestions have the same name as the input. */
+  const listName = () => ({
+    'aria-label': (attrs['aria-label'] as string | undefined) ?? props.label,
+    'aria-labelledby': attrs['aria-labelledby'] as string | undefined,
+  });
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-tag-input`);
@@ -244,6 +255,7 @@
   <div
     ref="rootRef"
     :class="`${inputBase}-field`"
+    v-bind="frameAttrs()"
     @focusin="onFocusin"
     @focusout="onFocusout"
   >
@@ -282,7 +294,7 @@
         v-if="modelValue.length"
         :class="`${base}__list`"
         role="list"
-        :aria-label="label"
+        v-bind="listName()"
       >
         <li v-for="(value, i) in modelValue" :key="value">
           <GTTag
@@ -296,11 +308,21 @@
             :tabindex="undefined"
             @dismiss="handleDismiss(i)"
           />
-          <input v-if="name" type="hidden" :name="name" :value="value" />
+          <input
+            v-if="name"
+            type="hidden"
+            :name="name"
+            :value="value"
+            :form="formId()"
+          />
         </li>
       </ul>
 
       <input
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        v-bind="controlAttrs()"
         :id="inputId"
         ref="inputRef"
         :class="`${base}__input`"
@@ -311,7 +333,7 @@
         :required="required && !modelValue.length"
         :aria-required="required || undefined"
         :aria-invalid="errors.length ? 'true' : undefined"
-        :aria-describedby="described ? descId : undefined"
+        :aria-describedby="describedBy(described ? descId : undefined)"
         :role="suggestions.length ? 'combobox' : undefined"
         :aria-autocomplete="suggestions.length ? 'list' : undefined"
         :aria-expanded="suggestions.length ? expanded : undefined"
@@ -319,9 +341,6 @@
         :aria-activedescendant="
           expanded && activeIndex >= 0 ? optionId(activeIndex) : undefined
         "
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
         @input="handleInput"
         @paste="handlePaste"
         @keydown="handleKeydown"
@@ -332,7 +351,7 @@
         :id="listboxId"
         :class="`${listBase}__dropdown`"
         role="listbox"
-        :aria-label="label"
+        v-bind="listName()"
       >
         <li
           v-for="(suggestion, i) in matches"

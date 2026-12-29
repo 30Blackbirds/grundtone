@@ -2,6 +2,7 @@
   import { computed, onBeforeUpdate, onUpdated, ref, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { formatAccept, formatBytes, generateId } from '@grundtone/utils';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import { useFileDrop } from '../../composables/useFileDrop';
   import { GTIcon } from '../Icon';
   import { GTMeter } from '../Meter';
@@ -41,6 +42,13 @@
     error: [message: string];
     retry: [id: string | number];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  // The input is emptied after each choice, so a `name` on it would send an
+  // empty file with a form.
+  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs(
+    name => name === 'name',
+  );
 
   defineSlots<{
     /** Replaces the drop zone text (`dropText` and `browseText`) */
@@ -136,7 +144,7 @@
 </script>
 
 <template>
-  <div :class="`${inputBase}-field`">
+  <div :class="`${inputBase}-field`" v-bind="frameAttrs()">
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
       {{ label }}<RequiredMark v-if="required" />
     </label>
@@ -175,6 +183,7 @@
       </p>
 
       <input
+        v-bind="controlAttrs()"
         :id="inputId"
         ref="inputRef"
         :class="`${base}__input`"
@@ -183,7 +192,7 @@
         :multiple="multiple"
         :disabled="disabled"
         :required="required && files.length === 0"
-        :aria-describedby="descId"
+        :aria-describedby="describedBy(descId)"
         @change="onInputChange"
       />
     </div>
