@@ -57,12 +57,12 @@
   <div :class="`${inputBase}-field`" v-bind="frameAttrs()">
     <label v-if="label" :for="selectId" :class="`${inputBase}-label`">
       {{ label }}<RequiredMark v-if="required" />
-      <span
-        v-if="!required && optionalLabel"
-        :class="`${inputBase}-label__optional`"
-      >
-        {{ optionalLabel }}
-      </span>
+      <template v-if="optionalLabel && !required">
+        {{ ' '
+        }}<span :class="`${inputBase}-label__optional`">{{
+          optionalLabel
+        }}</span>
+      </template>
     </label>
 
     <FieldMessage

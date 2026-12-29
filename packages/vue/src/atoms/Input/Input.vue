@@ -109,12 +109,10 @@
     <!-- Label -->
     <label v-if="label" :for="inputId" :class="`${base}-label`">
       {{ label }}<RequiredMark v-if="required" />
-      <span
-        v-if="optionalLabel && !required"
-        :class="`${base}-label__optional`"
-      >
-        {{ optionalLabel }}
-      </span>
+      <template v-if="optionalLabel && !required">
+        {{ ' '
+        }}<span :class="`${base}-label__optional`">{{ optionalLabel }}</span>
+      </template>
     </label>
 
     <FieldMessage
