@@ -44,7 +44,7 @@ export function GTModal({
 
   const backdropStyle: ViewStyle = {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: theme.colors.modalBackdrop,
     justifyContent: 'center',
     alignItems: 'center',
     padding: rem(theme.spacing.lg),

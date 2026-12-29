@@ -17,3 +17,10 @@ describe('built-in texts', () => {
     expect(code(file)).not.toMatch(/[æøå]|\b(Luk|Tilbage|Vis alle|Du har)\b/i);
   });
 });
+
+describe('colours', () => {
+  // A colour behind a dialog must follow the theme: dark has a darker one.
+  it.each(sources)('%s takes see-through black from the theme', file => {
+    expect(code(file)).not.toMatch(/rgba\(\s*0\s*,\s*0\s*,\s*0/);
+  });
+});
