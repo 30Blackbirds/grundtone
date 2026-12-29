@@ -270,11 +270,9 @@
       padding-top: tokens.space('lg');
     }
 
-    // Slide transitions
+    // The new panel slides in; the old one goes at once (GTTabPanel).
     &__slide-right-enter-active,
-    &__slide-right-leave-active,
-    &__slide-left-enter-active,
-    &__slide-left-leave-active {
+    &__slide-left-enter-active {
       transition:
         opacity tokens.duration('fast') tokens.ease('ease-out'),
         transform tokens.duration('fast') tokens.ease('ease-out');
@@ -285,19 +283,9 @@
       transform: translateX(16px);
     }
 
-    &__slide-right-leave-to {
-      opacity: 0;
-      transform: translateX(-16px);
-    }
-
     &__slide-left-enter-from {
       opacity: 0;
       transform: translateX(-16px);
-    }
-
-    &__slide-left-leave-to {
-      opacity: 0;
-      transform: translateX(16px);
     }
 
     // Underline

@@ -18,7 +18,7 @@ Class-based input component with label, help text, error state, and accessible m
 | `.input-field` | Wrapper for label + input + help/error |
 | `.input-field--block` | Full-width wrapper |
 | `.input-label` | Label text |
-| `.input-label__required` | Required asterisk |
+| `.input-label__required` | Required asterisk. Drawn by the style when the element is empty |
 | `.input-help` | Help text below input |
 | `.input-error` | Error message text |
 

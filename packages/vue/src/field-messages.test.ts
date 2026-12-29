@@ -93,8 +93,14 @@ describe('help and error lines of field components are styled', () => {
     expect(marks(false)).toHaveLength(0);
     const [mark, ...more] = marks(true);
     expect(more).toHaveLength(0);
-    expect(mark!.text()).toBe('*');
-    expect(mark!.element.parentElement!.textContent).toContain(LABEL);
+    // The style draws the star: the text is the label alone, also at its end.
+    // GTCheckboxGroup adds hidden text after it.
+    expect(mark!.element.parentElement!.textContent!.trimStart()).toMatch(
+      new RegExp(`^${LABEL}(,|$)`),
+    );
+    expect(mark!.element.textContent).toBe('');
+    const star = rules.get(`.${mark!.classes()[0]}:empty:before`);
+    expect(star!.get('content')).toMatch(/^['"] \*['"]$/);
     // The control says it is required, so the star is not read too.
     expect(mark!.attributes('aria-hidden')).toBe('true');
     expect(rules.get(`.${mark!.classes()[0]}`)!.has('color')).toBe(true);

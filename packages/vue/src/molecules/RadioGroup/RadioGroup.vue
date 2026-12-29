@@ -53,8 +53,7 @@
     @focusout="onFocusout"
   >
     <legend v-if="label" :class="`${group}__legend`">
-      {{ label }}
-      <RequiredMark v-if="required" />
+      {{ label }}<RequiredMark v-if="required" />
     </legend>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${group}__hint`">

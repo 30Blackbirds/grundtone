@@ -2,6 +2,7 @@
   import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { useControlAttrs } from '../../composables/useControlAttrs';
+  import { visibleEdges } from '../../composables/visibleEdges';
   import type { AutocompleteSuggestion } from '../Autocomplete/types';
   import type { TextareaProps } from './types';
   import { RequiredMark } from '../Input/RequiredMark';
@@ -108,11 +109,48 @@
     () => (activeIndex.value = 0),
     { flush: 'sync' },
   );
+
+  const listRef = ref<HTMLElement | null>(null);
+  /** Where the open list is: the style of it, and whether it is above. */
+  const placed = ref<{ above: boolean; style: Record<string, string> }>();
+  /** Less room than this, in px, is no use: the page scrolls to the list. */
+  const LEAST = 80;
+
+  /** Below the text area, or above when it only fits there or fits better. */
+  function placeList() {
+    const area = textareaRef.value;
+    const list = listRef.value;
+    if (!area || !list) return;
+    const rect = area.getBoundingClientRect();
+    const edges = visibleEdges(area);
+    const gap = list.getBoundingClientRect().top - rect.bottom;
+    const below = edges.bottom - rect.bottom - 2 * gap;
+    const above = rect.top - edges.top - 2 * gap;
+    const up = below < list.offsetHeight && above > below && above >= LEAST;
+    const room = Math.floor(up ? above : below);
+    placed.value = {
+      above: up,
+      style: {
+        ...(up && { bottom: `${area.offsetHeight}px` }),
+        ...(room >= LEAST &&
+          room < list.offsetHeight && { maxHeight: `${room}px` }),
+      },
+    };
+  }
+
   watch(
     () => matches.value.length > 0 && optionId(activeIndex.value),
-    id => {
-      if (id)
-        document.getElementById(id)?.scrollIntoView?.({ block: 'nearest' });
+    async id => {
+      if (!id) {
+        placed.value = undefined;
+        return;
+      }
+      // Once for each time it opens: it does not change sides as it narrows.
+      if (!placed.value) {
+        placeList();
+        await nextTick();
+      }
+      document.getElementById(id)?.scrollIntoView?.({ block: 'nearest' });
     },
     { flush: 'post' },
   );
@@ -188,8 +226,7 @@
   >
     <!-- Label -->
     <label v-if="label" :for="textareaId" :class="`${base}-label`">
-      {{ label }}
-      <RequiredMark v-if="required" />
+      {{ label }}<RequiredMark v-if="required" />
     </label>
 
     <!-- Help text -->
@@ -242,10 +279,18 @@
       @blur="handleBlur"
     />
 
-    <!-- Suggestions, over what is below the text area -->
-    <div v-if="matches.length" :class="`${ta}-suggestions`">
+    <!-- Suggestions, over what is below or above the text area -->
+    <div
+      v-if="matches.length"
+      :class="[
+        `${ta}-suggestions`,
+        { [`${ta}-suggestions--above`]: placed?.above },
+      ]"
+    >
       <ul
         :id="listboxId"
+        ref="listRef"
+        :style="placed?.style"
         :class="`${listBase}__dropdown`"
         role="listbox"
         :aria-label="suggestionsLabel"
@@ -261,6 +306,7 @@
           role="option"
           :aria-selected="i === activeIndex"
           @mousedown.prevent="choose(suggestion)"
+          @mousemove="activeIndex = i"
         >
           <slot name="suggestion" :suggestion="suggestion">
             <span :class="`${listBase}__option-label`">
@@ -352,6 +398,13 @@
     position: relative;
     height: 0;
     margin-top: calc(-1 * #{tokens.space('xs')}); // the gap of the field
+
+    // `bottom` is the height of the text area, set by the component.
+    &--above .#{$prefix}-autocomplete__dropdown {
+      top: auto;
+      margin-top: 0;
+      margin-bottom: tokens.space('xs');
+    }
   }
 
   .#{$prefix}-textarea-count {

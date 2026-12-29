@@ -138,8 +138,7 @@
 <template>
   <div :class="`${inputBase}-field`">
     <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
-      {{ label }}
-      <RequiredMark v-if="required" />
+      {{ label }}<RequiredMark v-if="required" />
     </label>
 
     <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">

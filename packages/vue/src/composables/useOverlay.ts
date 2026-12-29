@@ -16,6 +16,25 @@ export interface OverlayOptions {
   onEscape: () => void;
 }
 
+/** What one can write in. Not what a key press can click. */
+const TEXT_FIELD =
+  'textarea, input:not([type="button"], [type="submit"], [type="reset"], [type="image"], [type="checkbox"], [type="radio"], [type="file"], [type="color"])';
+
+/** Keeps the key press that opened the dialog from writing in its field. */
+function ignoreOpeningKey(field: HTMLElement) {
+  const seen = new AbortController();
+  for (const type of ['keydown', 'keypress'])
+    field.addEventListener(
+      type,
+      event => {
+        // A press that is meant for the field starts with a keydown in it.
+        if (type === 'keypress') event.preventDefault();
+        seen.abort();
+      },
+      { capture: true, signal: seen.signal },
+    );
+}
+
 /**
  * What GTModal and GTDrawer do alike while they are open: hold the page still,
  * keep focus inside, give it back on close, and close on Escape.
@@ -42,12 +61,18 @@ export function useOverlay(options: OverlayOptions) {
     options.onEscape();
   }
 
+  const initial = () => {
+    const selector = initialFocus?.();
+    return selector
+      ? element.value?.querySelector<HTMLElement>(selector)
+      : undefined;
+  };
+
   function trapFocus() {
-    if (!element.value) return;
+    if (!element.value || focusTrap || !isOpen()) return;
     focusTrap = createFocusTrap(element.value, { also: toastElements });
     focusTrap.activate();
-    const first = initialFocus?.();
-    if (first) element.value.querySelector<HTMLElement>(first)?.focus();
+    initial()?.focus();
   }
 
   function letGo() {
@@ -65,8 +90,14 @@ export function useOverlay(options: OverlayOptions) {
     previousFocus = document.activeElement as HTMLElement | null;
     // The element itself as soon as it is there, so that Escape is heard from
     // the start. Not a button in it yet: the key press that opened it may
-    // still be under way and would click it.
-    void nextTick(() => element.value?.focus());
+    // still be under way and would click it. A text field at once, so that
+    // nothing written is lost.
+    void nextTick(() => {
+      const field = isModal() ? initial() : undefined;
+      if (!field?.matches(TEXT_FIELD)) return element.value?.focus();
+      ignoreOpeningKey(field);
+      trapFocus();
+    });
     if (!isModal()) return;
     scrollLock.lock();
     window.requestAnimationFrame(trapFocus);

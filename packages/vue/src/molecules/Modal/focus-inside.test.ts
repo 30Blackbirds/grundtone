@@ -33,13 +33,18 @@ const layers = {
   empty: p => h(GTModal, { ...p, title: 'Wait', persistent: true }, { default: text }),
   behaviour: () => h('div', { id: 'plain', class: 'modal', style: 'display: none' },
     h('div', { class: 'modal__dialog', role: 'dialog' }, content())),
+  write: p => h(GTModal, { ...p, title: 'Band', initialFocus: '#field' }, {
+    default: () => h('form', {
+      onSubmit: e => { e.preventDefault(); window.sent = true; },
+    }, content()),
+  }),
 };
 
 window.show = name => {
   const open = ref(false);
   const set = value => (open.value = value);
   const outside = id => h('button', {
-    id, onKeydown: e => e.key === 'Enter' && set(true),
+    id, onKeydown: e => /^(Enter|n)$/.test(e.key) && set(true),
   }, 'Outside');
   createApp({
     render: () => [
@@ -96,6 +101,38 @@ describe.each(['chromium', 'webkit'] as const)('focus in %s', name => {
     page.evaluate(
       () => document.activeElement?.closest('[role="dialog"]') !== null,
     );
+
+  it('writes in the initial text field from the start', async () => {
+    await show('write');
+    await page.keyboard.press('Escape');
+    await page.locator('[role="dialog"]').waitFor({ state: 'hidden' });
+    // The next task, long before the next frame has to come.
+    const active = await page.evaluate(`(async () => {
+      document.querySelector('#before').dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'n', bubbles: true }));
+      await new Promise(resolve => setTimeout(resolve));
+      return document.activeElement.id;
+    })()`);
+    expect(active).toBe('field');
+  });
+
+  it.each(['n', 'Enter'])(
+    'keeps the %s that opened the dialog out of its field',
+    async key => {
+      await show('write');
+      await page.keyboard.press('Escape');
+      await page.locator('[role="dialog"]').waitFor({ state: 'hidden' });
+      await page.focus('#before');
+      await page.keyboard.press(key);
+      await page.waitForFunction(() => document.activeElement?.id === 'field');
+      await page.keyboard.type('nena');
+      expect(await page.inputValue('#field')).toBe('nena');
+      expect(await page.evaluate('window.sent')).toBeUndefined();
+      // Enter in the field is still the field's own.
+      await page.keyboard.press('Enter');
+      expect(await page.evaluate('window.sent')).toBe(true);
+    },
+  );
 
   it.each([
     ['modal', '#text'],
