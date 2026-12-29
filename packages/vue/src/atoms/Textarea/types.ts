@@ -3,6 +3,8 @@ import type { AutocompleteSuggestion } from '../Autocomplete/types';
 export interface TextareaProps {
   /** Bound value (v-model) */
   modelValue?: string;
+  /** Size preset, as GTInput. Default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Visible label above textarea */
   label?: string;
   /** Help text between label and textarea */

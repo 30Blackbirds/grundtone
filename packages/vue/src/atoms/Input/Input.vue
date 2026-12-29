@@ -8,6 +8,7 @@
   } from '../../composables/useCharCount';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { InputProps } from './types';
+  import { FieldMessage, fieldMessageId } from './FieldMessage';
   import { RequiredMark } from './RequiredMark';
 
   const props = withDefaults(defineProps<InputProps>(), {
@@ -45,9 +46,7 @@
 
   const autoId = `input-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
-  const descriptionId = computed(() =>
-    props.errorText || props.helpText ? `${inputId.value}-desc` : undefined,
-  );
+  const descriptionId = computed(() => fieldMessageId(props, inputId.value));
 
   const { isOverLimit, countText } = useCharCount(props);
 
@@ -118,24 +117,11 @@
       </span>
     </label>
 
-    <!-- Help text: between label and input (designsystem.dk guideline) -->
-    <p
-      v-if="helpText && !errorText"
+    <FieldMessage
       :id="descriptionId"
-      :class="`${base}-hint`"
-    >
-      {{ helpText }}
-    </p>
-
-    <!-- Error message: between label and input (designsystem.dk guideline) -->
-    <p
-      v-if="errorText"
-      :id="descriptionId"
-      :class="`${base}-error`"
-      role="alert"
-    >
-      {{ errorText }}
-    </p>
+      :help-text="helpText"
+      :error-text="errorText"
+    />
 
     <!-- Input with optional prefix/suffix wrapper -->
     <div

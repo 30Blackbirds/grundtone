@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { ToggleProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
 
   const props = withDefaults(defineProps<ToggleProps>(), {
     modelValue: false,
@@ -26,9 +27,7 @@
   const autoId = `toggle-${useId()}`;
   const toggleId = computed(() => props.id ?? autoId);
 
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${toggleId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, toggleId.value));
 
   function toggle() {
     if (props.disabled) return;
@@ -70,12 +69,7 @@
       <span :class="`${base}__track`" />
       <span :class="`${base}__thumb`" />
     </button>
-    <p v-if="errorText" :id="descId" :class="`${p}-input-error`" role="alert">
-      {{ errorText }}
-    </p>
-    <p v-else-if="helpText" :id="descId" :class="`${p}-input-hint`">
-      {{ helpText }}
-    </p>
+    <FieldMessage :id="descId" :help-text="helpText" :error-text="errorText" />
     <!-- A button sends nothing with a form; this sends what a checkbox does. -->
     <input
       v-if="name && modelValue"

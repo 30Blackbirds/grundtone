@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { AutocompleteProps, AutocompleteSuggestion } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<AutocompleteProps>(), {
@@ -47,9 +48,7 @@
   const autoId = `autocomplete-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
   const listboxId = computed(() => `${inputId.value}-listbox`);
-  const descriptionId = computed(() =>
-    props.errorText || props.helpText ? `${inputId.value}-desc` : undefined,
-  );
+  const descriptionId = computed(() => fieldMessageId(props, inputId.value));
 
   const isOpen = ref(false);
   const activeIndex = ref(-1);
@@ -166,17 +165,12 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <p
-      v-if="errorText"
+    <FieldMessage
       :id="descriptionId"
-      :class="`${inputBase}-error`"
-      role="alert"
-    >
-      {{ errorText }}
-    </p>
-    <p v-else-if="helpText" :id="descriptionId" :class="`${inputBase}-help`">
-      {{ helpText }}
-    </p>
+      :help-text="helpText"
+      :error-text="errorText"
+      :help-class="`${inputBase}-help`"
+    />
 
     <div style="position: relative">
       <input

@@ -53,6 +53,7 @@ The built-in text is English. Pass a Danish one as a prop:
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string` | `''` | Combined OTP value (v-model) |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size of the boxes: 2.25, 3 or 3.75 rem |
 | `length` | `number` | `6` | Number of digits |
 | `label` | `string` | — | Label |
 | `helpText` | `string` | — | Help text |

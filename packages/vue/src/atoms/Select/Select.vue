@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { SelectProps, SelectOptionGroup } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<SelectProps>(), {
@@ -35,9 +36,7 @@
 
   const autoId = `select-${useId()}`;
   const selectId = computed(() => props.id ?? autoId);
-  const descriptionId = computed(() =>
-    props.errorText || props.helpText ? `${selectId.value}-desc` : undefined,
-  );
+  const descriptionId = computed(() => fieldMessageId(props, selectId.value));
 
   function isGroup(
     opt: SelectProps['options'][number],
@@ -58,22 +57,20 @@
   <div :class="`${inputBase}-field`" v-bind="frameAttrs()">
     <label v-if="label" :for="selectId" :class="`${inputBase}-label`">
       {{ label }}<RequiredMark v-if="required" />
-      <span v-if="!required && optionalLabel" class="text-xs text-secondary">
+      <span
+        v-if="!required && optionalLabel"
+        :class="`${inputBase}-label__optional`"
+      >
         {{ optionalLabel }}
       </span>
     </label>
 
-    <p
-      v-if="errorText"
+    <FieldMessage
       :id="descriptionId"
-      :class="`${inputBase}-error`"
-      role="alert"
-    >
-      {{ errorText }}
-    </p>
-    <p v-else-if="helpText" :id="descriptionId" :class="`${inputBase}-help`">
-      {{ helpText }}
-    </p>
+      :help-text="helpText"
+      :error-text="errorText"
+      :help-class="`${inputBase}-help`"
+    />
 
     <select
       v-bind="controlAttrs()"

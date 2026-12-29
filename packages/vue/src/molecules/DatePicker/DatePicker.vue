@@ -21,6 +21,7 @@
   } from '@grundtone/utils';
   import { GTIcon } from '../../atoms/Icon';
   import type { DatePickerProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../../atoms/Input/FieldMessage';
   import { RequiredMark } from '../../atoms/Input/RequiredMark';
 
   const props = withDefaults(defineProps<DatePickerProps>(), {
@@ -29,6 +30,7 @@
     openCalendarLabel: 'Open calendar',
     closeCalendarLabel: 'Close calendar',
     modelValue: '',
+    size: 'md',
     placeholder: 'DD/MM/YYYY',
     format: 'DD/MM/YYYY',
     locale: 'en',
@@ -54,9 +56,7 @@
   const inputBase = computed(() => `${p.value}-input`);
   const autoId = `datepicker-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${inputId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, inputId.value));
 
   const isOpen = ref(false);
   const calendarRef = ref<HTMLElement | null>(null);
@@ -213,12 +213,7 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">
-      {{ helpText }}
-    </p>
-    <p v-if="errorText" :id="descId" :class="`${inputBase}-error`" role="alert">
-      {{ errorText }}
-    </p>
+    <FieldMessage :id="descId" :help-text="helpText" :error-text="errorText" />
 
     <!-- tabindex: Safari does not focus a button on click, and focus would leave
          the field. -->
@@ -229,7 +224,7 @@
           :id="inputId"
           :class="[
             inputBase,
-            `${inputBase}--md`,
+            `${inputBase}--${size}`,
             { [`${inputBase}--error`]: !!errorText },
           ]"
           type="text"

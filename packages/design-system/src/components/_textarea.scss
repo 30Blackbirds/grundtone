@@ -29,6 +29,16 @@
     box-shadow: 0 0 0 3px var(--color-focus-ring);
   }
 
+  &--sm {
+    font-size: var(--font-size-sm);
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  &--lg {
+    font-size: var(--font-size-lg);
+    padding: var(--space-md) var(--space-xl);
+  }
+
   &--error {
     border-color: var(--color-error);
 
