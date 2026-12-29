@@ -5,6 +5,7 @@
   import { GTAutocomplete } from '../../atoms/Autocomplete';
   import type { AutocompleteSuggestion } from '../../atoms/Autocomplete/types';
   import { GTButton } from '../../atoms/Button';
+  import { FieldMessage, fieldMessageId } from '../../atoms/Input/FieldMessage';
   import { RequiredMark } from '../../atoms/Input/RequiredMark';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import { useControlFocus } from '../../composables/useControlFocus';
@@ -88,9 +89,7 @@
   const baseId = computed(() => props.id ?? autoId);
   const labelId = computed(() => `${baseId.value}-label`);
   const chooseId = computed(() => `${baseId.value}-choose`);
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${baseId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, baseId.value));
 
   const root = ref<HTMLElement | null>(null);
   const panel = ref<HTMLElement | null>(null);
@@ -225,12 +224,12 @@
       </template>
     </div>
 
-    <p v-if="errorText" :id="descId" :class="`${inputBase}-error`" role="alert">
-      {{ errorText }}
-    </p>
-    <p v-else-if="helpText" :id="descId" :class="`${inputBase}-help`">
-      {{ helpText }}
-    </p>
+    <FieldMessage
+      :id="descId"
+      :help-text="helpText"
+      :error-text="errorText"
+      :help-class="`${inputBase}-help`"
+    />
 
     <GTSortableList
       v-if="multiple && modelValue.length"

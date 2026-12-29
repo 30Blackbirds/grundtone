@@ -45,6 +45,7 @@ Do not use for structured data where consistency matters.
 | Class | Description |
 | --- | --- |
 | `.textarea` | Base textarea styling |
+| `.textarea--sm`, `.textarea--lg` | Smaller and larger text and padding, as `.input--sm` and `.input--lg` |
 | `.textarea--error` | Error border |
 | `.textarea--disabled` | Disabled state |
 | `.textarea--readonly` | Readonly state |

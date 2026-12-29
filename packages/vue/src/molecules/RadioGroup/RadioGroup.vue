@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { RadioGroupProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../../atoms/Input/FieldMessage';
   import { RequiredMark } from '../../atoms/Input/RequiredMark';
 
   const props = withDefaults(defineProps<RadioGroupProps>(), {
@@ -33,9 +34,7 @@
   const autoId = `radio-${useId()}`;
   const baseId = computed(() => props.id ?? autoId);
   const groupName = computed(() => props.name ?? baseId.value);
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${baseId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, baseId.value));
 
   function handleChange(value: string) {
     if (props.disabled) return;
@@ -56,12 +55,13 @@
       {{ label }}<RequiredMark v-if="required" />
     </legend>
 
-    <p v-if="helpText && !errorText" :id="descId" :class="`${group}__hint`">
-      {{ helpText }}
-    </p>
-    <p v-if="errorText" :id="descId" :class="`${group}__error`" role="alert">
-      {{ errorText }}
-    </p>
+    <FieldMessage
+      :id="descId"
+      :help-text="helpText"
+      :error-text="errorText"
+      :help-class="`${group}__hint`"
+      :error-class="`${group}__error`"
+    />
 
     <div :class="`${group}__list`" role="radiogroup">
       <label

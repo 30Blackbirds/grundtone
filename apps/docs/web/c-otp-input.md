@@ -39,6 +39,7 @@ Use for entering one-time codes received via SMS, email, or authenticator app. D
 | Class | Description |
 | --- | --- |
 | `.otp-input` | Flex container with gap |
+| `.otp-input--sm`, `.otp-input--lg` | Smaller and larger boxes (2.25rem and 3.75rem) |
 | `.otp-input__field` | Single digit field (3rem × 3rem, centered, mono font) |
 | `.otp-input__field--filled` | Has a digit (subtle primary tint) |
 | `.otp-input__field--error` | Error state |

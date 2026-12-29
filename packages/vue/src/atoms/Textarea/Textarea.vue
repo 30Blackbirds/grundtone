@@ -10,10 +10,12 @@
   import { visibleEdges } from '../../composables/visibleEdges';
   import type { AutocompleteSuggestion } from '../Autocomplete/types';
   import type { TextareaProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<TextareaProps>(), {
     modelValue: '',
+    size: 'md',
     rows: 4,
     disabled: false,
     readonly: false,
@@ -49,9 +51,7 @@
 
   const autoId = `textarea-${useId()}`;
   const textareaId = computed(() => props.id ?? autoId);
-  const descriptionId = computed(() =>
-    props.errorText || props.helpText ? `${textareaId.value}-desc` : undefined,
-  );
+  const descriptionId = computed(() => fieldMessageId(props, textareaId.value));
 
   const { isOverLimit, countText } = useCharCount(props);
 
@@ -225,24 +225,11 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <!-- Help text -->
-    <p
-      v-if="helpText && !errorText"
+    <FieldMessage
       :id="descriptionId"
-      :class="`${base}-hint`"
-    >
-      {{ helpText }}
-    </p>
-
-    <!-- Error text -->
-    <p
-      v-if="errorText"
-      :id="descriptionId"
-      :class="`${base}-error`"
-      role="alert"
-    >
-      {{ errorText }}
-    </p>
+      :help-text="helpText"
+      :error-text="errorText"
+    />
 
     <!-- Textarea -->
     <textarea
@@ -252,6 +239,7 @@
       :class="[
         ta,
         {
+          [`${ta}--${size}`]: size !== 'md',
           [`${ta}--error`]: !!errorText || isOverLimit,
           [`${ta}--disabled`]: disabled,
           [`${ta}--readonly`]: readonly,
@@ -359,6 +347,16 @@
       outline: none;
       border-color: tokens.color('primary');
       box-shadow: 0 0 0 3px tokens.color('focus-ring');
+    }
+
+    &--sm {
+      font-size: tokens.font-size('sm');
+      padding: tokens.space('xs') tokens.space('sm');
+    }
+
+    &--lg {
+      font-size: tokens.font-size('lg');
+      padding: tokens.space('md') tokens.space('xl');
     }
 
     &--error {

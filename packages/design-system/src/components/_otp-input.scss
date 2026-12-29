@@ -50,4 +50,16 @@
       cursor: not-allowed;
     }
   }
+
+  &--sm &__field {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: var(--font-size-base);
+  }
+
+  &--lg &__field {
+    width: 3.75rem;
+    height: 3.75rem;
+    font-size: var(--font-size-2xl);
+  }
 }

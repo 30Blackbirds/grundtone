@@ -1,6 +1,8 @@
 export interface OtpInputProps {
   /** Combined OTP value (v-model) */
   modelValue?: string;
+  /** Size preset, as GTInput. Default 'md' */
+  size?: 'sm' | 'md' | 'lg';
   /** Number of digits */
   length?: number;
   /** Visible label */

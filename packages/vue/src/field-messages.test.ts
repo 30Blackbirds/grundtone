@@ -107,4 +107,17 @@ describe('help and error lines of field components are styled', () => {
     expect(mark!.attributes('aria-hidden')).toBe('true');
     expect(rules.get(`.${mark!.classes()[0]}`)!.has('color')).toBe(true);
   });
+
+  it.each([
+    ['GTInput', GTInput, {}],
+    ['GTSelect', GTSelect, { options }],
+  ] as Array<[string, Component, object]>)(
+    '%s: a space between the label and its optional text',
+    (_name, c, props) => {
+      const label = mount(c, {
+        props: { label: LABEL, optionalLabel: '(optional)', ...props },
+      }).find('label');
+      expect(label.element.textContent!.trim()).toBe(`${LABEL} (optional)`);
+    },
+  );
 });

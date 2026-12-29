@@ -3,10 +3,12 @@
   import { getClassPrefix } from '@grundtone/core';
   import { useControlFocus } from '../../composables/useControlFocus';
   import type { OtpInputProps } from './types';
+  import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
   const props = withDefaults(defineProps<OtpInputProps>(), {
     modelValue: '',
+    size: 'md',
     length: 6,
     disabled: false,
     digitLabel: (position: number, length: number) =>
@@ -26,9 +28,7 @@
   const base = computed(() => `${p.value}-otp-input`);
   const autoId = `otp-${useId()}`;
   const baseId = computed(() => props.id ?? autoId);
-  const descId = computed(() =>
-    props.errorText || props.helpText ? `${baseId.value}-desc` : undefined,
-  );
+  const descId = computed(() => fieldMessageId(props, baseId.value));
 
   const fieldRefs = ref<HTMLInputElement[]>([]);
 
@@ -95,15 +95,10 @@
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
-    <p v-if="helpText && !errorText" :id="descId" :class="`${inputBase}-hint`">
-      {{ helpText }}
-    </p>
-    <p v-if="errorText" :id="descId" :class="`${inputBase}-error`" role="alert">
-      {{ errorText }}
-    </p>
+    <FieldMessage :id="descId" :help-text="helpText" :error-text="errorText" />
 
     <div
-      :class="base"
+      :class="[base, { [`${base}--${size}`]: size !== 'md' }]"
       role="group"
       :aria-label="label"
       :aria-describedby="descId"
@@ -198,6 +193,18 @@
         opacity: 0.5;
         cursor: not-allowed;
       }
+    }
+
+    &--sm &__field {
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: tokens.font-size('base');
+    }
+
+    &--lg &__field {
+      width: 3.75rem;
+      height: 3.75rem;
+      font-size: tokens.font-size('2xl');
     }
   }
 </style>
