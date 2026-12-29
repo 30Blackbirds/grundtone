@@ -1,5 +1,19 @@
 # @grundtone/mcp
 
+## 0.5.28 - 2026-12-29
+
+### Patch Changes
+
+- [#569](https://github.com/30Blackbirds/grundtone/pull/569)
+  [`3b2c2b2`](https://github.com/30Blackbirds/grundtone/commit/3b2c2b210daf671627e476582f8651b488c10884)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add `GTItemPicker`: choose one item, or several
+  in order, by searching for it. What is chosen is shown as a row with Change and a cross, and the
+  search opens in the field. Slots `item`, `suggestion`, `note` and `panel`.
+
+  `GTAutocomplete`: `autoHighlight` makes the first suggestion active at once, so that Enter chooses
+  it. An arrow key opens a list again that Escape closed. Enter and the arrow keys are left to an
+  input method while it is in use.
+
 ## 0.5.27 - 2026-12-29
 
 ### Patch Changes
