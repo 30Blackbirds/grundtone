@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
+import { bands } from '../../../../../fixtures/rockfaker';
 import Input from './Input.vue';
 
 const BASE = 'gt-input';
@@ -263,6 +264,29 @@ describe('Input', () => {
     expect(mount(Input).get('input').attributes('inputmode')).toBeUndefined();
   });
 
+  it.each([
+    ['number', 1, 10, 2],
+    ['date', '2026-06-01', '2026-06-30', 7],
+    ['time', '10:00', '23:00', 900],
+    ['datetime-local', '2026-06-01T10:00', '2026-06-30T23:00', 'any'],
+  ] as const)('passes the limits of a %s', (type, min, max, step) => {
+    const wrapper = mount(Input, { props: { type, min, max, step } });
+    expect(wrapper.find('input').attributes()).toMatchObject({
+      type,
+      min: String(min),
+      max: String(max),
+      step: String(step),
+    });
+  });
+
+  it('emits a date and time as the browser writes it', async () => {
+    const wrapper = mount(Input, { props: { type: 'datetime-local' } });
+    await wrapper.find('input').setValue('2026-06-12T20:30');
+    expect(wrapper.emitted('update:modelValue')).toEqual([
+      ['2026-06-12T20:30'],
+    ]);
+  });
+
   it('passes maxlength attribute', () => {
     const wrapper = mount(Input, { props: { maxlength: 100 } });
     expect(wrapper.find('input').attributes('maxlength')).toBe('100');
@@ -272,5 +296,61 @@ describe('Input', () => {
   it('aria-invalid is false when no error', () => {
     const wrapper = mount(Input);
     expect(wrapper.find('input').attributes('aria-invalid')).toBe('false');
+  });
+});
+
+describe('Input — character count', () => {
+  const band = bands[0]!.name;
+  const field = (left: number, props: object = {}) =>
+    mount(Input, {
+      props: { modelValue: band, maxChars: band.length + left, ...props },
+    });
+
+  it.each([
+    [3, '3 characters remaining'],
+    [1, '1 character remaining'],
+    [0, '0 characters remaining'],
+    [-1, '1 character over the limit'],
+    [-2, '2 characters over the limit'],
+  ])('with %i left says "%s"', (left, text) => {
+    const wrapper = field(left);
+    const over = left < 0;
+    const count = wrapper.find('.gt-input-count');
+    const input = wrapper.find('input');
+    expect(count.text()).toBe(text);
+    expect(count.classes('gt-input-count--over')).toBe(over);
+    expect(input.classes('gt-input--error')).toBe(over);
+    expect(input.attributes('aria-invalid')).toBe(String(over));
+  });
+
+  it('counts an empty field, and follows the value', async () => {
+    const wrapper = mount(Input, { props: { maxChars: 40 } });
+    expect(wrapper.find('.gt-input-count').text()).toBe(
+      '40 characters remaining',
+    );
+    await wrapper.setProps({ modelValue: band });
+    expect(wrapper.find('.gt-input-count').text()).toBe(
+      `${40 - band.length} characters remaining`,
+    );
+  });
+
+  it.each([
+    [2, '2 left'],
+    [-2, '2 past'],
+  ])('uses the texts given, with a prefix too (%i left)', (left, text) => {
+    const max = band.length + left;
+    const wrapper = field(left, {
+      prefix: '#',
+      counterText: (n: number, limit: number) => `${n} left of ${limit}`,
+      overLimitText: (n: number, limit: number) => `${n} past ${limit}`,
+    });
+    expect(wrapper.find('.gt-input-count').text()).toMatch(
+      new RegExp(`^${text}.* ${max}$`),
+    );
+  });
+
+  it('has no counter without maxChars, and does not stop the typing', () => {
+    expect(mount(Input).find('.gt-input-count').exists()).toBe(false);
+    expect(field(3).find('input').attributes('maxlength')).toBeUndefined();
   });
 });

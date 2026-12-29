@@ -1,6 +1,11 @@
 <script setup lang="ts">
   import { computed, nextTick, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import {
+    defaultCounterText,
+    defaultOverLimitText,
+    useCharCount,
+  } from '../../composables/useCharCount';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import { visibleEdges } from '../../composables/visibleEdges';
   import type { AutocompleteSuggestion } from '../Autocomplete/types';
@@ -15,10 +20,8 @@
     required: false,
     block: false,
     maxChars: undefined,
-    counterText: (remaining: number) =>
-      `${remaining} ${remaining === 1 ? 'character' : 'characters'} remaining`,
-    overLimitText: (over: number) =>
-      `${over} ${over === 1 ? 'character' : 'characters'} over the limit`,
+    counterText: defaultCounterText,
+    overLimitText: defaultOverLimitText,
     suggestions: undefined,
     trigger: '@',
     suggestionsLabel: 'Suggestions',
@@ -50,14 +53,7 @@
     props.errorText || props.helpText ? `${textareaId.value}-desc` : undefined,
   );
 
-  const charsRemaining = computed(() => {
-    if (!props.maxChars) return null;
-    return props.maxChars - (props.modelValue?.length ?? 0);
-  });
-
-  const isOverLimit = computed(
-    () => charsRemaining.value !== null && charsRemaining.value < 0,
-  );
+  const { isOverLimit, countText } = useCharCount(props);
 
   function handleInput(event: Event) {
     emit('update:modelValue', (event.target as HTMLInputElement).value);
@@ -325,15 +321,11 @@
 
     <!-- Character count -->
     <p
-      v-if="maxChars"
+      v-if="countText !== undefined"
       :class="[`${ta}-count`, { [`${ta}-count--over`]: isOverLimit }]"
       aria-live="polite"
     >
-      {{
-        isOverLimit
-          ? overLimitText(-charsRemaining!, maxChars)
-          : counterText(charsRemaining!, maxChars)
-      }}
+      {{ countText }}
     </p>
   </div>
 </template>
@@ -404,17 +396,6 @@
       top: auto;
       margin-top: 0;
       margin-bottom: tokens.space('xs');
-    }
-  }
-
-  .#{$prefix}-textarea-count {
-    font-size: tokens.font-size('sm');
-    color: tokens.color('text-secondary');
-    margin-top: tokens.space('xs');
-
-    &--over {
-      color: tokens.color('error');
-      font-weight: tokens.font-weight('semibold');
     }
   }
 </style>
