@@ -257,6 +257,13 @@ export { GTIconButton } from './atoms/IconButton';
 export type { IconButtonProps } from './atoms/IconButton';
 export { GTCopyBox } from './molecules/CopyBox';
 export type { CopyBoxProps } from './molecules/CopyBox';
+export { GTItemPicker } from './molecules/ItemPicker';
+export type {
+  ItemPickerItem,
+  ItemPickerItemSlotProps,
+  ItemPickerPanelSlotProps,
+  ItemPickerProps,
+} from './molecules/ItemPicker';
 export { GTTagInput } from './molecules/TagInput';
 export type { TagInputProps, TagInputSize } from './molecules/TagInput';
 export { GTMeter } from './atoms/Meter';

@@ -12,6 +12,7 @@ import {
   GTFileUpload,
   GTFocusPoint,
   GTInput,
+  GTItemPicker,
   GTOtpInput,
   GTPasswordInput,
   GTRadioGroup,
@@ -48,6 +49,7 @@ const FIELDS: Array<[string, Component, object]> = [
   ['GTToggle', GTToggle, {}],
   ['GTCheckboxGroup', GTCheckboxGroup, { options }],
   ['GTRadioGroup', GTRadioGroup, { options }],
+  ['GTItemPicker', GTItemPicker, {}],
 ];
 const HELP_ONLY: Array<[string, Component, object]> = [
   ['GTFocusPoint', GTFocusPoint, { src: '/photo.jpg', hint: HELP }],
@@ -94,7 +96,7 @@ describe('help and error lines of field components are styled', () => {
     const [mark, ...more] = marks(true);
     expect(more).toHaveLength(0);
     // The style draws the star: the text is the label alone, also at its end.
-    // GTCheckboxGroup adds hidden text after it.
+    // GTCheckboxGroup and GTItemPicker add hidden text after it.
     expect(mark!.element.parentElement!.textContent!.trimStart()).toMatch(
       new RegExp(`^${LABEL}(,|$)`),
     );

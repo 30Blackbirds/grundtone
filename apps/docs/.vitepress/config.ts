@@ -410,6 +410,7 @@ export default defineConfig({
             { text: 'File Upload', link: '/vue/file-upload' },
             { text: 'Focus Point', link: '/vue/focus-point' },
             { text: 'Input', link: '/vue/input' },
+            { text: 'Item Picker', link: '/vue/item-picker' },
             { text: 'OTP Input', link: '/vue/otp-input' },
             { text: 'Password Input', link: '/vue/password-input' },
             { text: 'Radio Group', link: '/vue/radio-group' },

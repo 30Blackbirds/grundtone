@@ -24,6 +24,7 @@ export const componentGroups: ComponentGroup[] = [
       ['file-upload', 'File Upload'],
       ['focus-point', 'Focus Point'],
       ['input', 'Input'],
+      ['item-picker', 'Item Picker'],
       ['otp-input', 'OTP Input'],
       ['password-input', 'Password Input'],
       ['radio-group', 'Radio Group'],

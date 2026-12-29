@@ -59,6 +59,7 @@ import EmptyStateDemo from '../../../../packages/vue/src/molecules/EmptyState/de
 import CodeBlockDemo from '../../../../packages/vue/src/atoms/CodeBlock/demo.vue';
 import IconButtonDemo from '../../../../packages/vue/src/atoms/IconButton/demo.vue';
 import CopyButtonDemo from '../../../../packages/vue/src/atoms/CopyButton/demo.vue';
+import ItemPickerDemo from '../../../../packages/vue/src/molecules/ItemPicker/demo.vue';
 import TagInputDemo from '../../../../packages/vue/src/molecules/TagInput/demo.vue';
 import CopyBoxDemo from '../../../../packages/vue/src/molecules/CopyBox/demo.vue';
 import MeterDemo from '../../../../packages/vue/src/atoms/Meter/demo.vue';
@@ -161,6 +162,7 @@ export default {
     app.component('IconButtonDemo', IconButtonDemo);
     app.component('CopyButtonDemo', CopyButtonDemo);
     app.component('CopyBoxDemo', CopyBoxDemo);
+    app.component('ItemPickerDemo', ItemPickerDemo);
     app.component('TagInputDemo', TagInputDemo);
     app.component('MeterDemo', MeterDemo);
     app.component('AvatarDemo', AvatarDemo);

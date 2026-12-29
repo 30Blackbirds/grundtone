@@ -60,6 +60,22 @@ const FIELDS: Record<
     enter: 'input',
     inside: ['[aria-label="Remove en"]', '.gt-tag__label'],
   },
+  GTItemPicker: {
+    props: {
+      modelValue: options.slice(0, 1),
+      suggestions: options,
+      label: 'Band',
+    },
+    enter: '[data-part="change"]',
+    inside: [
+      '[data-part="change"]',
+      '[role="combobox"]',
+      '.gt-item-picker__foot button',
+      '[data-part="remove"]',
+      '[data-part="choose"]',
+      '[role="option"]',
+    ],
+  },
   GTCheckbox: { props: { label: 'Band' }, enter: 'input' },
   GTToggle: { props: { label: 'Band' }, enter: '[role="switch"]' },
   GTCheckboxGroup: {

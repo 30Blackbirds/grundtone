@@ -1,0 +1,324 @@
+import { mount } from '@vue/test-utils';
+import { h, nextTick, ref } from 'vue';
+import { describe, expect, it, vi } from 'vitest';
+import { bands, venues } from '../../../../../fixtures/rockfaker';
+import GTItemPicker from './ItemPicker.vue';
+import type { ItemPickerItem } from './types';
+
+const items = [
+  ...bands.map(({ name, genre }) => ({ label: name, description: genre })),
+  ...venues.map(({ name, city }) => ({ label: name, description: city })),
+].map((item, i) => ({ ...item, value: `b${i}` }));
+const [first, second, third] = items as [
+  ItemPickerItem,
+  ItemPickerItem,
+  ItemPickerItem,
+];
+
+/** The picker with a parent that keeps the value and searches in `items`. */
+function setup(
+  chosen: ItemPickerItem[] = [],
+  props: Record<string, unknown> = {},
+  slots: Record<string, unknown> = {},
+) {
+  const value = ref(chosen);
+  const found = ref<ItemPickerItem[]>([]);
+  const search = vi.fn((query: string) => {
+    found.value = items.filter(({ label }) =>
+      label.toLowerCase().includes(query.toLowerCase()),
+    );
+  });
+  const escaped = vi.fn();
+  const wrapper = mount(
+    {
+      render: () =>
+        h('div', { onKeydown: escaped }, [
+          h(
+            GTItemPicker as never,
+            {
+              label: 'Line-up',
+              suggestions: found.value,
+              ...props,
+              modelValue: value.value,
+              'onUpdate:modelValue': (v: ItemPickerItem[]) => (value.value = v),
+              onSearch: search,
+            },
+            slots,
+          ),
+        ]),
+    },
+    { attachTo: document.body },
+  );
+  const part = (name: string, index = 0) =>
+    wrapper.findAll(`[data-part="${name}"]`)[index]!;
+  return {
+    wrapper,
+    value,
+    search,
+    escaped,
+    part,
+    click: async (name: string, index = 0) => {
+      await part(name, index).trigger('click');
+      await nextTick();
+      await nextTick();
+    },
+    key: async (name: string) => {
+      await wrapper.find('[role="combobox"]').trigger('keydown', { key: name });
+      await nextTick();
+      await nextTick();
+    },
+    options: () => wrapper.findAll('[role="option"]').map(o => o.text()),
+    focused: () => document.activeElement as HTMLElement,
+    said: () => wrapper.findAll('[role="status"]').at(-1)!.text(),
+  };
+}
+
+const values = (list: ItemPickerItem[]) => list.map(item => item.value);
+
+describe('GTItemPicker', () => {
+  it('opens a search that has results before anything is typed', async () => {
+    const p = setup();
+    expect(p.part('choose').text()).toBe('Choose');
+    await p.click('choose');
+    expect(p.search).toHaveBeenCalledWith('');
+    expect(p.focused().getAttribute('role')).toBe('combobox');
+    expect(p.focused().getAttribute('aria-label')).toBe('Search');
+    expect(p.options()).toHaveLength(items.length);
+  });
+
+  it('chooses the first one with Enter, then shows it with its buttons', async () => {
+    const p = setup();
+    await p.click('choose');
+    await p.key('Enter');
+    expect(p.value.value).toEqual([items[0]]);
+    expect(p.wrapper.find('[role="combobox"]').exists()).toBe(false);
+    expect(p.focused().getAttribute('aria-label')).toBe(
+      `Change ${first.label}`,
+    );
+    expect(p.wrapper.text()).toContain(first.description);
+    expect(p.said()).toBe(`${first.label} chosen`);
+    expect(p.part('choose')).toBeUndefined();
+  });
+
+  it('chooses what is clicked', async () => {
+    const p = setup();
+    await p.click('choose');
+    await p.wrapper.findAll('[role="option"]')[2]!.trigger('mousedown');
+    expect(values(p.value.value)).toEqual(['b2']);
+  });
+
+  it('searches as one types', async () => {
+    const p = setup();
+    await p.click('choose');
+    await p.wrapper.find('[role="combobox"]').setValue(second.label);
+    expect(p.search).toHaveBeenLastCalledWith(second.label);
+    await p.key('Enter');
+    expect(values(p.value.value)).toEqual(['b1']);
+  });
+
+  it('replaces the chosen one, and leaves it out of the results', async () => {
+    const p = setup([first]);
+    await p.click('change');
+    expect(p.wrapper.find('[data-part="change"]').exists()).toBe(false);
+    expect(p.options().join()).not.toContain(first.label);
+    await p.key('Enter');
+    expect(values(p.value.value)).toEqual(['b1']);
+  });
+
+  it('puts everything back on Escape, and keeps the key from a modal', async () => {
+    const p = setup([first]);
+    await p.click('change');
+    p.escaped.mockClear();
+    await p.key('Escape');
+    expect(p.escaped).not.toHaveBeenCalled();
+    expect(p.value.value).toEqual([first]);
+    expect(p.focused().getAttribute('aria-label')).toBe(
+      `Change ${first.label}`,
+    );
+  });
+
+  it('leaves Escape and Enter to an input method', async () => {
+    const p = setup();
+    await p.click('choose');
+    const input = p.wrapper.find('[role="combobox"]');
+    await input.trigger('keydown', { key: 'Enter', isComposing: true });
+    await input.trigger('keydown', { key: 'Escape', isComposing: true });
+    expect(p.value.value).toEqual([]);
+    expect(p.wrapper.find('[role="combobox"]').exists()).toBe(true);
+  });
+
+  it('cancels with its button', async () => {
+    const p = setup();
+    await p.click('choose');
+    await p.wrapper.find('.gt-item-picker__foot button').trigger('click');
+    await nextTick();
+    expect(p.focused()).toBe(p.part('choose').element);
+  });
+
+  it('removes the chosen one', async () => {
+    const p = setup([first]);
+    await p.click('remove');
+    expect(p.value.value).toEqual([]);
+    expect(p.focused()).toBe(p.part('choose').element);
+    expect(p.said()).toBe(`${first.label} removed`);
+  });
+
+  describe('with several', () => {
+    it('adds at the end until there is no more room', async () => {
+      const p = setup([first], { multiple: true, max: 3 });
+      expect(p.part('choose').text()).toBe('Add');
+      await p.click('choose');
+      await p.key('Enter');
+      expect(values(p.value.value)).toEqual(['b0', 'b1']);
+      expect(p.focused()).toBe(p.part('choose').element);
+      await p.click('choose');
+      await p.key('Enter');
+      expect(values(p.value.value)).toEqual(['b0', 'b1', 'b2']);
+      expect(p.part('choose')).toBeUndefined();
+      expect(p.focused().getAttribute('aria-label')).toBe(
+        `Change ${third.label}`,
+      );
+    });
+
+    it('replaces one in its place and marks it meanwhile', async () => {
+      const p = setup([first, second, third], { multiple: true });
+      await p.click('change', 1);
+      expect(p.wrapper.find('[aria-current="true"]').text()).toContain(
+        second.label,
+      );
+      await p.key('Enter');
+      expect(values(p.value.value)).toEqual(['b0', 'b3', 'b2']);
+    });
+
+    it('keeps to the item being replaced when another is removed', async () => {
+      const p = setup([first, second, third], { multiple: true });
+      await p.click('change', 2);
+      await p.click('remove', 0);
+      await p.key('Enter');
+      expect(values(p.value.value)).toEqual(['b1', 'b0']);
+    });
+
+    it('closes the search when the item being replaced is removed', async () => {
+      const p = setup([first, second], { multiple: true });
+      await p.click('change', 0);
+      await p.click('remove', 0);
+      expect(p.wrapper.find('[role="combobox"]').exists()).toBe(false);
+      expect(p.focused().getAttribute('aria-label')).toBe(
+        `Remove ${second.label}`,
+      );
+    });
+
+    it('moves an item and says where it is', async () => {
+      const p = setup([first, second], { multiple: true });
+      await p.wrapper
+        .findAll('button')
+        .find(b => b.classes().includes('gt-sortable-list__down'))!
+        .trigger('click');
+      expect(values(p.value.value)).toEqual(['b1', 'b0']);
+      await nextTick();
+      expect(p.wrapper.text()).toContain(
+        `${first.label}, moved to position 2 of 2`,
+      );
+    });
+  });
+
+  it('shows what is wrong with a chosen item, tied to its Change button', () => {
+    const p = setup([{ ...first, errorText: 'It is deleted' }]);
+    const id = p.part('change').attributes('aria-describedby');
+    expect(p.wrapper.find(`[id="${id}"]`).text()).toBe('It is deleted');
+    expect(p.wrapper.find('.gt-item-picker__row--error').exists()).toBe(true);
+  });
+
+  it('has no buttons when it is read-only', () => {
+    const p = setup([first, second], { multiple: true, readonly: true });
+    expect(p.wrapper.findAll('button')).toHaveLength(0);
+    expect(setup([], { readonly: true }).wrapper.text()).toContain(
+      'Nothing chosen',
+    );
+  });
+
+  it('closes and turns its buttons off when it is disabled', async () => {
+    const p = setup([first], { disabled: true, name: 'band' });
+    for (const button of p.wrapper.findAll('button'))
+      expect(button.attributes('disabled')).toBeDefined();
+    expect(
+      p.wrapper.find('input[type="hidden"]').attributes('disabled'),
+    ).toBeDefined();
+  });
+
+  it('sends the value of each item with a form', () => {
+    const { wrapper } = setup([first, second], {
+      multiple: true,
+      name: 'band',
+      form: 'other',
+    });
+    const sent = wrapper.findAll('input[type="hidden"]');
+    expect(sent.map(i => i.attributes('value'))).toEqual(['b0', 'b1']);
+    expect(sent[0]!.attributes()).toMatchObject({
+      name: 'band',
+      form: 'other',
+    });
+  });
+
+  it('is a group with the name and the texts of the field', () => {
+    const { wrapper, part } = setup([], {
+      required: true,
+      helpText: 'One band',
+      'aria-describedby': 'outside',
+      class: 'mine',
+    });
+    const group = wrapper.find('[role="group"]');
+    const name = wrapper.find(`[id="${group.attributes('aria-labelledby')}"]`);
+    expect(name.text()).toBe('Line-up, required');
+    const [own, outside] = group.attributes('aria-describedby')!.split(' ');
+    expect(wrapper.find(`[id="${own}"]`).text()).toBe('One band');
+    expect(outside).toBe('outside');
+    expect(group.classes()).toContain('mine');
+    expect(part('choose').attributes('aria-labelledby')).toBe(
+      `${group.attributes('aria-labelledby')} ${part('choose').attributes('id')}`,
+    );
+  });
+
+  it('has slots for the item, the suggestion and the note', async () => {
+    const p = setup(
+      [first],
+      { multiple: true },
+      {
+        item: ({ item }: { item: ItemPickerItem }) => `chosen ${item.value}`,
+        suggestion: ({ suggestion }: { suggestion: ItemPickerItem }) =>
+          `found ${suggestion.value}`,
+        note: ({ count }: { count: number }) => `${count} left`,
+      },
+    );
+    expect(p.wrapper.find('.gt-item-picker__text').text()).toBe('chosen b0');
+    await p.click('choose');
+    expect(p.options()[0]).toBe('found b1');
+    expect(p.wrapper.find('.gt-item-picker__found').text()).toBe('5 left');
+  });
+
+  it('takes another panel, which chooses and cancels', async () => {
+    const p = setup(
+      [first],
+      {},
+      {
+        panel: ({
+          choose,
+          item,
+        }: {
+          choose: (item: ItemPickerItem) => void;
+          item?: ItemPickerItem;
+        }) =>
+          h('div', [
+            h('input', { id: 'own' }),
+            h('button', { onClick: () => choose(third) }, item?.label),
+          ]),
+      },
+    );
+    await p.click('change');
+    expect(p.focused().id).toBe('own');
+    const own = p.wrapper.find('.gt-item-picker__panel button');
+    expect(own.text()).toBe(first.label);
+    await own.trigger('click');
+    expect(values(p.value.value)).toEqual(['b2']);
+  });
+});
