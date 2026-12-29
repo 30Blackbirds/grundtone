@@ -2,6 +2,7 @@
   import { computed, onBeforeUnmount, ref, useId, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { debounce } from '@grundtone/utils';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { SearchFieldProps, SearchSuggestion } from './types';
 
   const props = withDefaults(defineProps<SearchFieldProps>(), {
@@ -23,6 +24,12 @@
     'update:modelValue': [value: string];
     submit: [query: string];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  // The frame is a form and a landmark: where it sends, and the landmark's name.
+  const FORM =
+    /^(action|method|enctype|target|novalidate|accept-charset|role|aria-label|aria-labelledby)$/i;
+  const { frameAttrs, controlAttrs } = useControlAttrs(name => FORM.test(name));
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-search-field`);
@@ -145,10 +152,13 @@
     :class="[base, `${base}--${size}`, { [`${base}--disabled`]: disabled }]"
     role="search"
     style="position: relative"
+    v-bind="frameAttrs()"
     @submit.prevent="handleSubmit"
   >
     <label :for="inputId" class="sr-only">{{ label }}</label>
     <input
+      autocomplete="off"
+      v-bind="controlAttrs()"
       :id="inputId"
       :class="`${base}__input`"
       type="search"
@@ -156,7 +166,6 @@
       :placeholder="placeholder"
       :value="text"
       :disabled="disabled"
-      autocomplete="off"
       :role="combobox ? 'combobox' : undefined"
       :aria-autocomplete="combobox ? 'list' : undefined"
       :aria-expanded="combobox ? expanded : undefined"

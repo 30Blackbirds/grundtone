@@ -1,5 +1,6 @@
 <script setup lang="ts">
-  import { computed, ref } from 'vue';
+  import { computed, ref, useAttrs } from 'vue';
+  import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { SliderProps } from './types';
 
   const props = withDefaults(defineProps<SliderProps>(), {
@@ -21,6 +22,28 @@
   const emit = defineEmits<{
     'update:modelValue': [value: number | [number, number]];
   }>();
+
+  defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
+  // An id is for the whole slider: a label cannot point at a thumb. With two
+  // thumbs, one name or one value text for both would tell them apart no more.
+  const { frameAttrs, controlAttrs } = useControlAttrs(
+    name =>
+      name === 'id' ||
+      (props.range && /^aria-(labelledby|valuetext)$/.test(name)),
+  );
+
+  const formId = () => attrs.form as string | undefined;
+
+  /** The hidden inputs are what belongs to a form, not the thumbs. */
+  function thumbAttrs(thumb: 'low' | 'high') {
+    const { form: _form, ...rest } = controlAttrs();
+    if (!props.range) return { 'aria-label': props.label, ...rest };
+    const label = (rest['aria-label'] as string | undefined) ?? props.label;
+    const name =
+      thumb === 'low' ? props.minimumThumbLabel : props.maximumThumbLabel;
+    return { ...rest, 'aria-label': name(label) };
+  }
 
   const isVertical = computed(() => props.orientation === 'vertical');
 
@@ -219,6 +242,8 @@
         'slider--range': range,
       },
     ]"
+    :role="range && attrs['aria-labelledby'] ? 'group' : undefined"
+    v-bind="frameAttrs()"
   >
     <div v-if="label || showValue" class="slider__header">
       <label v-if="label" class="slider__label">{{ label }}</label>
@@ -235,14 +260,14 @@
 
       <!-- Low thumb (or single thumb) -->
       <div
+        tabindex="0"
+        v-bind="thumbAttrs('low')"
         class="slider__thumb"
         role="slider"
-        tabindex="0"
         :aria-valuemin="min"
         :aria-valuemax="range ? highValue : max"
         :aria-valuenow="lowValue"
         :aria-orientation="orientation"
-        :aria-label="range ? minimumThumbLabel(label) : label"
         :aria-disabled="disabled"
         :style="lowThumbStyle"
         @keydown="onKeydown($event, 'low')"
@@ -254,14 +279,14 @@
       <!-- High thumb (range mode only) -->
       <div
         v-if="range"
+        tabindex="0"
+        v-bind="thumbAttrs('high')"
         class="slider__thumb"
         role="slider"
-        tabindex="0"
         :aria-valuemin="lowValue"
         :aria-valuemax="max"
         :aria-valuenow="highValue"
         :aria-orientation="orientation"
-        :aria-label="maximumThumbLabel(label)"
         :aria-disabled="disabled"
         :style="highThumbStyle"
         @keydown="onKeydown($event, 'high')"
@@ -278,6 +303,7 @@
         type="hidden"
         :name="name"
         :value="value"
+        :form="formId()"
         :disabled="disabled"
       />
     </template>

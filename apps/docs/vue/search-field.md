@@ -67,6 +67,19 @@ A pending debounced update is dropped when the field unmounts. To debounce a val
 />
 ```
 
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `name`, `maxlength`, `autofocus` and `aria-describedby`, go to
+the `<input>`. `class`, `style`, `hidden`, `inert`, `data-*` and event listeners stay on the `<form>`,
+and so do the attributes of a form (`action`, `method`, `target`) and its `role`, `aria-label` and
+`aria-labelledby`, which name the search landmark. The input gets its name from `label`.
+
+```vue
+<GTSearchField v-model="query" name="q" action="/search" aria-label="Documentation" @submit="search" />
+```
+
+With `name` and `action` the search also works before the page's JavaScript has loaded.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:

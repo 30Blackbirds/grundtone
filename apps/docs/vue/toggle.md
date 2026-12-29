@@ -56,11 +56,19 @@ replaces the help text.
 
 ### Without label
 
-A toggle can be rendered without a visible label, but always provide an accessible name via `aria-label` on the wrapping element or context.
+A toggle can be rendered without a visible label. Always give it a name with `aria-label`, or point at a
+text on the page with `aria-labelledby`.
 
 ```vue
-<GTToggle v-model="value" />
+<GTToggle v-model="value" aria-label="Notifications" />
 ```
+
+### Other attributes {#attributes}
+
+Attributes that are not props, such as `autofocus`, `title` and `aria-*`, go to the switch. `class`,
+`style`, `hidden`, `inert`, `data-*` and event listeners stay on the element around the whole field. An
+`aria-describedby` is added to the field's own. With `name`, a `form` and a `value` also reach what is
+sent: the `value` in place of `on`.
 
 ## Guidelines
 

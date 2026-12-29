@@ -11,8 +11,11 @@ import {
   GTCheckbox,
   GTInput,
   GTPasswordInput,
+  GTSearchField,
   GTSelect,
+  GTSlider,
   GTTextarea,
+  GTToggle,
 } from './index';
 
 const options = [{ value: 'a', label: 'A' }];
@@ -27,6 +30,13 @@ const fields: [string, Component, object, string][] = [
   ['GTAutocomplete', GTAutocomplete, {}, 'input'],
   ['GTAddressInput', GTAddressInput, {}, 'input'],
   ['GTCheckbox', GTCheckbox, {}, 'input'],
+  ['GTToggle', GTToggle, {}, 'button'],
+];
+
+/** Without messages of their own; what differs is tested further down. */
+const plain: typeof fields = [
+  ['GTSearchField', GTSearchField, {}, 'input'],
+  ['GTSlider', GTSlider, {}, '[role="slider"]'],
 ];
 
 describe.each(fields)('attributes on %s', (_name, field, needed, control) => {
@@ -67,7 +77,10 @@ describe.each(fields)('attributes on %s', (_name, field, needed, control) => {
     await el.trigger('keydown', { key: 'a' });
     expect(onKeydown).toHaveBeenCalledTimes(1);
   });
+});
 
+describe.each([...fields, ...plain])('attributes on %s', (...row) => {
+  const [, field, needed, control] = row;
   it('may come later, change and go', async () => {
     const attrs = reactive<Record<string, string | undefined>>({});
     const wrapper = mount(() => h(field, { ...needed, ...attrs }));
@@ -115,5 +128,162 @@ describe('what a field sets itself', () => {
     expect(checkbox.find('input').attributes('aria-labelledby')).toBe(
       'heading',
     );
+  });
+});
+
+describe('GTSearchField', () => {
+  it('keeps what is about the form on the form', () => {
+    const wrapper = mount(GTSearchField, {
+      attrs: {
+        action: '/search',
+        method: 'get',
+        'aria-label': 'Bands',
+        class: 'mine',
+        name: 'q',
+        maxlength: '40',
+        autofocus: '',
+        'aria-describedby': 'hint',
+      },
+    });
+    expect(wrapper.attributes()).toMatchObject({
+      role: 'search',
+      action: '/search',
+      method: 'get',
+      'aria-label': 'Bands',
+    });
+    expect(wrapper.classes()).toContain('mine');
+    const input = wrapper.find('input').attributes();
+    expect(input).toMatchObject({
+      name: 'q',
+      maxlength: '40',
+      autofocus: '',
+      autocomplete: 'off',
+      'aria-describedby': 'hint',
+    });
+    expect(input).not.toHaveProperty('aria-label');
+    expect(input).not.toHaveProperty('action');
+    expect(wrapper.attributes('name')).toBeUndefined();
+  });
+
+  it('stays a combobox, with the autocomplete it is given', () => {
+    const wrapper = mount(GTSearchField, {
+      props: { suggestions: [] },
+      attrs: { 'aria-expanded': 'true', type: 'text', autocomplete: 'on' },
+    });
+    expect(wrapper.find('input').attributes()).toMatchObject({
+      type: 'search',
+      role: 'combobox',
+      'aria-expanded': 'false',
+      autocomplete: 'on',
+    });
+  });
+});
+
+describe('GTSlider', () => {
+  const thumbs = (props: object, attrs: Record<string, unknown>) => {
+    const wrapper = mount(GTSlider, { props, attrs });
+    return {
+      wrapper,
+      thumbs: wrapper.findAll('[role="slider"]').map(t => t.attributes()),
+    };
+  };
+
+  it('gives its thumb the attributes, and its frame the id', () => {
+    const { wrapper, thumbs: all } = thumbs(
+      { label: 'Volume', modelValue: 3 },
+      {
+        id: 'volume',
+        class: 'mine',
+        'aria-valuetext': '3 of 10',
+        'aria-describedby': 'hint',
+        role: 'button',
+        'aria-valuenow': '9',
+      },
+    );
+    expect(all).toHaveLength(1);
+    expect(all[0]).toMatchObject({
+      class: 'slider__thumb',
+      role: 'slider',
+      tabindex: '0',
+      'aria-label': 'Volume',
+      'aria-valuenow': '3',
+      'aria-valuetext': '3 of 10',
+      'aria-describedby': 'hint',
+    });
+    expect(all[0]).not.toHaveProperty('id');
+    expect(wrapper.attributes('id')).toBe('volume');
+    expect(wrapper.classes()).toEqual(['slider', 'mine']);
+  });
+
+  it('takes its name from aria-label', () => {
+    const { thumbs: all } = thumbs({}, { 'aria-label': 'Volume' });
+    expect(all[0]!['aria-label']).toBe('Volume');
+  });
+
+  it('keeps two thumbs apart', () => {
+    const range = { range: true, modelValue: [2, 8] };
+    const named = thumbs(range, {
+      'aria-label': 'Price',
+      'aria-describedby': 'hint',
+    });
+    expect(named.thumbs.map(t => t['aria-label'])).toEqual([
+      'Price minimum',
+      'Price maximum',
+    ]);
+    expect(named.thumbs.map(t => t['aria-describedby'])).toEqual([
+      'hint',
+      'hint',
+    ]);
+    expect(named.wrapper.attributes('role')).toBeUndefined();
+
+    const group = thumbs(
+      { ...range, label: 'Price' },
+      { 'aria-labelledby': 'heading', 'aria-valuetext': 'cheap' },
+    );
+    expect(group.wrapper.attributes()).toMatchObject({
+      role: 'group',
+      'aria-labelledby': 'heading',
+    });
+    for (const thumb of group.thumbs) {
+      expect(thumb).not.toHaveProperty('aria-labelledby');
+      expect(thumb).not.toHaveProperty('aria-valuetext');
+    }
+  });
+
+  it('sends its values with the form it names', () => {
+    const { wrapper, thumbs: all } = thumbs(
+      { range: true, modelValue: [2, 8], name: 'price' },
+      { form: 'elsewhere' },
+    );
+    const inputs = wrapper.findAll('input').map(i => i.attributes('form'));
+    expect(inputs).toEqual(['elsewhere', 'elsewhere']);
+    expect(all[0]).not.toHaveProperty('form');
+  });
+});
+
+describe('GTToggle', () => {
+  const sent = (attrs: object) =>
+    mount(GTToggle, { props: { name: 'sound', modelValue: true }, attrs })
+      .find('input')
+      .attributes();
+
+  it('sends its value with the form it names', () => {
+    expect(sent({ form: 'elsewhere', value: 'yes' })).toMatchObject({
+      form: 'elsewhere',
+      value: 'yes',
+    });
+    expect(sent({})).toMatchObject({ value: 'on' });
+    expect(sent({})).not.toHaveProperty('form');
+  });
+
+  it('stays a switch, named by aria-label', () => {
+    const wrapper = mount(GTToggle, {
+      attrs: { role: 'checkbox', type: 'submit', 'aria-label': 'Sound' },
+    });
+    expect(wrapper.find('button').attributes()).toMatchObject({
+      role: 'switch',
+      type: 'button',
+      'aria-label': 'Sound',
+    });
   });
 });
