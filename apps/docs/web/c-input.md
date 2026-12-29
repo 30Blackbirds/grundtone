@@ -21,6 +21,8 @@ Class-based input component with label, help text, error state, and accessible m
 | `.input-label__required` | Required asterisk. Drawn by the style when the element is empty |
 | `.input-help` | Help text below input |
 | `.input-error` | Error message text |
+| `.input-count` | Character count text |
+| `.input-count--over` | Over-limit styling (red) |
 
 ---
 
@@ -65,6 +67,18 @@ Class-based input component with label, help text, error state, and accessible m
   <p id="username-error" class="input-error" role="alert">
     Username is already taken
   </p>
+</div>
+```
+
+---
+
+## Character count
+
+```html
+<div class="input-field">
+  <label class="input-label" for="title">Title</label>
+  <input id="title" class="input input--md" type="text" />
+  <p class="input-count" aria-live="polite">54 characters remaining</p>
 </div>
 ```
 

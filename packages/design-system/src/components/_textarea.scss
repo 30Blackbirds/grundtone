@@ -52,15 +52,3 @@
     cursor: default;
   }
 }
-
-// Character count below textarea
-.textarea-count {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-  margin-top: var(--space-xs);
-
-  &--over {
-    color: var(--color-error);
-    font-weight: var(--font-weight-semibold);
-  }
-}

@@ -1,6 +1,7 @@
 # Date Picker
 
-Calendar popover for selecting dates. For dates the user already knows, use [DateInput](/vue/date-input) instead.
+Calendar popover for selecting dates. For dates the user already knows, use [DateInput](/vue/date-input) instead. For a date
+and a time in one field, use [Input](/vue/input#date-and-time).
 
 ## Demo
 

@@ -1,6 +1,11 @@
 <script setup lang="ts">
   import { computed, useId } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
+  import {
+    defaultCounterText,
+    defaultOverLimitText,
+    useCharCount,
+  } from '../../composables/useCharCount';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { InputProps } from './types';
   import { RequiredMark } from './RequiredMark';
@@ -18,6 +23,12 @@
     prefix: undefined,
     suffix: undefined,
     optionalLabel: undefined,
+    min: undefined,
+    max: undefined,
+    step: undefined,
+    maxChars: undefined,
+    counterText: defaultCounterText,
+    overLimitText: defaultOverLimitText,
   });
 
   const emit = defineEmits<{
@@ -37,6 +48,8 @@
   const descriptionId = computed(() =>
     props.errorText || props.helpText ? `${inputId.value}-desc` : undefined,
   );
+
+  const { isOverLimit, countText } = useCharCount(props);
 
   const hasWrapper = computed(() => !!props.prefix || !!props.suffix);
 
@@ -60,7 +73,7 @@
       `${base.value}--${props.size}`,
       inputWidthClass.value,
       {
-        [`${base.value}--error`]: !!props.errorText,
+        [`${base.value}--error`]: !!props.errorText || isOverLimit.value,
         [`${base.value}--disabled`]: props.disabled,
         [`${base.value}--readonly`]: props.readonly,
       },
@@ -77,7 +90,10 @@
     autocomplete: props.autocomplete,
     inputmode: props.inputmode,
     maxlength: props.maxlength,
-    'aria-invalid': invalid(!!props.errorText, 'false'),
+    min: props.min,
+    max: props.max,
+    step: props.step,
+    'aria-invalid': invalid(!!props.errorText || isOverLimit.value, 'false'),
     'aria-describedby': describedBy(descriptionId.value),
     'aria-required': props.required,
     onInput: handleInput,
@@ -141,6 +157,15 @@
 
     <!-- Input without wrapper -->
     <input v-else v-bind="control()" />
+
+    <!-- Character count -->
+    <p
+      v-if="countText !== undefined"
+      :class="[`${base}-count`, { [`${base}-count--over`]: isOverLimit }]"
+      aria-live="polite"
+    >
+      {{ countText }}
+    </p>
   </div>
 </template>
 
@@ -198,6 +223,19 @@
     margin: 0;
   }
 
+  // The counter under a field with a limit, here and in GTTextarea.
+  .#{$prefix}-input-count,
+  .#{$prefix}-textarea-count {
+    font-size: tokens.font-size('sm');
+    color: tokens.color('text-secondary');
+    margin-top: tokens.space('xs');
+
+    &--over {
+      color: tokens.color('error');
+      font-weight: tokens.font-weight('semibold');
+    }
+  }
+
   .#{$prefix}-input {
     display: block;
     width: 100%;
@@ -219,6 +257,30 @@
       outline: none;
       border-color: tokens.color('primary');
       box-shadow: 0 0 0 3px tokens.color('focus-ring');
+    }
+
+    // On an iPhone these have a width, a height and a centred text of their own.
+    &:is([type='date'], [type='time'], [type='datetime-local']) {
+      appearance: none;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    &::-webkit-date-and-time-value {
+      min-height: 1lh;
+      margin: 0;
+      text-align: start;
+    }
+
+    // The parts of a date or a time have padding of their own, which makes the
+    // field taller than the others.
+    @each $part in '', '-fields-wrapper', '-day-field', '-month-field',
+      '-year-field', '-hour-field', '-minute-field', '-second-field',
+      '-millisecond-field', '-ampm-field', '-meridiem-field'
+    {
+      &::-webkit-datetime-edit#{$part} {
+        padding-block: 0;
+      }
     }
 
     // Sizes

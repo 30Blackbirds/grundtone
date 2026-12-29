@@ -52,6 +52,30 @@
     box-shadow: 0 0 0 3px var(--color-focus-ring);
   }
 
+  // On an iPhone these have a width, a height and a centred text of their own.
+  &:is([type='date'], [type='time'], [type='datetime-local']) {
+    appearance: none;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  &::-webkit-date-and-time-value {
+    min-height: 1lh;
+    margin: 0;
+    text-align: start;
+  }
+
+  // The parts of a date or a time have padding of their own, which makes the
+  // field taller than the others.
+  @each $part in '', '-fields-wrapper', '-day-field', '-month-field',
+    '-year-field', '-hour-field', '-minute-field', '-second-field',
+    '-millisecond-field', '-ampm-field', '-meridiem-field'
+  {
+    &::-webkit-datetime-edit#{$part} {
+      padding-block: 0;
+    }
+  }
+
   // Sizes
   &--sm {
     font-size: var(--font-size-sm);
@@ -106,4 +130,17 @@
   line-height: var(--line-height-normal);
   color: var(--color-error);
   font-weight: var(--font-weight-semibold);
+}
+
+// Character count below the field, also a textarea
+.input-count,
+.textarea-count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-xs);
+
+  &--over {
+    color: var(--color-error);
+    font-weight: var(--font-weight-semibold);
+  }
 }

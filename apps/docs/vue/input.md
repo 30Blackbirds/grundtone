@@ -177,7 +177,7 @@ the label alone, and a test finds the field by "Name". Write it right after the 
 
 ### Other attributes {#attributes}
 
-Attributes that are not props, such as `pattern`, `min`, `max`, `list`, `autofocus` and `aria-*`, go
+Attributes that are not props, such as `pattern`, `list`, `autofocus` and `aria-*`, go
 to the `<input>`. `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the
 whole field, and so do event listeners. An `aria-describedby` is added to the field's own.
 An `aria-invalid` marks the field for screen readers; `errorText` marks it for
@@ -187,12 +187,69 @@ everyone and wins.
 <GTInput v-model="phone" label="Phone" type="tel" pattern="[0-9]{8}" title="Eight digits" />
 ```
 
+### Character count {#count}
+
+`max-chars` puts a counter under the field, as in [Textarea](/vue/textarea). Over the limit the counter and
+the field turn red, but typing goes on, so a pasted text can be shortened. Use `maxlength` when the browser
+is to stop at the limit instead.
+
+```vue
+<GTInput v-model="title" label="Title" :max-chars="60" />
+```
+
+The counter is English by default; `counter-text` and `over-limit-text` set it in your language:
+
+```vue
+<GTInput
+  v-model="title"
+  label="Titel"
+  :max-chars="60"
+  :counter-text="n => `${n} tegn tilbage`"
+  :over-limit-text="n => `${n} tegn for meget`"
+/>
+```
+
+### Date and time {#date-and-time}
+
+`type="datetime-local"` takes a date and a time in one field, `date` and `time` one of them. The browser
+draws the field and its picker, in the language and the colours of the device. `min` and `max` set the
+limits and are written like the value:
+
+```vue
+<GTInput
+  v-model="start"
+  type="datetime-local"
+  label="Doors open"
+  min="2026-06-01T10:00"
+  max="2026-06-30T23:00"
+/>
+```
+
+- The value is `YYYY-MM-DDTHH:mm`, `YYYY-MM-DD` or `HH:mm`, and empty until every part is filled in.
+  Safari shows today in grey in an empty field, and an iPhone shows nothing.
+- It has no time zone. `new Date(start).toISOString()` reads it in the zone of the browser and gives UTC.
+- The limits do not keep a value outside them away: one can type it, and the picker of an iPhone offers it.
+  The browser stops the form from being sent; without a form, check the value yourself and set
+  `error-text`.
+- `step` is in seconds for a time: `:step="900"` allows quarters of an hour.
+
+For a calendar in the style of your theme use [Date Picker](/vue/date-picker), and for a date one knows by
+heart [Date Input](/vue/date-input). Neither takes a time.
+
+### Numbers {#numbers}
+
+`min`, `max` and `step` also work with `type="number"`:
+
+```vue
+<GTInput v-model="tickets" type="number" label="Tickets" :min="1" :max="10" />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `modelValue` | `string` | `''` | Bound value (v-model) |
-| `type` | `InputType` | `'text'` | Input type: text, email, password, number, tel, url, search |
+| `type` | `InputType` | `'text'` | Input type: text, email, password, number, tel, url, search, date, time, datetime-local |
 | `size` | `InputSize` | `'md'` | Size preset: sm, md, lg |
 | `rounded` | `InputRadius` | — | Border radius: none, sm, md, lg, full |
 | `placeholder` | `string` | — | Placeholder text |
@@ -212,7 +269,13 @@ everyone and wins.
 | `id` | `string` | auto | HTML id (auto-generated for label association) |
 | `autocomplete` | `string` | — | Autocomplete attribute |
 | `inputmode` | `'numeric' \| 'decimal' \| 'tel' \| 'email' \| …` | — | Keyboard on a phone |
-| `maxlength` | `number` | — | Maximum character length |
+| `maxlength` | `number` | — | Maximum character length; the browser stops there |
+| `min` | `number \| string` | — | Lowest number, or earliest date or time in the form of the value |
+| `max` | `number \| string` | — | Highest number, or latest date or time in the form of the value |
+| `step` | `number \| string` | — | Between two values: a number, seconds for a time, days for a date, or `any` |
+| `maxChars` | `number` | — | Max characters (shows counter) |
+| `counterText` | `(remaining, max) => string` | `'N characters remaining'` | Counter text |
+| `overLimitText` | `(over, max) => string` | `'N characters over the limit'` | Counter text over the limit |
 
 ## Events
 
@@ -226,7 +289,8 @@ everyone and wins.
 
 - Label associated with input via `for`/`id`
 - `aria-required` set when `required` is true. The star is `aria-hidden`
-- `aria-invalid` set when `errorText` is present
+- `aria-invalid` set when `errorText` is present or the text is over `maxChars`
+- The character count uses `aria-live="polite"`
 - `aria-describedby` links input to help or error text
 - Error text uses `role="alert"` for screen reader announcement
 - Help and error text placed between label and input, not below
@@ -303,6 +367,8 @@ See [Composables](/vue/composables) for full documentation.
 | `gt-input-label__required` | The star after the label of a required field |
 | `gt-input-hint` | Help text |
 | `gt-input-error` | Error text |
+| `gt-input-count` | Character count |
+| `gt-input-count--over` | Character count over the limit |
 | `gt-input-wrapper` | Prefix/suffix container |
 | `gt-input-wrapper--prefix` | With prefix modifier |
 | `gt-input-wrapper--suffix` | With suffix modifier |
