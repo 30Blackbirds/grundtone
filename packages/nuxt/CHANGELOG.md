@@ -1,5 +1,32 @@
 # @grundtone/nuxt
 
+## 3.30.0 - 2026-12-29
+
+### Patch Changes
+
+- [#560](https://github.com/30Blackbirds/grundtone/pull/560)
+  [`c54d91f`](https://github.com/30Blackbirds/grundtone/commit/c54d91f4aa77590811ebec173eb0f3e4ab757bd2)
+  Thanks [@allanasp](https://github.com/allanasp)! - Fixes in tabs, suggestions, dialogs and
+  required labels.
+
+  - `GTTabs`: the old panel is gone at once and no longer pushes the page down while the new one
+    slides in.
+  - `GTTextarea`: the suggestions open above the text when there is no room below, and are never
+    higher than the room there is. The active option follows the mouse, and has a bar in the primary
+    colour, also in `GTAutocomplete`.
+  - `GTModal`, `GTConfirmDialog` and `GTCommandPalette`: a text field in `initialFocus` has the
+    focus at once, so nothing written is lost. The key press that opened the dialog does not end up
+    in it.
+  - The star of a required label is drawn by the style. The text of the label is now "Name" and not
+    "Name \*": tests that look for the star have to look for the label alone. A field of your own
+    gets the star with an empty `gt-input-label__required` (`input-label__required` without Vue).
+
+- Updated dependencies
+  [[`4265a11`](https://github.com/30Blackbirds/grundtone/commit/4265a11e684ead0ce413d2417f2344a19b477802),
+  [`c54d91f`](https://github.com/30Blackbirds/grundtone/commit/c54d91f4aa77590811ebec173eb0f3e4ab757bd2)]:
+  - @grundtone/vue@3.30.0
+  - @grundtone/design-system@3.30.0
+
 ## 3.29.0 - 2026-12-28
 
 ### Patch Changes
