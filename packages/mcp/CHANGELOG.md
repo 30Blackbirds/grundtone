@@ -1,5 +1,18 @@
 # @grundtone/mcp
 
+## 0.5.27 - 2026-12-29
+
+### Patch Changes
+
+- [#567](https://github.com/30Blackbirds/grundtone/pull/567)
+  [`2199158`](https://github.com/30Blackbirds/grundtone/commit/219915878422c8c18704d9754bc308d1c3b4911c)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTInput` counts characters with `maxChars`,
+  `counterText` and `overLimitText`, as `GTTextarea` does. The design system has `.input-count` for
+  it.
+  - `GTInput` takes a date and a time in one field with `type="datetime-local"`, and also `date` and
+    `time`.
+  - `min`, `max` and `step` are props of `GTInput`.
+
 ## 0.5.26 - 2026-12-29
 
 ### Patch Changes
