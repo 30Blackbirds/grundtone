@@ -28,17 +28,12 @@
   overscroll-behavior-x: contain;
 }
 
-.tabs__list .tabs__tab {
-  // Uden denne squasher flex fanerne i stedet for at scrolle, og labels
-  // brækker midt i et ord.
-  flex-shrink: 0;
-}
-
 // Single tab button
 .tabs__tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0; // else the tabs get narrow instead of the row scrolling
   gap: var(--space-xs);
   padding: var(--space-sm) var(--space-md);
   min-height: 2.5rem;

@@ -41,7 +41,7 @@
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-md);
   border-left: 2px solid transparent;
-  transition: all 150ms ease;
+  transition: all var(--duration-fast) var(--ease);
 
   &:hover {
     color: var(--color-text);

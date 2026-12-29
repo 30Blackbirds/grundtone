@@ -9,13 +9,36 @@ import known from './css-parity.known.json';
 
 type Differences = Record<string, string[]>;
 
+/** One spelling of `padding` and `margin`: all four sides in the shorthand. */
+function oneSpelling(rule: Map<string, string>): Map<string, string> {
+  const out = new Map(rule);
+  for (const property of ['padding', 'margin']) {
+    // Spaces outside parentheses: calc() has its own.
+    const parts = rule
+      .get(property)
+      ?.match(/(?:[^\s(]|\((?:[^()]|\([^()]*\))*\))+/g);
+    const [top, right = top, bottom = top, left = right] = parts ?? [];
+    const names = ['top', 'right', 'bottom', 'left'].map(
+      s => `${property}-${s}`,
+    );
+    const sides = [top, right, bottom, left].map(
+      (value, i) => rule.get(names[i]!) ?? value,
+    );
+    if (sides.includes(undefined)) continue;
+    names.forEach(name => out.delete(name));
+    out.set(property, sides.join(' '));
+  }
+  return out;
+}
+
 /** `.gt-` selector -> the properties whose value is not the same without it. */
 function differences(css: string): Differences {
   const rules = rulesBySelector(css);
   const out: Differences = {};
-  for (const [selector, own] of rules) {
-    const other = rules.get(selector.replaceAll('.gt-', '.'));
-    if (!other || !selector.includes('.gt-')) continue;
+  for (const [selector, rule] of rules) {
+    const twin = rules.get(selector.replaceAll('.gt-', '.'));
+    if (!twin || !selector.includes('.gt-')) continue;
+    const [own, other] = [oneSpelling(rule), oneSpelling(twin)];
     // The names of keyframes have the prefix too: gt-toast-enter, toast-enter.
     const value = (from: Map<string, string>, property: string) =>
       from.get(property)?.replace(/(?<![\w-])gt-/g, '');
@@ -52,8 +75,13 @@ describe('the two styles of a component', () => {
       differences(`.gt-tag{${own}}.tag{${other}}`);
     expect(css('color:red', 'color:red')).toEqual({});
     expect(css('color:red', 'color:blue')).toEqual({ '.gt-tag': ['color'] });
-    expect(css('color:red', 'margin:0')).toEqual({
-      '.gt-tag': ['color', 'margin'],
+    expect(css('color:red', 'top:0')).toEqual({ '.gt-tag': ['color', 'top'] });
+    const long = 'padding-top:0;padding-bottom:0;padding-left:calc(1px + 2px);';
+    expect(
+      css('padding:0 calc(1px + 2px)', `${long}padding-right:calc(1px + 2px)`),
+    ).toEqual({});
+    expect(css('margin:0', 'margin:0;margin-top:1px')).toEqual({
+      '.gt-tag': ['margin'],
     });
     expect(css('animation:1s gt-in', 'animation:1s in')).toEqual({});
     expect(css('top:var(--gt-x)', 'top:var(--x)')).toEqual({

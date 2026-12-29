@@ -21,12 +21,15 @@
     box-shadow: var(--shadow-lg);
     max-width: 32rem;
     width: 100%;
-    max-height: calc(100vh - var(--space-3xl));
-    overflow-y: auto;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; // for content outside __body
   }
 
   &__header {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
@@ -34,6 +37,7 @@
   }
 
   &__title {
+    flex: 1 1 auto;
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-semibold);
     color: var(--color-text);
@@ -49,7 +53,12 @@
     @include mx.window-close;
   }
 
+  // Scrolls, so that the title and the buttons stay in view.
   &__body {
+    position: relative; // holds absolute content, such as hidden labels
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
     padding: var(--space-lg);
     color: var(--color-text);
     font-size: var(--font-size-base);
@@ -58,6 +67,7 @@
 
   &__footer {
     display: flex;
+    flex-shrink: 0;
     justify-content: flex-end;
     gap: var(--space-sm);
     padding: 0 var(--space-lg) var(--space-lg);
@@ -76,7 +86,6 @@
   &__dialog--full {
     max-width: none;
     height: 100%;
-    max-height: 100%;
   }
 
   // Extra title-bar content (e.g. a key hint) between title and close button
@@ -85,6 +94,7 @@
     flex-shrink: 0;
     align-items: center;
     gap: var(--space-xs);
+    color: var(--color-text);
     font-size: var(--font-size-sm);
   }
 

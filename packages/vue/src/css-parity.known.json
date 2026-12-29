@@ -1,18 +1,9 @@
 {
-  ".gt-accordion--bordered .gt-accordion__toggle-all": [
-    "padding",
-    "padding-bottom",
-    "padding-left",
-    "padding-right",
-    "padding-top"
-  ],
   ".gt-accordion__header": ["transition"],
   ".gt-accordion__icon:after": ["transition"],
   ".gt-accordion__icon:before": ["transition"],
   ".gt-accordion__panel--fade": ["transition"],
   ".gt-accordion__panel--slide": ["transition"],
-  ".gt-anchor-links__link": ["transition"],
-  ".gt-avatar": ["font-family"],
   ".gt-breadcrumb": [
     "align-items",
     "display",
@@ -25,35 +16,14 @@
   ".gt-breadcrumb__item": ["margin", "margin-top", "padding"],
   ".gt-cluster": ["align-items", "gap"],
   ".gt-date-picker__grid": ["gap"],
-  ".gt-details__arrow": ["transition"],
   ".gt-divider": ["margin-block"],
-  ".gt-divider--labelled": ["line-height"],
   ".gt-file-upload__file-icon": ["font-size"],
   ".gt-file-upload__icon": ["font-size"],
   ".gt-folder-list .gt-nav-link__label": ["flex", "min-width"],
   ".gt-modal": ["flex-direction"],
-  ".gt-modal__body": ["flex", "min-height", "overflow-y", "position"],
-  ".gt-modal__dialog": [
-    "background",
-    "display",
-    "flex-direction",
-    "max-height",
-    "min-height",
-    "overflow",
-    "overflow-y"
-  ],
-  ".gt-modal__dialog--full": ["max-height"],
+  ".gt-modal__dialog": ["background", "min-height", "overflow", "overflow-y"],
   ".gt-modal__dialog--window": ["overflow"],
-  ".gt-modal__dialog--window .gt-modal__title": ["font-weight"],
-  ".gt-modal__footer": ["flex-shrink"],
-  ".gt-modal__header": ["flex-shrink"],
-  ".gt-modal__title": ["flex"],
-  ".gt-modal__titlebar-actions": ["color"],
-  ".gt-nav-link__link": ["line-height", "transition"],
-  ".gt-nav-link__sub": ["margin", "margin-top", "padding", "padding-left"],
-  ".gt-otp-input__field": ["font-family"],
   ".gt-overflow-menu__description": ["white-space"],
-  ".gt-search-field__suggestions": ["padding-left"],
   ".gt-select": ["padding-right"],
   ".gt-skeleton": [
     "animation",
@@ -64,8 +34,6 @@
     "width"
   ],
   ".gt-stack": ["gap"],
-  ".gt-tabs__tab": ["flex-shrink"],
-  ".gt-toggle-label": ["font-family"],
   ".gt-tooltip": ["transform"],
   ".gt-tooltip--bottom": ["left"],
   ".gt-tooltip--bottom .gt-tooltip__arrow": ["left"],
@@ -78,6 +46,5 @@
   ".gt-tooltip--right.gt-tooltip--visible": ["transform"],
   ".gt-tooltip--top": ["left"],
   ".gt-tooltip--top .gt-tooltip__arrow": ["left"],
-  ".gt-tooltip--top.gt-tooltip--visible": ["transform"],
-  ".gt-tree-view__row": ["line-height"]
+  ".gt-tooltip--top.gt-tooltip--visible": ["transform"]
 }

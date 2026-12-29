@@ -265,8 +265,6 @@
 
       .#{$prefix}-modal__title {
         @include tokens.window-title;
-
-        font-weight: tokens.font-weight('semibold');
       }
 
       .#{$prefix}-modal__close {
