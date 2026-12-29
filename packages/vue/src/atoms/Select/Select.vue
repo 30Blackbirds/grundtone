@@ -27,7 +27,7 @@
   }>();
 
   defineOptions({ inheritAttrs: false });
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-select`);
@@ -89,7 +89,7 @@
       :required="required"
       :value="modelValue"
       :aria-label="ariaLabel"
-      :aria-invalid="errorText ? 'true' : undefined"
+      :aria-invalid="invalid(!!errorText)"
       :aria-describedby="describedBy(descriptionId)"
       :aria-required="required || undefined"
       @change="handleChange"

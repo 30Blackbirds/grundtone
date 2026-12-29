@@ -14,7 +14,7 @@ Non-interactive status indicators and category labels.
 | `.badge--success` | Green/success tint |
 | `.badge--warning` | Yellow/warning tint |
 | `.badge--error` | Red/error tint |
-| `.badge--outlined` | Thin line and no fill, with any variant |
+| `.badge--outlined` | Thin line and no fill, with any variant; the text takes the colour around it |
 | `.badge--sm` | Small size |
 | `.badge--md` | Medium size |
 | `.badge__dot` | Colored dot indicator |

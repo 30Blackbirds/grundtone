@@ -59,11 +59,44 @@ pnpm add @grundtone/vue
 
 ---
 
+### What a suggestion shows {#suggestion}
+
+The `suggestion` slot draws one row, for example with a [status lamp](/vue/status-lamp) before the
+title:
+
+```vue
+<GTAutocomplete v-model="query" :suggestions="pages" label="Page">
+  <template #suggestion="{ suggestion }">
+    <span style="display: flex; align-items: center; gap: 0.5rem">
+      <GTStatusLamp :state="states[suggestion.value]" label="Status" label-hidden />
+      <span>{{ suggestion.label }}</span>
+    </span>
+  </template>
+</GTAutocomplete>
+```
+
+All text in the row, hidden text too, is what a screen reader reads for it. Keep links and buttons out:
+the row itself is what one chooses.
+
+### The active suggestion {#active}
+
+A bar at its left edge marks it, so that it does not depend on colour alone. `--gt-autocomplete-bar`
+sets the width, also for the lists in [Textarea](/vue/textarea) and [Tag Input](/vue/tag-input). Only
+take it away if your theme shows the active row in another way than by a faint colour:
+
+```css
+:root {
+  --gt-autocomplete-bar: 0px;
+}
+```
+
 ### Other attributes {#attributes}
 
 Attributes that are not props, such as `maxlength`, `autofocus` and `aria-*`, go to the `<input>`.
 `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the whole field, and so
 do event listeners. An `aria-describedby` is added to the field's own.
+An `aria-invalid` marks the field for screen readers; `errorText` marks it for
+everyone and wins.
 The browser's own list is off, as it would lie over the suggestions; `autocomplete` sets it if you
 need it. The `role` and the `aria-*` that make the list work cannot be changed.
 
@@ -104,6 +137,12 @@ The built-in texts are English. Pass Danish ones as props:
 | `select` | `AutocompleteSuggestion` | Suggestion selected |
 | `focus` | `FocusEvent` | The input gained focus |
 | `blur` | `FocusEvent` | The input lost focus; not sent when a suggestion is chosen |
+
+## Slots
+
+| Slot | Scope | Description |
+| --- | --- | --- |
+| `suggestion` | `{ suggestion }` | One row of the list. Default the label and the description |
 
 ---
 

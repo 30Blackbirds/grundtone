@@ -39,7 +39,7 @@ import { GTDatePicker } from '@grundtone/vue';
 Attributes that are not props, such as `autocomplete`, `title` and `aria-*`, go to the input. `class`,
 `style`, `hidden`, `inert`, `data-*` and event listeners stay on the element around the whole field.
 An `aria-describedby` is added to the field's own. With `name`, a `form` also reaches the date that is
-sent.
+sent. An `aria-invalid` marks the field for screen readers; `errorText` marks it for everyone and wins.
 
 ## Danish texts
 

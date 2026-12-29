@@ -99,7 +99,8 @@ Attributes that are not props, such as `maxlength`, `inputmode`, `autocapitalize
 the input. `class`, `style`, `hidden`, `inert`, `data-*` and event listeners stay on the element
 around the whole field. An `aria-describedby` is added to the field's own. An `aria-label` or
 `aria-labelledby` also names the list of values and the suggestions, and a `form` reaches the values
-that are sent.
+that are sent. An `aria-invalid` marks the field for screen readers; `errorText` marks it for everyone
+and wins.
 
 ## Danish texts
 

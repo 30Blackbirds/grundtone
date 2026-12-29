@@ -37,7 +37,7 @@
   }>();
 
   defineOptions({ inheritAttrs: false });
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-input`); // reuse input-field pattern
@@ -268,7 +268,7 @@
       :required="required"
       :name="name"
       :rows="rows"
-      :aria-invalid="!!errorText || isOverLimit"
+      :aria-invalid="invalid(!!errorText || isOverLimit, 'false')"
       :aria-describedby="describedBy(descriptionId)"
       :aria-required="required"
       @input="handleInput"

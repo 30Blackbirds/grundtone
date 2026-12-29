@@ -103,6 +103,8 @@ To send with Enter, listen for `keydown` and leave the event when the list has u
 Attributes that are not props, such as `maxlength`, `spellcheck`, `autocomplete` and `aria-*`, go to the
 `<textarea>`. `class`, `style`, `hidden`, `inert` and `data-*` stay on the element around the whole
 field, and so do event listeners. An `aria-describedby` is added to the field's own.
+An `aria-invalid` marks the field for screen readers; `errorText` marks it for
+everyone and wins.
 
 ## Danish texts
 

@@ -18,7 +18,7 @@
   }>();
 
   defineOptions({ inheritAttrs: false });
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-choice`);
@@ -60,7 +60,7 @@
       :disabled="disabled"
       :name="name"
       :required="required"
-      :aria-invalid="errorText ? true : undefined"
+      :aria-invalid="invalid(!!errorText)"
       :aria-describedby="describedBy(errorText ? errorId : undefined)"
       @change="handleChange"
       @focus="emit('focus', $event)"

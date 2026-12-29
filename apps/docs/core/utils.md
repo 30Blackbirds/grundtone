@@ -201,8 +201,18 @@ stop();
 
 ## Focus and scroll
 
-These two helpers need the DOM. Create them in the browser (for example in `onMounted`), not while
+These helpers need the DOM. Create them in the browser (for example in `onMounted`), not while
 rendering on the server.
+
+### `getFocusable(container)`
+
+Returns the elements in `container` that take focus, in document order: links with `href`, enabled
+buttons, inputs, selects and textareas, and anything with a `tabindex` other than `-1`. Hidden elements
+are left out.
+
+```ts
+getFocusable(panelElement)[0]?.focus();
+```
 
 ### `createFocusTrap(container, options?)`
 
@@ -214,8 +224,7 @@ with two methods:
 | `activate()`   | Starts cycling focus and moves focus to the first focusable element. Calling it twice has no effect.  |
 | `deactivate()` | Stops cycling. Does not move focus back; that is up to the caller.                                     |
 
-Focusable elements are links with `href`, enabled buttons, inputs, selects and textareas, and
-anything with a `tabindex` other than `-1`. Hidden elements are skipped.
+Focusable elements are those that `getFocusable` finds.
 
 Give the container `tabindex="-1"`. A click on text inside it, or on a button in Safari, then leaves
 focus on the container and not on the page behind it, so `Tab` and `Escape` keep working. It also gets

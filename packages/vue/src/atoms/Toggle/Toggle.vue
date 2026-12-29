@@ -18,7 +18,7 @@
 
   defineOptions({ inheritAttrs: false });
   const attrs = useAttrs();
-  const { frameAttrs, controlAttrs, describedBy } = useControlAttrs();
+  const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
   const formId = () => attrs.form as string | undefined;
 
   const p = computed(() => getClassPrefix());
@@ -51,7 +51,7 @@
       role="switch"
       :name="name"
       :aria-checked="!!modelValue"
-      :aria-invalid="errorText ? true : undefined"
+      :aria-invalid="invalid(!!errorText)"
       :aria-describedby="describedBy(descId)"
       :class="[
         base,

@@ -1,6 +1,10 @@
 import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue';
 import type { Ref } from 'vue';
-import { createFocusTrap, createScrollLock } from '@grundtone/utils';
+import {
+  createFocusTrap,
+  createScrollLock,
+  getFocusable,
+} from '@grundtone/utils';
 import type { FocusTrap } from '@grundtone/utils';
 import { useDoubleClickGuard } from '../molecules/Modal/doubleClick';
 import { toastElements } from '../molecules/Toast/elements';
@@ -68,6 +72,10 @@ export function useOverlay(options: OverlayOptions) {
       : undefined;
   };
 
+  /** What the trap will focus: the one asked for, or the first control. */
+  const target = () =>
+    initial() ?? (element.value ? getFocusable(element.value)[0] : undefined);
+
   function trapFocus() {
     if (!element.value || focusTrap || !isOpen()) return;
     focusTrap = createFocusTrap(element.value, { also: toastElements });
@@ -93,7 +101,7 @@ export function useOverlay(options: OverlayOptions) {
     // still be under way and would click it. A text field at once, so that
     // nothing written is lost.
     void nextTick(() => {
-      const field = isModal() ? initial() : undefined;
+      const field = isModal() ? target() : undefined;
       if (!field?.matches(TEXT_FIELD)) return element.value?.focus();
       ignoreOpeningKey(field);
       trapFocus();

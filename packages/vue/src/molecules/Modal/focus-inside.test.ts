@@ -38,11 +38,15 @@ const layers = {
       onSubmit: e => { e.preventDefault(); window.sent = true; },
     }, content()),
   }),
+  // Without a close button, which would come before the field.
+  first: p => h(GTModal, { ...p, title: 'Band', persistent: true }, { default: content }),
+  firstDrawer: p => h(GTDrawer, { ...p, ariaLabel: 'Band' }, { default: content }),
 };
 
 window.show = name => {
   const open = ref(false);
   const set = value => (open.value = value);
+  window.hide = () => set(false);
   const outside = id => h('button', {
     id, onKeydown: e => /^(Enter|n)$/.test(e.key) && set(true),
   }, 'Outside');
@@ -102,9 +106,13 @@ describe.each(['chromium', 'webkit'] as const)('focus in %s', name => {
       () => document.activeElement?.closest('[role="dialog"]') !== null,
     );
 
-  it('writes in the initial text field from the start', async () => {
-    await show('write');
-    await page.keyboard.press('Escape');
+  it.each([
+    ['named by initialFocus', 'write'],
+    ['that comes first in a modal', 'first'],
+    ['that comes first in a drawer', 'firstDrawer'],
+  ])('writes at once in the text field %s', async (_which, layer) => {
+    await show(layer);
+    await page.evaluate('window.hide()');
     await page.locator('[role="dialog"]').waitFor({ state: 'hidden' });
     // The next task, long before the next frame has to come.
     const active = await page.evaluate(`(async () => {
