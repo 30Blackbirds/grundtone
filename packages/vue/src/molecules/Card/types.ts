@@ -29,6 +29,10 @@ export interface CardProps {
   subheading?: string;
   /** Card title (required). In the `window` variant it labels the title bar. */
   title: string;
+  /** Level of the title, to fit the headings around the card. Default 3 */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Window variant: quiet text after the title, such as a count */
+  titleNote?: string;
   /** Image URL */
   image?: string;
   /** Image alt text (required if image provided) */

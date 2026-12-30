@@ -345,4 +345,25 @@ describe('Card', () => {
       }
     });
   });
+
+  it.each(['raised', 'window'] as const)(
+    'gives the title of a %s card the level asked for',
+    variant => {
+      const props = { title: 'Setlist', variant };
+      expect(mount(Card, { props }).find('h3').text()).toBe('Setlist');
+      const wrapper = mount(Card, { props: { ...props, headingLevel: 2 } });
+      expect(wrapper.find('h2').text()).toBe('Setlist');
+      expect(wrapper.find('h3').exists()).toBe(false);
+    },
+  );
+
+  it('puts a note after the title, outside the heading', () => {
+    const props = { title: 'Setlist', titleNote: '12 songs' };
+    const wrapper = mount(Card, { props: { ...props, variant: 'window' } });
+    expect(wrapper.find('h3').text()).toBe('Setlist');
+    expect(wrapper.find('.gt-card__title-note').text()).toBe('12 songs');
+    expect(mount(Card, { props }).find('.gt-card__title-note').exists()).toBe(
+      false,
+    );
+  });
 });

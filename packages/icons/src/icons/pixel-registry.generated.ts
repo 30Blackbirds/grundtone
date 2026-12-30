@@ -78,6 +78,11 @@ export const pixelIconRegistry: Record<IconName, IconDefinition> = {
     viewBox: '0 0 16 16',
     category: 'action',
   },
+  files: {
+    body: '<path d="M5 1.5h6M5 2.5h1M10 2.5h2M5 3.5h1M10 3.5h1M12 3.5h1M2 4.5h1M5 4.5h1M10 4.5h4M2 5.5h1M5 5.5h1M13 5.5h1M2 6.5h1M5 6.5h1M13 6.5h1M2 7.5h1M5 7.5h1M13 7.5h1M2 8.5h1M5 8.5h1M13 8.5h1M2 9.5h1M5 9.5h1M13 9.5h1M2 10.5h1M5 10.5h1M13 10.5h1M2 11.5h1M5 11.5h9M2 12.5h1M2 13.5h1M2 14.5h9" stroke-width="1" stroke-linecap="butt" shape-rendering="crispEdges"/>',
+    viewBox: '0 0 16 16',
+    category: 'action',
+  },
   filter: {
     body: '<path d="M1 2.5h14M1 3.5h1M14 3.5h1M2 4.5h1M13 4.5h1M3 5.5h1M12 5.5h1M4 6.5h1M11 6.5h1M5 7.5h1M10 7.5h1M6 8.5h1M9 8.5h1M6 9.5h1M9 9.5h1M6 10.5h1M9 10.5h1M6 11.5h1M9 11.5h1M6 12.5h1M9 12.5h1M6 13.5h3M6 14.5h1" stroke-width="1" stroke-linecap="butt" shape-rendering="crispEdges"/>',
     viewBox: '0 0 16 16',

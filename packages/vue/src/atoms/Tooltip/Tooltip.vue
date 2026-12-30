@@ -7,6 +7,7 @@
     position: 'top',
     trigger: 'click',
     delay: 300,
+    decorative: false,
   });
 
   const p = computed(() => getClassPrefix());
@@ -171,7 +172,8 @@
       ref="tooltipRef"
       :class="[base, `${base}--${actualPosition}`, `${base}--visible`]"
       :style="{ '--gt-tooltip-shift': `${shift}px` }"
-      role="tooltip"
+      :role="decorative ? undefined : 'tooltip'"
+      :aria-hidden="decorative || undefined"
     >
       <span :class="`${base}__arrow`" />
       {{ content }}

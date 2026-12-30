@@ -212,7 +212,7 @@ Without arguments it lists every icon by category.
 Arguments: `{ "query": "arrow left" }`
 
 ```text
-# Icons in @grundtone/icons — 5 of 112
+# Icons in @grundtone/icons — 5 of 113
 
 Use: `<GTIcon name="…" />`. Every name exists in both looks: provide `iconRegistry` (lines, the default) or `pixelIconRegistry` (pixels) as the registry.
 

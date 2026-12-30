@@ -1,10 +1,14 @@
 <script setup lang="ts">
   import { ref } from 'vue';
   import GTDateInput from './DateInput.vue';
+  import { GTInput } from '../Input';
+  import { venues } from '../../../../../fixtures/rockfaker';
 
   const birthDate = ref({ day: '', month: '', year: '' });
   const passportDate = ref({ day: '05', month: '12', year: '2018' });
   const errorDate = ref({ day: '', month: '', year: '' });
+  const concert = ref({ day: '14', month: '06', year: '2027' });
+  const venue = ref(venues[0].name);
 </script>
 
 <template>
@@ -76,6 +80,25 @@
           day-label="Day"
           month-label="Month"
           year-label="Year"
+        />
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Beside another field</h3>
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-end;
+          gap: var(--space-lg);
+        "
+      >
+        <GTDateInput v-model="concert" label="Date" />
+        <GTInput
+          v-model="venue"
+          label="Venue"
+          style="flex: 1; min-width: 12rem"
         />
       </div>
     </section>

@@ -48,6 +48,12 @@
       })),
     }),
   );
+
+  const tools = [
+    { id: 'tool-edit', label: 'Edit', icon: 'pencil' },
+    { id: 'tool-history', label: 'History', icon: 'history' },
+    { id: 'tool-files', label: 'Files', icon: 'files' },
+  ];
 </script>
 
 <template>
@@ -212,6 +218,21 @@
           :key="band.name"
         >
           <p>{{ band.name }} play {{ band.genre }}.</p>
+        </GTTabPanel>
+      </GTTabs>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Icons alone, after the panel</h3>
+      <GTTabs
+        icon-only
+        orientation="vertical"
+        list-position="end"
+        :tabs="tools"
+        aria-label="Tools"
+      >
+        <GTTabPanel v-for="tool in tools" :id="tool.id" :key="tool.id">
+          <p>{{ tool.label }}</p>
         </GTTabPanel>
       </GTTabs>
     </section>

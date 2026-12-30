@@ -30,6 +30,13 @@ export interface TabsProps {
   size?: TabsSize;
   /** Tabs that do not fit go to the next line instead of scrolling. Not when `vertical` */
   wrap?: boolean;
+  /**
+   * Shows the icons alone, with the label as a tooltip and as the accessible
+   * name. A tab without an icon keeps its text.
+   */
+  iconOnly?: boolean;
+  /** Side of the panel the list is on when `vertical`. Default `start` */
+  listPosition?: 'start' | 'end';
   /** Accessible label for the tab list. Default `Tabs` */
   ariaLabel?: string;
   /**

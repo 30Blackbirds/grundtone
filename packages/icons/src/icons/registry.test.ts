@@ -192,6 +192,7 @@ describe('icon set', () => {
       save: 'action',
       printer: 'action',
       'file-plus': 'action',
+      files: 'action',
       'folder-plus': 'action',
       'more-vertical': 'action',
       minus: 'action',

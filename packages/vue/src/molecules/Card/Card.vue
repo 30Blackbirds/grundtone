@@ -11,6 +11,8 @@
     external: false,
     horizontal: false,
     subheading: undefined,
+    headingLevel: 3,
+    titleNote: undefined,
     image: undefined,
     imageAlt: undefined,
     imageAspect: undefined,
@@ -62,7 +64,22 @@
   >
     <div v-if="isWindow" :class="`${base}__titlebar`">
       <template v-for="part in titlebarParts" :key="part">
-        <h3 v-if="part === 'title'" :class="`${base}__title`">{{ title }}</h3>
+        <div
+          v-if="part === 'title' && titleNote"
+          :class="`${base}__title-group`"
+        >
+          <component :is="`h${headingLevel}`" :class="`${base}__title`">
+            {{ title }}
+          </component>
+          <span :class="`${base}__title-note`">{{ titleNote }}</span>
+        </div>
+        <component
+          :is="`h${headingLevel}`"
+          v-else-if="part === 'title'"
+          :class="`${base}__title`"
+        >
+          {{ title }}
+        </component>
         <div
           v-else-if="part === 'actions' && $slots.titlebar && !nav"
           :class="`${base}__titlebar-actions`"
@@ -98,7 +115,13 @@
       <span v-if="subheading" :class="`${base}__subheading`">
         {{ subheading }}
       </span>
-      <h3 v-if="!isWindow" :class="`${base}__title`">{{ title }}</h3>
+      <component
+        :is="`h${headingLevel}`"
+        v-if="!isWindow"
+        :class="`${base}__title`"
+      >
+        {{ title }}
+      </component>
       <div v-if="$slots.default" :class="`${base}__body`">
         <slot />
       </div>
@@ -212,6 +235,21 @@
       }
     }
 
+    &__title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: tokens.space('sm');
+      min-width: 0;
+    }
+
+    &__title-note {
+      padding-inline: var(--window-title-padding, 0);
+      background: var(--window-title-background, transparent);
+      font-size: tokens.font-size('sm');
+      color: tokens.color('text-secondary');
+    }
+
     &__titlebar-actions {
       display: flex;
       flex-shrink: 0;
@@ -232,7 +270,9 @@
     }
 
     &--title-center > &__titlebar {
-      @include tokens.window-titlebar-centered('.#{$prefix}-card__title');
+      @include tokens.window-titlebar-centered(
+        ':is(.#{$prefix}-card__title, .#{$prefix}-card__title-group)'
+      );
     }
 
     // Fill: as high as the container, and the body takes what is left

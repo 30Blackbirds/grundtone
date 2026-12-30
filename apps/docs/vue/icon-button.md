@@ -40,6 +40,9 @@ Attributes go to the button. Keep the label the same, and let `aria-pressed` say
 <GTIconButton icon="eye" label="Preview" :aria-pressed="on" @click="on = !on" />
 ```
 
+While `aria-pressed` is `true` the button is filled, and a raised one stays down. The primary and negative
+variants are filled already, so they get a line inside the edge.
+
 ### As a link
 
 ```vue

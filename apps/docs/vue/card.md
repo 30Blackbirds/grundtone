@@ -82,6 +82,15 @@ hard offset shadow (no blur) and the theme radius.
 </template>
 ```
 
+#### Quiet text after the title {#title-note}
+
+`title-note` puts a short text after the title in the title bar, such as a count. It is not part of the
+heading.
+
+```vue
+<GTCard variant="window" title="Setlist" title-note="12 songs">…</GTCard>
+```
+
 #### Close button, centred title and filled body {#window-options}
 
 These apply to `variant="window"` only. The title bar options are the same as those of the
@@ -185,6 +194,15 @@ above change, and so does every window card. These keys are global: `radius.lg` 
 </template>
 ```
 
+### Level of the heading {#heading-level}
+
+The title is an `<h3>`. Choose the level that fits the headings around the card; it looks the same:
+
+```vue
+<h1>Tour</h1>
+<GTCard title="Next concert" :heading-level="2" />
+```
+
 ### Sizing
 
 A card has no intrinsic width — it fills its container. Control width through the layout: a grid, a flex parent, or a max-width wrapper.
@@ -220,6 +238,8 @@ A card has no intrinsic width — it fills its container. Control width through 
 | `external` | `boolean` | `false` | Opens in new tab (nav cards) |
 | `horizontal` | `boolean` | `false` | Horizontal layout |
 | `subheading` | `string` | — | Subheading text above the title |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the title |
+| `titleNote` | `string` | — | Window: quiet text after the title |
 | `image` | `string` | — | Image URL |
 | `imageAlt` | `string` | — | Image alt text |
 | `imageAspect` | `string` | — | Image aspect ratio CSS value |
@@ -256,7 +276,7 @@ A card has no intrinsic width — it fills its container. Control width through 
 - Focus-visible ring on nav cards (3px solid, 2px offset)
 - `prefers-reduced-motion` disables hover transform
 - Icons in nav cards are decorative (`aria-hidden="true"`)
-- Window cards: the title stays the card's single `<h3>` heading, inside the title bar. The root element, its name and keyboard behaviour are the same as the other variants. Title bar controls are ordinary focusable elements after the heading; give icon-only controls an accessible name
+- Window cards: the title stays the card's single heading, inside the title bar. The root element, its name and keyboard behaviour are the same as the other variants. Title bar controls are ordinary focusable elements after the heading; give icon-only controls an accessible name
 
 ---
 
@@ -270,6 +290,8 @@ A card has no intrinsic width — it fills its container. Control width through 
 | `.gt-card--flat` | Flat variant |
 | `.gt-card--window` | Window variant |
 | `.gt-card__titlebar` | Window title bar |
+| `.gt-card__title-group` | Box around the title and its note |
+| `.gt-card__title-note` | Quiet text after the title |
 | `.gt-card__titlebar-actions` | Controls in the window title bar |
 | `.gt-card__close` | Close button in the window title bar |
 | `.gt-card__close--box` | Close button drawn as an empty square box |

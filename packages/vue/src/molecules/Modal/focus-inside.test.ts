@@ -38,6 +38,10 @@ const layers = {
       onSubmit: e => { e.preventDefault(); window.sent = true; },
     }, content()),
   }),
+  // The page moves focus itself, here as soon as the field is there.
+  own: p => h(GTModal, { ...p, title: 'Band' }, {
+    default: () => h('input', { id: 'field', onVnodeMounted: v => v.el.focus() }),
+  }),
   // Without a close button, which would come before the field.
   first: p => h(GTModal, { ...p, title: 'Band', persistent: true }, { default: content }),
   firstDrawer: p => h(GTDrawer, { ...p, ariaLabel: 'Band' }, { default: content }),
@@ -122,6 +126,14 @@ describe.each(['chromium', 'webkit'] as const)('focus in %s', name => {
       return document.activeElement.id;
     })()`);
     expect(active).toBe('field');
+  });
+
+  it('leaves focus on a field that already has it', async () => {
+    await show('own');
+    await page.evaluate(`new Promise(done =>
+      requestAnimationFrame(() => requestAnimationFrame(done)))`);
+    await page.keyboard.type('nena');
+    expect(await page.inputValue('#field')).toBe('nena');
   });
 
   it.each(['n', 'Enter'])(

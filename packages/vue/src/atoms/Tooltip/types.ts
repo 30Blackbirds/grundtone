@@ -10,4 +10,6 @@ export interface TooltipProps {
   trigger?: TooltipTrigger;
   /** Hover delay in ms (only for trigger="hover") */
   delay?: number;
+  /** It only repeats the name of what it is on: screen readers skip it */
+  decorative?: boolean;
 }

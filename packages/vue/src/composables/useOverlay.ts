@@ -76,11 +76,20 @@ export function useOverlay(options: OverlayOptions) {
   const target = () =>
     initial() ?? (element.value ? getFocusable(element.value)[0] : undefined);
 
+  /** Whether something in the dialog has focus already, not the dialog itself. */
+  const hasFocusInside = () =>
+    document.activeElement !== element.value &&
+    !!element.value?.contains(document.activeElement);
+
   function trapFocus() {
     if (!element.value || focusTrap || !isOpen()) return;
-    focusTrap = createFocusTrap(element.value, { also: toastElements });
+    focusTrap = createFocusTrap(element.value, {
+      also: toastElements,
+      keepFocus: true,
+    });
+    const keep = hasFocusInside();
     focusTrap.activate();
-    initial()?.focus();
+    if (!keep) initial()?.focus();
   }
 
   function letGo() {
@@ -101,6 +110,7 @@ export function useOverlay(options: OverlayOptions) {
     // still be under way and would click it. A text field at once, so that
     // nothing written is lost.
     void nextTick(() => {
+      if (hasFocusInside()) return;
       const field = isModal() ? target() : undefined;
       if (!field?.matches(TEXT_FIELD)) return element.value?.focus();
       ignoreOpeningKey(field);

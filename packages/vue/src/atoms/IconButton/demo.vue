@@ -1,6 +1,9 @@
 <script setup lang="ts">
   import GTIconButton from './IconButton.vue';
+  import { ref } from 'vue';
   import { GTButton } from '../Button';
+
+  const on = ref(true);
 </script>
 
 <template>
@@ -23,6 +26,21 @@
           <GTButton variant="outlined" :size="size">Save</GTButton>
           <GTIconButton icon="pencil" label="Rename the setlist" :size="size" />
         </template>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>On or off</h3>
+      <div class="flex flex-wrap items-center gap-4">
+        <GTIconButton
+          v-for="variant in ['outlined', 'primary', 'unstyled'] as const"
+          :key="variant"
+          icon="eye"
+          label="Preview"
+          :variant="variant"
+          :aria-pressed="on"
+          @click="on = !on"
+        />
       </div>
     </section>
 
