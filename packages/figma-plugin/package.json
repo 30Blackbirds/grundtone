@@ -1,0 +1,30 @@
+{
+  "name": "@grundtone/figma-plugin",
+  "version": "0.0.0",
+  "description": "Figma plugin that turns Grundtone design tokens into Figma variables and styles",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/30Blackbirds/grundtone.git",
+    "directory": "packages/figma-plugin"
+  },
+  "scripts": {
+    "build": "tsup && node scripts/copy-ui.mjs",
+    "dev": "tsup --watch",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf .turbo node_modules dist"
+  },
+  "dependencies": {
+    "@grundtone/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.100.0",
+    "@types/node": "^26.6.6",
+    "rimraf": "^6.1.4",
+    "tsup": "^8.0.2",
+    "typescript": "^5.7.3"
+  }
+}
