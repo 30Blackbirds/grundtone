@@ -2,6 +2,8 @@
 
 Container, tooltip, and legend components for data visualizations. Chart-library agnostic.
 
+For one series of bars, such as one per day, [`GTBarChart`](/vue/bar-chart) draws them without a library.
+
 ## Demo
 
 <ChartDemo />

@@ -194,6 +194,9 @@ export type { Validator, ValidationResult } from '@grundtone/utils';
 export { GTAccordion, GTAccordionItem } from './molecules/Accordion';
 export { GTCarousel, GTCarouselSlide } from './molecules/Carousel';
 export type { CarouselProps, CarouselSlideProps } from './molecules/Carousel';
+export { GTBarChart } from './molecules/BarChart';
+export type { BarChartItem, BarChartProps } from './molecules/BarChart';
+
 export { GTChartContainer, GTChartLegend } from './molecules/Chart';
 export type {
   ChartConfig,

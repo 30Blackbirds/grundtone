@@ -43,6 +43,14 @@ const CASES: Case[] = [
   ['GTKbd', { keys: 'mod+k' }],
   ['GTSpinner', {}],
   [
+    'GTBarChart',
+    {
+      label: names[0],
+      height: 56,
+      items: names.map(label => ({ label, value: 1 })),
+    },
+  ],
+  [
     'GTAccordion',
     {},
     {

@@ -43,6 +43,7 @@ export const componentGroups: ComponentGroup[] = [
       ['avatar', 'Avatar'],
       ['badge', 'Badge'],
       ['bulk-action-bar', 'Bulk Action Bar'],
+      ['bar-chart', 'Bar Chart'],
       ['chart', 'Chart'],
       ['check-list', 'Check List'],
       ['code-block', 'Code Block'],

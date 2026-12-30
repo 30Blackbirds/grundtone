@@ -350,6 +350,7 @@ export default defineConfig({
             { text: 'Button', link: '/vue/button' },
             { text: 'Card', link: '/vue/card' },
             { text: 'Carousel', link: '/vue/carousel' },
+            { text: 'Bar Chart', link: '/vue/bar-chart' },
             { text: 'Chart', link: '/vue/chart' },
             { text: 'Check List', link: '/vue/check-list' },
             { text: 'Code Block', link: '/vue/code-block' },
