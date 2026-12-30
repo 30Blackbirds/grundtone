@@ -79,6 +79,24 @@ title:
 All text in the row, hidden text too, is what a screen reader reads for it. Keep links and buttons out:
 the row itself is what one chooses.
 
+### Emptying the field {#clear}
+
+`clearable` puts a cross in the field while there is text in it. It empties the field, sends `search`
+with an empty text, and keeps the focus. The `clear` slot draws it as something else, such as an icon.
+
+### When the search failed {#failed}
+
+Set `failed`, and the list says so in place of the suggestions. The button, or Enter, sends `search`
+again with the same text.
+
+### Marking what was searched for {#mark}
+
+`mark` underlines each place in the labels where the text stands, whatever its case:
+
+```vue
+<GTAutocomplete v-model="query" :suggestions="found" :mark="query" clearable :failed="failed" />
+```
+
 ### The active suggestion {#active}
 
 A bar at its left edge marks it, so that it does not depend on colour alone. `--gt-autocomplete-bar`
@@ -106,7 +124,7 @@ need it. The `role` and the `aria-*` that make the list work cannot be changed.
 The built-in texts are English. Pass Danish ones as props:
 
 ```vue
-<GTAutocomplete no-results-text="Ingen resultater" loading-text="Søger…" />
+<GTAutocomplete no-results-text="Ingen resultater" loading-text="Søger…" clear-label="Ryd" failed-text="Søgningen mislykkedes" retry-text="Prøv igen" />
 ```
 
 ## Props
@@ -125,6 +143,12 @@ The built-in texts are English. Pass Danish ones as props:
 | `loading` | `boolean` | `false` | Show loading indicator |
 | `minChars` | `number` | `2` | Min chars before showing suggestions |
 | `autoHighlight` | `boolean` | `false` | The first suggestion is active at once, so that Enter chooses it |
+| `clearable` | `boolean` | `false` | A button that empties the field, while there is something in it |
+| `clearLabel` | `string` | `'Clear'` | Accessible name of that button |
+| `mark` | `string` | — | Marks this text in the labels |
+| `failed` | `boolean` | `false` | The search failed: says so, and offers to try again |
+| `failedText` | `string` | `'The search failed'` | Text when the search failed |
+| `retryText` | `string` | `'Try again'` | Button that sends `search` again |
 | `noResultsText` | `string` | `'No results'` | Empty state text |
 | `loadingText` | `string` | `'Searching…'` | Text while loading |
 | `name` | `string` | — | HTML `name` attribute of the input |
@@ -135,16 +159,19 @@ The built-in texts are English. Pass Danish ones as props:
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:modelValue` | `string` | Input text changed |
-| `search` | `string` | Debounced search query |
+| `search` | `string` | The text changed, or the search should be tried again |
 | `select` | `AutocompleteSuggestion` | Suggestion selected |
+| `clear` | — | The field was emptied with its button |
 | `focus` | `FocusEvent` | The input gained focus |
-| `blur` | `FocusEvent` | The input lost focus; not sent when a suggestion is chosen |
+| `blur` | `FocusEvent` | The input lost focus; not sent when a suggestion is chosen, or when focus moves to a button in the field |
 
 ## Slots
 
 | Slot | Scope | Description |
 | --- | --- | --- |
 | `suggestion` | `{ suggestion }` | One row of the list. Default the label and the description |
+| `clear` | — | What the clear button shows. Default a cross |
+| `foot` | — | Under the list, such as how many there are; read out when it changes |
 
 ---
 

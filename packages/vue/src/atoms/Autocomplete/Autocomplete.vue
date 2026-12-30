@@ -1,10 +1,12 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, useId, watch } from 'vue';
+  import { computed, nextTick, ref, useId, useSlots, watch } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { AutocompleteProps, AutocompleteSuggestion } from './types';
   import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
+  import { GTButton } from '../Button';
+  import { MarkedText } from './MarkedText';
 
   const props = withDefaults(defineProps<AutocompleteProps>(), {
     modelValue: '',
@@ -19,6 +21,12 @@
     loading: false,
     minChars: 2,
     autoHighlight: false,
+    clearable: false,
+    clearLabel: 'Clear',
+    mark: undefined,
+    failed: false,
+    failedText: 'The search failed',
+    retryText: 'Try again',
     noResultsText: 'No results',
     loadingText: 'Searching…',
     name: undefined,
@@ -29,6 +37,8 @@
     'update:modelValue': [value: string];
     search: [query: string];
     select: [suggestion: AutocompleteSuggestion];
+    /** The field was emptied with its button */
+    clear: [];
     focus: [event: FocusEvent];
     blur: [event: FocusEvent];
   }>();
@@ -36,6 +46,10 @@
   defineSlots<{
     /** One suggestion in the list. Default its label and description */
     suggestion?: (props: { suggestion: AutocompleteSuggestion }) => unknown;
+    /** What the clear button shows. Default a cross */
+    clear?: () => unknown;
+    /** Under the list, such as how many there are. Read out when it changes */
+    foot?: () => unknown;
   }>();
 
   defineOptions({ inheritAttrs: false });
@@ -54,19 +68,28 @@
   const activeIndex = ref(-1);
   const inputRef = ref<HTMLInputElement | null>(null);
 
+  const slots = useSlots();
+  /** The dropdown holds more than the list. Not computed: slots are not reactive. */
+  const hasFoot = () => props.failed || !!slots.foot;
+
   const showDropdown = computed(
     () => isOpen.value && props.modelValue.length >= props.minChars,
   );
 
+  /** What can be chosen; empty while the list says something else. */
+  const options = computed(() =>
+    props.failed || props.loading ? [] : props.suggestions,
+  );
+
   const activeDescendant = computed(() =>
-    activeIndex.value >= 0
+    showDropdown.value && options.value[activeIndex.value]
       ? `${inputId.value}-opt-${activeIndex.value}`
       : undefined,
   );
 
   /** Where a list starts: at none, or at the first with `autoHighlight`. */
   const firstIndex = () =>
-    props.autoHighlight && !props.loading && props.suggestions.length ? 0 : -1;
+    props.autoHighlight && options.value.length ? 0 : -1;
 
   function open() {
     isOpen.value = true;
@@ -105,7 +128,7 @@
         event.preventDefault();
         activeIndex.value = Math.min(
           activeIndex.value + 1,
-          props.suggestions.length - 1,
+          options.value.length - 1,
         );
         scrollActiveIntoView();
         break;
@@ -116,9 +139,9 @@
         break;
       case 'Enter':
         event.preventDefault();
-        if (activeIndex.value >= 0 && props.suggestions[activeIndex.value]) {
-          handleSelect(props.suggestions[activeIndex.value]);
-        }
+        if (props.failed) retry();
+        else if (options.value[activeIndex.value])
+          handleSelect(options.value[activeIndex.value]!);
         break;
       case 'Escape':
         // Closes the list only, not a modal around the field.
@@ -129,15 +152,36 @@
     }
   }
 
+  function retry() {
+    inputRef.value?.focus();
+    emit('search', props.modelValue);
+  }
+
+  function clear() {
+    emit('update:modelValue', '');
+    emit('search', '');
+    emit('clear');
+    inputRef.value?.focus();
+  }
+
+  const frameRef = ref<HTMLElement | null>(null);
+  /** Focus moves between the input and the buttons that belong to it. */
+  const staysInside = (event: FocusEvent) =>
+    !!event.relatedTarget &&
+    !!frameRef.value?.contains(event.relatedTarget as Node);
+
   function handleFocus(event: FocusEvent) {
+    if (staysInside(event)) return;
     emit('focus', event);
     if (props.modelValue.length >= props.minChars) open();
   }
 
   function handleBlur(event: FocusEvent) {
+    if (staysInside(event)) return;
     emit('blur', event);
     // Delay to allow click on option
     setTimeout(() => {
+      if (frameRef.value?.contains(document.activeElement)) return;
       isOpen.value = false;
       activeIndex.value = -1;
     }, 200);
@@ -154,7 +198,7 @@
 
   // Another list starts from the top. With `autoHighlight` also when a search
   // ends without a new list.
-  watch([() => props.suggestions, () => props.loading], () => {
+  watch(options, () => {
     activeIndex.value = firstIndex();
   });
 </script>
@@ -172,7 +216,7 @@
       :help-class="`${inputBase}-help`"
     />
 
-    <div style="position: relative">
+    <div ref="frameRef" style="position: relative">
       <input
         autocomplete="off"
         v-bind="controlAttrs()"
@@ -183,7 +227,10 @@
         :class="[
           `${inputBase}`,
           `${inputBase}--${size}`,
-          { [`${inputBase}--error`]: !!errorText },
+          {
+            [`${inputBase}--error`]: !!errorText,
+            [`${base}__input--clearable`]: clearable,
+          },
         ]"
         :value="modelValue"
         :placeholder="placeholder"
@@ -193,8 +240,8 @@
         :aria-invalid="invalid(!!errorText)"
         :aria-describedby="describedBy(descriptionId)"
         :aria-required="required || undefined"
-        :aria-expanded="showDropdown"
-        :aria-controls="showDropdown ? listboxId : undefined"
+        :aria-expanded="showDropdown && !failed"
+        :aria-controls="showDropdown && !failed ? listboxId : undefined"
         :aria-activedescendant="activeDescendant"
         aria-autocomplete="list"
         @input="handleInput"
@@ -202,49 +249,85 @@
         @focus="handleFocus"
         @blur="handleBlur"
       />
-
-      <ul
-        v-if="showDropdown"
-        :id="listboxId"
-        :class="`${base}__dropdown`"
-        role="listbox"
+      <button
+        v-if="clearable && modelValue && !disabled"
+        type="button"
+        :class="`${base}__clear`"
+        :aria-label="clearLabel"
+        @mousedown.prevent
+        @click="clear"
+        @blur="handleBlur"
       >
-        <li v-if="loading" :class="`${base}__loading`" role="presentation">
-          {{ loadingText }}
-        </li>
-        <li
-          v-else-if="suggestions.length === 0 && modelValue.length >= minChars"
-          :class="`${base}__empty`"
-          role="presentation"
+        <slot name="clear">&times;</slot>
+      </button>
+
+      <!-- The foot is not a part of the list, which may only hold suggestions. -->
+      <div v-if="showDropdown" :class="{ [`${base}__dropdown`]: hasFoot() }">
+        <ul
+          v-if="!failed"
+          :id="listboxId"
+          :class="hasFoot() ? `${base}__list` : `${base}__dropdown`"
+          role="listbox"
         >
-          {{ noResultsText }}
-        </li>
-        <li
-          v-for="(suggestion, index) in suggestions"
-          v-else
-          :key="suggestion.value"
-          :id="`${inputId}-opt-${index}`"
-          :class="[
-            `${base}__option`,
-            { [`${base}__option--active`]: index === activeIndex },
-          ]"
-          role="option"
-          :aria-selected="index === activeIndex"
-          @mousedown.prevent="handleSelect(suggestion)"
+          <li v-if="loading" :class="`${base}__loading`" role="presentation">
+            {{ loadingText }}
+          </li>
+          <li
+            v-else-if="
+              suggestions.length === 0 && modelValue.length >= minChars
+            "
+            :class="`${base}__empty`"
+            role="presentation"
+          >
+            {{ noResultsText }}
+          </li>
+          <li
+            v-for="(suggestion, index) in suggestions"
+            v-else
+            :key="suggestion.value"
+            :id="`${inputId}-opt-${index}`"
+            :class="[
+              `${base}__option`,
+              { [`${base}__option--active`]: index === activeIndex },
+            ]"
+            role="option"
+            :aria-selected="index === activeIndex"
+            @mousedown.prevent="handleSelect(suggestion)"
+          >
+            <slot name="suggestion" :suggestion="suggestion">
+              <span :class="`${base}__option-label`">
+                <MarkedText :text="suggestion.label" :match="mark" />
+              </span>
+              <span
+                v-if="suggestion.description"
+                :class="`${base}__option-description`"
+              >
+                {{ suggestion.description }}
+              </span>
+            </slot>
+          </li>
+        </ul>
+        <div v-else :class="`${base}__failed`">
+          <span role="alert">{{ failedText }}</span>
+          <GTButton
+            type="button"
+            variant="link"
+            size="sm"
+            @mousedown.prevent
+            @click="retry"
+            @blur="handleBlur"
+          >
+            {{ retryText }}
+          </GTButton>
+        </div>
+        <div
+          v-if="$slots.foot && !failed"
+          :class="`${base}__foot`"
+          role="status"
         >
-          <slot name="suggestion" :suggestion="suggestion">
-            <span :class="`${base}__option-label`">
-              {{ suggestion.label }}
-            </span>
-            <span
-              v-if="suggestion.description"
-              :class="`${base}__option-description`"
-            >
-              {{ suggestion.description }}
-            </span>
-          </slot>
-        </li>
-      </ul>
+          <slot name="foot" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -270,6 +353,86 @@
       box-shadow: tokens.shadow('lg');
       list-style: none;
       padding: tokens.space('xs') 0;
+    }
+
+    // The list scrolls, and what is under it stays in view.
+    &__dropdown:has(> &__list) {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    &__list {
+      flex: 1;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      list-style: none;
+    }
+
+    &__foot,
+    &__failed {
+      padding: tokens.space('sm') tokens.space('md');
+      font-size: tokens.font-size('sm');
+      color: tokens.color('text');
+    }
+
+    &__foot {
+      border-top: 1px solid tokens.color('border-medium');
+    }
+
+    &__foot:empty {
+      display: none;
+    }
+
+    &__failed {
+      display: flex;
+      flex-wrap: wrap;
+      gap: tokens.space('xs') tokens.space('md');
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__input--clearable {
+      padding-inline-end: 2.5rem;
+    }
+
+    &__clear {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: tokens.space('xs');
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      margin-block: auto;
+      padding: 0;
+      font-size: tokens.font-size('lg');
+      line-height: 1;
+      color: tokens.color('text');
+      background: transparent;
+      border: 0;
+      border-radius: tokens.radius('sm');
+      cursor: pointer;
+
+      &:hover {
+        background: tokens.color('surface-alt');
+      }
+
+      &:focus-visible {
+        outline: 2px solid tokens.color('focus-ring');
+        outline-offset: -2px;
+      }
+    }
+
+    // Not by colour, which the active row changes.
+    mark {
+      font-weight: tokens.font-weight('bold');
+      color: inherit;
+      text-decoration: underline;
+      background: none;
     }
 
     &__option {

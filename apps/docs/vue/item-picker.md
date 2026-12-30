@@ -32,48 +32,68 @@ In Nuxt, `GTItemPicker` is auto-imported.
 
 ## Usage
 
-You do the search. `search` is sent with an empty text when the search is opened, so that there is
-something to choose before anything is typed, and then each time the text changes.
+`find` gets what is typed, and answers with what it found. It is called with an empty text when the
+search is opened, so that there is something to choose before anything is typed.
 
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { debounce } from '@grundtone/utils';
 
 const page = ref([]);
-const found = ref([]);
-const loading = ref(false);
-let latest = 0;
 
-const find = debounce(async query => {
-  const mine = ++latest;
-  const answer = await fetch(`/api/pages?q=${encodeURIComponent(query)}`);
-  const pages = await answer.json();
-  if (mine !== latest) return; // a slow answer to an older question
-  found.value = pages.map(({ id, title, path }) => ({
-    value: id,
-    label: title,
-    description: path,
-  }));
-  loading.value = false;
-}, 200);
-
-function search(query) {
-  loading.value = true;
-  find(query);
+async function find(query) {
+  const answer = await fetch(`/api/pages?limit=20&q=${encodeURIComponent(query)}`);
+  if (!answer.ok) throw new Error(answer.statusText);
+  const { pages, total } = await answer.json();
+  return {
+    items: pages.map(({ id, title, path }) => ({
+      value: id,
+      label: title,
+      description: path,
+    })),
+    total,
+  };
 }
 </script>
 
 <template>
-  <GTItemPicker
-    v-model="page"
-    label="Link"
-    search-label="Search pages"
-    :suggestions="found"
-    :loading="loading"
-    @search="search"
-  />
+  <GTItemPicker v-model="page" label="Link" search-label="Search pages" :find="find" />
 </template>
+```
+
+The field does the rest: it waits until the typing pauses, says that it is searching, and drops a slow
+answer to an older question. When `find` throws, it shows `failedText` with a button that tries again.
+Answer with a list alone when it holds everything. With a `total` that is higher than the number of
+items, `moreText` says so under the results.
+
+### One line {#compact}
+
+With `compact` the search box is always there, without a button that opens it. The one that is chosen
+stands in the box, and the cross empties it. Leaving the box without choosing puts the text back.
+`mark-match` marks what was searched for:
+
+```vue
+<GTItemPicker v-model="page" label="Link" compact mark-match :find="find" />
+```
+
+With `multiple` the chosen ones are tags above the box. They cannot be put in order, so leave `compact`
+out when the order matters. The slots `item`, `actions` and `panel` are not used, and `readonly` shows
+the same rows as without `compact`.
+
+### Search on your own {#search}
+
+Without `find`, keep `suggestions` and `loading` up to date yourself. `search` is sent when the search
+is opened, and then each time the text changes, without a pause:
+
+```vue
+<GTItemPicker
+  v-model="page"
+  label="Link"
+  :suggestions="found"
+  :loading="loading"
+  :failed="failed"
+  @search="search"
+/>
 ```
 
 ### The value is always a list {#value}
@@ -116,7 +136,7 @@ field.
 ### What a row shows {#slots}
 
 `item` draws a chosen item, and `suggestion` one row of what the search found. `note` is the line under
-the results. It is read out when it changes, so it suits a message that the search failed, or a count.
+the results, in place of `moreText`. It is read out when it changes, so it suits a count.
 `count` is how many are shown, without those that are chosen already:
 
 ```vue
@@ -132,6 +152,32 @@ the results. It is read out when it changes, so it suits a message that the sear
 ```
 
 Keep links and buttons out of `suggestion`: the row itself is what one chooses.
+
+### Other buttons on a row {#actions}
+
+`remove` draws the cross as something else, such as an icon; the button and its name stay. `actions`
+takes the place of all the buttons on a row, for example with a
+[menu](/vue/overflow-menu). `moveUp` and `moveDown` are missing where the item cannot go. The grip
+stays:
+
+```vue
+<GTItemPicker v-model="lineUp" label="Line-up" multiple :find="find">
+  <template #actions="{ item, change, remove, moveUp, moveDown }">
+    <GTOverflowMenu
+      :aria-label="`Actions for ${item.label}`"
+      :items="[
+        { label: 'Change', value: 'change' },
+        { label: 'Move up', value: 'up', disabled: !moveUp },
+        { label: 'Move down', value: 'down', disabled: !moveDown },
+        { label: 'Remove', value: 'remove', danger: true },
+      ]"
+      @select="({ change, remove, up: moveUp, down: moveDown })[$event.value]?.()"
+    />
+  </template>
+</GTItemPicker>
+```
+
+Offer Move up and Move down in some way: not everyone can drag.
 
 ### Other ways to choose {#panel}
 
@@ -172,6 +218,9 @@ The built-in texts are English. Pass Danish ones as props:
   search-label="Søg"
   no-results-text="Ingen resultater"
   loading-text="Søger…"
+  failed-text="Søgningen mislykkedes"
+  retry-text="Prøv igen"
+  :more-text="(shown, total) => `De første ${shown} af ${total}. Skriv mere for at finde andre.`"
   empty-text="Intet valgt"
   required-label="skal udfyldes"
   :change-label="label => `Skift ${label}`"
@@ -190,10 +239,14 @@ The built-in texts are English. Pass Danish ones as props:
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `modelValue` | `ItemPickerItem[]` | `[]` | What is chosen (v-model), in order; a list with one item without `multiple` |
-| `suggestions` | `ItemPickerItem[]` | `[]` | What the search found |
+| `find` | `(query) => Promise<ItemPickerItem[] \| { items, total }>` | — | Searches for this text; `''` when the search is opened. In place of `suggestions`, `loading` and `failed` |
+| `suggestions` | `ItemPickerItem[]` | `[]` | What the search found, without `find` |
+| `compact` | `boolean` | `false` | One line: the search box is always there, with the chosen one in it, or several as tags above it |
+| `markMatch` | `boolean` | `false` | Marks what was searched for in the results; not with your own `suggestion` |
 | `multiple` | `boolean` | `false` | Several can be chosen, and put in order |
 | `max` | `number` | — | The most that can be chosen, with `multiple` |
 | `loading` | `boolean` | `false` | A search is running |
+| `failed` | `boolean` | `false` | The search failed: says so, with a button that sends `search` again |
 | `label` | `string` | — | Visible label |
 | `helpText` | `string` | — | Help text |
 | `errorText` | `string` | — | Error message for the whole field |
@@ -208,6 +261,9 @@ The built-in texts are English. Pass Danish ones as props:
 | `searchLabel` | `string` | `'Search'` | Accessible name and placeholder of the search box |
 | `noResultsText` | `string` | `'No results'` | Text when the search found nothing |
 | `loadingText` | `string` | `'Searching…'` | Text while a search is running |
+| `failedText` | `string` | `'The search failed'` | Text when the search failed |
+| `retryText` | `string` | `'Try again'` | Button that searches again |
+| `moreText` | `(shown, total) => string` | `'The first 20 of 80. …'` | Under the results when `find` has more |
 | `emptyText` | `string` | `'Nothing chosen'` | Text in a `readonly` field where nothing is chosen |
 | `requiredLabel` | `string` | `'required'` | Read after the label when `required` |
 | `changeLabel` | `(label) => string` | `'Change …'` | Accessible name of a Change button; start it with `changeText` |
@@ -236,6 +292,8 @@ An `ItemPickerItem` has `value`, `label` and, if you like, `description`, `error
 | --- | --- | --- |
 | `item` | `{ item, index }` | What a chosen item shows. Default its label and description |
 | `suggestion` | `{ suggestion }` | One row of what the search found. Default its label and description |
+| `remove` | — | What the cross shows, such as an icon |
+| `actions` | `{ item, index, disabled, change, remove, moveUp, moveDown }` | In place of the buttons on a row |
 | `note` | `{ count }` | Under what the search found; read out when it changes |
 | `panel` | `{ choose, cancel, item }` | In place of the search |
 
@@ -248,4 +306,5 @@ An `ItemPickerItem` has `value`, `label` and, if you like, `description`, `error
 - Escape closes the search and changes nothing. It does not close a modal around the field
 - Focus moves to the search box when it opens, and back to the button that belongs to the item when it
   closes
-- What is chosen, removed and moved is read out
+- With `compact` the label belongs to the search box. Removing a tag moves focus to the next one
+- What is chosen, removed and moved is read out, and so is a search that failed

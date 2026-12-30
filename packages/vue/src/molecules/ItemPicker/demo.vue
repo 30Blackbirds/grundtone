@@ -38,6 +38,16 @@
     items.filter(({ label }) =>
       label.toLowerCase().includes(query.trim().toLowerCase()),
     );
+  /** As a server would: after a moment, and only the first ones. */
+  async function find(query: string) {
+    await new Promise(done => setTimeout(done, 300));
+    if (query === 'error') throw new Error('No answer');
+    const found = matching(artists, query);
+    return { items: found.slice(0, 5), total: found.length };
+  }
+  const headliner = ref(artists.slice(0, 1));
+  const guests = ref(artists.slice(1, 3));
+
   const foundPages = ref(pages);
   const foundArtists = ref(artists);
 </script>
@@ -89,6 +99,28 @@
         :max="4"
         :suggestions="foundArtists"
         @search="foundArtists = matching(artists, $event)"
+      />
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>On one line</h3>
+      <GTItemPicker
+        v-model="headliner"
+        label="Headliner"
+        help-text="Write “error” to see a search that fails."
+        search-label="Search artists"
+        compact
+        mark-match
+        :find="find"
+      />
+      <GTItemPicker
+        v-model="guests"
+        label="Guests"
+        search-label="Search artists"
+        compact
+        mark-match
+        multiple
+        :find="find"
       />
     </section>
 

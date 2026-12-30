@@ -16,6 +16,12 @@ Input with dropdown suggestion list (combobox pattern).
 | `.autocomplete__option-description` | Secondary text |
 | `.autocomplete__empty` | No results message |
 | `.autocomplete__loading` | Loading indicator |
+| `.autocomplete__clear` | Button in the field that empties it; put `.autocomplete__input--clearable` on the input |
+| `.autocomplete__list` | The list, in a `div.autocomplete__dropdown` that holds more than the list |
+| `.autocomplete__foot` | Line under that list, such as how many there are |
+| `.autocomplete__failed` | A message and a button in place of the list, when the search failed |
+
+A `<mark>` in a label underlines what was searched for.
 
 `--gt-autocomplete-bar` sets the width of the bar on the active item (default `--border-width-thick`).
 

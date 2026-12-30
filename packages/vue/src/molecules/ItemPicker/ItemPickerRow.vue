@@ -32,29 +32,31 @@
           </span>
         </slot>
       </div>
-      <div v-if="!readonly" :class="`${base}__buttons`">
-        <GTButton
-          type="button"
-          variant="link"
-          size="sm"
-          data-part="change"
-          :disabled="disabled"
-          :aria-label="changeLabel"
-          :aria-describedby="note ? noteId : undefined"
-          @click="emit('change')"
-        >
-          {{ changeText }}
-        </GTButton>
-        <button
-          type="button"
-          data-part="remove"
-          :class="`${base}__remove`"
-          :disabled="disabled"
-          :aria-label="removeLabel"
-          @click="emit('remove')"
-        >
-          &times;
-        </button>
+      <div v-if="!readonly" :class="`${base}__buttons`" data-part="actions">
+        <slot name="actions">
+          <GTButton
+            type="button"
+            variant="link"
+            size="sm"
+            data-part="change"
+            :disabled="disabled"
+            :aria-label="changeLabel"
+            :aria-describedby="note ? noteId : undefined"
+            @click="emit('change')"
+          >
+            {{ changeText }}
+          </GTButton>
+          <button
+            type="button"
+            data-part="remove"
+            :class="`${base}__remove`"
+            :disabled="disabled"
+            :aria-label="removeLabel"
+            @click="emit('remove')"
+          >
+            <slot name="remove">&times;</slot>
+          </button>
+        </slot>
       </div>
     </div>
     <p

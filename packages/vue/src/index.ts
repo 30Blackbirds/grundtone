@@ -259,6 +259,8 @@ export { GTCopyBox } from './molecules/CopyBox';
 export type { CopyBoxProps } from './molecules/CopyBox';
 export { GTItemPicker } from './molecules/ItemPicker';
 export type {
+  ItemPickerActionsSlotProps,
+  ItemPickerFound,
   ItemPickerItem,
   ItemPickerItemSlotProps,
   ItemPickerPanelSlotProps,

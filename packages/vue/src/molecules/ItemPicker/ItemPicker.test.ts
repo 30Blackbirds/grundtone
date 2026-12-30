@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 import { h, nextTick, ref } from 'vue';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bands, venues } from '../../../../../fixtures/rockfaker';
 import GTItemPicker from './ItemPicker.vue';
-import type { ItemPickerItem } from './types';
+import type { ItemPickerActionsSlotProps, ItemPickerItem } from './types';
 
 const items = [
   ...bands.map(({ name, genre }) => ({ label: name, description: genre })),
@@ -320,5 +320,218 @@ describe('GTItemPicker', () => {
     expect(own.text()).toBe(first.label);
     await own.trigger('click');
     expect(values(p.value.value)).toEqual(['b2']);
+  });
+
+  it('says that the search failed, and tries again', async () => {
+    const p = setup([], { failed: true });
+    await p.click('choose');
+    expect(p.wrapper.find('[role="alert"]').text()).toBe('The search failed');
+    expect(p.options()).toEqual([]);
+
+    p.search.mockClear();
+    const again = p.wrapper
+      .findAll('button')
+      .find(button => button.text() === 'Try again')!;
+    await again.trigger('click');
+    expect(p.search).toHaveBeenCalledOnce();
+  });
+
+  it('gives another menu the same actions', async () => {
+    const p = setup(
+      [first, second],
+      { multiple: true },
+      {
+        actions: (slot: ItemPickerActionsSlotProps) => [
+          h('button', { class: 'up', onClick: slot.moveUp }, 'Up'),
+          h('button', { class: 'gone', onClick: slot.remove }, 'Remove'),
+          h('i', { class: 'can' }, `${!!slot.moveUp} ${!!slot.moveDown}`),
+        ],
+      },
+    );
+    expect(p.wrapper.findAll('.can').map(can => can.text())).toEqual([
+      'false true',
+      'true false',
+    ]);
+    expect(p.wrapper.find('[data-part="remove"]').exists()).toBe(false);
+
+    await p.wrapper.findAll('.up')[1]!.trigger('click');
+    expect(values(p.value.value)).toEqual([second.value, first.value]);
+    expect(p.said()).toContain(second.label);
+
+    await p.wrapper.findAll('.gone')[0]!.trigger('click');
+    expect(values(p.value.value)).toEqual([first.value]);
+  });
+
+  it('shows something else than a cross', () => {
+    const p = setup([first], {}, { remove: () => h('i', { class: 'bin' }) });
+    expect(p.part('remove').find('.bin').exists()).toBe(true);
+    expect(p.part('remove').attributes('aria-label')).toContain(first.label);
+  });
+
+  describe('with find', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    const open = async (find: unknown, props = {}) => {
+      const p = setup([], { find, suggestions: undefined, ...props });
+      await p.click('choose');
+      await vi.advanceTimersByTimeAsync(0);
+      const type = (text: string) =>
+        p.wrapper.find('[role="combobox"]').setValue(text);
+      return { ...p, type };
+    };
+
+    it('asks at once when opened, and then when the typing pauses', async () => {
+      const find = vi.fn(async () => [first]);
+      const p = await open(find);
+      expect(find.mock.calls).toEqual([['']]);
+      expect(p.options()).toHaveLength(1);
+
+      await p.type('a');
+      await p.type('ab');
+      expect(find).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(200);
+      expect(find.mock.calls.slice(1)).toEqual([['ab']]);
+    });
+
+    it('drops the late answer to an older question', async () => {
+      const answers: Record<string, (found: ItemPickerItem[]) => void> = {};
+      const find = (query: string) =>
+        query
+          ? new Promise<ItemPickerItem[]>(done => (answers[query] = done))
+          : Promise.resolve([]);
+      const p = await open(find);
+      await p.type('old');
+      await vi.advanceTimersByTimeAsync(200);
+      await p.type('new');
+      await vi.advanceTimersByTimeAsync(200);
+      answers.new!([second]);
+      await vi.advanceTimersByTimeAsync(0);
+      answers.old!([first]);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(p.options().join()).toContain(second.label);
+      expect(p.options().join()).not.toContain(first.label);
+    });
+
+    it('says when there are more', async () => {
+      const p = await open(async () => ({ items: [first, second], total: 80 }));
+      expect(p.wrapper.text()).toContain(
+        'The first 2 of 80. Write more to find others.',
+      );
+    });
+
+    it('recovers from an error', async () => {
+      const find = vi
+        .fn()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValue([first]);
+      const p = await open(find);
+      expect(p.wrapper.find('[role="alert"]').text()).toBe('The search failed');
+      await p.wrapper
+        .findAll('button')
+        .find(button => button.text() === 'Try again')!
+        .trigger('click');
+      await vi.advanceTimersByTimeAsync(0);
+      expect(p.wrapper.find('[role="alert"]').exists()).toBe(false);
+      expect(p.options()).toHaveLength(1);
+    });
+  });
+
+  describe('compact', () => {
+    const box = (p: ReturnType<typeof setup>) =>
+      p.wrapper.find<HTMLInputElement>('[role="combobox"]');
+    const openBox = async (p: ReturnType<typeof setup>) => {
+      box(p).element.focus();
+      await nextTick();
+      await nextTick();
+    };
+
+    it('has its search box from the start, named by the label', () => {
+      const p = setup([], { compact: true });
+      expect(p.part('choose')).toBeUndefined();
+      expect(p.wrapper.find('label').attributes('for')).toBe(box(p).element.id);
+      expect(p.search).not.toHaveBeenCalled();
+    });
+
+    it('keeps the one chosen in the box, and empties it with the cross', async () => {
+      const p = setup([], { compact: true });
+      await openBox(p);
+      await p.key('Enter');
+      expect(p.value.value).toHaveLength(1);
+      expect(box(p).element.value).toBe(p.value.value[0]!.label);
+
+      await p.wrapper
+        .find(`[aria-label="Remove ${p.value.value[0]!.label}"]`)
+        .trigger('click');
+      await nextTick();
+      expect(p.value.value).toEqual([]);
+      expect(box(p).element.value).toBe('');
+    });
+
+    it('puts the chosen one back when the typing led to nothing', async () => {
+      const p = setup([first], { compact: true });
+      await openBox(p);
+      await box(p).setValue('zzz');
+      expect(box(p).element.value).toBe('zzz');
+      await p.key('Escape');
+      expect(box(p).element.value).toBe(first.label);
+      expect(values(p.value.value)).toEqual([first.value]);
+      expect(p.escaped).not.toHaveBeenCalled();
+    });
+
+    it('shows several as tags, until there is no more room', async () => {
+      const p = setup([first], { compact: true, multiple: true, max: 2 });
+      await openBox(p);
+      await p.key('Enter');
+      expect(p.value.value).toHaveLength(2);
+      expect(box(p).exists()).toBe(false);
+
+      await p.wrapper
+        .find(`[aria-label="Remove ${first.label}"]`)
+        .trigger('click');
+      await nextTick();
+      await nextTick();
+      expect(p.value.value).toHaveLength(1);
+      expect(box(p).exists()).toBe(true);
+      expect(p.focused().getAttribute('aria-label')).toBe(
+        `Remove ${p.value.value[0]!.label}`,
+      );
+      expect(p.wrapper.find('[role="listbox"]').exists()).toBe(false);
+    });
+
+    it('marks what was typed', async () => {
+      const p = setup([], { compact: true, markMatch: true });
+      await openBox(p);
+      expect(p.wrapper.find('mark').exists()).toBe(false);
+      const typed = first.label.slice(0, 3);
+      await box(p).setValue(typed.toUpperCase());
+      await nextTick();
+      expect(p.wrapper.find('mark').text()).toBe(typed);
+    });
+
+    it('ties what is wrong with the chosen one to the box', () => {
+      const p = setup([{ ...first, errorText: 'It is gone.' }], {
+        compact: true,
+      });
+      expect(box(p).attributes('aria-invalid')).toBe('true');
+      const ids = box(p).attributes('aria-describedby')!.split(' ');
+      expect(
+        ids.map(id => document.getElementById(id)?.textContent).join(' '),
+      ).toContain('It is gone.');
+    });
+
+    it('sends the values with a form, and is plain rows when read-only', async () => {
+      const p = setup([first], { compact: true, name: 'band' });
+      expect(
+        p.wrapper.find<HTMLInputElement>('input[name="band"]').element.value,
+      ).toBe(first.value);
+      const readonly = setup([first], { compact: true, readonly: true });
+      expect(box(readonly).exists()).toBe(false);
+      expect(readonly.wrapper.text()).toContain(first.label);
+    });
   });
 });
