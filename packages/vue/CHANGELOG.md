@@ -1,5 +1,23 @@
 # @grundtone/vue
 
+## 3.35.2 - 2026-12-30
+
+### Patch Changes
+
+- [#576](https://github.com/30Blackbirds/grundtone/pull/576)
+  [`2513ed1`](https://github.com/30Blackbirds/grundtone/commit/2513ed1a289a255d5cf8eb09a07043dc5c32362e)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTFileUpload` with `uploads` no longer shows
+  a chosen file twice. `uploads` replaces its own file list, and `change` carries only the files
+  just chosen, so an app that uploads them on `change` does not send the earlier ones again. Without
+  `uploads`, `change` still carries every listed file.
+  - `GTFileUpload` no longer emits `change` when every chosen file was refused for its size.
+  - The title of `GTDetails`, "show all" in `GTAccordion` and the `link` button keep their colour on
+    hover and show it with the underline. They turned to `primary-dark`, which is too dark to read
+    in some dark themes. The same goes for `.details__summary` and `.accordion__toggle-all`.
+- Updated dependencies
+  [[`2513ed1`](https://github.com/30Blackbirds/grundtone/commit/2513ed1a289a255d5cf8eb09a07043dc5c32362e)]:
+  - @grundtone/design-system@3.35.2
+
 ## 3.35.1 - 2026-12-29
 
 ### Patch Changes
