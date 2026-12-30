@@ -45,6 +45,25 @@ In Nuxt, `GTFileUpload` is auto-imported.
 />
 ```
 
+### Only a button
+
+With `compact` there is a button in place of the drop zone, for a form where one picture is a small
+part. The label, the help text, the error, the file list and `uploads` are the same.
+
+```vue
+<GTFileUpload
+  compact
+  label="Logo"
+  help-text="PNG or SVG, at most 2 MB"
+  button-text="Choose picture"
+  accept="image/png,image/svg+xml"
+  :max-size="2 * 1024 * 1024"
+/>
+```
+
+The size limit and the accepted types are not written next to the button, so say them in `help-text`. A
+screen reader hears the label and the text of the button: "Logo Choose picture".
+
 ### Upload progress
 
 Pass the uploads your code is running as `uploads`. Each gets a row with a progress bar, a done
@@ -125,6 +144,8 @@ The built-in texts are English. Pass Danish ones as props:
 | `removeFileLabel` | `(fileName) => string` | `'Remove …'` | Accessible name of a file's remove button |
 | `dropText` | `string` | `'Drag files here or'` | Drop zone text before the browse action |
 | `browseText` | `string` | `'click to browse'` | Emphasised browse action text after `dropText` |
+| `compact` | `boolean` | `false` | A button in place of the drop zone |
+| `buttonText` | `string` | `'Choose file'` | Text of the button with `compact` |
 | `locale` | `string` | `'en'` | Locale for the formatted file sizes |
 | `maxSizeLabel` | `(size) => string` | `'Max …'` | Size limit line; receives the formatted size |
 | `acceptLabel` | `(accept) => string` | `'PNG, JPEG'`, `'Images'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Images` |

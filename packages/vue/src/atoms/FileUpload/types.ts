@@ -44,6 +44,13 @@ export interface FileUploadProps {
   browseText?: string;
   /** BCP 47 locale for the formatted file sizes. Default 'en' */
   locale?: string;
+  /**
+   * A button in place of the drop zone. The size limit and the accepted types are
+   * not written next to it: put them in `helpText`.
+   */
+  compact?: boolean;
+  /** Text of the button with `compact`. Default 'Choose file' */
+  buttonText?: string;
   /** Size limit line in the drop zone; receives the formatted size, e.g. "5 MB". Default 'Max {size}' */
   maxSizeLabel?: (size: string) => string;
   /** Accepted types line in the drop zone; receives `accept`. Default `formatAccept`, e.g. "PNG, JPEG"; wildcards read 'Images', 'Video', 'Audio', 'Text', 'All files' */

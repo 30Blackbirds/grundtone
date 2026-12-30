@@ -64,6 +64,21 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Only a button</h3>
+      <div class="gt-demo__stack">
+        <GTFileUpload
+          compact
+          label="Logo"
+          help-text="PNG or SVG, at most 2 MB"
+          button-text="Choose picture"
+          accept="image/png,image/svg+xml"
+          :max-size="2 * 1024 * 1024"
+          @error="onError"
+        />
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Upload progress</h3>
       <div class="gt-demo__stack">
         <GTFileUpload

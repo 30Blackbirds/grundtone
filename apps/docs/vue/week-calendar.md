@@ -2,8 +2,9 @@
 
 A day, week and month calendar for bookings. Events are placed by their time in a chosen time zone,
 overlapping events sit side by side, and a booking's state is shown by its look and named in its
-accessible name. Empty slots can be picked by mouse or keyboard. In a narrow container the day and
-week views turn sideways: days become rows and the hours run across, scrolling inside the calendar.
+accessible name. Empty slots can be picked by mouse or keyboard. In a narrow container the week
+view turns sideways: days become rows and the hours run across, scrolling inside the calendar. The day view
+keeps its hours downwards and fits the width, so it is the better one to open on a phone.
 
 ---
 
@@ -81,6 +82,26 @@ one you leave out keeps its English default:
 
 The default heading then reads `Uge 51 · 14.–20. dec.`.
 
+### On a phone
+
+Open the day view where there is little room, and leave the switch to the other views:
+
+```vue
+<script setup>
+  import { onMounted, ref } from 'vue';
+
+  const view = ref('week');
+  // After mount, so server and client render the same markup.
+  onMounted(() => {
+    if (matchMedia('(max-width: 40rem)').matches) view.value = 'day';
+  });
+</script>
+
+<template>
+  <GTWeekCalendar v-model:view="view" :events="events" />
+</template>
+```
+
 ### Custom event content
 
 ```vue
@@ -120,7 +141,7 @@ stripes stay, so the state still shows.
 ```
 
 Colour is never the only sign: not everyone can tell the colours apart, and a screen reader does not say
-them. Name the place in `tag` or `title` too. The month view and narrow layouts do not show the tag, so
+them. Name the place in `tag` or `title` too. The month view and the narrow week view do not show the tag, so
 use the title there.
 
 ## Props
@@ -203,7 +224,7 @@ The same tokens colour the chips in the month view. An event's own `color` wins 
 - The day and week views are an ARIA grid: days are column headers, hours row headers and each slot
   a cell. One cell is in the tab order; the arrow keys move between days and slots, Home and End go
   to the first and last day, Ctrl+Home and Ctrl+End to the first and last slot. In the narrow,
-  sideways layout Left and Right move through time and Up and Down between days, as they look.
+  sideways week view Left and Right move through time and Up and Down between days, as they look.
 - A cell is named by its content: day and hour, then the day marker and the events that start in it.
 - Events are buttons in the cell they start in. Their name holds the visible text and the state. A hidden list repeats
   each day's bookings, or its day marker, so a screen reader can read a day straight through.

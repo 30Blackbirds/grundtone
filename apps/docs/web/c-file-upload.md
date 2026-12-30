@@ -34,6 +34,8 @@ Use only when file upload is strictly necessary for your solution. Clearly state
 | `.file-upload__text` | "Drag files here" text |
 | `.file-upload__hint` | Format/size hint |
 | `.file-upload__input` | Hidden file input |
+| `.file-upload__button` | On a `.btn`, in place of the drop zone; `--error` and `--disabled` |
+| `.file-upload__button-input` | The file input over that button |
 | `.file-upload__files` | File list |
 | `.file-upload__file` | Single file row |
 | `.file-upload__filename` | File name (truncated) |
@@ -42,6 +44,26 @@ Use only when file upload is strictly necessary for your solution. Clearly state
 | `.file-upload__upload` | Upload row; `--error` when it failed |
 | `.file-upload__upload-error-row` | Error text and retry button |
 | `.file-upload__retry` | Retry button. Leave it out when a retry cannot help |
+
+---
+
+## Only a button
+
+A button in place of the drop zone. The input lies unseen over it, so it is the browser's own control
+that is clicked and focused. Name it with the label and the text on the button:
+
+```html
+<label for="logo" id="logo-label" class="input-label">Logo</label>
+<span class="btn btn--outlined btn--md file-upload__button">
+  <span id="logo-button">Choose picture</span>
+  <input
+    type="file"
+    id="logo"
+    class="file-upload__button-input"
+    aria-labelledby="logo-label logo-button"
+  />
+</span>
+```
 
 ---
 
