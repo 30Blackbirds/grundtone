@@ -1,3 +1,4 @@
+import { h, nextTick, ref } from 'vue';
 import { describe, it, expect, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import Tabs from './Tabs.vue';
@@ -176,10 +177,36 @@ describe('Tabs', () => {
     );
   });
 
-  it('tabs have aria-controls', () => {
-    const wrapper = mountTabs();
-    const tab = wrapper.find(`[role="tab"]`);
-    expect(tab.attributes('aria-controls')).toBe('panel-one');
+  it('points at the panel of a tab, and at nothing without one', async () => {
+    const show = ref(true);
+    const wrapper = mount({
+      setup: () => () =>
+        h(
+          Tabs,
+          { tabs },
+          () => show.value && h(TabPanel, { id: 'one' }, () => 'One'),
+        ),
+    });
+    const controls = () =>
+      wrapper
+        .findAll('[role="tab"]')
+        .map(tab => tab.attributes('aria-controls'));
+    await nextTick();
+    expect(controls().slice(0, 2)).toEqual(['panel-one', undefined]);
+
+    show.value = false;
+    await nextTick();
+    expect(controls()[0]).toBeUndefined();
+  });
+
+  it('is small and wraps only when asked to', () => {
+    const plain = mount(Tabs, { props: { tabs } }).classes();
+    expect(plain).not.toContain('gt-tabs--sm');
+    expect(plain).not.toContain('gt-tabs--wrap');
+    const small = mount(Tabs, { props: { tabs, size: 'sm', wrap: true } });
+    expect(small.classes()).toEqual(
+      expect.arrayContaining(['gt-tabs--sm', 'gt-tabs--wrap']),
+    );
   });
 
   it('active tab has tabindex=0, others -1', () => {

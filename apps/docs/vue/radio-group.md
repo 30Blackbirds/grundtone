@@ -128,8 +128,9 @@ Show extra fields when a specific option is selected:
 ## Accessibility
 
 - Native `<input type="radio">` (visually hidden) with custom indicator
-- `role="radiogroup"` on the list container
-- `<fieldset>` + `<legend>` for group labeling
+- `<fieldset role="radiogroup">` with the label as its name, and `aria-required` when `required`
+- When the label stands somewhere else, leave `label` out and point at it with `aria-labelledby`, or use
+  `aria-label`
 - Arrow key navigation (native browser behavior)
 - Label click selects the option
 - Focus ring on keyboard navigation

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
+import { bands } from '../../../../../fixtures/rockfaker';
 import RadioGroup from './RadioGroup.vue';
 
 const options = [
@@ -13,13 +14,29 @@ function mountRadio(props = {}) {
 }
 
 describe('RadioGroup', () => {
-  it('never puts aria-required on the fieldset (not allowed there)', () => {
+  it('is one radiogroup, that says when a choice is required', () => {
     for (const required of [true, false]) {
-      const wrapper = mountRadio({ required });
-      expect(wrapper.find('fieldset').attributes('aria-required')).toBe(
-        undefined,
+      const groups = mountRadio({ required }).findAll('[role="radiogroup"]');
+      expect(groups).toHaveLength(1);
+      expect(groups[0]!.element.tagName).toBe('FIELDSET');
+      expect(groups[0]!.attributes('aria-required')).toBe(
+        required ? 'true' : undefined,
       );
     }
+  });
+
+  it('has the label as its name, or what the consumer points at', () => {
+    const labelled = mountRadio({ label: bands[0]!.name });
+    const id = labelled.find('fieldset').attributes('aria-labelledby');
+    expect(labelled.find(`[id="${id}"]`).text()).toBe(bands[0]!.name);
+
+    const outside = mount(RadioGroup, {
+      props: { options },
+      attrs: { 'aria-labelledby': 'outside' },
+    });
+    expect(
+      outside.find('[role="radiogroup"]').attributes('aria-labelledby'),
+    ).toBe('outside');
   });
 
   it('expresses required with the required attribute on the radio inputs', () => {

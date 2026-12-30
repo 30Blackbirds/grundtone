@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { bands } from '../../../../../fixtures/rockfaker';
 import Input from './Input.vue';
@@ -347,6 +347,36 @@ describe('Input — character count', () => {
     expect(wrapper.find('.gt-input-count').text()).toMatch(
       new RegExp(`^${text}.* ${max}$`),
     );
+  });
+
+  it('counts an emoji as one character', () => {
+    const wrapper = mount(Input, {
+      props: { maxChars: 3, modelValue: '🎸🎸' },
+    });
+    expect(wrapper.find('.gt-input-count').text()).toBe(
+      '1 character remaining',
+    );
+    expect(wrapper.find('.gt-input-count--over').exists()).toBe(false);
+  });
+
+  it('is read out when the typing pauses, not at every key', async () => {
+    vi.useFakeTimers();
+    try {
+      const wrapper = mount(Input, { props: { maxChars: 40 } });
+      const spoken = () => wrapper.find('[role="status"]').text();
+      for (const modelValue of ['a', 'ab', 'abc']) {
+        await wrapper.setProps({ modelValue });
+        await vi.advanceTimersByTimeAsync(900);
+        expect(spoken()).toBe('40 characters remaining');
+      }
+      await vi.advanceTimersByTimeAsync(100);
+      expect(spoken()).toBe('37 characters remaining');
+      expect(wrapper.find('.gt-input-count').attributes('aria-hidden')).toBe(
+        'true',
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('has no counter without maxChars, and does not stop the typing', () => {

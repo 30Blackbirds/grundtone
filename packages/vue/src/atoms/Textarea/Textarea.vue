@@ -10,6 +10,7 @@
   import { visibleEdges } from '../../composables/visibleEdges';
   import type { AutocompleteSuggestion } from '../Autocomplete/types';
   import type { TextareaProps } from './types';
+  import CharCount from '../Input/CharCount.vue';
   import { FieldMessage, fieldMessageId } from '../Input/FieldMessage';
   import { RequiredMark } from '../Input/RequiredMark';
 
@@ -308,13 +309,12 @@
     </div>
 
     <!-- Character count -->
-    <p
+    <CharCount
       v-if="countText !== undefined"
-      :class="[`${ta}-count`, { [`${ta}-count--over`]: isOverLimit }]"
-      aria-live="polite"
-    >
-      {{ countText }}
-    </p>
+      :text="countText"
+      :over="isOverLimit"
+      :base="ta"
+    />
   </div>
 </template>
 

@@ -383,6 +383,7 @@ export type {
   TabsBeforeChange,
   TabsVariant,
   TabsOrientation,
+  TabsSize,
   TabItem,
   TabPanelProps,
 } from './molecules/Tabs';

@@ -13,11 +13,11 @@ Radio buttons let the user select one option from a visible list. Uses native `<
 ## Usage
 
 ```html
-<fieldset class="choice-group">
+<fieldset class="choice-group" role="radiogroup">
   <legend class="choice-group__legend">Sagen handler om</legend>
   <p class="choice-group__hint">Vælg den kategori der passer bedst</p>
 
-  <div class="choice-group__list" role="radiogroup">
+  <div class="choice-group__list">
     <label class="choice choice--radio" for="r1">
       <input id="r1" class="choice__input" type="radio" name="subject" value="insurance" />
       <span class="choice__indicator" aria-hidden="true"></span>
@@ -60,8 +60,8 @@ Radio buttons let the user select one option from a visible list. Uses native `<
 ## Accessibility
 
 - Native `<input type="radio">` provides keyboard navigation (arrow keys)
-- `<fieldset>` + `<legend>` for group labeling
-- `role="radiogroup"` on the list
+- `<fieldset role="radiogroup">` + `<legend>` for group labeling. Add `aria-required="true"` when a choice
+  is required
 - Focus visible on indicator via `:focus-visible` on input
 - Label click selects option (native `<label for>`)
 - [In browser tests](/web/c-checkbox#in-browser-tests)

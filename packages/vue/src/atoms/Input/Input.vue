@@ -8,6 +8,7 @@
   } from '../../composables/useCharCount';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { InputProps } from './types';
+  import CharCount from './CharCount.vue';
   import { FieldMessage, fieldMessageId } from './FieldMessage';
   import { RequiredMark } from './RequiredMark';
 
@@ -143,13 +144,12 @@
     <input v-else v-bind="control()" />
 
     <!-- Character count -->
-    <p
+    <CharCount
       v-if="countText !== undefined"
-      :class="[`${base}-count`, { [`${base}-count--over`]: isOverLimit }]"
-      aria-live="polite"
-    >
-      {{ countText }}
-    </p>
+      :text="countText"
+      :over="isOverLimit"
+      :base="base"
+    />
   </div>
 </template>
 
