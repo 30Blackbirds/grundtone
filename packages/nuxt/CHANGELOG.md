@@ -1,5 +1,16 @@
 # @grundtone/nuxt
 
+## 3.38.0 - 2026-12-30
+
+### Patch Changes
+
+- Updated dependencies
+  [[`41fed59`](https://github.com/30Blackbirds/grundtone/commit/41fed59a440094d2a066d472b5c51fe4b058d26b)]:
+  - @grundtone/vue@3.38.0
+  - @grundtone/utils@3.38.0
+  - @grundtone/icons@3.38.0
+  - @grundtone/design-system@3.38.0
+
 ## 3.37.0 - 2026-12-30
 
 ### Minor Changes
