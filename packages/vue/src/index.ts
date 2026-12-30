@@ -364,6 +364,8 @@ export type {
   SortableReorderDetail,
   SortableSlotProps,
 } from './molecules/SortableList';
+export { GTSplitButton } from './molecules/SplitButton';
+export type { SplitButtonProps } from './molecules/SplitButton';
 export { GTOverflowMenu } from './molecules/OverflowMenu';
 export type {
   OverflowMenuProps,

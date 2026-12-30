@@ -44,6 +44,7 @@ import CheckboxDemo from '../../../../packages/vue/src/atoms/Checkbox/demo.vue';
 import CheckboxGroupDemo from '../../../../packages/vue/src/molecules/CheckboxGroup/demo.vue';
 import ModalDemo from '../../../../packages/vue/src/molecules/Modal/demo.vue';
 import OverflowMenuDemo from '../../../../packages/vue/src/molecules/OverflowMenu/demo.vue';
+import SplitButtonDemo from '../../../../packages/vue/src/molecules/SplitButton/demo.vue';
 import RadioGroupDemo from '../../../../packages/vue/src/molecules/RadioGroup/demo.vue';
 import SearchFieldDemo from '../../../../packages/vue/src/molecules/SearchField/demo.vue';
 import StepperDemo from '../../../../packages/vue/src/molecules/Stepper/demo.vue';
@@ -148,6 +149,7 @@ export default {
     app.component('CheckboxGroupDemo', CheckboxGroupDemo);
     app.component('ModalDemo', ModalDemo);
     app.component('OverflowMenuDemo', OverflowMenuDemo);
+    app.component('SplitButtonDemo', SplitButtonDemo);
     app.component('RadioGroupDemo', RadioGroupDemo);
     app.component('SummaryListDemo', SummaryListDemo);
     app.component('TableDemo', TableDemo);

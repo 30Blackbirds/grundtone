@@ -79,6 +79,7 @@ export const componentGroups: ComponentGroup[] = [
       ['overflow-menu', 'Overflow Menu'],
       ['pagination', 'Pagination'],
       ['skip-link', 'Skip Link'],
+      ['split-button', 'Split Button'],
       ['stepper', 'Stepper'],
       ['tabs', 'Tabs'],
     ],

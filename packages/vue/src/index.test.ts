@@ -54,6 +54,7 @@ describe('package entry', () => {
     'GTSkeleton',
     'GTStatusLamp',
     'GTSplitPane',
+    'GTSplitButton',
     'GTTreeView',
     'GTSortableList',
     'GTCopyButton',

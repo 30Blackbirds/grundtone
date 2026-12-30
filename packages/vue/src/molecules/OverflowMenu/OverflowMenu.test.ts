@@ -732,4 +732,22 @@ describe('OverflowMenu checkable items', () => {
     await wrapper.find('.gt-overflow-menu__trigger').trigger('click');
     expect(wrapper.find('.gt-overflow-menu__checkmark').exists()).toBe(false);
   });
+
+  it('closes when it is disabled, and stays closed after', async () => {
+    const wrapper = mountMenu();
+    const trigger = wrapper.find('button');
+    await trigger.trigger('click');
+    await wrapper.setProps({ disabled: true });
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false);
+    expect(trigger.attributes('disabled')).toBeDefined();
+    expect(wrapper.emitted('update:open')).toEqual([[true], [false]]);
+
+    await wrapper.setProps({ disabled: false });
+    expect(wrapper.find('[role="menu"]').exists()).toBe(false);
+  });
+
+  it('gives the trigger another look', () => {
+    const wrapper = mountMenu({ triggerClass: 'gt-btn gt-btn--sm' });
+    expect(wrapper.find('button').classes()).toEqual(['gt-btn', 'gt-btn--sm']);
+  });
 });
