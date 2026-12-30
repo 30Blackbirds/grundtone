@@ -130,6 +130,35 @@ point at. Show the content yourself from `v-model`.
 </template>
 ```
 
+### Icons alone {#icon-only}
+
+`icon-only` hides the labels, for a narrow rail of tools. The label is still the accessible name, and a
+tooltip shows it on hover and on focus. A tab without an icon keeps its text.
+
+`list-position="end"` puts a vertical list on the other side of the panel. The tooltips open toward the
+panel.
+
+```vue
+<GTTabs
+  icon-only
+  orientation="vertical"
+  list-position="end"
+  aria-label="Tools"
+  :tabs="[
+    { id: 'edit', label: 'Edit', icon: 'pencil' },
+    { id: 'history', label: 'History', icon: 'history' },
+    { id: 'files', label: 'Files', icon: 'files' },
+  ]"
+>
+  <GTTabPanel id="edit">…</GTTabPanel>
+  <GTTabPanel id="history">…</GTTabPanel>
+  <GTTabPanel id="files">…</GTTabPanel>
+</GTTabs>
+```
+
+- A touch screen has no hovering. Use icons alone only where people know them, or have a label elsewhere
+- The list does not scroll, because that would cut the tooltips. A horizontal one wraps
+
 ### Vertical
 
 `orientation="vertical"` puts the tabs to the left of the panel. The list takes at most 40 % of the
@@ -249,6 +278,8 @@ stays selected, keeps its panel and nothing is emitted.
 | `orientation`  | `'horizontal' \| 'vertical'`                                | `'horizontal'` | `vertical` puts the list left of the panel                    |
 | `size` | `'sm' \| 'md'` | `'md'` | `sm` for tight places |
 | `wrap` | `boolean` | `false` | Tabs that do not fit go to the next line; not when vertical |
+| `iconOnly` | `boolean` | `false` | [Icons alone](#icon-only), with the label as a tooltip |
+| `listPosition` | `'start' \| 'end'` | `'start'` | Side of the panel the list is on when vertical |
 | `ariaLabel`    | `string`                                                    | `'Tabs'`       | Accessible label for tab list                                 |
 | `beforeChange` | `(to, from) => boolean \| void \| Promise<boolean \| void>` | —              | [Asked before the tab changes](#before-change); `false` stays |
 
@@ -290,7 +321,7 @@ stays selected, keeps its panel and nothing is emitted.
   `aria-orientation="vertical"`), Home/End jumps to first/last, Enter/Space activates
 - Active tab has `tabindex="0"`, inactive tabs have `tabindex="-1"` (roving tabindex)
 - No disabled tabs — all tabs are always visible and active
-- Icons must always be paired with text labels
+- Icons are decoration beside the label. With `icon-only` the label is still in the tab, for screen readers
 
 ---
 
@@ -305,6 +336,8 @@ stays selected, keeps its panel and nothing is emitted.
 | `.gt-tabs--vertical`    | Vertical orientation                           |
 | `.gt-tabs--sm` | Small tabs |
 | `.gt-tabs--wrap` | Tabs that go to the next line |
+| `.gt-tabs--icon-only` | Icons without a visible label |
+| `.gt-tabs--list-end` | Vertical, with the list after the panel |
 | `.gt-tabs__list`        | Tab button row, a column when vertical         |
 | `.gt-tabs__tab`         | Single tab button                              |
 | `.gt-tabs__tab--active` | Active tab                                     |

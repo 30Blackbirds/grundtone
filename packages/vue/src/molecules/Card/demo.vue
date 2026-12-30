@@ -89,7 +89,7 @@
     <section class="gt-demo__section">
       <h3>Window</h3>
       <div class="max-w-sm">
-        <GTCard variant="window" title="System settings">
+        <GTCard variant="window" title="System settings" title-note="saved">
           <p>
             A title bar, a solid border and a hard offset shadow. Every part
             comes from theme tokens.

@@ -101,6 +101,22 @@ The default labels are "Day", "Month" and "Year". Override them for other langua
 
 Each field is as wide as its digits (`2ch`, `2ch` and `4ch`) plus the padding and border of the chosen size, so it has the same height as `GTInput` of that size. The widths follow the font size. When the fields do not fit side by side, as in a narrow grid column, they wrap to the next line instead of overflowing. The `width` of the input class does not apply to these fields.
 
+### Beside another field {#beside}
+
+Fields have no margin of their own. Put them in a flex row with a gap from the spacing tokens, and let the
+row wrap. `align-items: flex-end` keeps the boxes on one line. A help text and an error stand above the box,
+so it also works when only one field has them. The last demo above shows it:
+
+```vue
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-lg)">
+  <GTDateInput v-model="date" label="Date" />
+  <GTInput v-model="venue" label="Venue" style="flex: 1; min-width: 12rem" />
+</div>
+```
+
+The gap has to be clearly wider than the one between day, month and year, or the next field looks like a
+part of the date.
+
 ## Danish texts
 
 The built-in texts are English. Pass Danish ones as props:

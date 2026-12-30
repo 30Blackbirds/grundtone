@@ -442,4 +442,62 @@ describe('TabPanel', () => {
     await wrapper.findAll(`[role="tab"]`)[1].trigger('click');
     expect(wrapper.find(`[role="tabpanel"]`).text()).toContain('Second');
   });
+
+  describe('icons alone', () => {
+    const tabs = [
+      { id: 'edit', label: 'Edit', icon: 'pencil' },
+      { id: 'log', label: 'History', icon: 'history' },
+      { id: 'plain', label: 'No icon' },
+    ];
+    const setup = (props = {}) =>
+      mount(Tabs, { props: { tabs, iconOnly: true, ...props } });
+
+    it('keeps the label as the name, and shows it as a tooltip', async () => {
+      const wrapper = setup();
+      const [first, , plain] = wrapper.findAll('[role="tab"]');
+      expect(first!.text()).toBe('Edit');
+      expect(first!.find('.gt-tabs__label').classes()).toContain('sr-only');
+      expect(plain!.find('.gt-tabs__label').classes()).not.toContain('sr-only');
+
+      await first!.trigger('focusin');
+      const tooltip = wrapper.find('.gt-tooltip');
+      expect(tooltip.text()).toBe('Edit');
+      // A tablist holds tabs only, and the name is read already.
+      expect(tooltip.attributes('role')).toBeUndefined();
+      expect(tooltip.attributes('aria-hidden')).toBe('true');
+    });
+
+    it.each([
+      [{}, 'top'],
+      [{ orientation: 'vertical' }, 'right'],
+      [{ orientation: 'vertical', listPosition: 'end' }, 'left'],
+    ])('with %o the tooltip is on the %s', (props, side) => {
+      const tooltip = setup(props).findComponent({ name: 'Tooltip' });
+      expect(tooltip.props('position')).toBe(side);
+    });
+
+    it('chooses a tab with a click and with the arrow keys', async () => {
+      const wrapper = setup();
+      const tabButtons = wrapper.findAll('[role="tab"]');
+      await tabButtons[1]!.trigger('click');
+      await tabButtons[1]!.trigger('keydown', { key: 'ArrowLeft' });
+      expect(wrapper.emitted('update:modelValue')).toEqual([['log'], ['edit']]);
+    });
+  });
+
+  it('puts no element around a tab with a visible label', () => {
+    const wrapper = mount(Tabs, {
+      props: { tabs: [{ id: 'a', label: 'A', icon: 'home' }] },
+    });
+    expect(wrapper.find('[role="tablist"] > [role="tab"]').exists()).toBe(true);
+  });
+
+  it('moves the list to the end only when vertical', async () => {
+    const wrapper = mount(Tabs, {
+      props: { tabs: [{ id: 'a', label: 'A' }], listPosition: 'end' },
+    });
+    expect(wrapper.classes()).not.toContain('gt-tabs--list-end');
+    await wrapper.setProps({ orientation: 'vertical' });
+    expect(wrapper.classes()).toContain('gt-tabs--list-end');
+  });
 });

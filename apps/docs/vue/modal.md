@@ -167,6 +167,8 @@ after the close button:
 </GTModal>
 ```
 
+When your own code has moved focus to something in the dialog by then, it stays there.
+
 ### Transitions
 
 ```vue

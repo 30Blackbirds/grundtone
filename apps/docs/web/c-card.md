@@ -44,6 +44,8 @@ Cards must always have a **title** and **body text**. They can also contain:
 | `.card--flat` | Flat variant — no background, no border |
 | `.card--window` | Window variant — title bar, solid border, hard offset shadow |
 | `.card__titlebar` | Window title bar holding the title heading and controls |
+| `.card__title-group` | Around the title and a note after it |
+| `.card__title-note` | Quiet text after the title in the title bar |
 | `.card__titlebar-actions` | Controls in the window title bar (e.g. a close button) |
 | `.card__close` | Close button in the window title bar |
 | `.card__close--box` | Close button drawn as an empty square box |

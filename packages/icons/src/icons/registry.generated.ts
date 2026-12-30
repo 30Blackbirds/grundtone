@@ -78,6 +78,11 @@ export const iconRegistry = {
     viewBox: '0 0 24 24',
     category: 'action',
   },
+  files: {
+    body: '<path d="M15 2h-5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7z"/> <polyline points="15 2 15 7 20 7"/> <path d="M4 7v12a3 3 0 0 0 3 3h9"/>',
+    viewBox: '0 0 24 24',
+    category: 'action',
+  },
   filter: {
     body: '<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>',
     viewBox: '0 0 24 24',

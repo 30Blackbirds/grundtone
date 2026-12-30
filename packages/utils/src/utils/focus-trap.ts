@@ -12,6 +12,8 @@ export interface FocusTrapOptions {
    * container, e.g. toasts. Asked for on every Tab, so they can come and go.
    */
   also?: () => Iterable<HTMLElement>;
+  /** Leave focus where it is when something in the container already has it. */
+  keepFocus?: boolean;
 }
 
 /**
@@ -41,7 +43,7 @@ export function createFocusTrap(
   container: HTMLElement,
   options: FocusTrapOptions = {},
 ): FocusTrap {
-  const { also } = options;
+  const { also, keepFocus = false } = options;
   const id = Symbol('focus-trap');
   let handler: ((e: KeyboardEvent) => void) | null = null;
 
@@ -106,6 +108,8 @@ export function createFocusTrap(
       document.addEventListener('keydown', onDocumentKeydown);
     }
 
+    const active = document.activeElement;
+    if (keepFocus && active !== container && container.contains(active)) return;
     // The container itself when there is nothing in it to focus
     (getFocusable(container)[0] ?? container).focus();
   }

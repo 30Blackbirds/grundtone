@@ -73,6 +73,36 @@
       padding: tokens.space('md');
     }
 
+    // On: filled, and down when raised. Hovering wins over every variant.
+    &[aria-pressed='true'],
+    &[aria-pressed='true']:hover:not(:disabled, [aria-disabled='true']) {
+      border-color: tokens.color('primary');
+      background: tokens.color('primary');
+      box-shadow: none;
+      color: tokens.color('on-primary');
+    }
+
+    // These are filled already: a line inside the edge.
+    &.#{$prefix}-btn--primary[aria-pressed='true'],
+    &.#{$prefix}-btn--negative[aria-pressed='true'] {
+      &,
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        box-shadow: inset 0 0 0 2px tokens.color('on-primary');
+      }
+    }
+
+    &.#{$prefix}-btn--negative[aria-pressed='true'] {
+      &,
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        border-color: tokens.color('error');
+        background: tokens.color('error');
+      }
+    }
+
+    &[aria-pressed='true']:is(.#{$prefix}-btn--raised, .buttons-raised *) {
+      transform: translateY(var(--button-raise, 2px));
+    }
+
     .#{$prefix}-btn__content {
       justify-content: center;
       width: 1lh;

@@ -104,6 +104,21 @@
     @include mx.window-title;
   }
 
+  .card__title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-sm);
+    min-width: 0;
+  }
+
+  .card__title-note {
+    padding-inline: var(--window-title-padding, 0);
+    background: var(--window-title-background, transparent);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
   .card__titlebar-actions {
     display: flex;
     flex-shrink: 0;
@@ -126,7 +141,9 @@
   }
 
   &.card--title-center > .card__titlebar {
-    @include mx.window-titlebar-centered('.card__title');
+    @include mx.window-titlebar-centered(
+      ':is(.card__title, .card__title-group)'
+    );
   }
 
   // Fill: as high as the container, and the body takes what is left

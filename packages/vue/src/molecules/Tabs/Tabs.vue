@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import {
+    type FunctionalComponent,
     computed,
     nextTick,
     onMounted,
@@ -10,6 +11,7 @@
   } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../../atoms/Icon';
+  import { GTTooltip } from '../../atoms/Tooltip';
   import type { TabItem, TabsProps } from './types';
 
   const props = withDefaults(defineProps<TabsProps>(), {
@@ -18,6 +20,8 @@
     orientation: 'horizontal',
     size: 'md',
     wrap: false,
+    iconOnly: false,
+    listPosition: 'start',
     ariaLabel: 'Tabs',
     beforeChange: undefined,
   });
@@ -38,6 +42,19 @@
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-tabs`);
   const vertical = computed(() => props.orientation === 'vertical');
+
+  // The tooltip opens toward the panel, where there is room.
+  const tooltipPosition = computed(() => {
+    if (!vertical.value) return 'top';
+    return props.listPosition === 'end' ? 'left' : 'right';
+  });
+  // iOS drops the tap when hovering shows something within 400 ms.
+  const TOOLTIP_DELAY = 500;
+
+  const NoTooltip: FunctionalComponent = (_, { slots }) => slots.default?.();
+  NoTooltip.inheritAttrs = false;
+
+  const hidesLabel = (tab: TabItem) => props.iconOnly && !!tab.icon;
 
   // Internal active state — syncs with v-model or defaults to first tab
   const activeTab = ref(props.modelValue ?? props.tabs[0]?.id ?? '');
@@ -152,6 +169,8 @@
         [`${base}--sm`]: size === 'sm',
         [`${base}--wrap`]: wrap,
         [`${base}--after-list`]: $slots['after-list'],
+        [`${base}--icon-only`]: iconOnly,
+        [`${base}--list-end`]: vertical && listPosition === 'end',
       },
     ]"
   >
@@ -163,32 +182,43 @@
       :aria-orientation="vertical ? 'vertical' : undefined"
       @keydown="handleKeydown"
     >
-      <button
+      <component
+        :is="hidesLabel(tab) ? GTTooltip : NoTooltip"
         v-for="tab in tabs"
         :key="tab.id"
-        :id="`tab-${tab.id}`"
-        type="button"
-        role="tab"
-        :class="[
-          `${base}__tab`,
-          { [`${base}__tab--active`]: activeTab === tab.id },
-        ]"
-        :aria-selected="activeTab === tab.id"
-        :aria-controls="panels.has(tab.id) ? `panel-${tab.id}` : undefined"
-        :tabindex="activeTab === tab.id ? 0 : -1"
-        @click="selectTab(tab.id)"
+        :content="tab.label"
+        :position="tooltipPosition"
+        :delay="TOOLTIP_DELAY"
+        trigger="hover"
+        decorative
       >
-        <GTIcon
-          v-if="tab.icon"
-          :name="tab.icon"
-          size="sm"
-          :class="`${base}__icon`"
-        />
-        <span :class="`${base}__label`">{{ tab.label }}</span>
-        <span v-if="$slots.trailing" :class="`${base}__trailing`">
-          <slot name="trailing" :tab="tab" :active="activeTab === tab.id" />
-        </span>
-      </button>
+        <button
+          :id="`tab-${tab.id}`"
+          type="button"
+          role="tab"
+          :class="[
+            `${base}__tab`,
+            { [`${base}__tab--active`]: activeTab === tab.id },
+          ]"
+          :aria-selected="activeTab === tab.id"
+          :aria-controls="panels.has(tab.id) ? `panel-${tab.id}` : undefined"
+          :tabindex="activeTab === tab.id ? 0 : -1"
+          @click="selectTab(tab.id)"
+        >
+          <GTIcon
+            v-if="tab.icon"
+            :name="tab.icon"
+            size="sm"
+            :class="`${base}__icon`"
+          />
+          <span :class="[`${base}__label`, { 'sr-only': hidesLabel(tab) }]">{{
+            tab.label
+          }}</span>
+          <span v-if="$slots.trailing" :class="`${base}__trailing`">
+            <slot name="trailing" :tab="tab" :active="activeTab === tab.id" />
+          </span>
+        </button>
+      </component>
     </div>
     <div v-if="$slots['after-list']" :class="`${base}__after-list`">
       <slot name="after-list" />
@@ -313,7 +343,10 @@
         gap: tokens.space('xs');
       }
 
-      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab {
+      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab,
+      > :where(.#{$prefix}-tabs__list)
+        > :where(.#{$prefix}-tooltip-trigger)
+        > .#{$prefix}-tabs__tab {
         position: relative;
         padding-bottom: calc(#{tokens.space('sm')} + 2px);
         border-radius: tokens.radius('sm') tokens.radius('sm') 0 0;
@@ -350,7 +383,10 @@
         gap: 2px;
       }
 
-      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab {
+      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab,
+      > :where(.#{$prefix}-tabs__list)
+        > :where(.#{$prefix}-tooltip-trigger)
+        > .#{$prefix}-tabs__tab {
         flex: 1;
         border-radius: calc(
           var(--gt-tabs-radius, #{tokens.radius('lg')}) - 2px
@@ -375,7 +411,10 @@
         gap: tokens.space('xs');
       }
 
-      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab {
+      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab,
+      > :where(.#{$prefix}-tabs__list)
+        > :where(.#{$prefix}-tooltip-trigger)
+        > .#{$prefix}-tabs__tab {
         border-radius: tokens.radius('full');
         padding: tokens.space('xs') tokens.space('lg');
 
@@ -442,7 +481,10 @@
         border-inline-end: 1px solid tokens.color('border-light');
       }
 
-      > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab {
+      > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab,
+      > .#{$prefix}-tabs__list
+        > .#{$prefix}-tooltip-trigger
+        > .#{$prefix}-tabs__tab {
         padding-bottom: tokens.space('sm');
         border-start-start-radius: tokens.radius('sm');
         border-start-end-radius: 0;
@@ -497,6 +539,74 @@
         > .#{$prefix}-tabs__panels
         > .#{$prefix}-tabs__panel {
         padding-top: tokens.space('sm');
+      }
+    }
+
+    // Icons alone: square tabs. Nothing scrolls, which would cut the tooltips.
+    &--icon-only > .#{$prefix}-tabs__list {
+      flex-wrap: wrap;
+      overflow: visible;
+
+      > .#{$prefix}-tooltip-trigger > .#{$prefix}-tabs__tab {
+        flex: none;
+        min-width: 2.5rem;
+        padding: tokens.space('xs');
+      }
+    }
+
+    &--icon-only#{&}--vertical > .#{$prefix}-tabs__list {
+      flex-wrap: nowrap;
+      overflow: visible;
+    }
+
+    &--icon-only#{&}--sm
+      > .#{$prefix}-tabs__list
+      > .#{$prefix}-tooltip-trigger
+      > .#{$prefix}-tabs__tab {
+      min-width: 1.75rem;
+      min-height: 1.75rem;
+      padding: 0.125rem;
+    }
+
+    // The list on the other side of the panel, and its line toward the panel.
+    &--vertical#{&}--list-end {
+      grid-template-columns: minmax(0, 1fr) fit-content(40%);
+
+      > .#{$prefix}-tabs__list {
+        grid-area: 1 / 2;
+      }
+
+      > .#{$prefix}-tabs__after-list {
+        grid-area: 2 / 2;
+      }
+
+      > .#{$prefix}-tabs__panels {
+        grid-area: 1 / 1;
+      }
+
+      &.#{$prefix}-tabs--after-list > .#{$prefix}-tabs__panels {
+        grid-area: 1 / 1 / span 2;
+      }
+
+      &.#{$prefix}-tabs--underline {
+        > .#{$prefix}-tabs__list,
+        > .#{$prefix}-tabs__after-list {
+          border-inline: 1px solid tokens.color('border-light');
+          border-inline-end: 0;
+        }
+
+        > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab,
+        > .#{$prefix}-tabs__list
+          > .#{$prefix}-tooltip-trigger
+          > .#{$prefix}-tabs__tab {
+          border-radius: 0;
+          border-start-end-radius: tokens.radius('sm');
+          border-end-end-radius: tokens.radius('sm');
+
+          &::after {
+            inset-inline: 0 auto;
+          }
+        }
       }
     }
 

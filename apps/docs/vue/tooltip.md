@@ -57,6 +57,7 @@ left or right it opens above or below.
 | `content` | `string` | — | Tooltip text (required) |
 | `position` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Preferred side (auto-flips) |
 | `trigger` | `'click' \| 'hover'` | `'click'` | Trigger mode |
+| `decorative` | `boolean` | `false` | It only repeats the name of what it is on, so screen readers skip it |
 | `delay` | `number` | `300` | Hover delay in ms |
 
 ## Slots
