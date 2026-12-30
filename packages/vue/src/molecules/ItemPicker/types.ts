@@ -16,6 +16,26 @@ export interface ItemPickerItemSlotProps<
   index: number;
 }
 
+/** Slot props for `#actions`. */
+export interface ItemPickerActionsSlotProps<
+  T extends ItemPickerItem = ItemPickerItem,
+> {
+  item: T;
+  index: number;
+  disabled: boolean;
+  /** Search for another in its place */
+  change: () => void;
+  remove: () => void;
+  /** Move it one up; none for the first, and without `multiple` */
+  moveUp: (() => void) | undefined;
+  /** Move it one down; none for the last, and without `multiple` */
+  moveDown: (() => void) | undefined;
+}
+
+/** What `find` answers: all there are, or the first of a `total`. */
+export type ItemPickerFound<T extends ItemPickerItem = ItemPickerItem> =
+  T[] | { items: T[]; total: number };
+
 /** Slot props for `#panel`. */
 export interface ItemPickerPanelSlotProps<
   T extends ItemPickerItem = ItemPickerItem,
@@ -37,12 +57,27 @@ export interface ItemPickerProps<T extends ItemPickerItem = ItemPickerItem> {
   modelValue?: T[];
   /** What the search found. Items that are chosen already are left out */
   suggestions?: T[];
+  /**
+   * Searches for this text, `''` when the search is opened. Use it in place of
+   * `suggestions`, `loading` and `failed`: it is called when the typing pauses,
+   * late answers are dropped, and an error shows `failedText`
+   */
+  find?: (query: string) => Promise<ItemPickerFound<T>>;
+  /**
+   * One line: the search box is always there, with the chosen one in it, or
+   * with several as tags above it. They cannot be put in order
+   */
+  compact?: boolean;
+  /** Marks what was searched for in the results. Not with your own `suggestion` */
+  markMatch?: boolean;
   /** Several can be chosen, and put in order */
   multiple?: boolean;
   /** The most that can be chosen, with `multiple` */
   max?: number;
   /** A search is running */
   loading?: boolean;
+  /** The search failed: says so, with a button that sends `search` again */
+  failed?: boolean;
   /** Visible label */
   label?: string;
   /** Help text below the label */
@@ -69,6 +104,12 @@ export interface ItemPickerProps<T extends ItemPickerItem = ItemPickerItem> {
   searchLabel?: string;
   /** Text when the search found nothing. Default 'No results' */
   noResultsText?: string;
+  /** Text when the search failed. Default 'The search failed' */
+  failedText?: string;
+  /** Button that searches again. Default 'Try again' */
+  retryText?: string;
+  /** Under the results when `find` has more. Default 'The first 20 of 80. Write more to find others.' */
+  moreText?: (shown: number, total: number) => string;
   /** Text while a search is running. Default 'Searching…' */
   loadingText?: string;
   /** Text in a `readonly` field where nothing is chosen. Default 'Nothing chosen' */

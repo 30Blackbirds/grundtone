@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
-import { h } from 'vue';
+import { h, nextTick, ref } from 'vue';
 import Autocomplete from './Autocomplete.vue';
 
 const BASE = 'gt-autocomplete';
@@ -225,5 +225,76 @@ describe('Autocomplete', () => {
       .find('input')
       .trigger('keydown', { key: 'Enter', isComposing: true });
     expect(wrapper.emitted('select')).toBeUndefined();
+  });
+
+  it('empties itself with its button, and keeps the focus', async () => {
+    const w = mount(Autocomplete, {
+      props: { modelValue: 'Vest', suggestions, clearable: true },
+      attachTo: document.body,
+    });
+    await w.find('[aria-label="Clear"]').trigger('click');
+    expect(w.emitted('update:modelValue')).toEqual([['']]);
+    expect(w.emitted('search')).toEqual([['']]);
+    expect(w.emitted('clear')).toHaveLength(1);
+    expect(document.activeElement).toBe(w.find('input').element);
+
+    await w.setProps({ modelValue: '' });
+    expect(w.find('[aria-label="Clear"]').exists()).toBe(false);
+    w.unmount();
+  });
+
+  it('says that the search failed, and Enter tries again', async () => {
+    const w = mount(Autocomplete, {
+      props: { modelValue: 'Vest', suggestions, failed: true },
+    });
+    const input = w.find('input');
+    await input.trigger('input');
+    expect(w.find('[role="alert"]').text()).toBe('The search failed');
+    expect(w.findAll('[role="option"]')).toHaveLength(0);
+    expect(input.attributes('aria-controls')).toBeUndefined();
+
+    const before = w.emitted('search')!.length;
+    await input.trigger('keydown', { key: 'Enter' });
+    expect(w.emitted('search')).toHaveLength(before + 1);
+    expect(w.emitted('select')).toBeUndefined();
+  });
+
+  it('marks text as written, not as a pattern', async () => {
+    const w = mount(Autocomplete, {
+      props: {
+        modelValue: 'a.',
+        suggestions: [{ value: '1', label: 'Aa. <b>a.</b>' }],
+        mark: 'a.',
+      },
+    });
+    await w.find('input').trigger('input');
+    expect(w.findAll('mark').map(mark => mark.text())).toEqual(['a.', 'a.']);
+    expect(w.find('[role="option"]').text()).toContain('Aa. <b>a.</b>');
+  });
+
+  it('keeps what is under the list out of the listbox', async () => {
+    const w = mount(Autocomplete, {
+      props: { modelValue: 'Vest', suggestions },
+      slots: { foot: 'The first 3 of 80' },
+    });
+    await w.find('input').trigger('input');
+    expect(w.find('[role="listbox"]').text()).not.toContain('of 80');
+    expect(w.find('[role="status"]').text()).toBe('The first 3 of 80');
+  });
+
+  it('makes room for what comes under the list later', async () => {
+    const more = ref(false);
+    const w = mount(() =>
+      h(
+        Autocomplete,
+        { modelValue: 'Vest', suggestions },
+        more.value ? { foot: () => 'More' } : {},
+      ),
+    );
+    await w.find('input').trigger('input');
+    expect(w.find(`.${BASE}__list`).exists()).toBe(false);
+    more.value = true;
+    await nextTick();
+    expect(w.find(`.${BASE}__list`).exists()).toBe(true);
   });
 });
