@@ -60,7 +60,7 @@ The built-in texts are English. Pass Danish ones as props:
 |----------|------|-------------|
 | `key` | `string` | Data property key |
 | `label` | `string` | Column header text |
-| `labelHidden` | `boolean` | Keep the header for screen readers only. Stacked rows still show it |
+| `labelHidden` | `boolean` | Keep the header for screen readers only, also in stacked rows |
 | `numeric` | `boolean` | Right-align and use tabular-nums |
 | `sortable` | `boolean` | Enable sorting on this column |
 | `width` | `string` | Fixed CSS width |
@@ -107,6 +107,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `#cell-{key}` | `{ row, value }` | Custom cell content for a column |
 | `#edit-{key}` | `TableEditSlotProps` | Custom editor for an editable column |
 | `#empty` | — | Content of the full-width row when `rows` is empty |
+| `#footer` | — | Under the rows, inside the frame of the table |
 
 ### Example: Custom cell with Badge
 
@@ -194,6 +195,20 @@ through a polite status region. The select-all checkbox is disabled.
 
 Without `emptyText` or `#empty` an empty table renders an empty body, as before.
 
+### Under the rows {#footer}
+
+The `footer` slot is for how many there are, or for buttons that show more. It is outside the
+`<table>`, and stays in view when wide rows scroll sideways.
+
+```vue
+<GTTable :columns="columns" :rows="rows">
+  <template #footer>
+    <span>20 of 80 members</span>
+    <GTButton size="sm" variant="outlined" @click="more">Show more</GTButton>
+  </template>
+</GTTable>
+```
+
 ### Reorderable rows {#reorderable}
 
 For rows whose order is the data, such as the items of a menu. Each row starts with a grip and Move
@@ -234,7 +249,7 @@ const items = ref([
 ### A column without a visible header {#hidden-header}
 
 Set `labelHidden` on a column whose content speaks for itself, such as a menu. Screen readers still
-read the header.
+read the header, also where `responsive` stacks the rows.
 
 ```js
 const columns = [

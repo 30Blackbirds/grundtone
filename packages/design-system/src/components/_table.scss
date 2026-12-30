@@ -30,11 +30,11 @@
   }
 
   #{$scope} .table tbody td {
+    position: relative; // holds a hidden label
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
     gap: var(--space-md);
-    text-align: right;
+    text-align: left;
     padding: var(--space-xs) var(--space-md);
     border-bottom: none;
     // A long word, such as an address, breaks instead of leaving the card.
@@ -65,8 +65,18 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     text-align: left;
-    flex-shrink: 0;
-    max-width: 50%;
+    // One width for every label, so that the values line up.
+    flex: 0 0 35%;
+  }
+
+  // Read out, not shown, as over the column.
+  #{$scope} .table tbody td.table__cell--label-hidden::before {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -387,8 +397,10 @@
     cursor: grabbing;
   }
 
-  // Status footer
+  // Status footer. It stays in view when wide rows scroll sideways.
   &__footer {
+    position: sticky;
+    left: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;

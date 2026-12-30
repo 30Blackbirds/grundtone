@@ -178,11 +178,12 @@ The built-in texts are English. Pass Danish ones as props:
 ## Accessibility
 
 - `role="combobox"` on input with `aria-expanded`, `aria-controls`, `aria-activedescendant`
-- `role="listbox"` on dropdown, `role="option"` on each item
-- Keyboard: Arrow up/down navigates, Enter selects, Escape closes. An arrow opens a closed list again
+- `role="listbox"` on dropdown, `role="option"` on each item. Without suggestions there is no list, and
+  `aria-expanded` is `false`
+- Keyboard: Arrow up/down navigates, Enter selects, Escape closes. An arrow or a click opens a closed list again
 - Enter and the arrows are left to an input method (e.g. for Japanese) while it is in use
 - `autocomplete="off"` to prevent browser interference
-- Loading and empty states are `role="presentation"`
+- `loadingText` and `noResultsText` are read out, from a `role="status"` that is always there
 
 ---
 

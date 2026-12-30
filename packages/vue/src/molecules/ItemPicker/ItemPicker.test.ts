@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { h, nextTick, ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bands, venues } from '../../../../../fixtures/rockfaker';
@@ -424,6 +424,18 @@ describe('GTItemPicker', () => {
       );
     });
 
+    it('leaves those that are chosen out of both numbers', async () => {
+      const p = setup([first], {
+        compact: true,
+        multiple: true,
+        find: async () => ({ items: [first, second, third], total: 80 }),
+      });
+      await p.wrapper.find('[role="combobox"]').trigger('focus');
+      await flushPromises();
+      expect(p.options()).toHaveLength(2);
+      expect(p.wrapper.text()).toContain('The first 2 of 79.');
+    });
+
     it('recovers from an error', async () => {
       const find = vi
         .fn()
@@ -481,6 +493,36 @@ describe('GTItemPicker', () => {
       expect(box(p).element.value).toBe(first.label);
       expect(values(p.value.value)).toEqual([first.value]);
       expect(p.escaped).not.toHaveBeenCalled();
+    });
+
+    it('names the cross after what it empties', async () => {
+      const p = setup([], { compact: true, clearLabel: 'Empty the search' });
+      await openBox(p);
+      await box(p).setValue('zzz');
+      expect(p.wrapper.find('[aria-label="Empty the search"]').exists()).toBe(
+        true,
+      );
+    });
+
+    it('is required for screen readers also with one chosen', () => {
+      const p = setup([first], {
+        compact: true,
+        multiple: true,
+        required: true,
+      });
+      expect(box(p).attributes('aria-required')).toBe('true');
+      // The browser would ask for more text in the box.
+      expect(box(p).attributes('required')).toBeUndefined();
+    });
+
+    it('opens with everything again after Escape', async () => {
+      const p = setup([], { compact: true });
+      await openBox(p);
+      await box(p).setValue(first.label);
+      expect(p.options()).toHaveLength(1);
+      await p.key('Escape');
+      await box(p).trigger('click');
+      expect(p.options()).toHaveLength(items.length);
     });
 
     it('shows several as tags, until there is no more room', async () => {

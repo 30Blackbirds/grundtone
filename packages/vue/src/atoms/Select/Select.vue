@@ -162,6 +162,7 @@
     // Sizes (match input)
     &--sm {
       font-size: tokens.font-size('sm');
+      line-height: tokens.line-height('tight'); // as high as a small button
       padding: tokens.space('xs') tokens.space('sm');
       padding-right: calc(#{tokens.space('sm')} + 12px + #{tokens.space('sm')});
     }

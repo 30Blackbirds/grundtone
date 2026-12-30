@@ -17,6 +17,9 @@ const LABEL = 'Move the song to another setlist';
 const ENTRY = `
   import { createApp, h } from 'vue';
   import GTButton from '${file('../Button/Button.vue')}';
+  import GTInput from '${file('../Input/Input.vue')}';
+  import GTSearchField from '${file('../../molecules/SearchField/SearchField.vue')}';
+  import GTSelect from '${file('../Select/Select.vue')}';
   import GTIconButton from '${file('./IconButton.vue')}';
   import GTToastContainer from '${file('../../molecules/Toast/ToastContainer.vue')}';
   import { useToast } from '${file('../../composables/useToast.ts')}';
@@ -31,6 +34,14 @@ const ENTRY = `
         h(GTButton, { size }, () => 'Save'),
         h(GTIconButton, { size, icon: 'x', label: 'Save' }),
       ])),
+      h('div', { id: 'fields' }, [
+        h(GTIconButton, { size: 'sm', icon: 'x', label: 'Save' }),
+        h(GTSelect, { size: 'sm', options: [], 'aria-label': 'Order' }),
+        h(GTInput, { size: 'sm', 'aria-label': 'Name' }),
+        h(GTSearchField, { size: 'sm', label: 'Search' }),
+      ]),
+      h('div', { id: 'pressed' }, ['outlined', 'unstyled'].map(variant =>
+        h(GTIconButton, { variant, icon: 'x', label: 'Save', 'aria-pressed': 'true' }))),
       h(GTToastContainer),
     ],
   }).mount('#app');
@@ -78,6 +89,27 @@ for (const [name, engine] of Object.entries(engines)) {
         expect(icon.height).toBeCloseTo(text.height, 0);
         expect(icon.height).toBeGreaterThanOrEqual(24);
       }
+      await page.close();
+    });
+
+    it('is as high as the small fields', async () => {
+      const page = await open();
+      const heights = await page.$$eval(
+        '#fields :is(.gt-icon-button, select, input)',
+        controls => controls.map(c => c.getBoundingClientRect().height),
+      );
+      expect(heights).toHaveLength(4);
+      for (const height of heights) expect(height).toBeCloseTo(heights[0]!, 0);
+      await page.close();
+    });
+
+    it('is filled while pressed, but not when unstyled', async () => {
+      const page = await open();
+      const fills = await page.$$eval('#pressed button', buttons =>
+        buttons.map(b => getComputedStyle(b).backgroundColor),
+      );
+      expect(fills[0]).not.toBe('rgba(0, 0, 0, 0)');
+      expect(fills[1]).toBe('rgba(0, 0, 0, 0)');
       await page.close();
     });
 

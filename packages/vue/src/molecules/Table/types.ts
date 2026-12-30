@@ -15,8 +15,8 @@ export interface TableColumn {
   /** Column header label */
   label: string;
   /**
-   * Keep the header for screen readers only, e.g. over a column of menus. The
-   * label still shows beside the value where `responsive` stacks the rows
+   * Keep the header for screen readers only, e.g. over a column of menus, also
+   * where `responsive` stacks the rows
    */
   labelHidden?: boolean;
   /** Right-align numeric column */

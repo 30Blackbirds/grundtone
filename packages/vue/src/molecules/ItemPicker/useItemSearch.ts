@@ -46,6 +46,15 @@ export function useItemSearch<T extends ItemPickerItem>(
     else askLater(query);
   }
 
+  const all = computed(() =>
+    props.find ? found.value : (props.suggestions ?? []),
+  );
+  /** Without those that are chosen already. */
+  const offered = computed(() => {
+    const chosen = new Set(props.modelValue?.map(item => item.value));
+    return all.value.filter(item => !chosen.has(item.value));
+  });
+
   onScopeDispose(() => {
     latest++;
     askLater.cancel();
@@ -53,15 +62,17 @@ export function useItemSearch<T extends ItemPickerItem>(
 
   return {
     search,
-    suggestions: computed(() =>
-      props.find ? found.value : (props.suggestions ?? []),
-    ),
+    offered,
     loading: computed(() => (props.find ? loading.value : !!props.loading)),
     failed: computed(() => (props.find ? failed.value : !!props.failed)),
     /** Says that there are more than those shown; undefined when there are not. */
     more: computed(() =>
       props.find && !loading.value && total.value > found.value.length
-        ? props.moreText!(found.value.length, total.value)
+        ? // Those left out are in neither number.
+          props.moreText!(
+            offered.value.length,
+            total.value - (found.value.length - offered.value.length),
+          )
         : undefined,
     ),
   };

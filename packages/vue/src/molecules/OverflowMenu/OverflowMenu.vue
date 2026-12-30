@@ -132,9 +132,75 @@
   /** Between the trigger and the panel (0.125rem), in px. */
   const GAP = 2;
 
+  /** The panel is in the top layer, where no box around the menu cuts it off. */
+  let lifted = false;
+
+  function lift(panel: HTMLElement) {
+    lifted = true;
+    panel.setAttribute('popover', 'manual');
+    panel.showPopover();
+    // It no longer moves with the trigger.
+    document.addEventListener('scroll', follow, { capture: true });
+    window.addEventListener('resize', follow);
+  }
+
+  function land() {
+    lifted = false;
+    document.removeEventListener('scroll', follow, { capture: true });
+    window.removeEventListener('resize', follow);
+    // The next panel is measured without the height of this one.
+    panelPosition.value = {};
+  }
+
+  function follow(event: Event) {
+    if (panelRef.value?.contains(event.target as Node)) return;
+    const trigger = triggerRef.value;
+    if (!trigger) return;
+    // Scrolled out of its box: a menu there would point at nothing.
+    const { left, right, top, bottom } = visibleEdges(trigger);
+    const rect = trigger.getBoundingClientRect();
+    const isSeen =
+      rect.bottom > top &&
+      rect.top < bottom &&
+      rect.right > left &&
+      rect.left < right;
+    if (isSeen) return computePosition();
+    trigger.focus({ preventScroll: true });
+    close(false);
+  }
+
+  /** Where the panel goes in the window, once it is in the top layer. */
+  function placeInWindow(panel: HTMLElement, rect: DOMRect) {
+    const { clientWidth, clientHeight } = document.documentElement;
+    const height = panel.scrollHeight + panel.offsetHeight - panel.clientHeight;
+    const above = rect.top - GAP;
+    const below = clientHeight - rect.bottom - GAP;
+    const low = rect.bottom > clientHeight * 0.6;
+    const goesUp = low
+      ? above >= height || above > below
+      : below < height && above > below;
+    const room = Math.max(0, goesUp ? above : below);
+    const x =
+      props.align === 'left' ? rect.left : rect.right - panel.offsetWidth;
+    panelPosition.value = {
+      display: 'block',
+      position: 'fixed',
+      inset: 'auto',
+      [goesUp ? 'bottom' : 'top']: `${
+        goesUp ? clientHeight - above : rect.bottom + GAP
+      }px`,
+      left: `${Math.max(0, Math.min(x, clientWidth - panel.offsetWidth))}px`,
+      maxHeight: `${room}px`,
+      margin: '0',
+      padding: '0',
+      overflow: 'auto',
+    };
+  }
+
   function computePosition() {
     if (!triggerRef.value) return;
     const rect = triggerRef.value.getBoundingClientRect();
+    if (lifted && panelRef.value) return placeInWindow(panelRef.value, rect);
     const { left, right, top, bottom } = visibleEdges(triggerRef.value);
     const style: Record<string, string> = { display: 'block' };
 
@@ -161,6 +227,20 @@
     // and this one is too narrow for the panel.
     const room = { right: rect.right - left, left: right - rect.left };
     const width = panelRef.value?.offsetWidth ?? 0;
+
+    // A box around the menu, such as a table that scrolls, has no room for it.
+    const isBoxed =
+      left > 0 ||
+      top > 0 ||
+      right < document.documentElement.clientWidth ||
+      bottom < window.innerHeight;
+    const fits =
+      (fitsAbove || fitsBelow) && Math.max(room.left, room.right) >= width;
+    if (isBoxed && !fits && panelRef.value && 'showPopover' in panelRef.value) {
+      lift(panelRef.value);
+      return placeInWindow(panelRef.value, rect);
+    }
+
     const other = props.align === 'left' ? 'right' : 'left';
     const side =
       room[props.align] < width && room[other] > room[props.align]
@@ -202,8 +282,10 @@
     // Capture: a click handler that sets `open` has already passed the capture
     // phase, so the opening click itself is not taken for an outside click.
     document.addEventListener('click', onOutsideClick, true);
-    nextTick(() => {
+    nextTick(async () => {
       computePosition();
+      // Focus before it is in its place would scroll the page to it.
+      if (lifted) await nextTick();
       const items = itemElements();
       // Start on the current choice when there is one (e.g. a switcher).
       const target =
@@ -218,6 +300,7 @@
   function onClosed() {
     // Closed by `disabled`: it does not open again on its own.
     if (props.disabled) setOpen(false);
+    land();
     document.removeEventListener('click', onOutsideClick, true);
     // Closed from outside while focus is on an item: the item is about to go
     // away, so hand focus back instead of dropping it on the body.
@@ -311,6 +394,7 @@
   }
 
   onBeforeUnmount(() => {
+    land();
     document.removeEventListener('click', onOutsideClick, true);
   });
 </script>

@@ -225,6 +225,7 @@ The built-in texts are English. Pass Danish ones as props:
   required-label="skal udfyldes"
   :change-label="label => `Skift ${label}`"
   :remove-label="label => `Fjern ${label}`"
+  clear-label="Ryd"
   :chosen-text="label => `${label} er valgt`"
   :removed-text="label => `${label} er fjernet`"
   move-up-label="Flyt op"
@@ -268,6 +269,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `requiredLabel` | `string` | `'required'` | Read after the label when `required` |
 | `changeLabel` | `(label) => string` | `'Change …'` | Accessible name of a Change button; start it with `changeText` |
 | `removeLabel` | `(label) => string` | `'Remove …'` | Accessible name of a cross |
+| `clearLabel` | `string` | `'Clear'` | Accessible name of the cross that empties the search box, with `compact`. With one chosen it is `removeLabel` |
 | `chosenText` | `(label) => string` | `'… chosen'` | Said when an item is chosen |
 | `removedText` | `(label) => string` | `'… removed'` | Said when an item is removed |
 | `moveUpLabel` | `string` | `'Move up'` | Accessible name of each Move up button |

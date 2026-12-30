@@ -205,6 +205,10 @@ the parent closes the menu while focus is on an item, focus goes back to the tri
 The menu opens under the trigger. It opens above it when the trigger is low in the window, or when
 the window or a panel that scrolls ends before the menu does and there is room above.
 
+A box that scrolls, such as a [table](/vue/table), does not cut the menu off. When the menu has no room
+in it, it is shown over the page, follows its trigger, and closes if the trigger is scrolled out of the
+box. This uses the browser's `popover`; without it the menu stays in the box.
+
 ### Links that navigate
 
 Items with `href` are real links: they navigate (including `target`, `rel` and `mailto:`) and still
@@ -239,7 +243,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
 | `disabled` | `boolean` | `false` | The trigger cannot be used. An open menu closes |
 | `triggerClass` | `string` | — | Classes on the trigger in place of its own look, e.g. those of a button |
-| `align` | `'left' \| 'right'` | `'right'` | Side of the trigger the panel lines up with. When the window, or a panel that scrolls, has no room for it there, it uses the other side |
+| `align` | `'left' \| 'right'` | `'right'` | Side of the trigger the panel lines up with. When there is no room for it there, it uses the other side |
 | `ariaLabel` | `string` | `'More options'` | Screen reader label for trigger |
 | `dotLabel` | `string` | `'new activity'` | Screen reader text for the dot on an item and on the trigger |
 | `triggerDot` | `boolean` | `false` | Also show the dot on the closed trigger while any item has one |

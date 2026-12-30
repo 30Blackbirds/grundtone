@@ -79,6 +79,7 @@
   // Sizes
   &--sm {
     font-size: var(--font-size-sm);
+    line-height: var(--line-height-tight); // as high as a small button
     padding: var(--space-xs) var(--space-sm);
   }
 
