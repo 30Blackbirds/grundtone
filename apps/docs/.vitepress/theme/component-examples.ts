@@ -685,9 +685,9 @@ export const componentExamples: Record<string, string> = {
   </div>
 </div>`,
 
-  'c-radio-basic': `<fieldset class="choice-group" style="max-width: 360px">
+  'c-radio-basic': `<fieldset class="choice-group" role="radiogroup" style="max-width: 360px">
   <legend class="choice-group__legend">Sagen handler om</legend>
-  <div class="choice-group__list" role="radiogroup">
+  <div class="choice-group__list">
     <label class="choice choice--radio choice--checked">
       <input class="choice__input" type="radio" name="preview-radio" value="a" checked />
       <span class="choice__indicator" aria-hidden="true"></span>

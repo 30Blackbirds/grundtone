@@ -1,4 +1,5 @@
 export type TabsVariant = 'underline' | 'segment' | 'pill';
+export type TabsSize = 'sm' | 'md';
 export type TabsOrientation = 'horizontal' | 'vertical';
 
 export interface TabItem {
@@ -25,6 +26,10 @@ export interface TabsProps {
   variant?: TabsVariant;
   /** `vertical` puts the tab list to the left of the panel. Default `horizontal` */
   orientation?: TabsOrientation;
+  /** `sm` for tight places, such as a side panel. Default `md` */
+  size?: TabsSize;
+  /** Tabs that do not fit go to the next line instead of scrolling. Not when `vertical` */
+  wrap?: boolean;
   /** Accessible label for the tab list. Default `Tabs` */
   ariaLabel?: string;
   /**

@@ -34,6 +34,7 @@
   const autoId = `radio-${useId()}`;
   const baseId = computed(() => props.id ?? autoId);
   const groupName = computed(() => props.name ?? baseId.value);
+  const legendId = computed(() => `${baseId.value}-legend`);
   const descId = computed(() => fieldMessageId(props, baseId.value));
 
   function handleChange(value: string) {
@@ -45,13 +46,16 @@
 <template>
   <fieldset
     :class="group"
+    role="radiogroup"
+    :aria-labelledby="label ? legendId : undefined"
+    :aria-required="required || undefined"
     :aria-describedby="descId"
     :disabled="disabled"
     tabindex="-1"
     @focusin="onFocusin"
     @focusout="onFocusout"
   >
-    <legend v-if="label" :class="`${group}__legend`">
+    <legend v-if="label" :id="legendId" :class="`${group}__legend`">
       {{ label }}<RequiredMark v-if="required" />
     </legend>
 
@@ -63,7 +67,7 @@
       :error-class="`${group}__error`"
     />
 
-    <div :class="`${group}__list`" role="radiogroup">
+    <div :class="`${group}__list`">
       <label
         v-for="option in options"
         :key="option.value"

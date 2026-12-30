@@ -12,6 +12,8 @@ Minimalist tab variants: underline, segment, pill.
 | `.tabs--underline` | Underline active indicator |
 | `.tabs--segment` | Recessed track with raised active |
 | `.tabs--pill` | Pill-shaped active background |
+| `.tabs--sm` | Small tabs, 28 px high |
+| `.tabs--wrap` | Tabs that do not fit go to the next line instead of scrolling |
 | `.tabs__list` | Tab button row (flex) |
 | `.tabs__tab` | Tab button |
 | `.tabs__tab--active` | Active state |
@@ -33,6 +35,11 @@ Minimalist tab variants: underline, segment, pill.
 ### Pill
 
 <CodePreview name="c-tabs-pill" />
+
+The list must be a direct child of `.tabs`, and the tabs direct children of the list: that keeps the variant
+away from other tabs inside a panel. The `segment` variant follows `--gt-tabs-background`, `--gt-tabs-border`,
+`--gt-tabs-radius`, `--gt-tabs-active-background` and `--gt-tabs-active-shadow`; see
+[the Vue component](/vue/tabs#segment-style).
 
 ---
 

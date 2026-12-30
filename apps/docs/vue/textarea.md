@@ -37,6 +37,8 @@ Do not use for structured data or single-line input (use GTInput).
 ```
 
 Shows remaining characters. When over limit, counter turns red but input is NOT blocked.
+An emoji counts as one character, and screen readers hear the count when the typing pauses, as in
+[Input](/vue/input#count).
 
 The counter is English by default; `counterText` and `overLimitText` set it in your language:
 

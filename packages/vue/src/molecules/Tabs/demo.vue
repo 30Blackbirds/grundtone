@@ -13,6 +13,7 @@
   const activeUnderline = ref('overview');
   const activeSegment = ref('vue');
   const activePill = ref('all');
+  const activeSmall = ref(`s-${bands[0]!.name}`);
 
   // The dialog answers the question the tabs asked.
   const unsaved = ref(true);
@@ -117,6 +118,28 @@
           <p>Accordion, Alert, AnchorLinks, Breadcrumb, Card, Tabs.</p>
         </GTTabPanel>
       </GTTabs>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Small, and wrapping</h3>
+      <div style="max-width: 16rem">
+        <GTTabs
+          v-model="activeSmall"
+          variant="segment"
+          size="sm"
+          wrap
+          :tabs="bands.map(({ name }) => ({ id: `s-${name}`, label: name }))"
+          aria-label="Bands"
+        >
+          <GTTabPanel
+            v-for="band in bands"
+            :id="`s-${band.name}`"
+            :key="band.name"
+          >
+            <p>{{ band.name }} play {{ band.genre }}.</p>
+          </GTTabPanel>
+        </GTTabs>
+      </div>
     </section>
 
     <section class="gt-demo__section">

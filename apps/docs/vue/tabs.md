@@ -77,6 +77,43 @@ pnpm add @grundtone/vue
 A row that is too narrow scrolls sideways. The chosen tab is always scrolled into view: when the row is
 first shown, and when `v-model` changes. Only the row scrolls, not the page.
 
+With `wrap` the tabs that do not fit go to the next line instead. It has no effect when vertical.
+
+### Small {#small}
+
+`size="sm"` makes the tabs 28 px high and brings the panel closer, for a side panel or a picker:
+
+```vue
+<template>
+  <GTTabs variant="segment" size="sm" wrap :tabs="tabs">
+    <GTTabPanel id="page"><p>Choose a page.</p></GTTabPanel>
+    <GTTabPanel id="address"><p>Write an address.</p></GTTabPanel>
+  </GTTabs>
+</template>
+```
+
+### The frame and fill of a segment {#segment-style}
+
+These variables change the `segment` variant, here to an outline without a filled track. Set them on the
+tabs or on anything around them; tabs inside a panel get them too.
+
+```css
+.my-tabs {
+  --gt-tabs-background: none;
+  --gt-tabs-border: 1px solid var(--color-border-medium);
+  --gt-tabs-radius: 4px;
+  --gt-tabs-active-background: var(--color-surface-alt);
+  --gt-tabs-active-shadow: none;
+}
+```
+
+Give `--gt-tabs-radius` a unit, also when it is `0px`.
+
+### Without panels {#without-panels}
+
+`GTTabPanel` is optional. Without one for a tab, the tab has no `aria-controls`, as there is nothing to
+point at. Show the content yourself from `v-model`.
+
 ### With icons
 
 ```vue
@@ -210,6 +247,8 @@ stays selected, keeps its panel and nothing is emitted.
 | `modelValue`   | `string`                                                    | first tab ID   | Active tab (v-model)                                          |
 | `variant`      | `'underline' \| 'segment' \| 'pill'`                        | `'underline'`  | Visual variant                                                |
 | `orientation`  | `'horizontal' \| 'vertical'`                                | `'horizontal'` | `vertical` puts the list left of the panel                    |
+| `size` | `'sm' \| 'md'` | `'md'` | `sm` for tight places |
+| `wrap` | `boolean` | `false` | Tabs that do not fit go to the next line; not when vertical |
 | `ariaLabel`    | `string`                                                    | `'Tabs'`       | Accessible label for tab list                                 |
 | `beforeChange` | `(to, from) => boolean \| void \| Promise<boolean \| void>` | —              | [Asked before the tab changes](#before-change); `false` stays |
 
@@ -246,7 +285,7 @@ stays selected, keeps its panel and nothing is emitted.
 ## Accessibility
 
 - `role="tablist"` on tab bar, `role="tab"` on each button, `role="tabpanel"` on panels
-- `aria-selected`, `aria-controls`, `aria-labelledby` properly linked
+- `aria-selected` and `aria-labelledby` are linked, and `aria-controls` when the tab has a `GTTabPanel`
 - Keyboard: Arrow left/right cycles tabs (up/down when vertical, where the list also gets
   `aria-orientation="vertical"`), Home/End jumps to first/last, Enter/Space activates
 - Active tab has `tabindex="0"`, inactive tabs have `tabindex="-1"` (roving tabindex)
@@ -264,6 +303,8 @@ stays selected, keeps its panel and nothing is emitted.
 | `.gt-tabs--segment`     | Segment variant                                |
 | `.gt-tabs--pill`        | Pill variant                                   |
 | `.gt-tabs--vertical`    | Vertical orientation                           |
+| `.gt-tabs--sm` | Small tabs |
+| `.gt-tabs--wrap` | Tabs that go to the next line |
 | `.gt-tabs__list`        | Tab button row, a column when vertical         |
 | `.gt-tabs__tab`         | Single tab button                              |
 | `.gt-tabs__tab--active` | Active tab                                     |

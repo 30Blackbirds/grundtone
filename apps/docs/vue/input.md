@@ -197,6 +197,10 @@ is to stop at the limit instead.
 <GTInput v-model="title" label="Title" :max-chars="60" />
 ```
 
+An emoji counts as one character, unless it is put together of several, as a family is. A server that counts
+UTF-16 units, as JavaScript's `length` does, gets a higher number. Screen readers hear the count when the
+typing pauses for a second, not at every key.
+
 The counter is English by default; `counter-text` and `over-limit-text` set it in your language:
 
 ```vue

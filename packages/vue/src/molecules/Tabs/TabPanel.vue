@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, inject, type Ref } from 'vue';
+  import { computed, inject, watchEffect, type Ref } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import type { TabPanelProps } from './types';
 
@@ -17,6 +17,13 @@
     computed(() => 'right'),
   );
   const isActive = computed(() => activeTab.value === props.id);
+
+  const panels = inject<Set<string> | undefined>('gt-tabs-panels', undefined);
+  watchEffect(onCleanup => {
+    const { id } = props;
+    panels?.add(id);
+    onCleanup(() => panels?.delete(id));
+  });
 
   // Gone at once: while it faded it would push the new panel, and the page
   // below, down by its own height.

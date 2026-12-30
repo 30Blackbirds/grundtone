@@ -20,7 +20,8 @@ export const defaultOverLimitText = (over: number) =>
 /** The count under a text field with `maxChars`. It counts and stops nothing. */
 export function useCharCount(props: CharCountProps) {
   const remaining = computed(() =>
-    props.maxChars ? props.maxChars - (props.modelValue?.length ?? 0) : 0,
+    // Spread, not `length`: an emoji is one character, not two.
+    props.maxChars ? props.maxChars - [...(props.modelValue ?? '')].length : 0,
   );
   const isOverLimit = computed(() => remaining.value < 0);
 

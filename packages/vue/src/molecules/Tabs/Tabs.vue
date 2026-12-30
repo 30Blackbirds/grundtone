@@ -1,5 +1,13 @@
 <script setup lang="ts">
-  import { computed, nextTick, onMounted, ref, provide, watch } from 'vue';
+  import {
+    computed,
+    nextTick,
+    onMounted,
+    provide,
+    reactive,
+    ref,
+    watch,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { GTIcon } from '../../atoms/Icon';
   import type { TabItem, TabsProps } from './types';
@@ -8,6 +16,8 @@
     modelValue: undefined,
     variant: 'underline',
     orientation: 'horizontal',
+    size: 'md',
+    wrap: false,
     ariaLabel: 'Tabs',
     beforeChange: undefined,
   });
@@ -75,6 +85,10 @@
   provide('gt-tabs-active', activeTab);
   provide('gt-tabs-direction', slideDirection);
 
+  // Every GTTabPanel adds its id: a tab without one must not point at it.
+  const panels = reactive(new Set<string>());
+  provide('gt-tabs-panels', panels);
+
   async function selectTab(id: string, focus = false) {
     // Also drops a pending choice when the current tab is chosen again.
     const mine = ++choice;
@@ -135,6 +149,8 @@
       `${base}--${variant}`,
       {
         [`${base}--vertical`]: vertical,
+        [`${base}--sm`]: size === 'sm',
+        [`${base}--wrap`]: wrap,
         [`${base}--after-list`]: $slots['after-list'],
       },
     ]"
@@ -158,7 +174,7 @@
           { [`${base}__tab--active`]: activeTab === tab.id },
         ]"
         :aria-selected="activeTab === tab.id"
-        :aria-controls="`panel-${tab.id}`"
+        :aria-controls="panels.has(tab.id) ? `panel-${tab.id}` : undefined"
         :tabindex="activeTab === tab.id ? 0 : -1"
         @click="selectTab(tab.id)"
       >
@@ -288,14 +304,16 @@
       transform: translateX(-16px);
     }
 
+    // Child selectors keep each variant away from tabs inside a panel; `:where`
+    // keeps the weight of the rules, which consumers may override.
     // Underline
     &--underline {
-      .#{$prefix}-tabs__list {
+      > .#{$prefix}-tabs__list {
         border-bottom: 1px solid tokens.color('border-light');
         gap: tokens.space('xs');
       }
 
-      .#{$prefix}-tabs__tab {
+      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab {
         position: relative;
         padding-bottom: calc(#{tokens.space('sm')} + 2px);
         border-radius: tokens.radius('sm') tokens.radius('sm') 0 0;
@@ -324,34 +342,40 @@
 
     // Segment
     &--segment {
-      .#{$prefix}-tabs__list {
-        background: tokens.color('surface-alt');
-        border-radius: tokens.radius('lg');
+      > .#{$prefix}-tabs__list {
+        background: var(--gt-tabs-background, #{tokens.color('surface-alt')});
+        border: var(--gt-tabs-border, 0);
+        border-radius: var(--gt-tabs-radius, #{tokens.radius('lg')});
         padding: 3px;
         gap: 2px;
       }
 
-      .#{$prefix}-tabs__tab {
+      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab {
         flex: 1;
-        border-radius: calc(#{tokens.radius('lg')} - 2px);
+        border-radius: calc(
+          var(--gt-tabs-radius, #{tokens.radius('lg')}) - 2px
+        );
         padding: tokens.space('xs') tokens.space('md');
 
         &--active {
           color: tokens.color('text');
           font-weight: tokens.font-weight('semibold');
-          background: tokens.color('surface');
-          box-shadow: tokens.shadow('xs');
+          background: var(
+            --gt-tabs-active-background,
+            #{tokens.color('surface')}
+          );
+          box-shadow: var(--gt-tabs-active-shadow, #{tokens.shadow('xs')});
         }
       }
     }
 
     // Pill
     &--pill {
-      .#{$prefix}-tabs__list {
+      > .#{$prefix}-tabs__list {
         gap: tokens.space('xs');
       }
 
-      .#{$prefix}-tabs__tab {
+      > :where(.#{$prefix}-tabs__list) > .#{$prefix}-tabs__tab {
         border-radius: tokens.radius('full');
         padding: tokens.space('xs') tokens.space('lg');
 
@@ -460,6 +484,24 @@
       &.#{$prefix}-tabs--underline > .#{$prefix}-tabs__after-list {
         border-inline-end: 1px solid tokens.color('border-light');
       }
+    }
+
+    // The class twice, to win over the paddings of every variant.
+    &#{&}--sm {
+      > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab {
+        min-height: 1.75rem;
+        padding: 0.125rem tokens.space('sm');
+      }
+
+      &:not(.#{$prefix}-tabs--vertical)
+        > .#{$prefix}-tabs__panels
+        > .#{$prefix}-tabs__panel {
+        padding-top: tokens.space('sm');
+      }
+    }
+
+    &--wrap:not(#{&}--vertical) > .#{$prefix}-tabs__list {
+      flex-wrap: wrap;
     }
   }
 </style>
