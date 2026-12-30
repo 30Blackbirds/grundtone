@@ -95,7 +95,8 @@ overrides:
   # 9.0.9 and 10.2.6.
   # Raised again from '>=11.0.1' for GHSA-cf2h-pxjq-68xw (fixed 11.0.7),
   # GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (fixed 11.0.8); @expo/cli held 11.0.5.
-  minimatch: '>=11.0.8 <12'
+  # Raised from '>=11.0.8' for GHSA-p9q2-3w37-w9wr (>=11.0.0 <11.0.25, fixed 11.0.25).
+  minimatch: '>=11.0.25 <12'
   # Raised from '>=1.4.2' for GHSA-6889-vf6x-f3g5, GHSA-6cv4-p8m7-4r25,
   # GHSA-j8rw-jp99-435v and GHSA-w4xr-hqv8-ch44 (all <=1.4.2, fixed 1.4.3).
   # Raised again to 1.4.4 for GHSA-w73w-hhm4-q25p (<=1.4.3).
