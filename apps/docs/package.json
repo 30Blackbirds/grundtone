@@ -20,7 +20,7 @@
   "devDependencies": {
     "@sentry/node": "^11.29.0",
     "@types/node": "^26.6.12",
-    "markdown-it": "^15.2.1",
+    "markdown-it": "^15.2.2",
     "tsx": "^4.23.16",
     "vitepress": "^1.6.4",
     "vitepress-plugin-color-preview": "^0.5.1",
