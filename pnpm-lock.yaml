@@ -43,7 +43,7 @@ overrides:
   happy-dom: '>=21.0.4 <22'
   picomatch: '>=4.0.4'
   serialize-javascript: '>=7.1.2 <8'
-  tar: '>=8.0.2 <9'
+  tar: '>=8.1.9 <9'
   srvx: '>=0.11.13'
   yaml: '>=2.8.3'
   html-minifier: npm:html-minifier-terser@^7.2.0
@@ -9256,8 +9256,8 @@ packages:
   tar-stream@3.2.2:
     resolution: {integrity: sha512-+8NeqHRjQWH9nYlwo2gamAMImZCVzI4UoEgDpWorBt9OEfppiZn+uSkskzQKPWIZyji/C8fpWO7u69G0DX0tbg==}
 
-  tar@8.1.8:
-    resolution: {integrity: sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -9973,6 +9973,7 @@ packages:
 
   vitepress-plugin-color-preview@0.5.1:
     resolution: {integrity: sha512-9nU4R/2b3PM9qeVYnzdE6HMfgGtWH+A84tvZEimlhfBr5ejJr1/8ILq75tJC4He0+16ZAsWVUx7G7gHKS2SkAw==}
+    deprecated: Renamed to markdown-swatches
     peerDependencies:
       markdown-it: '>=15.2.1 <16'
       marked: '>=15.0.0'
@@ -9984,6 +9985,7 @@ packages:
 
   vitepress-plugin-mermaid-diagram@0.3.2:
     resolution: {integrity: sha512-ECmsDtEy7745CMQqDP1zkCxHx2zq5Vj+FGOss1gUowirJvYmtxahMQ2jV6/BvPm9cltcm2XQajAqPTYJKmVKEA==}
+    deprecated: Renamed to static-mermaid
     peerDependencies:
       markdown-it: '>=15.2.1 <16'
 
@@ -12223,7 +12225,7 @@ snapshots:
       node-fetch: 3.3.2
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.1.8
+      tar: 8.2.3
     transitivePeerDependencies:
       - supports-color
 
@@ -22641,7 +22643,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.1.8: {}
+  tar@8.2.3: {}
 
   teex@1.0.1:
     dependencies:
