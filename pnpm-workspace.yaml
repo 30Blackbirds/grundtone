@@ -83,7 +83,9 @@ overrides:
   # old floor let mjml-cli, js-beautify and rimraf keep 13.0.6.
   # Raised from '>=14.0.2' for GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g
   # (fixed 14.0.6); @expo/cli held 14.0.4.
-  glob: '>=14.0.6 <15'
+  # Raised to the 15.x line for GHSA-ph72-6qx5-m2gq (>=10.4.0 <15.0.5, fixed 15.0.5,
+  # no backport).
+  glob: '>=15.0.5 <16'
   '@octokit/request-error': '>=5.1.1'
   '@octokit/request': '>=8.4.1'
   '@octokit/plugin-paginate-rest': '>=9.2.2'
