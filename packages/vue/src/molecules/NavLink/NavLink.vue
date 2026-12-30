@@ -15,6 +15,7 @@
     dot: false,
     dotLabel: 'new activity',
     children: undefined,
+    collapsible: true,
     expanded: undefined,
     toggleLabel: 'Submenu',
     currentType: 'page',
@@ -50,12 +51,24 @@
     },
   );
 
+  const isOpen = computed(() => !props.collapsible || isExpanded.value);
+
   function toggle() {
     isExpanded.value = !isExpanded.value;
     emit('update:expanded', isExpanded.value);
   }
 
-  const tag = computed(() => props.as ?? 'a');
+  // The name of a group that is always open leads nowhere of its own. `as` still
+  // counts for the sub-items, so a router link there needs no `as` of its own.
+  const isHeading = computed(
+    () =>
+      hasChildren.value &&
+      !props.collapsible &&
+      !props.href &&
+      props.to === undefined &&
+      props.as !== 'button',
+  );
+  const tag = computed(() => (isHeading.value ? 'span' : (props.as ?? 'a')));
 
   const linkAttrs = computed(() => {
     const attrs: Record<string, unknown> = {};
@@ -86,6 +99,7 @@
       toggleLabel: props.toggleLabel,
       currentType: props.currentType,
       children: child.children,
+      collapsible: child.collapsible,
     };
   }
 </script>
@@ -97,7 +111,7 @@
       {
         [`${base}--current`]: current,
         [`${base}--has-current`]: hasCurrentChild,
-        [`${base}--expanded`]: hasChildren && isExpanded,
+        [`${base}--expanded`]: hasChildren && isOpen,
       },
     ]"
   >
@@ -119,7 +133,7 @@
         </template>
       </component>
       <button
-        v-if="hasChildren"
+        v-if="hasChildren && collapsible"
         type="button"
         :class="`${base}__toggle`"
         :aria-expanded="isExpanded ? 'true' : 'false'"
@@ -134,10 +148,11 @@
     </div>
     <ul
       v-if="hasChildren"
-      v-show="isExpanded"
+      v-show="isOpen"
       :id="subId"
       :class="`${base}__sub`"
       role="list"
+      :aria-labelledby="collapsible ? undefined : linkId"
     >
       <slot name="children">
         <NavLink
@@ -279,6 +294,11 @@
   // Router components render an <a> of their own; keep the link colour.
   a.#{$prefix}-nav-link__link {
     color: tokens.color('text');
+  }
+
+  // The name of a group that is always open: no link, so no hover.
+  span.#{$prefix}-nav-link__link:hover {
+    background: none;
   }
 
   // Rendered `as="button"` (an item that acts in place): drop the UA styles.

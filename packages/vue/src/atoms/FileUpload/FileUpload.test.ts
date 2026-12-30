@@ -386,3 +386,76 @@ describe('FileUpload drag and drop', () => {
     });
   });
 });
+
+describe('FileUpload with compact', () => {
+  const compact = (props = {}, attrs = {}) =>
+    mount(FileUpload, {
+      props: { compact: true, ...props },
+      attrs,
+      global: { stubs },
+      attachTo: document.body,
+    });
+  /** The text of the elements that aria-labelledby points at. */
+  const named = (w: ReturnType<typeof compact>) =>
+    w
+      .get('input')
+      .attributes('aria-labelledby')!
+      .split(' ')
+      .map(id => {
+        const el = document.getElementById(id)!;
+        return el.getAttribute('aria-label') ?? el.textContent!.trim();
+      })
+      .join(' ');
+
+  it('has a button in place of the drop zone', () => {
+    const w = compact({ label: 'Logo', helpText: 'PNG', errorText: 'Missing' });
+    expect(w.find(`.${BASE}__dropzone`).exists()).toBe(false);
+    expect(w.get(`.${BASE}__button`).text()).toBe('Choose file');
+    expect(w.get('.gt-input-label').text()).toBe('Logo');
+    expect(w.get('.gt-input-error').text()).toBe('Missing');
+    expect(w.get(`.${BASE}__button`).classes()).toContain(
+      `${BASE}__button--error`,
+    );
+    w.unmount();
+  });
+
+  it('is named by the label and the text on the button', () => {
+    const withLabel = compact({ label: 'Logo', buttonText: 'Choose picture' });
+    expect(named(withLabel)).toBe('Logo Choose picture');
+    withLabel.unmount();
+    const withAttr = compact({}, { 'aria-label': 'Photo' });
+    expect(named(withAttr)).toBe('Photo Choose file');
+    withAttr.unmount();
+    const alone = compact();
+    expect(named(alone)).toBe('Choose file');
+    alone.unmount();
+  });
+
+  it('passes the same attributes to the input as the drop zone', () => {
+    const props = { accept: 'image/*', multiple: true, required: true };
+    const attributes = (isCompact: boolean) => {
+      const w = compact({ ...props, id: 'x', compact: isCompact });
+      const {
+        class: _,
+        'aria-labelledby': __,
+        ...rest
+      } = w.get('input').attributes();
+      w.unmount();
+      return rest;
+    };
+    expect(attributes(true)).toEqual(attributes(false));
+  });
+
+  it('lists the chosen files, or shows the uploads', async () => {
+    const w = compact();
+    const file = new File(['x'], 'harbour.jpg');
+    Object.defineProperty(w.get('input').element, 'files', { value: [file] });
+    await w.get('input').trigger('change');
+    expect(w.emitted('change')).toEqual([[[file]]]);
+    expect(w.findAll(`.${BASE}__file`)).toHaveLength(1);
+    await w.setProps({ uploads: [{ id: 1, name: 'a.jpg', progress: 0.5 }] });
+    expect(w.findAll(`.${BASE}__file`)).toHaveLength(0);
+    expect(w.findAll(`.${BASE}__upload`)).toHaveLength(1);
+    w.unmount();
+  });
+});

@@ -461,7 +461,7 @@
   const tabIndex = (col: number, row: number) =>
     active.value.col === col && active.value.row === row ? 0 : -1;
 
-  /** True while the container query lays days out as rows. */
+  /** True while the container query lays the days of the week out as rows. */
   function transposed() {
     if (!scroller.value) return false;
     return (
@@ -599,8 +599,8 @@
     </div>
 
     <div ref="scroller" :class="`${base}__scroller`">
-      <!-- Day and week: rows are slots, cells are days. The container query
-           swaps the placement so days become rows on narrow screens. -->
+      <!-- Day and week: rows are slots, cells are days. In the week view
+           the container query swaps the placement on narrow screens. -->
       <div
         v-if="currentView !== 'month'"
         :class="`${base}__grid`"
@@ -1214,11 +1214,12 @@
       pointer-events: none;
     }
 
-    // ── Narrow: days as rows, time runs across ────────────────────────────
+    // ── Narrow: the week has days as rows, time runs across. A day keeps its
+    // hours downwards, so it fits the width.
 
     @container gt-week-calendar (max-width: 40rem) {
       // Read by the keyboard handler to swap the arrow keys.
-      &__scroller {
+      &--week &__scroller {
         --gt-wc-transposed: 1;
       }
 
@@ -1227,7 +1228,7 @@
         margin-inline-start: 0;
       }
 
-      &__grid {
+      &--week &__grid {
         width: max-content;
         min-width: 100%;
         grid-template-columns:
@@ -1238,7 +1239,7 @@
           repeat(var(--gt-wc-days, 7), minmax(4rem, auto));
       }
 
-      &__day {
+      &--week &__day {
         grid-row: calc(var(--gt-wc-col, 0) + 2);
         grid-column: 1;
         align-items: flex-start;
@@ -1248,11 +1249,11 @@
           inset 0 -1px var(--gt-wc-line);
       }
 
-      &__day--today {
+      &--week &__day--today {
         background: var(--gt-wc-today);
       }
 
-      &__hour {
+      &--week &__hour {
         grid-row: 1;
         grid-column: calc(var(--gt-wc-row, 0) + 2);
         padding: tokens.space('xs');
@@ -1260,12 +1261,12 @@
         box-shadow: inset 0 -1px tokens.color('border-medium');
       }
 
-      &__cell {
+      &--week &__cell {
         grid-row: calc(var(--gt-wc-col, 0) + 2);
         grid-column: calc(var(--gt-wc-row, 0) + 2);
       }
 
-      &__marker {
+      &--week &__marker {
         position: absolute;
         inset: 0;
         display: flex;
@@ -1273,7 +1274,7 @@
         padding: 0 tokens.space('xs');
       }
 
-      &__event {
+      &--week &__event {
         top: calc(var(--gt-wc-lane, 0) / var(--gt-wc-lanes, 1) * 100% + 2px);
         left: calc(var(--gt-wc-offset, 0) * 100%);
         width: calc(var(--gt-wc-span, 1) * 100%);
@@ -1281,17 +1282,17 @@
         gap: 0;
       }
 
-      &__title {
+      &--week &__title {
         white-space: nowrap;
       }
 
       // Short rows: time and title; the full text is in the accessible name.
-      &__subtitle,
-      &__tag {
+      &--week &__subtitle,
+      &--week &__tag {
         display: none;
       }
 
-      &__now {
+      &--week &__now {
         top: 0;
         bottom: 0;
         left: calc(var(--gt-wc-offset, 0) * 100%);

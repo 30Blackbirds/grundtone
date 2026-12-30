@@ -5,6 +5,11 @@
 
   const settingsOpen = ref(false);
 
+  const studios = [
+    { label: 'Studio 1', href: '#studio-1', current: true },
+    { label: 'Studio 2', href: '#studio-2' },
+  ];
+
   const settings = [
     { label: 'General', href: '#general' },
     { label: 'People', href: '#people', current: true },
@@ -27,6 +32,22 @@
             icon="settings"
             :children="settings"
           />
+        </GTNavList>
+      </nav>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>A group that is always open</h3>
+      <nav aria-label="Studios" style="max-width: 16rem">
+        <GTNavList>
+          <GTNavLink label="Overview" href="#overview" icon="home" />
+          <GTNavLink
+            label="Studios"
+            icon="key"
+            :collapsible="false"
+            :children="studios"
+          />
+          <GTNavLink label="Calendar" href="#calendar" icon="calendar" />
         </GTNavList>
       </nav>
     </section>

@@ -59,6 +59,26 @@ In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless 
 </GTNavLink>
 ```
 
+### A group that is always open
+
+With `:collapsible="false"` the sub-items are always shown, without a button to fold them away. Leave
+out `href` and `to`, and the item is a heading: plain text that names the list under it.
+
+```vue
+<GTNavLink
+  label="Studios"
+  icon="key"
+  :collapsible="false"
+  :as="RouterLink"
+  :children="[
+    { label: 'Studio 1', to: '/studios/1' },
+    { label: 'Studio 2', to: '/studios/2' },
+  ]"
+/>
+```
+
+With `href` or `to` it is a link as usual, and the sub-items still stay open.
+
 ## GTNavLink props
 
 | Prop | Type | Default | Description |
@@ -72,6 +92,7 @@ In Nuxt use `:as="NuxtLink"` (from `#components`). Children inherit `as` unless 
 | `dot` | `boolean` | `false` | Unread / new-activity dot |
 | `dotLabel` | `string` | `'new activity'` | Screen-reader text for the dot |
 | `children` | `NavLinkItem[]` | — | Nested items |
+| `collapsible` | `boolean` | `true` | `false`: the sub-items are always shown, without a button. Without `href` and `to` the item is a heading |
 | `expanded` | `boolean` | open if a sub-item is current | Sub-items open (`v-model:expanded`) |
 | `toggleLabel` | `string` | `'Submenu'` | Screen-reader text of the expand button, read before the label |
 | `currentType` | `'page' \| 'location' \| 'true'` | `'page'` | `aria-current` value when `current`; `'true'` for items that filter in place |

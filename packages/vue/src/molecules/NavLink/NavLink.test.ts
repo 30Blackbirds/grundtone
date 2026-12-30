@@ -216,3 +216,51 @@ describe('NavLink as an in-place action', () => {
     expect(w.find(`.${BASE}__link .act`).exists()).toBe(false);
   });
 });
+
+describe('NavLink with collapsible false', () => {
+  const group = (props = {}) =>
+    make({ href: undefined, collapsible: false, children, ...props });
+
+  it('shows the sub-items without a button, whatever expanded says', () => {
+    const w = group({ expanded: false });
+    expect(w.find(`.${BASE}__toggle`).exists()).toBe(false);
+    expect(w.get<HTMLElement>(`.${BASE}__sub`).element.style.display).toBe('');
+    expect(w.findAll(`.${BASE}__sub a`)).toHaveLength(2);
+  });
+
+  it('is a heading that names the list when it leads nowhere', () => {
+    const w = group();
+    const heading = w.get(`.${BASE}__link`);
+    expect(heading.element.tagName).toBe('SPAN');
+    expect(w.get(`.${BASE}__sub`).attributes('aria-labelledby')).toBe(
+      heading.attributes('id'),
+    );
+  });
+
+  it('stays a link with an href, and a button with as="button"', () => {
+    const tag = (props: object) =>
+      group(props).get(`.${BASE}__link`).element.tagName;
+    expect(tag({ href: '/settings' })).toBe('A');
+    expect(tag({ as: 'button' })).toBe('BUTTON');
+  });
+
+  it('gives the sub-items its `as`, though it is no link itself', () => {
+    const Link = defineComponent({
+      props: { to: { type: String, required: true } },
+      setup:
+        (props, { slots }) =>
+        () =>
+          h('a', { href: `/app${props.to}` }, slots.default?.()),
+    });
+    const w = group({ as: Link, children: [{ label: 'Personer', to: '/p' }] });
+    expect(w.get(`.${BASE}__link`).element.tagName).toBe('SPAN');
+    expect(w.get(`.${BASE}__sub a`).attributes('href')).toBe('/app/p');
+  });
+
+  it('can be set on a nested item, and is not passed on by itself', () => {
+    const nested = (collapsible?: boolean) =>
+      group({ children: [{ label: 'Hold', collapsible, children }] });
+    expect(nested().findAll(`.${BASE}__toggle`)).toHaveLength(1);
+    expect(nested(false).findAll(`.${BASE}__toggle`)).toHaveLength(0);
+  });
+});
