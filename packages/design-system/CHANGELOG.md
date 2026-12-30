@@ -1,5 +1,18 @@
 # @grundtone/design-system
 
+## 3.40.0 - 2026-12-30
+
+### Minor Changes
+
+- [#589](https://github.com/30Blackbirds/grundtone/pull/589)
+  [`fa7640c`](https://github.com/30Blackbirds/grundtone/commit/fa7640c10f7d14f662189d18967b4f5d7c1d95dc)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTWeekCalendar`: in a narrow container the
+  day view keeps its hours downwards and fits the width. Before, it turned sideways and scrolled, as
+  the week view still does
+  - `GTNavLink`: `:collapsible="false"` shows the sub-items always, without a button. Without `href`
+    and `to` the item is a heading that names them
+  - `GTFileUpload`: `compact` has a button in place of the drop zone, with its text in `button-text`
+
 ## 3.39.0 - 2026-12-30
 
 ### Minor Changes

@@ -1,5 +1,24 @@
 # @grundtone/nuxt
 
+## 3.40.0 - 2026-12-30
+
+### Minor Changes
+
+- [#590](https://github.com/30Blackbirds/grundtone/pull/590)
+  [`32caf0c`](https://github.com/30Blackbirds/grundtone/commit/32caf0ca2ac31f589bcec8b6f4e7fbe6cf9065cc)
+  Thanks [@allanasp](https://github.com/allanasp)! - - New `GTBarChart`: one series of bars, for
+  example one per day, without a chart library. One bar can stand out, the value shows on hover and
+  with the arrow keys, and screen readers get a table. A day with nothing is a thin line, and a text
+  says so when all are zero
+
+### Patch Changes
+
+- Updated dependencies
+  [[`32caf0c`](https://github.com/30Blackbirds/grundtone/commit/32caf0ca2ac31f589bcec8b6f4e7fbe6cf9065cc),
+  [`fa7640c`](https://github.com/30Blackbirds/grundtone/commit/fa7640c10f7d14f662189d18967b4f5d7c1d95dc)]:
+  - @grundtone/vue@3.40.0
+  - @grundtone/design-system@3.40.0
+
 ## 3.39.0 - 2026-12-30
 
 ### Patch Changes

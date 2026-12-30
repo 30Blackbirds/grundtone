@@ -1,5 +1,25 @@
 # @grundtone/mcp
 
+## 0.5.35 - 2026-12-30
+
+### Patch Changes
+
+- [#590](https://github.com/30Blackbirds/grundtone/pull/590)
+  [`32caf0c`](https://github.com/30Blackbirds/grundtone/commit/32caf0ca2ac31f589bcec8b6f4e7fbe6cf9065cc)
+  Thanks [@allanasp](https://github.com/allanasp)! - - New `GTBarChart`: one series of bars, for
+  example one per day, without a chart library. One bar can stand out, the value shows on hover and
+  with the arrow keys, and screen readers get a table. A day with nothing is a thin line, and a text
+  says so when all are zero
+
+- [#589](https://github.com/30Blackbirds/grundtone/pull/589)
+  [`fa7640c`](https://github.com/30Blackbirds/grundtone/commit/fa7640c10f7d14f662189d18967b4f5d7c1d95dc)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTWeekCalendar`: in a narrow container the
+  day view keeps its hours downwards and fits the width. Before, it turned sideways and scrolled, as
+  the week view still does
+  - `GTNavLink`: `:collapsible="false"` shows the sub-items always, without a button. Without `href`
+    and `to` the item is a heading that names them
+  - `GTFileUpload`: `compact` has a button in place of the drop zone, with its text in `button-text`
+
 ## 0.5.34 - 2026-12-30
 
 ### Patch Changes
