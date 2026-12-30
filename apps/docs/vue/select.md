@@ -89,7 +89,7 @@ pnpm add @grundtone/vue
 
 ## Sizes
 
-A select is as high as a `GTInput` of the same size, so the two line up in a row. Both take their line height from the surrounding text, so they also match with larger or custom fonts.
+A select is as high as a `GTInput` of the same size, so the two line up in a row. In `sm` they are also as high as a `GTButton` and a `GTIconButton`. The two larger sizes take their line height from the surrounding text.
 
 ```vue
 <GTInput v-model="name" label="Name" size="sm" />

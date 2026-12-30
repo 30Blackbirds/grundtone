@@ -182,6 +182,16 @@
     </div>
 
     <div>
+      <h4>Something under the rows</h4>
+      <GTTable :columns="columns" :rows="rows" caption="Members" responsive>
+        <template #footer>
+          <span>4 of 12 members</span>
+          <GTButton size="sm" variant="outlined">Show more</GTButton>
+        </template>
+      </GTTable>
+    </div>
+
+    <div>
       <h4>Loading</h4>
       <GTButton size="sm" variant="secondary" @click="loading = !loading">
         {{ loading ? 'Vis data' : 'Indlæs igen' }}

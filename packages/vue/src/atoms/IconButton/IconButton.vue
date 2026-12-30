@@ -74,12 +74,15 @@
     }
 
     // On: filled, and down when raised. Hovering wins over every variant.
-    &[aria-pressed='true'],
-    &[aria-pressed='true']:hover:not(:disabled, [aria-disabled='true']) {
-      border-color: tokens.color('primary');
-      background: tokens.color('primary');
-      box-shadow: none;
-      color: tokens.color('on-primary');
+    // Without a style of its own, the pressed look is left to the consumer too.
+    &[aria-pressed='true']:not(.#{$prefix}-btn--unstyled) {
+      &,
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        border-color: tokens.color('primary');
+        background: tokens.color('primary');
+        box-shadow: none;
+        color: tokens.color('on-primary');
+      }
     }
 
     // These are filled already: a line inside the edge.

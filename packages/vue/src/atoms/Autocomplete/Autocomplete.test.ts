@@ -89,6 +89,45 @@ describe('Autocomplete', () => {
     expect(wrapper.find(`.${BASE}__empty`).text()).toBe('Nothing found');
   });
 
+  it.each([
+    [{ loading: true }, 'Searching…'],
+    [{ suggestions: [] }, 'No results'],
+  ])('reads out %o, and has no list without options', async (props, text) => {
+    const wrapper = mount(Autocomplete, {
+      props: { modelValue: 'Ve', suggestions, ...props },
+    });
+    const status = wrapper.find('[role="status"]');
+    expect(status.text()).toBe('');
+    await wrapper.find('input').trigger('focus');
+    expect(wrapper.find('[role="status"]').element).toBe(status.element);
+    expect(status.text()).toBe(text);
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(false);
+    expect(wrapper.find('input').attributes('aria-expanded')).toBe('false');
+    expect(wrapper.find('input').attributes('aria-controls')).toBeUndefined();
+
+    await wrapper.setProps({ loading: false, suggestions });
+    expect(status.text()).toBe('');
+    expect(wrapper.find('[role="listbox"]').exists()).toBe(true);
+  });
+
+  it('opens again with a click after Escape and after a choice', async () => {
+    const wrapper = mount(Autocomplete, {
+      props: { modelValue: 'Ve', suggestions },
+    });
+    const input = wrapper.find('input');
+    const isOpen = () => wrapper.find('[role="listbox"]').exists();
+    await input.trigger('focus');
+    await input.trigger('keydown', { key: 'Escape' });
+    expect(isOpen()).toBe(false);
+    await input.trigger('click');
+    expect(isOpen()).toBe(true);
+
+    await wrapper.find('[role="option"]').trigger('mousedown');
+    expect(isOpen()).toBe(false);
+    await input.trigger('click');
+    expect(isOpen()).toBe(true);
+  });
+
   it('emits update:modelValue on input', async () => {
     const wrapper = mount(Autocomplete);
     await wrapper.find('input').setValue('test');

@@ -62,6 +62,8 @@
   defineSlots<
     {
       empty?: () => unknown;
+      /** Under the rows, such as how many there are, or buttons for more */
+      footer?: () => unknown;
     } & Record<
       `cell-${string}`,
       (props: { row: Record<string, unknown>; value: unknown }) => unknown
@@ -412,7 +414,10 @@
             <td
               v-for="col in columns"
               :key="col.key"
-              :class="{ table__num: col.numeric }"
+              :class="{
+                table__num: col.numeric,
+                'table__cell--label-hidden': col.labelHidden,
+              }"
               :data-label="responsive ? col.label : undefined"
             >
               <span class="table__skeleton" />
@@ -467,6 +472,7 @@
               :ref="cellRef(origIdx, col)"
               :class="{
                 table__num: col.numeric,
+                'table__cell--label-hidden': col.labelHidden,
                 'table__cell--editable': col.editable,
                 'table__cell--editing': isEditing(origIdx, col.key),
                 'table__cell--invalid':
@@ -519,6 +525,9 @@
         </template>
       </tbody>
     </table>
+    <div v-if="$slots.footer" class="table__footer">
+      <slot name="footer" />
+    </div>
     <span v-if="hasEditable" :id="hintId" class="sr-only">{{ editHint }}</span>
     <div class="sr-only" role="status">{{ liveMessage }}</div>
   </div>

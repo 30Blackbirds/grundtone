@@ -102,7 +102,10 @@
   }
 
   function onEscape(event: KeyboardEvent) {
-    if (!event.isComposing) typed.value = undefined;
+    if (event.isComposing || typed.value === undefined) return;
+    typed.value = undefined;
+    // The list opens again with everything, not with what was typed.
+    emit('search', '');
   }
 </script>
 
@@ -144,10 +147,13 @@
       :min-chars="0"
       auto-highlight
       :clearable="!picker.multiple"
-      :clear-label="single ? picker.removeLabel!(single.label) : undefined"
+      :clear-label="
+        single ? picker.removeLabel!(single.label) : picker.clearLabel
+      "
       :mark="picker.markMatch ? typed : undefined"
       :disabled="picker.disabled"
       :required="picker.required && !chosen.length"
+      :aria-required="picker.required || undefined"
       :placeholder="picker.searchLabel"
       :aria-label="labelledby ? undefined : (label ?? picker.searchLabel)"
       :aria-labelledby="labelledby"

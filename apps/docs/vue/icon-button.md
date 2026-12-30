@@ -41,7 +41,8 @@ Attributes go to the button. Keep the label the same, and let `aria-pressed` say
 ```
 
 While `aria-pressed` is `true` the button is filled, and a raised one stays down. The primary and negative
-variants are filled already, so they get a line inside the edge.
+variants are filled already, so they get a line inside the edge. `unstyled` has no pressed look: give it one
+of your own.
 
 ### As a link
 
@@ -63,6 +64,9 @@ variants are filled already, so they get a line inside the edge.
 
 Other props of Button (`as`, `rounded`, `raised`) and attributes such as `id`, `class` and
 `aria-expanded` go to the button.
+
+The button is inside the frame of the tooltip. A `<style scoped>` of yours reaches the frame, not the
+button, so write `.toolbar :deep(.my-button)` there, with an element of your own around it.
 
 ## Events
 

@@ -65,6 +65,7 @@ describe('component API in the catalog', () => {
   it('marks slots named at runtime with a star', () => {
     expect(names(component('GTTable').slots)).toEqual([
       'empty',
+      'footer',
       'cell-*',
       'edit-*',
     ]);

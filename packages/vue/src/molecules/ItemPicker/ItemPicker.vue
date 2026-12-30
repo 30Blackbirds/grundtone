@@ -54,6 +54,7 @@
     requiredLabel: 'required',
     changeLabel: (label: string) => `Change ${label}`,
     removeLabel: (label: string) => `Remove ${label}`,
+    clearLabel: 'Clear',
     chosenText: (label: string) => `${label} chosen`,
     removedText: (label: string) => `${label} removed`,
     moveUpLabel: 'Move up',
@@ -101,7 +102,7 @@
   const inputBase = computed(() => `${p.value}-input`);
 
   const search = useItemSearch(props);
-  const { loading: searching, failed: searchFailed, more } = search;
+  const { offered, loading: searching, failed: searchFailed, more } = search;
   function find(text: string) {
     emit('search', text);
     search.search(text);
@@ -133,10 +134,6 @@
     () =>
       props.modelValue.length < (props.multiple ? (props.max ?? Infinity) : 1),
   );
-  const offered = computed(() => {
-    const chosen = new Set(props.modelValue.map(item => item.value));
-    return search.suggestions.value.filter(item => !chosen.has(item.value));
-  });
 
   // GTSortableList takes any object; an interface has no index signature.
   const rows = computed(() => props.modelValue as (T & SortableItem)[]);

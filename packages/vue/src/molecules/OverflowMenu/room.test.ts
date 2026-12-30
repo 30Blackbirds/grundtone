@@ -52,15 +52,15 @@ describe.skipIf(!hasChromium)('GTOverflowMenu, room above and below', () => {
   it.each([
     ['up when a panel ends below it', scrolls(300), 250, 400, 'up'],
     ['down when the panel has room', scrolls(300), 60, 400, 'down'],
-    ['down when nothing fits, to be scrolled to', scrolls(90), 40, 0, 'down'],
+    ['down over the edge when nothing fits', scrolls(90), 40, 0, 'down'],
     ['down high in the window', '', 100, 900, 'down'],
     ['up low in the window', '', 650, 900, 'up'],
     [
-      'down in a low panel with no room above',
+      'up over the edge of a low panel with no room above',
       `margin-top:560px;${scrolls(90)}`,
       40,
       0,
-      'down',
+      'up',
     ],
   ])('opens %s', async (_, panel, before, after, expected) => {
     const page = await browser.newPage({

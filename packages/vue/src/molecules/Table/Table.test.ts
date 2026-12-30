@@ -57,6 +57,21 @@ describe('GTTable', () => {
     );
   });
 
+  it('has a place under the rows, outside the table', () => {
+    const w = mount(Table, {
+      props: { columns, rows },
+      slots: { footer: '<button>Show more</button>' },
+    });
+    expect(w.find('.table-wrapper > .table__footer button').exists()).toBe(
+      true,
+    );
+    expect(
+      mount(Table, { props: { columns, rows } })
+        .find('.table__footer')
+        .exists(),
+    ).toBe(false);
+  });
+
   it('striped prop maps to zebra variant', () => {
     const w = mount(Table, {
       props: { columns, rows, striped: true },

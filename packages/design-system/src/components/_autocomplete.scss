@@ -136,6 +136,11 @@
   color: var(--color-text);
 }
 
+// The colour of its row, also where a theme fills the active one.
+.autocomplete__option--active .autocomplete__option-description {
+  color: inherit;
+}
+
 .autocomplete__empty {
   padding: var(--space-sm) var(--space-md);
   font-size: var(--font-size-sm);

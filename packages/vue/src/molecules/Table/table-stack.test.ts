@@ -164,6 +164,40 @@ describe.skipIf(!hasChromium)(
       expect(await headerHidden(html, c.tableAt), `${c.tableAt}px`).toBe(false);
     });
 
+    it('puts the values in one line, and hides a hidden label', async () => {
+      const page = await browser.newPage({
+        viewport: { width: 375, height: 600 },
+      });
+      await page.setContent(
+        `<style>${CSS}</style>` +
+          (await markup({
+            responsive: true,
+            columns: [
+              { key: 'name', label: 'Name' },
+              { key: 'role', label: 'A longer label', numeric: true },
+              { key: 'menu', label: 'Actions', labelHidden: true },
+            ],
+            rows: [{ name: people[0].fullName, role: '3', menu: 'Edit' }],
+          })),
+      );
+      const cells = await page.$$eval('tbody td', tds =>
+        tds.map(td => {
+          const text = document.createRange();
+          text.selectNodeContents(td);
+          return {
+            text: Math.round(text.getBoundingClientRect().left),
+            cell: td.getBoundingClientRect().left,
+            label: getComputedStyle(td, '::before').width,
+          };
+        }),
+      );
+      expect(cells[1]!.text).toBe(cells[0]!.text);
+      expect(cells[0]!.text).toBeLessThan(cells[0]!.cell + 187);
+      expect(cells[2]!.label).toBe('1px');
+      expect(cells[2]!.text).toBeLessThan(cells[2]!.cell + 24);
+      await page.close();
+    });
+
     it('wraps a value and a label too long for the card', async () => {
       const long = people[0].fullName.replaceAll(' ', '.').repeat(6);
       const page = await browser.newPage({

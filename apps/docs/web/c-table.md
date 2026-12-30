@@ -104,6 +104,7 @@ For key-value displays (profiles, summaries, review pages), use [Summary List](/
 | `.table__count` | Tabular-nums count display |
 | `.table-wrapper` | Overflow container |
 | `.table-wrapper--responsive` | Enables stacked mobile layout |
+| `.table__cell--label-hidden` | In a stacked row, the `data-label` is read out but not shown |
 
 ---
 

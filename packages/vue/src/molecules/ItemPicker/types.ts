@@ -120,6 +120,8 @@ export interface ItemPickerProps<T extends ItemPickerItem = ItemPickerItem> {
   changeLabel?: (label: string) => string;
   /** Accessible name of an item's cross. Default 'Remove {label}' */
   removeLabel?: (label: string) => string;
+  /** Accessible name of the cross that empties the search box, with `compact`. Default 'Clear' */
+  clearLabel?: string;
   /** Said to screen readers when an item is chosen. Default '{label} chosen' */
   chosenText?: (label: string) => string;
   /** Said to screen readers when an item is removed. Default '{label} removed' */

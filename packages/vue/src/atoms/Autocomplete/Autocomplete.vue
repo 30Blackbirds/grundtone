@@ -1,5 +1,13 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, useId, useSlots, watch } from 'vue';
+  import {
+    computed,
+    nextTick,
+    ref,
+    useAttrs,
+    useId,
+    useSlots,
+    watch,
+  } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
   import { useControlAttrs } from '../../composables/useControlAttrs';
   import type { AutocompleteProps, AutocompleteSuggestion } from './types';
@@ -53,6 +61,7 @@
   }>();
 
   defineOptions({ inheritAttrs: false });
+  const attrs = useAttrs();
   const { frameAttrs, controlAttrs, describedBy, invalid } = useControlAttrs();
 
   const p = computed(() => getClassPrefix());
@@ -79,6 +88,18 @@
   /** What can be chosen; empty while the list says something else. */
   const options = computed(() =>
     props.failed || props.loading ? [] : props.suggestions,
+  );
+
+  /** Shown in place of the list while there is nothing to choose. */
+  const message = computed(() => {
+    if (props.failed) return '';
+    if (props.loading) return props.loadingText;
+    return props.suggestions.length ? '' : props.noResultsText;
+  });
+
+  /** A list without options is not a list to a screen reader. */
+  const hasList = computed(
+    () => showDropdown.value && !props.failed && !message.value,
   );
 
   const activeDescendant = computed(() =>
@@ -176,6 +197,11 @@
     if (props.modelValue.length >= props.minChars) open();
   }
 
+  /** Closed by Escape or a choice, with focus still in the field. */
+  function handleClick() {
+    if (!isOpen.value && props.modelValue.length >= props.minChars) open();
+  }
+
   function handleBlur(event: FocusEvent) {
     if (staysInside(event)) return;
     emit('blur', event);
@@ -239,12 +265,13 @@
         :required="required"
         :aria-invalid="invalid(!!errorText)"
         :aria-describedby="describedBy(descriptionId)"
-        :aria-required="required || undefined"
-        :aria-expanded="showDropdown && !failed"
-        :aria-controls="showDropdown && !failed ? listboxId : undefined"
+        :aria-required="required || (attrs['aria-required'] as never)"
+        :aria-expanded="hasList"
+        :aria-controls="hasList ? listboxId : undefined"
         :aria-activedescendant="activeDescendant"
         aria-autocomplete="list"
         @input="handleInput"
+        @click="handleClick"
         @keydown="handleKeydown"
         @focus="handleFocus"
         @blur="handleBlur"
@@ -262,28 +289,26 @@
       </button>
 
       <!-- The foot is not a part of the list, which may only hold suggestions. -->
-      <div v-if="showDropdown" :class="{ [`${base}__dropdown`]: hasFoot() }">
+      <div
+        v-if="showDropdown"
+        :class="{ [`${base}__dropdown`]: hasFoot() || message }"
+      >
+        <!-- Hidden: the status region below reads it. -->
+        <div
+          v-if="message"
+          :class="loading ? `${base}__loading` : `${base}__empty`"
+          aria-hidden="true"
+        >
+          {{ message }}
+        </div>
         <ul
-          v-if="!failed"
+          v-else-if="!failed"
           :id="listboxId"
           :class="hasFoot() ? `${base}__list` : `${base}__dropdown`"
           role="listbox"
         >
-          <li v-if="loading" :class="`${base}__loading`" role="presentation">
-            {{ loadingText }}
-          </li>
-          <li
-            v-else-if="
-              suggestions.length === 0 && modelValue.length >= minChars
-            "
-            :class="`${base}__empty`"
-            role="presentation"
-          >
-            {{ noResultsText }}
-          </li>
           <li
             v-for="(suggestion, index) in suggestions"
-            v-else
             :key="suggestion.value"
             :id="`${inputId}-opt-${index}`"
             :class="[
@@ -327,6 +352,10 @@
         >
           <slot name="foot" />
         </div>
+      </div>
+      <!-- There from the start, so that its text is read when it changes. -->
+      <div class="sr-only" role="status">
+        {{ showDropdown ? message : '' }}
       </div>
     </div>
   </div>
@@ -468,6 +497,11 @@
     &__option-description {
       font-size: tokens.font-size('xs');
       color: tokens.color('text');
+    }
+
+    // The colour of its row, also where a theme fills the active one.
+    &__option--active &__option-description {
+      color: inherit;
     }
 
     &__empty,
