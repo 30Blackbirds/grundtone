@@ -13,6 +13,12 @@ const root = resolve(__dirname, '../../..');
 const catalog = buildCatalog(root);
 const byName = new Map(catalog.components.map(c => [c.name, c]));
 
+// These two compile the stylesheet and type check the sources once more, which
+// takes seconds in a coverage run on a slow machine. Read here, like the
+// catalog, they do not count against the time limit of a single test.
+const classNames = publishedClasses(root);
+const exportNames = publishedExports(root);
+
 describe('mcp catalog', () => {
   it('reads the vue package version', () => {
     expect(catalog.vueVersion).toMatch(/^\d+\.\d+\.\d+/);
@@ -245,16 +251,15 @@ describe('mcp catalog', () => {
       catalog.css.find(g => g.name === name && g.kind === kind)!;
 
     it('has every class of the published stylesheet', () => {
-      const published = publishedClasses(root);
-      expect(published.size).toBeGreaterThan(4000);
+      expect(classNames.size).toBeGreaterThan(4000);
       const listed = new Set(
         [...classes.values()].flatMap(c => [
           c.name,
           ...(c.variants ?? []).map(v => `${v}:${c.name}`),
         ]),
       );
-      expect([...published].filter(name => !listed.has(name))).toEqual([]);
-      expect([...listed].filter(name => !published.has(name))).toEqual([]);
+      expect([...classNames].filter(name => !listed.has(name))).toEqual([]);
+      expect([...listed].filter(name => !classNames.has(name))).toEqual([]);
     });
 
     it('gives a utility its declarations and prefixes', () => {
@@ -344,7 +349,7 @@ describe('mcp catalog', () => {
     const exports = new Map(catalog.exports.map(e => [e.name, e]));
 
     it('has every export of core, utils and vue that is not a component', () => {
-      const missing = [...publishedExports(root)].filter(
+      const missing = [...exportNames].filter(
         name => !exports.has(name) && !byName.has(name),
       );
       expect(missing).toEqual([]);
