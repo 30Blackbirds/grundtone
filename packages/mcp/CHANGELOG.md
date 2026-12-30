@@ -1,5 +1,22 @@
 # @grundtone/mcp
 
+## 0.5.33 - 2026-12-30
+
+### Patch Changes
+
+- [#585](https://github.com/30Blackbirds/grundtone/pull/585)
+  [`41fed59`](https://github.com/30Blackbirds/grundtone/commit/41fed59a440094d2a066d472b5c51fe4b058d26b)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTTabs`: `icon-only` shows the icons alone,
+  with the label as a tooltip and as the accessible name. `list-position="end"` puts a vertical list
+  after the panel
+  - `GTCard`: `heading-level` for the title, and `title-note` for quiet text after it in a window
+  - `GTIconButton`: a pressed look while `aria-pressed` is true
+  - `GTModal`, `GTDrawer` and the other dialogs leave focus on a field that your own code gave it as
+    they opened. It went to the first control a frame later, and what was typed was lost
+  - `GTTooltip`: `decorative`, for one that only repeats a name
+  - `createFocusTrap`: `keepFocus`
+  - New icon `files`, in the line and the pixel set
+
 ## 0.5.32 - 2026-12-30
 
 ### Patch Changes
