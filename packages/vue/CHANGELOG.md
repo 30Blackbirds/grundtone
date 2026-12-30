@@ -1,5 +1,47 @@
 # @grundtone/vue
 
+## 3.36.0 - 2026-12-30
+
+### Minor Changes
+
+- [#581](https://github.com/30Blackbirds/grundtone/pull/581)
+  [`bec1b60`](https://github.com/30Blackbirds/grundtone/commit/bec1b6059397349fb526abab4ca8a43f39dd6c80)
+  Thanks [@allanasp](https://github.com/allanasp)! - GTItemPicker on one line, and a search that
+  takes care of itself.
+
+  - `GTItemPicker`: `find`, an async function in place of `suggestions` and `loading`. The field
+    waits for a pause in the typing, drops late answers, says when there are more, and offers to try
+    again after an error
+  - `GTItemPicker`: `compact` keeps the search box in view, with the chosen one in it, or several as
+    tags above it. `mark-match` marks what was searched for
+  - `GTItemPicker`: the slots `remove` for the cross and `actions` for all the buttons on a row, and
+    `failed` when you search on your own
+  - `GTAutocomplete`: `clearable`, `mark`, `failed` with a button that tries again, and the slots
+    `clear` and `foot`
+
+- [#580](https://github.com/30Blackbirds/grundtone/pull/580)
+  [`b8788d6`](https://github.com/30Blackbirds/grundtone/commit/b8788d622fce1e3df075766f94bb34f63dd5ec70)
+  Thanks [@allanasp](https://github.com/allanasp)! - Small tabs, tabs inside tabs, and a counter
+  that knows emojis.
+
+  - `GTTabs`: `size="sm"` and `wrap`, and variables for the frame and the fill of the `segment`
+    variant. `.tabs--sm` and `.tabs--wrap` in the design system
+  - `GTTabs`: a variant no longer reaches tabs inside a panel. The list must be a direct child of
+    `.tabs` when you write the markup yourself
+  - `GTTabs`: `aria-controls` is left out for a tab without a `GTTabPanel`, instead of pointing at
+    nothing
+  - `GTInput`, `GTTextarea`: `max-chars` counts an emoji as one character, and the count is read out
+    when the typing pauses
+  - `GTRadioGroup`: the fieldset is the `radiogroup`, so a name from outside reaches it, and it has
+    `aria-required`
+
+### Patch Changes
+
+- Updated dependencies
+  [[`bec1b60`](https://github.com/30Blackbirds/grundtone/commit/bec1b6059397349fb526abab4ca8a43f39dd6c80),
+  [`b8788d6`](https://github.com/30Blackbirds/grundtone/commit/b8788d622fce1e3df075766f94bb34f63dd5ec70)]:
+  - @grundtone/design-system@3.36.0
+
 ## 3.35.2 - 2026-12-30
 
 ### Patch Changes
