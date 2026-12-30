@@ -38,6 +38,7 @@ import ErrorPageDemo from '../../../../packages/vue/src/molecules/ErrorPage/demo
 import AnchorLinksDemo from '../../../../packages/vue/src/molecules/AnchorLinks/demo.vue';
 import BreadcrumbDemo from '../../../../packages/vue/src/molecules/Breadcrumb/demo.vue';
 import CarouselDemo from '../../../../packages/vue/src/molecules/Carousel/demo.vue';
+import BarChartDemo from '../../../../packages/vue/src/molecules/BarChart/demo.vue';
 import ChartDemo from '../../../../packages/vue/src/molecules/Chart/demo.vue';
 import CardDemo from '../../../../packages/vue/src/molecules/Card/demo.vue';
 import CheckboxDemo from '../../../../packages/vue/src/atoms/Checkbox/demo.vue';
@@ -143,6 +144,7 @@ export default {
     app.component('AnchorLinksDemo', AnchorLinksDemo);
     app.component('BreadcrumbDemo', BreadcrumbDemo);
     app.component('CarouselDemo', CarouselDemo);
+    app.component('BarChartDemo', BarChartDemo);
     app.component('ChartDemo', ChartDemo);
     app.component('CardDemo', CardDemo);
     app.component('CheckboxDemo', CheckboxDemo);

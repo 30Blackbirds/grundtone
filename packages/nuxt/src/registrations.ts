@@ -29,6 +29,7 @@ export const COMPONENT_NAMES = [
   'GTBackLink',
   'GTBackToTop',
   'GTBadge',
+  'GTBarChart',
   'GTBreadcrumb',
   'GTBulkActionBar',
   'GTButton',

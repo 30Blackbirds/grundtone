@@ -32,6 +32,7 @@ describe('package entry', () => {
 
   it.each([
     'GTAvatar',
+    'GTBarChart',
     'GTCheckList',
     'GTCountdown',
     'GTDivider',
