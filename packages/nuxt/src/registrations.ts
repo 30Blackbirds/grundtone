@@ -86,6 +86,7 @@ export const COMPONENT_NAMES = [
   'GTSlider',
   'GTSortableList',
   'GTSpinner',
+  'GTSplitButton',
   'GTSplitPane',
   'GTStack',
   'GTStatusLamp',

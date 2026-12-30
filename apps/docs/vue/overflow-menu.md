@@ -133,6 +133,8 @@ The `#trigger` slot replaces the "⋯" content. The trigger stays the real `<but
 </GTOverflowMenu>
 ```
 
+For a button with a menu joined to it, use [Split Button](/vue/split-button).
+
 ### Groups, icons and hints
 
 `groups` takes `{ label?, items }[]`. Each group is a `role="group"` named by its visible label
@@ -235,6 +237,8 @@ The built-in texts are English. Pass Danish ones as props:
 | `items` | `OverflowMenuItem[]` | `[]` | Menu items (ignored when `groups` has entries) |
 | `groups` | `OverflowMenuGroup[]` | — | Grouped items `{ label?, items }[]` |
 | `label` | `string` | — | Trigger label (icon-only if omitted) |
+| `disabled` | `boolean` | `false` | The trigger cannot be used. An open menu closes |
+| `triggerClass` | `string` | — | Classes on the trigger in place of its own look, e.g. those of a button |
 | `align` | `'left' \| 'right'` | `'right'` | Side of the trigger the panel lines up with. When the window, or a panel that scrolls, has no room for it there, it uses the other side |
 | `ariaLabel` | `string` | `'More options'` | Screen reader label for trigger |
 | `dotLabel` | `string` | `'new activity'` | Screen reader text for the dot on an item and on the trigger |

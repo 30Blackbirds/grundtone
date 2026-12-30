@@ -249,8 +249,9 @@
       align-items: center;
       gap: tokens.space('xs');
 
+      // Not visibility: that takes the name from the button too.
       &--hidden {
-        visibility: hidden;
+        opacity: 0;
       }
     }
 

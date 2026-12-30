@@ -74,6 +74,10 @@ export interface OverflowMenuProps {
   groups?: OverflowMenuGroup[];
   /** Trigger label text (optional — icon-only by default) */
   label?: string;
+  /** The trigger cannot be used. An open menu closes, and stays closed */
+  disabled?: boolean;
+  /** Classes on the trigger in place of its own look, e.g. those of a button */
+  triggerClass?: string;
   /** Side of the trigger the panel lines up with. The other side when there is no room */
   align?: 'left' | 'right';
   /** Accessible label for the trigger. Default 'More options' */

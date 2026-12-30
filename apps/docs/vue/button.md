@@ -226,6 +226,7 @@ css: {
 
 - Native `<button>` element by default — keyboard and screen reader accessible out of the box
 - `aria-disabled` set when disabled or loading; the `disabled` attribute only on a native `<button>`
+- A loading button keeps its name and has `aria-busy`
 - A disabled link (`as="a"` or a component) loses `href`/`to`, leaves the tab order and ignores click, Enter and Space
 - `aria-busy` set during loading state
 - `focus-visible` outline uses the design system `focus` mixin

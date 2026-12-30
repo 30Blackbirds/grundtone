@@ -27,6 +27,8 @@
     items: () => [],
     groups: undefined,
     label: undefined,
+    disabled: false,
+    triggerClass: undefined,
     align: 'right',
     ariaLabel: 'More options',
     dotLabel: 'new activity',
@@ -53,7 +55,9 @@
   const menuId = `overflow-${useId()}`;
   const triggerId = `${menuId}-trigger`;
   const localOpen = ref(false);
-  const isOpen = computed(() => props.open ?? localOpen.value);
+  const isOpen = computed(
+    () => !props.disabled && (props.open ?? localOpen.value),
+  );
   const triggerRef = ref<HTMLElement | null>(null);
   const panelRef = ref<HTMLElement | null>(null);
   const panelPosition = ref<Record<string, string>>({});
@@ -212,6 +216,8 @@
   }
 
   function onClosed() {
+    // Closed by `disabled`: it does not open again on its own.
+    if (props.disabled) setOpen(false);
     document.removeEventListener('click', onOutsideClick, true);
     // Closed from outside while focus is on an item: the item is about to go
     // away, so hand focus back instead of dropping it on the body.
@@ -324,7 +330,8 @@
     <button
       :id="triggerId"
       ref="triggerRef"
-      :class="`${base}__trigger`"
+      :class="triggerClass ?? `${base}__trigger`"
+      :disabled="disabled"
       type="button"
       :role="triggerRole"
       :tabindex="triggerTabindex"

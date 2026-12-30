@@ -383,6 +383,7 @@ export default defineConfig({
             { text: 'Skip Link', link: '/vue/skip-link' },
             { text: 'Sortable List', link: '/vue/sortable-list' },
             { text: 'Spinner', link: '/vue/spinner' },
+            { text: 'Split Button', link: '/vue/split-button' },
             { text: 'Split Pane', link: '/vue/split-pane' },
             { text: 'Stack', link: '/vue/stack' },
             { text: 'Status Lamp', link: '/vue/status-lamp' },

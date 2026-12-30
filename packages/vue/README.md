@@ -82,6 +82,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTModal`                            | Dialog; default or window variant, sizes, stacks on Escape      |
 | `GTNavLink` / `GTNavList`            | Side-navigation item with current page, dot, sub-items          |
 | `GTOtpInput`                         | One box per digit of a one-time code                            |
+| `GTSplitButton`                      | Main action joined to a menu with others like it                |
 | `GTOverflowMenu`                     | Action menu; groups, icons, hints, checks, slots, v-model:open  |
 | `GTPageHeader`                       | Page title and actions that wrap on narrow screens              |
 | `GTPagination`                       | Range text, previous / next and optional page numbers           |
