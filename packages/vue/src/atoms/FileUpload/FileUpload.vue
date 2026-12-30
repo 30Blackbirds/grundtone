@@ -32,7 +32,7 @@
     disabled: false,
     required: false,
     id: undefined,
-    uploads: () => [],
+    uploads: undefined,
     uploadProgressLabel: (fileName: string) => `Uploading ${fileName}`,
     uploadDoneLabel: 'Done',
     retryLabel: 'Retry',
@@ -96,6 +96,7 @@
   function addFiles(fileList: FileList | File[] | null) {
     if (!fileList) return;
 
+    const accepted: File[] = [];
     for (const file of Array.from(fileList)) {
       if (props.maxSize && file.size > props.maxSize) {
         emit(
@@ -104,8 +105,18 @@
         );
         continue;
       }
-      files.value.push({ file, id: generateId('f') });
+      accepted.push(file);
     }
+    if (accepted.length === 0) return;
+
+    // With `uploads` the app has the list: no second one here, and `change`
+    // carries the new files only, so none is uploaded twice.
+    if (props.uploads) {
+      emit('change', props.multiple ? accepted : accepted.slice(-1));
+      return;
+    }
+
+    files.value.push(...accepted.map(file => ({ file, id: generateId('f') })));
 
     if (!props.multiple && files.value.length > 1) {
       files.value = [files.value[files.value.length - 1]];
@@ -185,13 +196,13 @@
         :accept="accept"
         :multiple="multiple"
         :disabled="disabled"
-        :required="required && files.length === 0"
+        :required="required && !files.length && !uploads?.length"
         :aria-describedby="describedBy(descId)"
         @change="onInputChange"
       />
     </div>
 
-    <ul v-if="files.length > 0" :class="`${base}__files`">
+    <ul v-if="!uploads && files.length > 0" :class="`${base}__files`">
       <li v-for="f in files" :key="f.id" :class="`${base}__file`">
         <GTIcon name="file" size="sm" :class="`${base}__file-icon`" />
         <span :class="`${base}__filename`">{{ f.file.name }}</span>
@@ -208,7 +219,7 @@
     </ul>
 
     <ul
-      v-if="uploads.length > 0"
+      v-if="uploads?.length"
       ref="uploadsRef"
       :class="`${base}__uploads`"
       role="list"

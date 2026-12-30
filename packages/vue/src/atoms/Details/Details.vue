@@ -58,7 +58,7 @@
       }
 
       &:hover {
-        color: tokens.color('primary-dark');
+        text-decoration: underline;
       }
 
       &:focus-visible {

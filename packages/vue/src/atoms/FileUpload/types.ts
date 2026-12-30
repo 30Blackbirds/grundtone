@@ -50,7 +50,7 @@ export interface FileUploadProps {
   acceptLabel?: (accept: string) => string;
   /** Message emitted by `error` for a file over `maxSize`; receives the file name and the formatted limit. Default '{fileName} is too large (max {size})' */
   tooLargeMessage?: (fileName: string, size: string) => string;
-  /** Uploads in progress (or failed), one row each with a progress bar */
+  /** Uploads in progress (or failed), one row each with a progress bar. When set, also to `[]`, it replaces the component's own file list, and `change` carries only the files just chosen */
   uploads?: FileUploadProgress[];
   /** Accessible name of an upload's progress bar; receives the file name. Default 'Uploading {fileName}' */
   uploadProgressLabel?: (fileName: string) => string;

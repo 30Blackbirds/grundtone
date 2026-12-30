@@ -214,7 +214,6 @@
       vertical-align: baseline;
 
       &:hover:not(:disabled, [aria-disabled='true']) {
-        color: tokens.color('primary-dark');
         text-decoration-thickness: 2px;
       }
 
@@ -295,10 +294,6 @@
   a.#{$prefix}-btn--link[class] {
     color: tokens.color('primary');
     text-decoration: underline;
-
-    &:hover {
-      color: tokens.color('primary-dark');
-    }
   }
 
   // Raised: `raised` on one button, .buttons-raised on any ancestor. Last, and
