@@ -18,6 +18,8 @@ export interface NavLinkItem {
   dot?: boolean;
   /** Further nested items */
   children?: NavLinkItem[];
+  /** `false`: its own nested items are always shown. Default `true` */
+  collapsible?: boolean;
 }
 
 /**
@@ -44,6 +46,12 @@ export interface NavLinkProps {
   dotLabel?: string;
   /** Nested items (or use the `children` slot with GTNavLink elements) */
   children?: NavLinkItem[];
+  /**
+   * Whether the sub-items can be folded away. Default `true`. With `false` they
+   * are always shown, without a button, and `expanded` has no effect. Without
+   * `href` and `to` the item is then a heading, not a link.
+   */
+  collapsible?: boolean;
   /** Expanded state of the sub-items (v-model:expanded). Defaults to open when a sub-item is current. */
   expanded?: boolean;
   /** Screen-reader text for the expand/collapse button, read before the label. Default 'Submenu' */

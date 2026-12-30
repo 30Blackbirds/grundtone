@@ -67,6 +67,11 @@
   }
 }
 
+// The name of a group that is always open: no link, so no hover.
+span.nav-link__link:hover {
+  background: none;
+}
+
 // An item that acts in place (e.g. a folder filter) is a <button>.
 button.nav-link__link {
   width: 100%;

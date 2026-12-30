@@ -19,6 +19,8 @@
     dropText: 'Drag files here or',
     browseText: 'click to browse',
     locale: 'en',
+    compact: false,
+    buttonText: 'Choose file',
     maxSizeLabel: (size: string) => `Max ${size}`,
     acceptLabel: (accept: string) => formatAccept(accept),
     tooLargeMessage: (fileName: string, size: string) =>
@@ -90,6 +92,9 @@
   const inputId = computed(() => props.id ?? autoId);
   const descId = computed(() => fieldMessageId(props, inputId.value));
 
+  const labelId = computed(() => `${inputId.value}-label`);
+  const buttonTextId = computed(() => `${inputId.value}-button`);
+
   const files = ref<SelectedFile[]>([]);
   const inputRef = ref<HTMLInputElement | null>(null);
 
@@ -147,6 +152,30 @@
     if (!props.disabled) inputRef.value?.click();
   }
 
+  // Functions for the template: Vue does not track attributes added later.
+  function inputAttrs() {
+    return {
+      ...controlAttrs(),
+      id: inputId.value,
+      type: 'file',
+      accept: props.accept,
+      multiple: props.multiple,
+      disabled: props.disabled,
+      required: props.required && !files.value.length && !props.uploads?.length,
+      'aria-describedby': describedBy(descId.value),
+    };
+  }
+
+  /** What the button is for, then the text on it: "Logo Choose file". */
+  function buttonLabelledBy() {
+    const attrs = controlAttrs();
+    if (attrs['aria-labelledby']) return attrs['aria-labelledby'] as string;
+    let subject: string | undefined;
+    if (props.label) subject = labelId.value;
+    else if (attrs['aria-label']) subject = inputId.value;
+    return [subject, buttonTextId.value].filter(Boolean).join(' ');
+  }
+
   function onInputChange(e: Event) {
     addFiles((e.target as HTMLInputElement).files);
     if (inputRef.value) inputRef.value.value = '';
@@ -155,13 +184,44 @@
 
 <template>
   <div :class="`${inputBase}-field`" v-bind="frameAttrs()">
-    <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
+    <label
+      v-if="label"
+      :id="labelId"
+      :for="inputId"
+      :class="`${inputBase}-label`"
+    >
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
     <FieldMessage :id="descId" :help-text="helpText" :error-text="errorText" />
 
+    <!-- The look of an outlined GTButton. The input lies over it, so a click, the
+         keyboard and the focus are the browser's own. -->
+    <span
+      v-if="compact"
+      :class="[
+        `${p}-btn`,
+        `${p}-btn--outlined`,
+        `${p}-btn--md`,
+        `${base}__button`,
+        {
+          [`${base}__button--error`]: !!errorText,
+          [`${base}__button--disabled`]: disabled,
+        },
+      ]"
+    >
+      <span :id="buttonTextId">{{ buttonText }}</span>
+      <input
+        v-bind="inputAttrs()"
+        ref="inputRef"
+        :class="`${base}__button-input`"
+        :aria-labelledby="buttonLabelledBy()"
+        @change="onInputChange"
+      />
+    </span>
+
     <div
+      v-else
       :class="[
         `${base}__dropzone`,
         {
@@ -188,16 +248,9 @@
       </p>
 
       <input
-        v-bind="controlAttrs()"
-        :id="inputId"
+        v-bind="inputAttrs()"
         ref="inputRef"
         :class="`${base}__input`"
-        type="file"
-        :accept="accept"
-        :multiple="multiple"
-        :disabled="disabled"
-        :required="required && !files.length && !uploads?.length"
-        :aria-describedby="describedBy(descId)"
         @change="onInputChange"
       />
     </div>
@@ -349,6 +402,39 @@
       height: 0;
       opacity: 0;
       overflow: hidden;
+    }
+
+    // With `compact`: a button in place of the drop zone.
+    &__button {
+      position: relative; // holds the input
+      align-self: flex-start;
+      overflow: hidden;
+
+      &:has(:focus-visible) {
+        @include tokens.focus;
+      }
+
+      &--error {
+        border-color: tokens.color('error');
+      }
+
+      &--disabled {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+
+    &__button-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+
+      &::file-selector-button {
+        cursor: pointer;
+      }
     }
 
     &__files {
