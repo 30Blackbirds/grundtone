@@ -51,6 +51,9 @@ Pass the uploads your code is running as `uploads`. Each gets a row with a progr
 text at 100 %, or its error and a retry button. The component does not upload anything itself:
 update `progress` and `error` as your requests report, and handle `retry`.
 
+With `uploads` set, also to an empty list, your list is the only one: the component does not list the
+chosen files itself, and `change` carries only the files just chosen. Start an upload for each of them.
+
 ```vue
 <GTFileUpload
   label="Billeder"
@@ -126,7 +129,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `maxSizeLabel` | `(size) => string` | `'Max …'` | Size limit line; receives the formatted size |
 | `acceptLabel` | `(accept) => string` | `'PNG, JPEG'`, `'Images'` | Accepted types line; receives `accept`. Default `formatAccept` from `@grundtone/utils`, where `image/*` is `Images` |
 | `tooLargeMessage` | `(fileName, size) => string` | `'… is too large (max …)'` | Message of the `error` event for a file over `maxSize` |
-| `uploads` | `{ id, name, progress, error?, retryable? }[]` | `[]` | Uploads in progress; `progress` is `0..1`, `retryable` defaults to `true` |
+| `uploads` | `{ id, name, progress, error?, retryable? }[]` | — | Uploads in progress, shown in place of the component's own file list; `progress` is `0..1`, `retryable` defaults to `true` |
 | `uploadProgressLabel` | `(fileName) => string` | `'Uploading …'` | Accessible name of an upload's progress bar |
 | `uploadDoneLabel` | `string` | `'Done'` | Text at 100 % |
 | `retryLabel` | `string` | `'Retry'` | Retry button text (the file name is added for screen readers) |
@@ -141,7 +144,7 @@ The built-in texts are English. Pass Danish ones as props:
 
 | Event | Payload | Description |
 |-------|---------|-------------|
-| `change` | `File[]` | Files added or removed |
+| `change` | `File[]` | The listed files, after one is added or removed. With `uploads`: the files just chosen. Not emitted when every file is refused |
 | `error` | `string` | Validation error message |
 | `retry` | `string \| number` | Retry clicked on a failed upload; the upload's `id` |
 

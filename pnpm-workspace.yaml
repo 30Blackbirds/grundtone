@@ -121,7 +121,8 @@ overrides:
   # `require("tar").extract({ file | cwd, filter, onentry, strip })`, and tar 8
   # still exports `extract` from its CommonJS entry with those options. Bounded
   # to 8.x.
-  tar: '>=8.0.2 <9'
+  # Raised from '>=8.0.2' for GHSA-4fq2-59rh-c7cw (>=8.0.0 <8.1.9, fixed 8.1.9).
+  tar: '>=8.1.9 <9'
   srvx: '>=0.11.13'
   yaml: '>=2.8.3'
   html-minifier: 'npm:html-minifier-terser@^7.2.0'

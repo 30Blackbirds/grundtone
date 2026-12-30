@@ -197,3 +197,14 @@ describe('--color-text-tertiary is for decoration', () => {
     expect(users.filter(s => !DECORATION.some(d => d.test(s)))).toEqual([]);
   });
 });
+
+// A theme picks primary-dark as a background for white text, so in dark mode it
+// can be too dark to read as text.
+describe('--color-primary-dark is for backgrounds', () => {
+  it('is not the text colour of any component', () => {
+    const users = [...rules]
+      .filter(([, d]) => d.get('color') === 'var(--color-primary-dark)')
+      .map(([selector]) => selector);
+    expect(users).toEqual([]);
+  });
+});

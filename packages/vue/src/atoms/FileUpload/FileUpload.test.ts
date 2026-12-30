@@ -227,6 +227,58 @@ describe('FileUpload per-file progress', () => {
   });
 });
 
+describe('FileUpload change', () => {
+  const file = (name: string, size = 1) =>
+    new File([new Uint8Array(size)], name);
+  const drop = (wrapper: ReturnType<typeof mountUpload>, ...files: File[]) =>
+    wrapper
+      .find(`.${BASE}__dropzone`)
+      .trigger('drop', { dataTransfer: { files } });
+
+  it('is not emitted when every file is refused', async () => {
+    const wrapper = mountUpload({ maxSize: 10, multiple: true });
+    await drop(wrapper, file('big.png', 20));
+    expect(wrapper.emitted('error')).toHaveLength(1);
+    expect(wrapper.emitted('change')).toBeUndefined();
+
+    const small = file('small.png');
+    await drop(wrapper, file('big.png', 20), small);
+    expect(wrapper.emitted('change')).toEqual([[[small]]]);
+  });
+
+  it('carries every listed file without uploads', async () => {
+    const wrapper = mountUpload({ multiple: true });
+    const [a, b] = [file('a.png'), file('b.png')];
+    await drop(wrapper, a);
+    await drop(wrapper, b);
+    expect(wrapper.emitted('change')).toEqual([[[a]], [[a, b]]]);
+  });
+
+  it('carries only the new files with uploads, and lists none itself', async () => {
+    const wrapper = mountUpload({ multiple: true, uploads: [] });
+    const [a, b] = [file('a.png'), file('b.png')];
+    await drop(wrapper, a);
+    await drop(wrapper, b);
+    expect(wrapper.emitted('change')).toEqual([[[a]], [[b]]]);
+    expect(wrapper.find(`.${BASE}__files`).exists()).toBe(false);
+  });
+
+  it('carries one file with uploads and without multiple', async () => {
+    const wrapper = mountUpload({ uploads: [] });
+    const [a, b] = [file('a.png'), file('b.png')];
+    await drop(wrapper, a, b);
+    expect(wrapper.emitted('change')).toEqual([[[b]]]);
+  });
+
+  it('is not required any more once there is an upload', async () => {
+    const wrapper = mountUpload({ required: true, uploads: [] });
+    const input = wrapper.find('input');
+    expect(input.attributes('required')).toBeDefined();
+    await wrapper.setProps({ uploads: [{ id: 1, name: 'a', progress: 0 }] });
+    expect(input.attributes('required')).toBeUndefined();
+  });
+});
+
 describe('FileUpload drag and drop', () => {
   const fileDrag = { types: ['Files'], files: [], dropEffect: 'none' };
 

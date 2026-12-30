@@ -78,7 +78,7 @@
       letter-spacing: 0.025em;
 
       &:hover {
-        color: tokens.color('primary-dark');
+        text-decoration: underline;
       }
 
       &:focus-visible {
