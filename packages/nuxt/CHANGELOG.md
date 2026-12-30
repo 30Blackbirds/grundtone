@@ -1,5 +1,25 @@
 # @grundtone/nuxt
 
+## 3.37.0 - 2026-12-30
+
+### Minor Changes
+
+- [#583](https://github.com/30Blackbirds/grundtone/pull/583)
+  [`c71a7dd`](https://github.com/30Blackbirds/grundtone/commit/c71a7dd7c4a25334491eb258c7b00e09f735c5e8)
+  Thanks [@allanasp](https://github.com/allanasp)! - Add `GTSplitButton`: one main action joined to
+  an arrow that opens a menu with others like it. Each half has its own name, focus and disabled
+  state.
+
+  `GTOverflowMenu`: `disabled`, and `trigger-class` to give the trigger the look of a button.
+
+  `GTButton`: keeps its name for screen readers while `loading`.
+
+### Patch Changes
+
+- Updated dependencies
+  [[`c71a7dd`](https://github.com/30Blackbirds/grundtone/commit/c71a7dd7c4a25334491eb258c7b00e09f735c5e8)]:
+  - @grundtone/vue@3.37.0
+
 ## 3.36.0 - 2026-12-30
 
 ### Patch Changes
