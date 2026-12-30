@@ -53,7 +53,7 @@ for (const [name, engine] of Object.entries(engines)) {
       return page;
     }
 
-    it('is as large as a button, and a click opens the file dialog', async () => {
+    it('is as large as a button, and a click anywhere on it reaches the input', async () => {
       const page = await open();
       const button = (await page.locator('#button').boundingBox())!;
       const box = (await page
@@ -61,9 +61,19 @@ for (const [name, engine] of Object.entries(engines)) {
         .boundingBox())!;
       expect(box.height).toBeCloseTo(button.height, 0);
       expect(box.width).toBeCloseTo(button.width, 0);
-      const chooser = page.waitForEvent('filechooser');
-      await page.mouse.click(box.x + 3, box.y + 3);
-      await chooser;
+      // Not the file dialog itself: that is the browser's, and a test machine
+      // may have none.
+      for (const [x, y] of [
+        [box.x + 4, box.y + 4],
+        [box.x + box.width / 2, box.y + box.height / 2],
+        [box.x + box.width - 4, box.y + box.height - 4],
+      ])
+        expect(
+          await page.evaluate(
+            ([x, y]) => (document.elementFromPoint(x!, y!) as Element).tagName,
+            [x, y],
+          ),
+        ).toBe('INPUT');
       await page.close();
     });
 
