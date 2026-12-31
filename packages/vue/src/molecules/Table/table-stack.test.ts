@@ -198,6 +198,58 @@ describe.skipIf(!hasChromium)(
       await page.close();
     });
 
+    it('gives the labels the width asked for, and the values the rest', async () => {
+      const page = await browser.newPage({
+        viewport: { width: 390, height: 600 },
+      });
+      const html = await markup({
+        responsive: true,
+        columns: [
+          { key: 'name', label: 'Name' },
+          { key: 'email', label: 'E-mail' },
+        ],
+        rows: [
+          {
+            name: people[0].fullName,
+            email: 'someone.with.a.long.name@example.com',
+          },
+        ],
+      });
+      const measure = async (width?: string) => {
+        await page.setContent(
+          `<style>${CSS}</style>` +
+            `<div style="${width ? `--gt-table-label-width: ${width}` : ''}">${html}</div>`,
+        );
+        return page.$$eval('tbody td', tds =>
+          tds.map(td => {
+            const text = document.createRange();
+            text.selectNodeContents(td);
+            const box = text.getBoundingClientRect();
+            const style = getComputedStyle(td);
+            const room =
+              td.clientWidth -
+              parseFloat(style.paddingLeft) -
+              parseFloat(style.paddingRight);
+            return {
+              share: parseFloat(getComputedStyle(td, '::before').width) / room,
+              label: parseFloat(getComputedStyle(td, '::before').width),
+              left: Math.round(box.left),
+              height: box.height,
+            };
+          }),
+        );
+      };
+
+      const standard = await measure();
+      for (const cell of standard) expect(cell.share).toBeCloseTo(0.35, 2);
+
+      const narrow = await measure('4rem');
+      expect(narrow.map(cell => cell.label)).toEqual([64, 64]);
+      expect(narrow[0]!.left).toBe(narrow[1]!.left);
+      expect(narrow[1]!.height).toBeLessThan(standard[1]!.height);
+      await page.close();
+    });
+
     it('wraps a value and a label too long for the card', async () => {
       const long = people[0].fullName.replaceAll(' ', '.').repeat(6);
       const page = await browser.newPage({

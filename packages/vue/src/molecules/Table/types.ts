@@ -78,7 +78,10 @@ export interface TableProps {
   variant?: TableVariant;
   /** Row density */
   density?: TableDensity;
-  /** Stack rows on mobile */
+  /**
+   * Stack rows on mobile. The labels take 35 % of a stacked row; set the CSS
+   * variable `--gt-table-label-width` for another width
+   */
   responsive?: boolean;
   /**
    * With `responsive`, stack rows below this breakpoint instead of the default
