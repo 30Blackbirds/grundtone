@@ -106,6 +106,10 @@ For key-value displays (profiles, summaries, review pages), use [Summary List](/
 | `.table-wrapper--responsive` | Enables stacked mobile layout |
 | `.table__cell--label-hidden` | In a stacked row, the `data-label` is read out but not shown |
 
+| CSS variable | Default | Description |
+|--------------|---------|-------------|
+| `--gt-table-label-width` | `35%` | Width of the labels in stacked rows. Set it on the wrapper or above it |
+
 ---
 
 ## Accessibility
