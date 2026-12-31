@@ -102,7 +102,7 @@
       }
 
       // The label is not shown, so the value has the whole row.
-      tbody td.table__cell--label-hidden > .table__value {
+      td.table__cell--label-hidden > .table__value {
         grid-column: 1 / -1;
       }
     }
