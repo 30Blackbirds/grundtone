@@ -462,4 +462,10 @@ describe('GTWeekCalendar accessible names', () => {
     expect(ev.attributes('aria-label')).toBe('10–18 a');
     expect(ev.get('.gt-week-calendar__time').text()).toBe('10–18');
   });
+
+  it('has a header over the hours, for screen readers', () => {
+    const corner = (w: VueWrapper) => w.get('[role="columnheader"]');
+    expect(corner(render()).text()).toBe('Time');
+    expect(corner(render({ labels: { hours: 'Tid' } })).text()).toBe('Tid');
+  });
 });

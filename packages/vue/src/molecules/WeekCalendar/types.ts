@@ -72,6 +72,8 @@ export interface WeekCalendarLabels {
   viewSwitch: string;
   /** Accessible name of the calendar grid (the heading is added) */
   grid: string;
+  /** Read out as the header of the column with the hours. Default 'Time' */
+  hours?: string;
   /** Week number text in the default heading */
   week: (week: number) => string;
   /** State names used in accessible names */

@@ -21,6 +21,7 @@ const ENTRY = `
     render: () => [
       h(GTButton, { id: 'button', variant: 'outlined' }, () => 'Choose picture'),
       h(GTFileUpload, { compact: true, label: 'Logo', buttonText: 'Choose picture' }),
+      h(GTFileUpload, { label: 'Photos' }),
     ],
   }).mount('#app');
 `;
@@ -53,6 +54,21 @@ for (const [name, engine] of Object.entries(engines)) {
       return page;
     }
 
+    it('shows on the drop zone that the keyboard has reached its input', async () => {
+      const page = await open();
+      const zone = page.locator('.gt-file-upload__dropzone');
+      const outline = () =>
+        zone.evaluate(el => getComputedStyle(el).outlineStyle);
+      expect(await outline()).toBe('none');
+      await page.locator('.gt-file-upload__button-input').focus();
+      await page.keyboard.press(name === 'webkit' ? 'Alt+Tab' : 'Tab');
+      expect(
+        await zone.locator('input').evaluate(el => el.matches(':focus')),
+      ).toBe(true);
+      expect(await outline()).toBe('solid');
+      await page.close();
+    });
+
     it('is as large as a button, and a click anywhere on it reaches the input', async () => {
       const page = await open();
       const button = (await page.locator('#button').boundingBox())!;
@@ -79,7 +95,7 @@ for (const [name, engine] of Object.entries(engines)) {
 
     it('is reached with the keyboard and shows the focus', async () => {
       const page = await open();
-      const input = page.locator('input[type=file]');
+      const input = page.locator('.gt-file-upload__button-input');
       const ring = () =>
         page
           .locator('.gt-file-upload__button')

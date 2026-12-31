@@ -26,6 +26,12 @@
         color-mix(in srgb, var(--color-primary) 10%, transparent);
     }
 
+    // The input is not seen, so the drop zone shows its focus.
+    &:has(> input:focus-visible) {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 1px;
+    }
+
     &--dragover {
       border-color: var(--color-primary);
       background: color-mix(

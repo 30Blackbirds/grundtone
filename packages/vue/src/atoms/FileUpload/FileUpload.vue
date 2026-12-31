@@ -348,6 +348,11 @@
           color-mix(in srgb, #{tokens.color('primary')} 10%, transparent);
       }
 
+      // The input is not seen, so the drop zone shows its focus.
+      &:has(> input:focus-visible) {
+        @include tokens.focus;
+      }
+
       &--dragover {
         border-color: tokens.color('primary');
         background: color-mix(

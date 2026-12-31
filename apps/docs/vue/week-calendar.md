@@ -70,6 +70,7 @@ one you leave out keeps its English default:
     views: { day: 'Dag', week: 'Uge', month: 'Måned' },
     viewSwitch: 'Visning',
     grid: 'Kalender',
+    hours: 'Tid',
     week: n => `Uge ${n}`,
     states: { confirmed: 'Bekræftet', pending: 'Afventer', held: 'Reserveret' },
     noEvents: 'Ingen bookinger',
@@ -225,6 +226,7 @@ The same tokens colour the chips in the month view. An event's own `color` wins 
   a cell. One cell is in the tab order; the arrow keys move between days and slots, Home and End go
   to the first and last day, Ctrl+Home and Ctrl+End to the first and last slot. In the narrow,
   sideways week view Left and Right move through time and Up and Down between days, as they look.
+- The column with the hours has a hidden header, "Time"; `labels.hours` changes it.
 - A cell is named by its content: day and hour, then the day marker and the events that start in it.
 - Events are buttons in the cell they start in. Their name holds the visible text and the state. A hidden list repeats
   each day's bookings, or its day marker, so a screen reader can read a day straight through.

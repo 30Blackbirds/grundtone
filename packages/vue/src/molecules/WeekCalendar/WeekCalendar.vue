@@ -81,6 +81,7 @@
     views: { day: 'Day', week: 'Week', month: 'Month' },
     viewSwitch: 'View',
     grid: 'Calendar',
+    hours: 'Time',
     week: week => `Week ${week}`,
     states: { confirmed: 'Confirmed', pending: 'Pending', held: 'Held' },
     noEvents: 'No bookings',
@@ -610,7 +611,9 @@
         @keydown="onGridKeydown"
       >
         <div :class="`${base}__row`" role="row">
-          <div :class="`${base}__corner`" role="columnheader" />
+          <div :class="`${base}__corner`" role="columnheader">
+            <span class="sr-only">{{ t.hours }}</span>
+          </div>
           <div
             v-for="(col, c) in columns"
             :key="col.key"
@@ -882,6 +885,7 @@
     }
 
     &__corner {
+      position: relative; // holds the hidden header
       grid-area: 1 / 1;
       box-shadow:
         inset -1px 0 var(--gt-wc-line),

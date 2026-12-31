@@ -76,6 +76,16 @@ const FIELDS: Record<
       '[role="option"]',
     ],
   },
+  GTSearchField: {
+    props: { suggestions: options, minChars: 1, modelValue: 'a' },
+    enter: 'input',
+    inside: ['button[type="submit"]'],
+  },
+  GTSlider: {
+    props: { modelValue: [20, 80], range: true, label: 'Capacity' },
+    enter: '[role="slider"]',
+    inside: ['[role="slider"] >> nth=1', '.slider__control', '.slider__label'],
+  },
   GTCheckbox: { props: { label: 'Band' }, enter: 'input' },
   GTToggle: { props: { label: 'Band' }, enter: '[role="switch"]' },
   GTCheckboxGroup: {
@@ -133,7 +143,11 @@ describe.each(['chromium', 'webkit'] as const)('fields in %s', name => {
     async (field, { props = {}, enter, inside = [] }) => {
       await page?.close();
       page = await browser.newPage();
-      await page.setContent('<div id="app"></div>');
+      // No stylesheet here: the slider needs a size to be clicked.
+      await page.setContent(
+        '<style>.slider__control { height: 60px } ' +
+          '.slider__thumb { width: 20px; height: 20px }</style><div id="app"></div>',
+      );
       await page.addScriptTag({ content: script });
       await page.evaluate(
         ([f, p]) =>

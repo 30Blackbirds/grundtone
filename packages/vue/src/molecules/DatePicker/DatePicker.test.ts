@@ -135,4 +135,26 @@ describe('DatePicker', () => {
       }).sent(),
     ).toEqual([]);
   });
+
+  it('names the calendar after the field and the month it shows', async () => {
+    const name = async (props: object) => {
+      const wrapper = mountPicker({ modelValue: '2026-12-10', ...props });
+      await wrapper.find(`.${BASE}__icon-btn`).trigger('click');
+      const read = () =>
+        wrapper
+          .get('[role="dialog"]')
+          .attributes('aria-labelledby')!
+          .split(' ')
+          .map(id => wrapper.get(`[id="${id}"]`).text())
+          .join(' ');
+      const first = read();
+      await wrapper.get('[aria-label="Next month"]').trigger('click');
+      return [first, read()];
+    };
+    expect(await name({ label: 'Concert', required: true })).toEqual([
+      'Concert December 2026',
+      'Concert January 2027',
+    ]);
+    expect(await name({})).toEqual(['December 2026', 'January 2027']);
+  });
 });
