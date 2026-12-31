@@ -1,5 +1,21 @@
 # @grundtone/vue
 
+## 3.41.0 - 2026-12-31
+
+### Minor Changes
+
+- [#593](https://github.com/30Blackbirds/grundtone/pull/593)
+  [`22fb2ae`](https://github.com/30Blackbirds/grundtone/commit/22fb2aebaf8dec2f800a1184047030aa4d79af5e)
+  Thanks [@allanasp](https://github.com/allanasp)! - - `GTTable` and `.table-wrapper--responsive`:
+  set `--gt-table-label-width` to choose the width of the labels in stacked rows, so that long
+  values get more room. The default is 35 %, as before
+
+### Patch Changes
+
+- Updated dependencies
+  [[`22fb2ae`](https://github.com/30Blackbirds/grundtone/commit/22fb2aebaf8dec2f800a1184047030aa4d79af5e)]:
+  - @grundtone/design-system@3.41.0
+
 ## 3.40.0 - 2026-12-30
 
 ### Minor Changes
