@@ -15,6 +15,13 @@
     copyable: true,
   });
 
+  const emit = defineEmits<{
+    /** The code is on the clipboard */
+    copied: [value: string];
+    /** The browser refused the clipboard */
+    failed: [value: string];
+  }>();
+
   const p = computed(() => getClassPrefix());
   const base = computed(() => `${p.value}-code-block`);
 
@@ -23,6 +30,12 @@
   );
 
   const { state, copy } = useCopy(() => props.code);
+
+  async function handleCopy() {
+    const value = props.code;
+    if (await copy()) emit('copied', value);
+    else emit('failed', value);
+  }
 
   const copyButton = computed(
     () =>
@@ -43,7 +56,7 @@
         type="button"
         :class="`${base}__copy`"
         :aria-label="copyButton.label"
-        @click="copy"
+        @click="handleCopy"
       >
         {{ copyButton.text }}
       </button>
@@ -60,6 +73,9 @@
   $prefix: 'gt' !default;
 
   .#{$prefix}-code-block {
+    // A column, so that a height set on the block makes the code scroll.
+    display: flex;
+    flex-direction: column;
     // Theme-aware, token-anchored (no hardcoded colours per the design-system
     // doctrine). A recessed surface reads as "code" in both light and dark; a
     // constant-dark variant would need dedicated `code-*` tokens.
@@ -70,6 +86,7 @@
 
     &__header {
       display: flex;
+      flex-shrink: 0;
       align-items: center;
       justify-content: space-between;
       gap: tokens.space('sm');
@@ -77,13 +94,17 @@
       border-block-end: 1px solid tokens.color('border-light');
     }
 
+    // A long file name wraps, so the copy button stays in view.
     &__label {
+      min-width: 0;
+      overflow-wrap: anywhere;
       font-size: tokens.font-size('sm');
       color: tokens.color('text-secondary');
       font-family: tokens.font-family('mono');
     }
 
     &__copy {
+      flex-shrink: 0;
       background: tokens.color('surface');
       border: 1px solid tokens.color('border-light');
       border-radius: tokens.radius('sm');
@@ -106,7 +127,8 @@
     &__pre {
       margin: 0;
       padding: tokens.space('md');
-      overflow-x: auto;
+      min-height: 0;
+      overflow: auto;
     }
 
     &__code {

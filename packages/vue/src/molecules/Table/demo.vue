@@ -183,7 +183,13 @@
 
     <div>
       <h4>Something under the rows</h4>
-      <GTTable :columns="columns" :rows="rows" caption="Members" responsive>
+      <GTTable
+        :columns="columns"
+        :rows="rows"
+        caption="Members"
+        responsive
+        fit-labels
+      >
         <template #footer>
           <span>4 of 12 members</span>
           <GTButton size="sm" variant="outlined">Show more</GTButton>

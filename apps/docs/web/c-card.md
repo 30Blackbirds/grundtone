@@ -57,6 +57,8 @@ Cards must always have a **title** and **body text**. They can also contain:
 | `.card__content` | Content container with padding and flex gap |
 | `.card__subheading` | Small uppercase text above the title |
 | `.card__title` | Card title (required) |
+| `.card__heading` | Around an icon and the title, on one line |
+| `.card__icon` | The icon in it. Add `aria-hidden="true"` |
 | `.card__body` | Body text content |
 | `.card__footer` | Footer pushed to bottom via `margin-top: auto` |
 | `.card__arrow` | Arrow icon for nav cards |

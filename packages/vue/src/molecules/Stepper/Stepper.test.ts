@@ -102,4 +102,58 @@ describe('Stepper', () => {
     const wrapper = mountStepper();
     expect(wrapper.find('ol').exists()).toBe(true);
   });
+
+  describe('expanded', () => {
+    const mountOpen = (props = {}) =>
+      mount(Stepper, {
+        props: {
+          expanded: true,
+          steps: [
+            { label: 'Book' },
+            { label: 'Rehearse', info: 'Twice', done: true },
+            { label: 'Play', error: true },
+          ],
+          ...props,
+        },
+        slots: { step: ({ step, index }) => `${index}: ${step.label}` },
+      });
+
+    it('shows the content of every step', () => {
+      const bodies = mountOpen().findAll(`.${BASE}__body`);
+      expect(bodies.map(b => b.text())).toEqual([
+        '0: Book',
+        '1: Rehearse',
+        '2: Play',
+      ]);
+    });
+
+    it('marks what is done, in any order, also for screen readers', () => {
+      const wrapper = mountOpen({ doneLabel: 'Færdig' });
+      const steps = wrapper.findAll(`.${BASE}__step`);
+      const completed = `${BASE}__step--completed`;
+      expect(steps.map(s => s.classes(completed))).toEqual([
+        false,
+        true,
+        false,
+      ]);
+      expect(steps[2].classes(`${BASE}__step--error`)).toBe(true);
+      expect(wrapper.findAll(`.${BASE}__dot`).map(d => d.text())).toEqual([
+        'Not done',
+        'Færdig',
+        'Not done',
+      ]);
+    });
+
+    it('has headings of the level asked for', () => {
+      expect(mountOpen().findAll('h3')).toHaveLength(3);
+      expect(mountOpen({ headingLevel: 4 }).findAll('h4')).toHaveLength(3);
+    });
+
+    it('has no current step and does not react to a click', async () => {
+      const wrapper = mountOpen();
+      expect(wrapper.find('[aria-current]').exists()).toBe(false);
+      await wrapper.findAll(`.${BASE}__step`)[1].trigger('click');
+      expect(wrapper.emitted('update:activeStep')).toBeUndefined();
+    });
+  });
 });

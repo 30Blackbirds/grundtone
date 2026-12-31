@@ -18,6 +18,11 @@ export interface AvatarProps {
   size?: AvatarSize;
   /** `circle` for people, `square` for organisation or place logos */
   shape?: AvatarShape;
+  /**
+   * A person who is not known, or only invited: a question mark in a dashed
+   * frame, instead of the photo and the initials
+   */
+  unknown?: boolean;
   /** Hide from assistive technology, e.g. when the name is shown next to it */
   decorative?: boolean;
 }

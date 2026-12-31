@@ -104,6 +104,25 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>As wide as their text, with a control beside them</h3>
+      <GTTabs
+        variant="segment"
+        fit
+        aria-label="Calendar"
+        :tabs="[
+          { id: 'fit-all', label: 'All' },
+          { id: 'fit-concerts', label: 'Concerts' },
+        ]"
+      >
+        <template #controls>
+          <GTButton size="sm" variant="outlined">Filter</GTButton>
+        </template>
+        <GTTabPanel id="fit-all"><p>Concerts and rehearsals.</p></GTTabPanel>
+        <GTTabPanel id="fit-concerts"><p>Concerts only.</p></GTTabPanel>
+      </GTTabs>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Pill</h3>
       <GTTabs
         v-model="activePill"

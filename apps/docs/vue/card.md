@@ -53,6 +53,20 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+### With an icon {#icon}
+
+The `icon` slot goes before the title, for example in a grid of links. It is decoration: screen readers
+do not hear it. A window has no icon.
+
+```vue
+<template>
+  <GTCard nav href="/setlists" title="Setlists" variant="bordered">
+    <template #icon><GTIcon name="list" size="sm" /></template>
+    Every song of every night.
+  </GTCard>
+</template>
+```
+
 ### Horizontal
 
 ```vue
@@ -262,6 +276,7 @@ A card has no intrinsic width — it fills its container. Control width through 
 | Slot | Description |
 | --- | --- |
 | `default` | Body content (text, rich content) |
+| `icon` | [Icon before the title](#icon). Not in a window |
 | `media` | Custom media content (overrides `image` prop) |
 | `footer` | Footer with links/buttons, pushed to bottom via flex |
 | `titlebar` | Controls in the window title bar (`variant="window"` only; not rendered in nav cards) |
@@ -302,6 +317,8 @@ A card has no intrinsic width — it fills its container. Control width through 
 | `.gt-card__media` | Image/media wrapper |
 | `.gt-card__content` | Content container |
 | `.gt-card__subheading` | Subheading text |
+| `.gt-card__heading` | Row with the icon and the title |
+| `.gt-card__icon` | Box around the icon |
 | `.gt-card__title` | Title |
 | `.gt-card__body` | Body content |
 | `.gt-card__footer` | Footer |

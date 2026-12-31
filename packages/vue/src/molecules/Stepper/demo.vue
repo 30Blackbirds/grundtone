@@ -2,6 +2,7 @@
   import { ref } from 'vue';
   import GTStepper from './Stepper.vue';
   import { GTButton } from '../../atoms/Button';
+  import { GTCheckbox } from '../../atoms/Checkbox';
 
   const step = ref(0);
   const steps = [
@@ -10,6 +11,12 @@
     { label: 'Betaling', info: 'Betalingsmetode' },
     { label: 'Opsummering' },
   ];
+
+  const guide = ref([
+    { label: 'Book the venue', info: 'Two months before', done: true },
+    { label: 'Print the posters', done: false },
+    { label: 'Pack the van', done: false },
+  ]);
 </script>
 
 <template>
@@ -52,6 +59,15 @@
           { label: 'Betaling' },
         ]"
       />
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>All steps open</h3>
+      <GTStepper :steps="guide" expanded :heading-level="4">
+        <template #step="{ index }">
+          <GTCheckbox v-model="guide[index].done" label="Done" />
+        </template>
+      </GTStepper>
     </section>
 
     <section class="gt-demo__section">

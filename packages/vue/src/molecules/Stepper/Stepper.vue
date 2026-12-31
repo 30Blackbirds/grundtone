@@ -1,17 +1,26 @@
 <script setup lang="ts">
   import { computed } from 'vue';
   import { getClassPrefix } from '@grundtone/core';
-  import type { StepperProps } from './types';
+  import type { StepperProps, StepperStep } from './types';
 
   const props = withDefaults(defineProps<StepperProps>(), {
     activeStep: 0,
     allClickable: false,
     simple: false,
     simpleLabel: 'Step {current} of {total}',
+    expanded: false,
+    headingLevel: 3,
+    doneLabel: 'Done',
+    notDoneLabel: 'Not done',
   });
 
   const emit = defineEmits<{
     'update:activeStep': [index: number];
+  }>();
+
+  defineSlots<{
+    /** With `expanded`: the content of a step, below its label */
+    step?: (scope: { step: StepperStep; index: number }) => unknown;
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -43,6 +52,32 @@
   <p v-if="simple" :class="[base, `${base}--simple`]">
     {{ simpleText }}
   </p>
+
+  <!-- All steps open -->
+  <ol v-else-if="expanded" :class="[base, `${base}--expanded`]" role="list">
+    <li
+      v-for="(step, i) in steps"
+      :key="i"
+      :class="[
+        `${base}__step`,
+        {
+          [`${base}__step--completed`]: step.done && !step.error,
+          [`${base}__step--error`]: step.error,
+        },
+      ]"
+    >
+      <span :class="`${base}__dot`">
+        <span class="sr-only">{{ step.done ? doneLabel : notDoneLabel }}</span>
+      </span>
+      <component :is="`h${headingLevel}`" :class="`${base}__label`">
+        {{ step.label }}
+      </component>
+      <span v-if="step.info" :class="`${base}__info`">{{ step.info }}</span>
+      <div v-if="$slots.step" :class="`${base}__body`">
+        <slot name="step" :step="step" :index="i" />
+      </div>
+    </li>
+  </ol>
 
   <!-- Full stepper -->
   <ol v-else :class="base" role="list">
@@ -216,6 +251,66 @@
       font-size: tokens.font-size('xs');
       color: tokens.color('text-secondary');
       margin-top: tokens.space('xs');
+    }
+
+    // All steps open under each other
+    &--expanded {
+      flex-direction: column;
+      align-items: stretch;
+
+      > .#{$prefix}-stepper__step {
+        flex: none;
+        display: grid;
+        grid-template-columns: 1.5rem minmax(0, 1fr);
+        align-items: start;
+        column-gap: tokens.space('md');
+        padding-bottom: tokens.space('xl');
+        text-align: start;
+
+        &:last-child {
+          padding-bottom: 0;
+        }
+
+        // The line from this dot to the next
+        &::after {
+          content: '';
+          position: absolute;
+          top: 1.5rem;
+          right: auto;
+          bottom: 0;
+          left: calc(0.75rem - 1px);
+          width: 2px;
+          height: auto;
+          background: tokens.color('border-medium');
+        }
+
+        &:last-child::after {
+          content: none;
+        }
+
+        > .#{$prefix}-stepper__label {
+          margin: 0;
+          font-size: tokens.font-size('base');
+          font-weight: tokens.font-weight('semibold');
+          line-height: 1.5rem;
+          color: tokens.color('text');
+        }
+
+        > .#{$prefix}-stepper__info {
+          grid-column: 2;
+          font-size: tokens.font-size('sm');
+        }
+
+        > .#{$prefix}-stepper__body {
+          grid-column: 2;
+          min-width: 0;
+          margin-top: tokens.space('sm');
+        }
+      }
+
+      > .#{$prefix}-stepper__step--error > .#{$prefix}-stepper__label {
+        color: tokens.color('error');
+      }
     }
 
     // Simple

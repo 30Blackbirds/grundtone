@@ -172,6 +172,15 @@
   }
 }
 
+.tabs--segment.tabs--fit > .tabs__list {
+  width: fit-content;
+  max-width: 100%;
+
+  > .tabs__tab {
+    flex: none;
+  }
+}
+
 .tabs--wrap > .tabs__list {
   flex-wrap: wrap;
 }

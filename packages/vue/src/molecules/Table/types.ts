@@ -84,6 +84,11 @@ export interface TableProps {
    */
   responsive?: boolean;
   /**
+   * With `responsive`, the labels of stacked rows are as wide as the longest of
+   * them, up to half of the row, instead of a fixed width
+   */
+  fitLabels?: boolean;
+  /**
    * With `responsive`, stack rows below this breakpoint instead of the default
    * `sm` (40rem). Has no effect without `responsive`.
    */

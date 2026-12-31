@@ -11,6 +11,7 @@
     alt: undefined,
     size: 'md',
     shape: 'circle',
+    unknown: false,
     decorative: false,
   });
 
@@ -36,9 +37,13 @@
     }
   });
 
-  const showImage = computed(() => !!props.src && !failed.value);
+  const showImage = computed(
+    () => !!props.src && !failed.value && !props.unknown,
+  );
   const text = computed(() =>
-    (props.initials ?? initialsFromName(props.name)).slice(0, 3),
+    props.unknown
+      ? '?'
+      : (props.initials ?? initialsFromName(props.name)).slice(0, 3),
   );
   const accessibleName = computed(
     () => props.alt ?? props.name ?? props.initials ?? '',
@@ -57,7 +62,7 @@
       base,
       `${base}--${size}`,
       `${base}--${shape}`,
-      { [`${base}--image`]: showImage },
+      { [`${base}--image`]: showImage, [`${base}--unknown`]: unknown },
     ]"
     :role="rootRole"
     :aria-label="rootRole ? accessibleName : undefined"
@@ -117,6 +122,14 @@
 
     &--image {
       background: tokens.color('surface-alt');
+    }
+
+    // The frame is part of the size, so it lines up with the other avatars.
+    &--unknown {
+      box-sizing: border-box;
+      border: 1px dashed tokens.color('text-secondary');
+      background: none;
+      color: tokens.color('text-secondary');
     }
 
     &--xs {

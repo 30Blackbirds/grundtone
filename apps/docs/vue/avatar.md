@@ -35,6 +35,15 @@ hear the name twice.
 </template>
 ```
 
+### Somebody who is not known {#unknown}
+
+`unknown` shows a question mark in a dashed frame, for a person who is only invited, or whose account is
+gone. A photo and initials are not shown. `name` is still what screen readers hear.
+
+```vue
+<GTAvatar name="Invited" unknown />
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -45,6 +54,7 @@ hear the name twice.
 | `alt` | `string` | `name` | Alternative text for the photo |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 24, 32, 40, 48 or 64 px |
 | `shape` | `'circle' \| 'square'` | `'circle'` | `square` for organisation or place logos |
+| `unknown` | `boolean` | `false` | [A question mark in a dashed frame](#unknown) |
 | `decorative` | `boolean` | `false` | Hide from assistive technology |
 
 ## Accessibility
@@ -62,5 +72,6 @@ hear the name twice.
 | `.gt-avatar` | Base |
 | `.gt-avatar--{size}` | Size |
 | `.gt-avatar--circle` / `--square` | Shape |
+| `.gt-avatar--unknown` | Not known, or only invited |
 | `.gt-avatar__image` | Photo |
 | `.gt-avatar__initials` | Initials |

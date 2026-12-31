@@ -20,6 +20,7 @@
     orientation: 'horizontal',
     size: 'md',
     wrap: false,
+    fit: false,
     iconOnly: false,
     listPosition: 'start',
     ariaLabel: 'Tabs',
@@ -31,6 +32,8 @@
     default?: () => unknown;
     /** Content right after the tab list, such as a button that adds a tab */
     'after-list'?: () => unknown;
+    /** Controls beside a horizontal list, such as filters; under it when narrow */
+    controls?: () => unknown;
     /** Content at the end of every tab button, such as a status lamp */
     trailing?: (scope: { tab: TabItem; active: boolean }) => unknown;
   }>();
@@ -168,6 +171,8 @@
         [`${base}--vertical`]: vertical,
         [`${base}--sm`]: size === 'sm',
         [`${base}--wrap`]: wrap,
+        [`${base}--fit`]: fit,
+        [`${base}--controls`]: $slots.controls && !vertical,
         [`${base}--after-list`]: $slots['after-list'],
         [`${base}--icon-only`]: iconOnly,
         [`${base}--list-end`]: vertical && listPosition === 'end',
@@ -223,7 +228,10 @@
     <div v-if="$slots['after-list']" :class="`${base}__after-list`">
       <slot name="after-list" />
     </div>
-    <!-- Takes no box when horizontal; the second column when vertical. -->
+    <div v-if="$slots.controls && !vertical" :class="`${base}__controls`">
+      <slot name="controls" />
+    </div>
+    <!-- No box when horizontal without controls; the second column when vertical. -->
     <div :class="`${base}__panels`">
       <slot />
     </div>
@@ -608,6 +616,52 @@
           }
         }
       }
+    }
+
+    &--segment#{&}--fit > .#{$prefix}-tabs__list {
+      width: fit-content;
+      max-width: 100%;
+
+      > .#{$prefix}-tabs__tab {
+        flex: none;
+      }
+    }
+
+    // Controls at the end of the row, or under the list when there is no room
+    // for both. The list grows, except where it is only as wide as its tabs.
+    &--controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: tokens.space('sm') tokens.space('md');
+
+      > .#{$prefix}-tabs__list {
+        flex: 1 1 auto;
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      > .#{$prefix}-tabs__controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: tokens.space('sm');
+        min-width: 0;
+      }
+
+      // The gap of the row is not added to the space over the panel.
+      > .#{$prefix}-tabs__panels {
+        display: block;
+        flex: 0 0 100%;
+        min-width: 0;
+        margin-top: calc(-1 * #{tokens.space('sm')});
+      }
+    }
+
+    &--segment#{&}--fit#{&}--controls > .#{$prefix}-tabs__list {
+      flex-grow: 0;
     }
 
     &--wrap:not(#{&}--vertical) > .#{$prefix}-tabs__list {

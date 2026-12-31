@@ -43,6 +43,25 @@
     margin: 0;
   }
 
+  // Icon and title on one line
+  &__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+
+    > .card__title {
+      min-width: 0;
+    }
+  }
+
+  // As high as the first line of the title, and centred on it
+  &__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    height: calc(var(--font-size-lg) * var(--line-height-tight));
+  }
+
   &__body {
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
