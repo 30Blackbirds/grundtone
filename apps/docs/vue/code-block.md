@@ -45,6 +45,24 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+### Do something when it is copied
+
+`copied` is emitted when the code is on the clipboard, and `failed` when the browser refused:
+
+```vue
+<GTCodeBlock code="pnpm add @grundtone/vue" @copied="markStepAsDone" />
+```
+
+### Long code
+
+Set a height on the block, and the code scrolls below the header:
+
+```vue
+<GTCodeBlock :code="config" label="nuxt.config.ts" style="max-height: 20rem" />
+```
+
+A long label wraps, so the copy button stays in view.
+
 ---
 
 ## Danish texts
@@ -68,6 +86,13 @@ The built-in texts are English. Pass Danish ones as props:
 | `copyText` | `string` | `'Copy'` | Visible text of the copy button |
 | `copiedText` | `string` | `'Copied!'` | Visible text of the copy button after copying |
 | `failedText` | `string` | `'Could not copy'` | Text and accessible label of the copy button for two seconds when the browser refuses |
+
+## Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `copied` | `string` | The code is on the clipboard |
+| `failed` | `string` | The browser refused the clipboard |
 
 The header renders when `label` or `language` is set, or when `copyable` is `true`.
 

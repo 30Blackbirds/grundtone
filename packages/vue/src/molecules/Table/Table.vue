@@ -1,5 +1,12 @@
 <script setup lang="ts">
-  import { computed, nextTick, ref, useId, watch } from 'vue';
+  import {
+    type FunctionalComponent,
+    computed,
+    nextTick,
+    ref,
+    useId,
+    watch,
+  } from 'vue';
   import type {
     TableColumn,
     TableEditEvent,
@@ -24,6 +31,7 @@
     density: 'normal',
     responsive: false,
     stackBelow: 'sm',
+    fitLabels: false,
     selectable: false,
     modelValue: () => [],
     reorderable: false,
@@ -49,6 +57,12 @@
     editHint: 'Press Enter to edit',
     editLabel: (column: string, row: number) => `Edit ${column}, row ${row}`,
   });
+
+  // The value needs an element of its own to stand beside a label as wide as the
+  // longest one.
+  const fitsLabels = computed(() => props.responsive && props.fitLabels);
+  const Bare: FunctionalComponent = (_, { slots }) => slots.default?.();
+  Bare.inheritAttrs = false;
 
   const emit = defineEmits<{
     'update:modelValue': [indices: number[]];
@@ -329,6 +343,7 @@
       'table-wrapper',
       {
         'table-wrapper--responsive': responsive,
+        'table-wrapper--fit-labels': fitsLabels,
         [`table-wrapper--stack-${stackBelow}`]:
           responsive && stackBelow !== 'sm',
       },
@@ -491,35 +506,41 @@
               @keydown="edit.onKeydown($event, origIdx, col)"
               @focusout="edit.onFocusout($event, origIdx, col.key)"
             >
-              <template v-if="isEditing(origIdx, col.key)">
+              <component :is="fitsLabels ? 'div' : Bare" class="table__value">
+                <template v-if="isEditing(origIdx, col.key)">
+                  <slot
+                    :name="`edit-${col.key}`"
+                    v-bind="editSlotProps(origIdx, col)"
+                  >
+                    <input
+                      class="table__editor"
+                      type="text"
+                      :value="draftText"
+                      v-bind="editorAttrs(origIdx, col)"
+                      @input="
+                        edit.draft.value = (
+                          $event.target as HTMLInputElement
+                        ).value
+                      "
+                    />
+                  </slot>
+                  <span
+                    v-if="editError"
+                    :id="errorId"
+                    class="table__edit-error"
+                  >
+                    {{ editError }}
+                  </span>
+                </template>
                 <slot
-                  :name="`edit-${col.key}`"
-                  v-bind="editSlotProps(origIdx, col)"
+                  v-else
+                  :name="`cell-${col.key}`"
+                  :row="rows[origIdx]"
+                  :value="rows[origIdx][col.key]"
                 >
-                  <input
-                    class="table__editor"
-                    type="text"
-                    :value="draftText"
-                    v-bind="editorAttrs(origIdx, col)"
-                    @input="
-                      edit.draft.value = (
-                        $event.target as HTMLInputElement
-                      ).value
-                    "
-                  />
+                  {{ rows[origIdx][col.key] }}
                 </slot>
-                <span v-if="editError" :id="errorId" class="table__edit-error">
-                  {{ editError }}
-                </span>
-              </template>
-              <slot
-                v-else
-                :name="`cell-${col.key}`"
-                :row="rows[origIdx]"
-                :value="rows[origIdx][col.key]"
-              >
-                {{ rows[origIdx][col.key] }}
-              </slot>
+              </component>
             </td>
           </tr>
         </template>

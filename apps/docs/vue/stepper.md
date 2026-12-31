@@ -58,6 +58,30 @@ const steps = [
 ]" :active-step="1" />
 ```
 
+### All steps open {#expanded}
+
+`expanded` shows every step under the other with its content, for a guide that can be followed in any
+order. `done` on a step gives it a check mark. No step is current, and none is clickable.
+
+```vue
+<script setup>
+const steps = ref([
+  { label: 'Book the venue', info: 'At least two months before', done: true },
+  { label: 'Print the posters' },
+]);
+</script>
+
+<GTStepper :steps="steps" expanded>
+  <template #step="{ step }">
+    <GTCheckbox v-model="step.done" label="Done" />
+  </template>
+</GTStepper>
+```
+
+- The labels are headings. Choose the level that fits the page with `heading-level`
+- Screen readers hear "Done" or "Not done" before each label. Change the words with `done-label` and
+  `not-done-label`
+
 ### Simple variant
 
 ```vue
@@ -74,6 +98,7 @@ The built-in texts are English. Pass Danish ones as props:
 
 ```vue
 <GTStepper simple-label="Trin {current} af {total}" />
+<GTStepper expanded done-label="Færdig" not-done-label="Ikke færdig" />
 ```
 
 ## Props
@@ -85,6 +110,10 @@ The built-in texts are English. Pass Danish ones as props:
 | `allClickable` | `boolean` | `false` | All steps navigable |
 | `simple` | `boolean` | `false` | Simple "Step X of Y" text |
 | `simpleLabel` | `string` | `'Step {current} of {total}'` | Template for simple variant |
+| `expanded` | `boolean` | `false` | [All steps open](#expanded) under each other |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the labels when `expanded` |
+| `doneLabel` | `string` | `'Done'` | Read out for a step that is done, when `expanded` |
+| `notDoneLabel` | `string` | `'Not done'` | Read out for a step that is not done, when `expanded` |
 
 ### StepperStep
 
@@ -93,6 +122,13 @@ The built-in texts are English. Pass Danish ones as props:
 | `label` | `string` | Step label |
 | `info` | `string` | Extra info below label |
 | `error` | `boolean` | Error state |
+| `done` | `boolean` | The step is done, when `expanded` |
+
+## Slots
+
+| Slot | Description |
+|------|-------------|
+| `step` | Content of a step when `expanded`, with `{ step, index }` |
 
 ## Events
 

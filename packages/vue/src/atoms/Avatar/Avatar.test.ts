@@ -141,4 +141,14 @@ describe('Avatar', () => {
     expect(w.find('button').exists()).toBe(false);
     expect(w.find('a').exists()).toBe(false);
   });
+
+  it('shows a question mark for an unknown person, and keeps the name', () => {
+    const wrapper = mount(Avatar, {
+      props: { name: person.fullName, src: '/a.jpg', unknown: true },
+    });
+    expect(wrapper.classes()).toContain(`${BASE}--unknown`);
+    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.text()).toBe('?');
+    expect(wrapper.attributes('aria-label')).toBe(person.fullName);
+  });
 });

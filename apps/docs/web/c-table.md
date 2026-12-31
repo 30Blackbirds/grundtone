@@ -104,11 +104,12 @@ For key-value displays (profiles, summaries, review pages), use [Summary List](/
 | `.table__count` | Tabular-nums count display |
 | `.table-wrapper` | Overflow container |
 | `.table-wrapper--responsive` | Enables stacked mobile layout |
+| `.table-wrapper--fit-labels` | With `--responsive`: labels as wide as the longest of them. Every value needs a `<div class="table__value">` around it |
 | `.table__cell--label-hidden` | In a stacked row, the `data-label` is read out but not shown |
 
 | CSS variable | Default | Description |
 |--------------|---------|-------------|
-| `--gt-table-label-width` | `35%` | Width of the labels in stacked rows. Set it on the wrapper or above it |
+| `--gt-table-label-width` | `35%` | Width of the labels in stacked rows. Set it on the wrapper or above it. No effect with `.table-wrapper--fit-labels` |
 
 ---
 

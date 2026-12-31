@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import GTCard from './Card.vue';
+  import { GTIcon } from '../../atoms/Icon';
   import { GTButton } from '../../atoms/Button';
 </script>
 
@@ -207,6 +208,16 @@
             <span>6 min read</span>
           </div>
           <p>How to leverage design tokens across platforms.</p>
+        </GTCard>
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
+      <h3>Icon before the title</h3>
+      <div class="max-w-sm">
+        <GTCard nav href="#" title="Setlists" variant="bordered">
+          <template #icon><GTIcon name="list" size="sm" /></template>
+          <p>Every song of every night.</p>
         </GTCard>
       </div>
     </section>

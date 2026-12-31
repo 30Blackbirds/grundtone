@@ -115,9 +115,17 @@
       <span v-if="subheading" :class="`${base}__subheading`">
         {{ subheading }}
       </span>
+      <div v-if="$slots.icon && !isWindow" :class="`${base}__heading`">
+        <span :class="`${base}__icon`" aria-hidden="true">
+          <slot name="icon" />
+        </span>
+        <component :is="`h${headingLevel}`" :class="`${base}__title`">
+          {{ title }}
+        </component>
+      </div>
       <component
         :is="`h${headingLevel}`"
-        v-if="!isWindow"
+        v-else-if="!isWindow"
         :class="`${base}__title`"
       >
         {{ title }}
@@ -180,6 +188,25 @@
       font-weight: tokens.font-weight('semibold');
       line-height: tokens.line-height('tight');
       margin: 0;
+    }
+
+    // Icon and title on one line
+    &__heading {
+      display: flex;
+      align-items: flex-start;
+      gap: tokens.space('sm');
+
+      > .#{$prefix}-card__title {
+        min-width: 0;
+      }
+    }
+
+    // As high as the first line of the title, and centred on it
+    &__icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      height: calc(#{tokens.font-size('lg')} * #{tokens.line-height('tight')});
     }
 
     &__body {

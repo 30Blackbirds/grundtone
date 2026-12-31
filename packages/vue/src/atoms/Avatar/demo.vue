@@ -46,6 +46,15 @@
     </section>
 
     <section class="gt-demo__section">
+      <h3>Not known, or only invited</h3>
+      <div class="flex flex-wrap items-center gap-2">
+        <GTAvatar name="Invited" size="sm" unknown />
+        <GTAvatar name="Invited" unknown />
+        <GTAvatar name="Invited" shape="square" size="lg" unknown />
+      </div>
+    </section>
+
+    <section class="gt-demo__section">
       <h3>Decorative, next to a visible name</h3>
       <div class="flex items-center gap-2">
         <GTAvatar :name="person.fullName" size="sm" decorative />

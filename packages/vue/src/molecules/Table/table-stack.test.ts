@@ -273,5 +273,66 @@ describe.skipIf(!hasChromium)(
       expect(widths[0]).toBe(widths[1]);
       await page.close();
     });
+
+    it('makes the labels as wide as the longest of them when asked to', async () => {
+      const page = await browser.newPage({
+        viewport: { width: 390, height: 600 },
+      });
+      const measure = async (label: string, width: number) => {
+        await page.setViewportSize({ width, height: 600 });
+        const html = await markup({
+          responsive: true,
+          fitLabels: true,
+          columns: [
+            { key: 'name', label: 'Name' },
+            { key: 'role', label },
+            { key: 'menu', label: 'Actions', labelHidden: true },
+          ],
+          rows: people
+            .slice(0, 2)
+            .map(p => ({ name: p.fullName, role: 'Owner', menu: 'Edit' })),
+        });
+        await page.setContent(`<style>${CSS}</style>${html}`);
+        return page.evaluate(() => {
+          const round = (n: number) => Math.round(n);
+          const row = document.querySelector('tbody tr')!;
+          return {
+            stacked: getComputedStyle(row).display === 'grid',
+            row: row.getBoundingClientRect().width,
+            labels: [...document.querySelectorAll('tbody td')].map(td =>
+              round(parseFloat(getComputedStyle(td, '::before').width)),
+            ),
+            values: [...document.querySelectorAll('.table__value')].map(el => {
+              const text = document.createRange();
+              text.selectNodeContents(el);
+              return round(text.getBoundingClientRect().left);
+            }),
+            overflow:
+              document.querySelector('.table-wrapper')!.scrollWidth -
+              document.querySelector('.table-wrapper')!.clientWidth,
+          };
+        });
+      };
+
+      const short = await measure('Role', 390);
+      const long = await measure('Role in the band', 390);
+      expect(short.stacked).toBe(true);
+      expect(short.labels[0]).toBe(short.labels[1]);
+      expect(short.labels[0]).toBeLessThan(long.labels[0]!);
+      for (const { values } of [short, long]) {
+        // The values of both rows line up; the hidden label takes no room.
+        expect(new Set([values[0], values[1], values[3], values[4]]).size).toBe(
+          1,
+        );
+        expect(values[2]).toBeLessThan(values[0]!);
+      }
+
+      const tooLong = await measure('A label with far more words', 320);
+      expect(tooLong.labels[0]).toBeLessThanOrEqual(tooLong.row / 2);
+      expect(tooLong.overflow).toBe(0);
+
+      expect((await measure('Role', 800)).stacked).toBe(false);
+      await page.close();
+    });
   },
 );

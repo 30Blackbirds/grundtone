@@ -13,6 +13,7 @@ Minimalist tab variants: underline, segment, pill.
 | `.tabs--segment` | Recessed track with raised active |
 | `.tabs--pill` | Pill-shaped active background |
 | `.tabs--sm` | Small tabs, 28 px high |
+| `.tabs--fit` | With `.tabs--segment`: tabs only as wide as their text |
 | `.tabs--wrap` | Tabs that do not fit go to the next line instead of scrolling |
 | `.tabs__list` | Tab button row (flex) |
 | `.tabs__tab` | Tab button |

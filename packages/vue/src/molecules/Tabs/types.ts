@@ -31,6 +31,11 @@ export interface TabsProps {
   /** Tabs that do not fit go to the next line instead of scrolling. Not when `vertical` */
   wrap?: boolean;
   /**
+   * `segment`: the tabs are only as wide as their text, instead of sharing the
+   * whole width
+   */
+  fit?: boolean;
+  /**
    * Shows the icons alone, with the label as a tooltip and as the accessible
    * name. A tab without an icon keeps its text.
    */

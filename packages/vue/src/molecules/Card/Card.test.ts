@@ -366,4 +366,21 @@ describe('Card', () => {
       false,
     );
   });
+
+  it('puts an icon before the title, outside the name of the link', () => {
+    const wrapper = mount(Card, {
+      props: { title: 'Setlist', nav: true, href: '/setlist' },
+      slots: { icon: '<svg class="mine" />' },
+      ...iconProvide,
+    });
+    const icon = wrapper.get(`.${BASE}__heading > :first-child`);
+    expect(icon.attributes('aria-hidden')).toBe('true');
+    expect(icon.find('.mine').exists()).toBe(true);
+    expect(wrapper.findAll('h3').map(h => h.text())).toEqual(['Setlist']);
+  });
+
+  it('has no box for an icon without one', () => {
+    const wrapper = mount(Card, { props: { title: 'Setlist' } });
+    expect(wrapper.find(`.${BASE}__heading`).exists()).toBe(false);
+  });
 });

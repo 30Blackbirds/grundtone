@@ -27,6 +27,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `density` | `'normal' \| 'compact' \| 'extra-compact'` | `'normal'` | Row density |
 | `responsive` | `boolean` | `false` | Stack rows on mobile. The labels take 35 % of a stacked row; see [label width](#label-width). A value too long for its line wraps, also in the middle of a word |
 | `stackBelow` | `'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | With `responsive`, stack rows below this breakpoint instead of `sm` (40rem). No effect without `responsive` |
+| `fitLabels` | `boolean` | `false` | With `responsive`, the labels of stacked rows are [as wide as the longest of them](#label-width) |
 | `selectable` | `boolean` | `false` | Show checkbox column |
 | `modelValue` | `number[]` | `[]` | Selected row indices (v-model) |
 | `reorderable` | `boolean` | `false` | [Rows can be moved](#reorderable). Sorting by column is off |
@@ -212,7 +213,14 @@ The `footer` slot is for how many there are, or for buttons that show more. It i
 ### Width of the labels in stacked rows {#label-width}
 
 With `responsive`, a stacked row shows the column's label before its value. The labels take 35 % of
-the row, so that the values line up. Set `--gt-table-label-width` when the labels are short and the
+the row, so that the values line up. With `fit-labels` they are as wide as the longest label, up to half
+of the row, whatever the language:
+
+```vue
+<GTTable :columns="columns" :rows="rows" responsive fit-labels />
+```
+
+For a width of your own, without `fit-labels`, set `--gt-table-label-width` when the labels are short and the
 values long, such as e-mail addresses:
 
 ```css

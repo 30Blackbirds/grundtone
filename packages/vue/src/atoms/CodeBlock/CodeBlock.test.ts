@@ -65,4 +65,18 @@ describe('CodeBlock', () => {
       mountCode({ copyable: false }).find(`.${BASE}__header`).exists(),
     ).toBe(false);
   });
+
+  it('tells whether the code was copied', async () => {
+    const wrapper = mountCode({ code: 'one' });
+    await wrapper.find(`.${BASE}__copy`).trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('copied')).toEqual([['one']]);
+    expect(wrapper.emitted('failed')).toBeUndefined();
+
+    writeText.mockRejectedValueOnce(new Error('denied'));
+    await wrapper.find(`.${BASE}__copy`).trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('copied')).toHaveLength(1);
+    expect(wrapper.emitted('failed')).toEqual([['one']]);
+  });
 });

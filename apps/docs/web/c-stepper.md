@@ -10,6 +10,22 @@ Use for multi-step flows (forms, wizards) where the user needs to see their prog
 
 Do not use as navigation replacement. Do not use with a side menu at the same time. Avoid sub-steps.
 
+### All steps open
+
+`.stepper--expanded` on the list puts the steps under each other, for a guide that can be followed in
+any order. The content of a step goes in `.stepper__body`, and `.stepper__step--completed` gives it a
+check mark. Say it in words too, as below. It also shows on a phone, where the ordinary list is hidden.
+
+```html
+<ol class="stepper stepper--expanded" role="list">
+  <li class="stepper__step stepper__step--completed">
+    <span class="stepper__dot"><span class="sr-only">Done</span></span>
+    <h3 class="stepper__label">Book the venue</h3>
+    <div class="stepper__body">…</div>
+  </li>
+</ol>
+```
+
 ---
 
 ## Do's and don'ts

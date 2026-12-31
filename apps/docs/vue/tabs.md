@@ -61,6 +61,28 @@ pnpm add @grundtone/vue
 </template>
 ```
 
+The segments share the whole width. With `fit` they are only as wide as their text:
+
+```vue
+<GTTabs variant="segment" fit :tabs="tabs">…</GTTabs>
+```
+
+### Controls beside the tabs {#controls}
+
+The `controls` slot is at the end of the row, for filters that belong to the panels. When there is no
+room for both, the controls go under the tabs. They come after the tabs in the tab order. The slot is not
+shown when the tabs are vertical.
+
+```vue
+<GTTabs variant="segment" fit :tabs="tabs">
+  <template #controls>
+    <GTSelect v-model="city" size="sm" aria-label="City" :options="cities" />
+  </template>
+  <GTTabPanel id="all">…</GTTabPanel>
+  <GTTabPanel id="concerts">…</GTTabPanel>
+</GTTabs>
+```
+
 ### Pill
 
 ```vue
@@ -278,6 +300,7 @@ stays selected, keeps its panel and nothing is emitted.
 | `orientation`  | `'horizontal' \| 'vertical'`                                | `'horizontal'` | `vertical` puts the list left of the panel                    |
 | `size` | `'sm' \| 'md'` | `'md'` | `sm` for tight places |
 | `wrap` | `boolean` | `false` | Tabs that do not fit go to the next line; not when vertical |
+| `fit` | `boolean` | `false` | `segment`: tabs only as wide as their text |
 | `iconOnly` | `boolean` | `false` | [Icons alone](#icon-only), with the label as a tooltip |
 | `listPosition` | `'start' \| 'end'` | `'start'` | Side of the panel the list is on when vertical |
 | `ariaLabel`    | `string`                                                    | `'Tabs'`       | Accessible label for tab list                                 |
@@ -304,6 +327,7 @@ stays selected, keeps its panel and nothing is emitted.
 | `default`  | `GTTabs`: one `GTTabPanel` per tab. `GTTabPanel`: the panel content |
 | `trailing` | `GTTabs`: end of every tab button, with `{ tab, active }`           |
 | `after-list` | `GTTabs`: right after the tab list, e.g. a button that adds a tab |
+| `controls` | `GTTabs`: [beside a horizontal list](#controls), under it when narrow |
 
 ## Events
 
@@ -336,6 +360,8 @@ stays selected, keeps its panel and nothing is emitted.
 | `.gt-tabs--vertical`    | Vertical orientation                           |
 | `.gt-tabs--sm` | Small tabs |
 | `.gt-tabs--wrap` | Tabs that go to the next line |
+| `.gt-tabs--fit` | Segments as wide as their text |
+| `.gt-tabs--controls` | Tabs with something in the `controls` slot |
 | `.gt-tabs--icon-only` | Icons without a visible label |
 | `.gt-tabs--list-end` | Vertical, with the list after the panel |
 | `.gt-tabs__list`        | Tab button row, a column when vertical         |
@@ -345,6 +371,7 @@ stays selected, keeps its panel and nothing is emitted.
 | `.gt-tabs__trailing`    | Box around the `trailing` slot                 |
 | `.gt-tabs__label` | The label of a tab |
 | `.gt-tabs__after-list` | Box around the `after-list` slot |
+| `.gt-tabs__controls` | Box around the `controls` slot |
 | `.gt-tabs__panels`      | Box around the panels (no box when horizontal) |
 | `.gt-tabs__panel`       | Content panel                                  |
 
