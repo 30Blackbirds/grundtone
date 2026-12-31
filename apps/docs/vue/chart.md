@@ -1,6 +1,6 @@
 # Chart
 
-Container, tooltip, and legend components for data visualizations. Chart-library agnostic.
+Container and legend components for data visualizations. Chart-library agnostic.
 
 For one series of bars, such as one per day, [`GTBarChart`](/vue/bar-chart) draws them without a library.
 
@@ -28,17 +28,6 @@ Each config key generates a CSS custom property `--color-{key}` on the container
 | Slot | Description |
 |------|-------------|
 | `default` | The chart: inline SVG, a chart library canvas, or a legend and tooltip |
-
-### GTChartTooltip
-
-Styled tooltip that resolves labels and colors from the chart config.
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `label` | `string` | — | Tooltip header |
-| `items` | `ChartTooltipItem[]` | `[]` | Data items to display |
-
-**ChartTooltipItem**: `{ key: string; value: string | number }`
 
 ### GTChartLegend
 

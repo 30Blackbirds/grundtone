@@ -118,7 +118,7 @@ new Chart(ctx, {
 
 ### Vue (GTChartContainer)
 
-See [Vue Chart documentation](/vue/chart) for the `GTChartContainer`, `GTChartTooltip`, and `GTChartLegend` components.
+See [Vue Chart documentation](/vue/chart) for the `GTChartContainer` and `GTChartLegend` components.
 
 ---
 

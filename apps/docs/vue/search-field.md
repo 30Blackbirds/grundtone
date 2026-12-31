@@ -118,6 +118,8 @@ The built-in texts are English. Pass Danish ones as props:
 |-------|---------|-------------|
 | `update:modelValue` | `string` | Input change |
 | `submit` | `string` | Search submitted (enter or button click) |
+| `focus` | `FocusEvent` | Focus entered the field |
+| `blur` | `FocusEvent` | Focus left the field; not sent between the input and the button |
 
 ## Accessibility
 

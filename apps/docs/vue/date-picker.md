@@ -82,6 +82,11 @@ The built-in texts are English. Pass Danish ones as props:
 | `focus` | `FocusEvent` | Focus entered the field |
 | `blur` | `FocusEvent` | Focus left the field and its calendar; not sent between them |
 
+## Accessibility
+
+- The calendar is a dialog named by the field's label and the month it shows, such as "Arrival
+  December 2026".
+
 ## Calendar utilities
 
 Available from `@grundtone/utils`:

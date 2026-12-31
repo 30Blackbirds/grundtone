@@ -1,6 +1,7 @@
 <script setup lang="ts">
   import { computed, ref, useAttrs } from 'vue';
   import { useControlAttrs } from '../../composables/useControlAttrs';
+  import { useControlFocus } from '../../composables/useControlFocus';
   import type { SliderProps } from './types';
 
   const props = withDefaults(defineProps<SliderProps>(), {
@@ -21,7 +22,13 @@
 
   const emit = defineEmits<{
     'update:modelValue': [value: number | [number, number]];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
+
+  // The frame has a tabindex: a click on the track moves a thumb, so focus stays
+  // in the slider.
+  const { onFocusin, onFocusout } = useControlFocus(emit);
 
   defineOptions({ inheritAttrs: false });
   const attrs = useAttrs();
@@ -234,6 +241,7 @@
 
 <template>
   <div
+    tabindex="-1"
     :class="[
       'slider',
       {
@@ -244,6 +252,8 @@
     ]"
     :role="range && attrs['aria-labelledby'] ? 'group' : undefined"
     v-bind="frameAttrs()"
+    @focusin="onFocusin"
+    @focusout="onFocusout"
   >
     <div v-if="label || showValue" class="slider__header">
       <label v-if="label" class="slider__label">{{ label }}</label>

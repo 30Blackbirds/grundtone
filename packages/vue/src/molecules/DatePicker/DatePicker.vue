@@ -57,6 +57,12 @@
   const autoId = `datepicker-${useId()}`;
   const inputId = computed(() => props.id ?? autoId);
   const descId = computed(() => fieldMessageId(props, inputId.value));
+  const labelId = computed(() => `${inputId.value}-label`);
+  const monthId = computed(() => `${inputId.value}-month`);
+  // The calendar is named by the field and the month it shows.
+  const calendarLabelledBy = computed(() =>
+    props.label ? `${labelId.value} ${monthId.value}` : monthId.value,
+  );
 
   const isOpen = ref(false);
   const calendarRef = ref<HTMLElement | null>(null);
@@ -209,7 +215,12 @@
     @focusin="onFocusin"
     @focusout="onFocusout"
   >
-    <label v-if="label" :for="inputId" :class="`${inputBase}-label`">
+    <label
+      v-if="label"
+      :id="labelId"
+      :for="inputId"
+      :class="`${inputBase}-label`"
+    >
       {{ label }}<RequiredMark v-if="required" />
     </label>
 
@@ -265,6 +276,7 @@
         :class="`${base}__calendar`"
         role="dialog"
         aria-modal="false"
+        :aria-labelledby="calendarLabelledBy"
       >
         <div :class="`${base}__header`">
           <button
@@ -275,7 +287,7 @@
           >
             <GTIcon name="chevron-left" size="sm" />
           </button>
-          <span :class="`${base}__month-label`">
+          <span :id="monthId" :class="`${base}__month-label`">
             {{ monthNames[viewMonth - 1] }} {{ viewYear }}
           </span>
           <button

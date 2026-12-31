@@ -3,6 +3,7 @@
   import { getClassPrefix } from '@grundtone/core';
   import { debounce } from '@grundtone/utils';
   import { useControlAttrs } from '../../composables/useControlAttrs';
+  import { useControlFocus } from '../../composables/useControlFocus';
   import type { SearchFieldProps, SearchSuggestion } from './types';
 
   const props = withDefaults(defineProps<SearchFieldProps>(), {
@@ -23,7 +24,13 @@
   const emit = defineEmits<{
     'update:modelValue': [value: string];
     submit: [query: string];
+    focus: [event: FocusEvent];
+    blur: [event: FocusEvent];
   }>();
+
+  // The form has a tabindex: Safari does not focus a button on click, and focus
+  // would leave the field.
+  const { onFocusin, onFocusout } = useControlFocus(emit);
 
   defineOptions({ inheritAttrs: false });
   // The frame is a form and a landmark: where it sends, and the landmark's name.
@@ -149,11 +156,14 @@
 
 <template>
   <form
+    tabindex="-1"
     :class="[base, `${base}--${size}`, { [`${base}--disabled`]: disabled }]"
     role="search"
     style="position: relative"
     v-bind="frameAttrs()"
     @submit.prevent="handleSubmit"
+    @focusin="onFocusin"
+    @focusout="onFocusout"
   >
     <label :for="inputId" class="sr-only">{{ label }}</label>
     <input

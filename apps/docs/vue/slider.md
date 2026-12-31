@@ -30,6 +30,8 @@ Range input component with single and dual-thumb modes.
 | Event | Payload | Description |
 |-------|---------|-------------|
 | `update:modelValue` | `number \| [number, number]` | Value changed |
+| `focus` | `FocusEvent` | Focus entered the slider |
+| `blur` | `FocusEvent` | Focus left the slider; not sent between its thumbs and track |
 
 ---
 
