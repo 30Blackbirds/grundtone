@@ -586,11 +586,15 @@ things depend on them:
 - `assert-release-published.mjs` reads every named package back from npm. npm can show a new version
   many minutes after the publish, so it waits up to 20 minutes before the job fails.
 - `email-cdn` runs when `@grundtone/email` is in the list.
+- `github-releases` creates a GitHub release for each package in the list, with the text from its
+  `CHANGELOG.md`. `@grundtone/vue` is the one marked as latest. Run the job again if it fails: the
+  releases that exist are left alone.
 
 Keep the action and `@changesets/cli` on matching majors (action v2 with cli v3). Action v1 looks
 for `New tag:` lines that cli v3 does not print, and then reports `published: false` after a
 successful publish. The action creates no GitHub releases, because our changelog headings carry a
-date and it looks for the version alone. The step after it pushes the tags.
+date and it looks for the version alone; the `github-releases` job does it instead. The step after
+the action pushes the tags.
 
 ### Package Security
 
