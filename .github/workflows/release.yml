@@ -175,8 +175,9 @@ jobs:
           pr-title: 'chore(release): version packages'
           # Push the version branch with git, as v1 did, not through the API.
           push-with-git-cli: true
-          # No GitHub releases: the action looks for a changelog heading that is
-          # only the version, and ours carry a date (add-changelog-dates.ts).
+          # The github-releases job below makes them: the action looks for a
+          # changelog heading that is only the version, and ours carry a date
+          # (add-changelog-dates.ts).
           create-github-releases: false
           # The next step pushes the tags. The action only warns when a tag push
           # fails; that step stops the job.
@@ -229,6 +230,34 @@ jobs:
             jq '.' <<<"$PUBLISHED_PACKAGES"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # A GitHub release for each published package, with the text from its
+  # changelog. A job of its own: it has no npm access, a failure here does not
+  # hold anything else back, and it can be run again (existing ones are kept).
+  github-releases:
+    name: Create GitHub releases
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # creating a release
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Create GitHub releases
+        run: node scripts/create-github-releases.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_PACKAGES: ${{ needs.release.outputs.publishedPackages }}
 
   # Publishes the compiled email-template artifacts (grundtone#6) to Bunny Edge
   # Storage so notifications' CDNRenderer can fetch them. Only when
