@@ -1,9 +1,12 @@
-import { flushPromises, mount } from '@vue/test-utils';
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils';
 import { h, nextTick, ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bands, venues } from '../../../../../fixtures/rockfaker';
 import GTItemPicker from './ItemPicker.vue';
 import type { ItemPickerActionsSlotProps, ItemPickerItem } from './types';
+
+// A picker that is left behind closes its list after the page is gone.
+enableAutoUnmount(afterEach);
 
 const items = [
   ...bands.map(({ name, genre }) => ({ label: name, description: genre })),
