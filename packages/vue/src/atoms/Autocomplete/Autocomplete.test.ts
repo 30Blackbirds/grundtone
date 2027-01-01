@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { h, nextTick, ref } from 'vue';
 import Autocomplete from './Autocomplete.vue';
@@ -264,6 +264,72 @@ describe('Autocomplete', () => {
       .find('input')
       .trigger('keydown', { key: 'Enter', isComposing: true });
     expect(wrapper.emitted('select')).toBeUndefined();
+  });
+
+  describe('leaving the field', () => {
+    afterEach(() => vi.useRealTimers());
+
+    async function leave() {
+      const w = mount(Autocomplete, {
+        props: { modelValue: 'Vest', suggestions },
+        attachTo: document.body,
+      });
+      const input = w.find('input');
+      input.element.focus();
+      await nextTick();
+      expect(input.attributes('aria-expanded')).toBe('true');
+      vi.useFakeTimers();
+      input.element.blur();
+      return { w, input };
+    }
+
+    it('closes the list, with time for a click on an option', async () => {
+      const { w, input } = await leave();
+      vi.advanceTimersByTime(199);
+      await nextTick();
+      expect(input.attributes('aria-expanded')).toBe('true');
+      vi.advanceTimersByTime(1);
+      await nextTick();
+      expect(input.attributes('aria-expanded')).toBe('false');
+      w.unmount();
+    });
+
+    it('leaves nothing waiting when it is removed meanwhile', async () => {
+      const { w } = await leave();
+      expect(vi.getTimerCount()).toBe(1);
+      w.unmount();
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('leaves nothing waiting when it is removed with focus', async () => {
+      const onBlur = vi.fn();
+      const shown = ref(true);
+      const w = mount(
+        () =>
+          h('div', [
+            shown.value
+              ? h(Autocomplete, { modelValue: 'Vest', suggestions, onBlur })
+              : null,
+          ]),
+        { attachTo: document.body },
+      );
+      const input = w.find('input').element;
+      input.focus();
+      await nextTick();
+      vi.useFakeTimers();
+      // Some browsers send blur while the element is being taken out.
+      const parent = w.find('.gt-autocomplete').element.parentElement!;
+      const removeChild = parent.removeChild.bind(parent);
+      parent.removeChild = node => {
+        input.blur();
+        return removeChild(node);
+      };
+      shown.value = false;
+      await nextTick();
+      expect(onBlur).toHaveBeenCalledOnce();
+      expect(vi.getTimerCount()).toBe(0);
+      w.unmount();
+    });
   });
 
   it('empties itself with its button, and keeps the focus', async () => {

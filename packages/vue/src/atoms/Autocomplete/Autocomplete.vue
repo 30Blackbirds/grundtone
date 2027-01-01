@@ -2,6 +2,7 @@
   import {
     computed,
     nextTick,
+    onUnmounted,
     ref,
     useAttrs,
     useId,
@@ -202,11 +203,16 @@
     if (!isOpen.value && props.modelValue.length >= props.minChars) open();
   }
 
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  // Not before unmount: removing a field with focus can send blur.
+  onUnmounted(() => clearTimeout(closeTimer));
+
   function handleBlur(event: FocusEvent) {
     if (staysInside(event)) return;
     emit('blur', event);
     // Delay to allow click on option
-    setTimeout(() => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
       if (frameRef.value?.contains(document.activeElement)) return;
       isOpen.value = false;
       activeIndex.value = -1;
