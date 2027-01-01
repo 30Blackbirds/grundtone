@@ -83,6 +83,9 @@ shown when the tabs are vertical.
 </GTTabs>
 ```
 
+Several controls wrap when they are wider than the tabs. With `controls-nowrap` they stay on one line and
+shrink instead. Use it for controls that can be narrow, such as selects.
+
 ### Pill
 
 ```vue
@@ -126,10 +129,12 @@ tabs or on anything around them; tabs inside a panel get them too.
   --gt-tabs-radius: 4px;
   --gt-tabs-active-background: var(--color-surface-alt);
   --gt-tabs-active-shadow: none;
+  --gt-tabs-tab-padding: 0 min(12px, 2vw);
 }
 ```
 
-Give `--gt-tabs-radius` a unit, also when it is `0px`.
+Give `--gt-tabs-radius` a unit, also when it is `0px`. `--gt-tabs-tab-padding` is the space round the text
+of a tab, also with `size="sm"`; the tabs keep their lowest height.
 
 ### Without panels {#without-panels}
 
@@ -301,6 +306,7 @@ stays selected, keeps its panel and nothing is emitted.
 | `size` | `'sm' \| 'md'` | `'md'` | `sm` for tight places |
 | `wrap` | `boolean` | `false` | Tabs that do not fit go to the next line; not when vertical |
 | `fit` | `boolean` | `false` | `segment`: tabs only as wide as their text |
+| `controlsNowrap` | `boolean` | `false` | What is in [`controls`](#controls) stays on one line and shrinks |
 | `iconOnly` | `boolean` | `false` | [Icons alone](#icon-only), with the label as a tooltip |
 | `listPosition` | `'start' \| 'end'` | `'start'` | Side of the panel the list is on when vertical |
 | `ariaLabel`    | `string`                                                    | `'Tabs'`       | Accessible label for tab list                                 |
@@ -362,6 +368,7 @@ stays selected, keeps its panel and nothing is emitted.
 | `.gt-tabs--wrap` | Tabs that go to the next line |
 | `.gt-tabs--fit` | Segments as wide as their text |
 | `.gt-tabs--controls` | Tabs with something in the `controls` slot |
+| `.gt-tabs--controls-nowrap` | Controls that stay on one line |
 | `.gt-tabs--icon-only` | Icons without a visible label |
 | `.gt-tabs--list-end` | Vertical, with the list after the panel |
 | `.gt-tabs__list`        | Tab button row, a column when vertical         |

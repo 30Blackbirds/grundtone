@@ -13,6 +13,7 @@
     language: undefined,
     label: undefined,
     copyable: true,
+    wrap: false,
   });
 
   const emit = defineEmits<{
@@ -48,7 +49,7 @@
 </script>
 
 <template>
-  <div :class="base">
+  <div :class="[base, { [`${base}--wrap`]: wrap }]">
     <div v-if="hasHeader" :class="`${base}__header`">
       <span :class="`${base}__label`">{{ label || language }}</span>
       <button
@@ -137,6 +138,11 @@
       line-height: tokens.line-height('normal');
       color: tokens.color('text');
       white-space: pre;
+    }
+
+    &--wrap &__code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
   }
 </style>

@@ -48,8 +48,17 @@
   /** Middle of a bar, in percent of the width. */
   const middle = (i: number) => ((i + 0.5) / props.items.length) * 100;
 
-  // With a text for every bar there is only room for some of them, counted from
-  // the last one. With a text for a few bars, the consumer has chosen.
+  /** Of these bars, counted from the last, those at least `gap` bars apart. */
+  function apart<T extends { i: number }>(all: T[], gap: number): T[] {
+    return all.reduceRight<T[]>(
+      (kept, tick) =>
+        kept.length && kept[0]!.i - tick.i < gap ? kept : [tick, ...kept],
+      [],
+    );
+  }
+
+  // There is only room for some of many texts, also when not every bar has one.
+  // With a few, the consumer has chosen.
   const ticks = computed(() => {
     const last = props.items.length - 1;
     const given = props.items.flatMap(({ tick }, i) =>
@@ -60,20 +69,13 @@
       : [...new Set([0, last])].flatMap(i =>
           props.items[i] ? [{ i, text: props.items[i]!.label }] : [],
         );
-    const step =
-      given.length === props.items.length
-        ? Math.ceil(given.length / MAX_TICKS)
-        : 1;
-    return all
-      .filter(({ i }) => (last - i) % step === 0)
-      .map(tick => ({
-        ...tick,
-        // Hidden in a narrow chart.
-        wide:
-          given.length === props.items.length &&
-          given.length > MAX_TICKS / 2 &&
-          ((last - tick.i) / step) % 2 === 1,
-      }));
+    if (all.length <= MAX_TICKS / 2)
+      return all.map(tick => ({ ...tick, wide: false }));
+    const gap = Math.ceil(props.items.length / MAX_TICKS);
+    const shown = apart(all, gap);
+    const narrow = new Set(apart(shown, 2 * gap));
+    // `wide`: hidden in a narrow chart.
+    return shown.map(tick => ({ ...tick, wide: !narrow.has(tick) }));
   });
 
   // ── The bar that shows its value ─────────────────────────────────────────

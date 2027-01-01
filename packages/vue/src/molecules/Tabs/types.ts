@@ -36,6 +36,11 @@ export interface TabsProps {
    */
   fit?: boolean;
   /**
+   * What is in the `controls` slot stays on one line and shrinks, instead of
+   * wrapping when it is narrow
+   */
+  controlsNowrap?: boolean;
+  /**
    * Shows the icons alone, with the label as a tooltip and as the accessible
    * name. A tab without an icon keeps its text.
    */

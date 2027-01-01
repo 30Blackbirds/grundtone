@@ -21,6 +21,7 @@
     size: 'md',
     wrap: false,
     fit: false,
+    controlsNowrap: false,
     iconOnly: false,
     listPosition: 'start',
     ariaLabel: 'Tabs',
@@ -173,6 +174,7 @@
         [`${base}--wrap`]: wrap,
         [`${base}--fit`]: fit,
         [`${base}--controls`]: $slots.controls && !vertical,
+        [`${base}--controls-nowrap`]: controlsNowrap,
         [`${base}--after-list`]: $slots['after-list'],
         [`${base}--icon-only`]: iconOnly,
         [`${base}--list-end`]: vertical && listPosition === 'end',
@@ -399,7 +401,10 @@
         border-radius: calc(
           var(--gt-tabs-radius, #{tokens.radius('lg')}) - 2px
         );
-        padding: tokens.space('xs') tokens.space('md');
+        padding: var(
+          --gt-tabs-tab-padding,
+          #{tokens.space('xs') tokens.space('md')}
+        );
 
         &--active {
           color: tokens.color('text');
@@ -550,6 +555,10 @@
       }
     }
 
+    &--segment#{&}--sm > .#{$prefix}-tabs__list > .#{$prefix}-tabs__tab {
+      padding: var(--gt-tabs-tab-padding, 0.125rem #{tokens.space('sm')});
+    }
+
     // Icons alone: square tabs. Nothing scrolls, which would cut the tooltips.
     &--icon-only > .#{$prefix}-tabs__list {
       flex-wrap: wrap;
@@ -633,6 +642,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      // Height to spare is left under the panel, not shared between the rows.
+      align-content: flex-start;
       justify-content: space-between;
       gap: tokens.space('sm') tokens.space('md');
 
@@ -657,6 +668,14 @@
         flex: 0 0 100%;
         min-width: 0;
         margin-top: calc(-1 * #{tokens.space('sm')});
+      }
+    }
+
+    &--controls-nowrap > .#{$prefix}-tabs__controls {
+      flex-wrap: nowrap;
+
+      > * {
+        min-width: 0;
       }
     }
 

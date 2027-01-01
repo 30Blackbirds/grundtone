@@ -17,7 +17,7 @@ const CSS = readFileSync(
   'utf8',
 );
 
-const markup = (props: Partial<TabsProps>, controls: boolean) =>
+const markup = (props: Partial<TabsProps>, controls: boolean, more: boolean) =>
   renderToString(
     createSSRApp({
       render: () =>
@@ -33,8 +33,10 @@ const markup = (props: Partial<TabsProps>, controls: boolean) =>
           },
           {
             ...(controls && {
-              controls: () =>
+              controls: () => [
                 h('div', { id: 'controls', style: 'width: 200px' }, 'Filters'),
+                more && h('div', { id: 'more', style: 'width: 200px' }, 'City'),
+              ],
             }),
             default: () => h(GTTabPanel, { id: 'All' }, () => 'Everything'),
           },
@@ -57,10 +59,12 @@ describe.each(Object.entries(engines))('tabs in a row (%s)', (_, engine) => {
       width: number,
       props: Partial<TabsProps>,
       controls = false,
+      css = '',
+      more = false,
     ) {
       const page = await browser.newPage({ viewport: { width, height: 400 } });
       await page.setContent(
-        `<style>body { margin: 0 } ${CSS}</style>${await markup(props, controls)}`,
+        `<style>body { margin: 0 } ${CSS} ${css}</style>${await markup(props, controls, more)}`,
       );
       const boxes = await page.evaluate(() => {
         const box = (selector: string) => {
@@ -73,7 +77,9 @@ describe.each(Object.entries(engines))('tabs in a row (%s)', (_, engine) => {
         return {
           list: box('[role="tablist"]'),
           controls: box('#controls'),
+          more: box('#more'),
           panel: box('[role="tabpanel"]'),
+          tab: box('[role="tab"]'),
           page: document.documentElement.scrollWidth,
         };
       });
@@ -112,5 +118,37 @@ describe.each(Object.entries(engines))('tabs in a row (%s)', (_, engine) => {
       expect(panel.top).toBeGreaterThanOrEqual(controls.bottom);
       expect(page).toBe(320);
     });
+
+    it('keeps several controls on one line when asked to', async () => {
+      const props = { variant: 'segment', fit: true } as const;
+      const wrapped = await measure(320, props, true, '', true);
+      expect(wrapped.more.top).toBeGreaterThanOrEqual(wrapped.controls.bottom);
+      const line = { ...props, controlsNowrap: true };
+      const { controls, more, page } = await measure(320, line, true, '', true);
+      expect(more.top).toBe(controls.top);
+      expect(more.left).toBeGreaterThan(controls.right);
+      expect(more.right).toBeLessThanOrEqual(320);
+      expect(page).toBe(320);
+    });
+
+    it('leaves height to spare under the panel', async () => {
+      const props = { variant: 'segment', fit: true } as const;
+      const own = await measure(800, props, true);
+      const tall = await measure(800, props, true, '#tabs { height: 350px }');
+      expect(tall.list).toEqual(own.list);
+      expect(tall.panel).toEqual(own.panel);
+    });
+
+    it.each(['md', 'sm'] as const)(
+      'takes another padding in the tabs (%s)',
+      async size => {
+        const props = { variant: 'segment', fit: true, size } as const;
+        const own = await measure(800, props);
+        const css = '#tabs { --gt-tabs-tab-padding: 0 30px }';
+        const wide = await measure(800, props, false, css);
+        const before = size === 'sm' ? 8 : 16;
+        expect(wide.tab.width - own.tab.width).toBeCloseTo(2 * (30 - before));
+      },
+    );
   });
 });

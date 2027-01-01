@@ -115,6 +115,30 @@ describe('GTBarChart', () => {
     expect(narrow[narrow.length - 1]!.text()).toBe('28/12');
   });
 
+  it('thins them also when some bars have no text', () => {
+    const items = days(Array(28).fill(1)).map((item, i) =>
+      i % 9 === 0 ? { ...item, tick: undefined } : item,
+    );
+    const w = render({ items });
+    const shown = texts(w, `${BASE}__tick`);
+    const all = items.flatMap(({ tick }, i) => (tick ? [{ tick, i }] : []));
+    const at = shown.map(text => all.find(({ tick }) => tick === text)!.i);
+    expect(shown.length).toBeLessThanOrEqual(10);
+    expect(at[at.length - 1]).toBe(all[all.length - 1]!.i);
+    expect(at.slice(1).every((i, n) => i - at[n]! >= 3)).toBe(true);
+    const narrow = w.findAll(`${BASE}__tick:not(${BASE}__tick--wide)`);
+    expect(narrow.length).toBeLessThanOrEqual(5);
+  });
+
+  it('keeps a few texts, however close they are', () => {
+    const items = days(Array(28).fill(1)).map((item, i) =>
+      i > 23 ? item : { ...item, tick: undefined },
+    );
+    const w = render({ items });
+    expect(texts(w, `${BASE}__tick`)).toHaveLength(4);
+    expect(w.find(`${BASE}__tick--wide`).exists()).toBe(false);
+  });
+
   it('shows the texts that were given, or the first and last label', () => {
     const items = days(Array(28).fill(1), false);
     expect(texts(render({ items }), `${BASE}__tick`)).toEqual([

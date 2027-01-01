@@ -26,6 +26,10 @@ check mark. Say it in words too, as below. It also shows on a phone, where the o
 </ol>
 ```
 
+Add `.stepper--beside` to put `.stepper__body` to the right of the label where the list is at least 40rem
+wide. For a mark of your own, use `.stepper__mark` in place of `.stepper__dot`, and put the mark in an
+element with `aria-hidden="true"` after the `.sr-only` text.
+
 ---
 
 ## Do's and don'ts
