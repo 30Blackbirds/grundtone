@@ -1,5 +1,14 @@
 # @grundtone/mcp
 
+## 0.5.39 - 2027-01-01
+
+### Patch Changes
+
+- [#602](https://github.com/30Blackbirds/grundtone/pull/602)
+  [`634c141`](https://github.com/30Blackbirds/grundtone/commit/634c1417d2b426c52f716ecb85c05a9becde55cf)
+  Thanks [@allanasp](https://github.com/allanasp)! - `GTAutocomplete` no longer leaves a timer
+  running when it is removed from the page just after losing focus.
+
 ## 0.5.38 - 2026-12-31
 
 ### Patch Changes
