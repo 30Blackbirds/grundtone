@@ -144,6 +144,21 @@ describe('Stepper', () => {
       ]);
     });
 
+    it('takes a mark and a text of your own', () => {
+      const wrapper = mount(Stepper, {
+        props: { expanded: true, steps: [{ label: 'Book', info: 'Early' }] },
+        slots: {
+          mark: ({ index }) => `mark ${index}`,
+          info: ({ step }) => `${step.info}, by phone`,
+        },
+      });
+      expect(wrapper.find(`.${BASE}__dot`).exists()).toBe(false);
+      const mark = wrapper.get(`.${BASE}__mark`);
+      expect(mark.get('.sr-only').text()).toBe('Not done');
+      expect(mark.get('[aria-hidden="true"]').text()).toBe('mark 0');
+      expect(wrapper.get(`.${BASE}__info`).text()).toBe('Early, by phone');
+    });
+
     it('has headings of the level asked for', () => {
       expect(mountOpen().findAll('h3')).toHaveLength(3);
       expect(mountOpen({ headingLevel: 4 }).findAll('h4')).toHaveLength(3);

@@ -82,6 +82,38 @@ const steps = ref([
 - Screen readers hear "Done" or "Not done" before each label. Change the words with `done-label` and
   `not-done-label`
 
+#### Content beside the label {#beside}
+
+With `beside` the content is to the right of the label where the stepper is at least 40rem wide, and below
+it where it is narrower. The `info` slot is under the label, for more than a text:
+
+```vue
+<GTStepper :steps="steps" expanded beside>
+  <template #info="{ step }">
+    {{ step.info }}
+    <GTCheckbox v-model="step.done" label="Done" />
+  </template>
+  <template #step="{ step }">
+    <GTCodeBlock :code="step.command" />
+  </template>
+</GTStepper>
+```
+
+The stepper takes the width it is given. In a row of flex items, give it one, such as `flex: 1`.
+
+#### A mark of your own {#mark}
+
+The `mark` slot takes the place of the dot, here with a [status lamp](/vue/status-lamp). It has 24 × 24 px.
+It is hidden from screen readers, which still hear "Done" or "Not done".
+
+```vue
+<GTStepper :steps="steps" expanded>
+  <template #mark="{ step }">
+    <GTStatusLamp :state="step.done ? 'ok' : 'idle'" />
+  </template>
+</GTStepper>
+```
+
 ### Simple variant
 
 ```vue
@@ -111,6 +143,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `simple` | `boolean` | `false` | Simple "Step X of Y" text |
 | `simpleLabel` | `string` | `'Step {current} of {total}'` | Template for simple variant |
 | `expanded` | `boolean` | `false` | [All steps open](#expanded) under each other |
+| `beside` | `boolean` | `false` | [Content beside the label](#beside) when `expanded` and wide |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | Level of the labels when `expanded` |
 | `doneLabel` | `string` | `'Done'` | Read out for a step that is done, when `expanded` |
 | `notDoneLabel` | `string` | `'Not done'` | Read out for a step that is not done, when `expanded` |
@@ -129,6 +162,8 @@ The built-in texts are English. Pass Danish ones as props:
 | Slot | Description |
 |------|-------------|
 | `step` | Content of a step when `expanded`, with `{ step, index }` |
+| `info` | Under the label when `expanded`, in place of `step.info`, with `{ step, index }` |
+| `mark` | [In place of the dot](#mark) when `expanded`, with `{ step, index }` |
 
 ## Events
 

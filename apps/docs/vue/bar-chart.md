@@ -81,9 +81,10 @@ Without `axis` the highest bar fills the height. Give `tick` to the first and la
 
 ## The texts under the bars
 
-- With a `tick` on every bar, only as many are shown as there is room for: at most ten, and five in a
-  narrow container. They are counted from the last bar, so that one always has its text.
-- With a `tick` on some of the bars, those are shown.
+- With more than five `tick`s, only as many are shown as there is room for: at most ten, and five in a
+  narrow container. They are counted from the last one, so that one is always shown. It does not matter
+  whether every bar has a `tick`.
+- With five or fewer, all of them are shown, so leave room between them.
 - Without any, the first and the last `label` are shown.
 
 ## Props

@@ -53,4 +53,31 @@ describe.each(Object.entries(engines))('the code block (%s)', (_, engine) => {
       expect(seen.scrolled).toBeGreaterThan(100);
     },
   );
+
+  it.skipIf(!existsSync(engine.executablePath()))(
+    'wraps long lines only when asked to',
+    async () => {
+      const code = `Write a setlist.\n\n${'Start with a slow song. '.repeat(20)}`;
+      const html = await renderToString(
+        createSSRApp({
+          render: () => [
+            h(GTCodeBlock, { code }),
+            h(GTCodeBlock, { code: code + 'x'.repeat(200), wrap: true }),
+          ],
+        }),
+      );
+      const browser = await engine.launch();
+      const page = await browser.newPage({
+        viewport: { width: 390, height: 600 },
+      });
+      await page.setContent(`<style>body { margin: 0 } ${CSS}</style>${html}`);
+      const scrolls = await page.evaluate(() =>
+        [...document.querySelectorAll('pre')].map(
+          pre => pre.scrollWidth > pre.clientWidth,
+        ),
+      );
+      await browser.close();
+      expect(scrolls).toEqual([true, false]);
+    },
+  );
 });

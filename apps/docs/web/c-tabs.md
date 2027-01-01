@@ -39,7 +39,7 @@ Minimalist tab variants: underline, segment, pill.
 
 The list must be a direct child of `.tabs`, and the tabs direct children of the list: that keeps the variant
 away from other tabs inside a panel. The `segment` variant follows `--gt-tabs-background`, `--gt-tabs-border`,
-`--gt-tabs-radius`, `--gt-tabs-active-background` and `--gt-tabs-active-shadow`; see
+`--gt-tabs-radius`, `--gt-tabs-active-background`, `--gt-tabs-active-shadow` and `--gt-tabs-tab-padding`; see
 [the Vue component](/vue/tabs#segment-style).
 
 ---

@@ -63,6 +63,15 @@ Set a height on the block, and the code scrolls below the header:
 
 A long label wraps, so the copy button stays in view.
 
+### Text that is read, not run {#wrap}
+
+With `wrap` long lines go to the next line instead of scrolling, for a prompt or a message to copy. Leave
+it out for code, where a break could be read as part of it. What is copied is the same.
+
+```vue
+<GTCodeBlock :code="prompt" label="Prompt" wrap />
+```
+
 ---
 
 ## Danish texts
@@ -81,6 +90,7 @@ The built-in texts are English. Pass Danish ones as props:
 | `language` | `string` | — | Language label in the header (e.g. `bash`, `json`). It is a label; there is no syntax highlighting |
 | `label` | `string` | — | Caption in the header (e.g. `Install`, `tokens.json`) |
 | `copyable` | `boolean` | `true` | Show a copy-to-clipboard button |
+| `wrap` | `boolean` | `false` | [Long lines wrap](#wrap) instead of scrolling |
 | `copyLabel` | `string` | `'Copy code'` | Accessible label for the copy button |
 | `copiedLabel` | `string` | `'Copied'` | Accessible label for the copy button after copying |
 | `copyText` | `string` | `'Copy'` | Visible text of the copy button |

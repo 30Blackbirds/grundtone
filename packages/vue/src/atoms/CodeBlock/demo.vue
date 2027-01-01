@@ -20,5 +20,14 @@
         :code="'{\n  &quot;colors&quot;: {\n    &quot;primary&quot;: &quot;#0059b3&quot;\n  }\n}'"
       />
     </section>
+
+    <section class="gt-demo__section">
+      <h3>A prompt, with lines that wrap</h3>
+      <GTCodeBlock
+        label="Prompt"
+        wrap
+        code="Write a setlist for a concert of 90 minutes. Start with a slow song, put the two best known songs last, and leave room for one encore."
+      />
+    </section>
   </div>
 </template>

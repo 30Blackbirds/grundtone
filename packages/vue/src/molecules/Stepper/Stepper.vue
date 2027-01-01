@@ -9,6 +9,7 @@
     simple: false,
     simpleLabel: 'Step {current} of {total}',
     expanded: false,
+    beside: false,
     headingLevel: 3,
     doneLabel: 'Done',
     notDoneLabel: 'Not done',
@@ -19,8 +20,15 @@
   }>();
 
   defineSlots<{
-    /** With `expanded`: the content of a step, below its label */
+    /** With `expanded`: the content of a step, below its label or `beside` it */
     step?: (scope: { step: StepperStep; index: number }) => unknown;
+    /** With `expanded`: under the label, in place of the text in `step.info` */
+    info?: (scope: { step: StepperStep; index: number }) => unknown;
+    /**
+     * With `expanded`: in place of the dot, at most 24 px. Hidden from screen
+     * readers, which get `doneLabel` or `notDoneLabel`
+     */
+    mark?: (scope: { step: StepperStep; index: number }) => unknown;
   }>();
 
   const p = computed(() => getClassPrefix());
@@ -54,7 +62,11 @@
   </p>
 
   <!-- All steps open -->
-  <ol v-else-if="expanded" :class="[base, `${base}--expanded`]" role="list">
+  <ol
+    v-else-if="expanded"
+    :class="[base, `${base}--expanded`, { [`${base}--beside`]: beside }]"
+    role="list"
+  >
     <li
       v-for="(step, i) in steps"
       :key="i"
@@ -66,13 +78,18 @@
         },
       ]"
     >
-      <span :class="`${base}__dot`">
+      <span :class="$slots.mark ? `${base}__mark` : `${base}__dot`">
         <span class="sr-only">{{ step.done ? doneLabel : notDoneLabel }}</span>
+        <span v-if="$slots.mark" aria-hidden="true">
+          <slot name="mark" :step="step" :index="i" />
+        </span>
       </span>
       <component :is="`h${headingLevel}`" :class="`${base}__label`">
         {{ step.label }}
       </component>
-      <span v-if="step.info" :class="`${base}__info`">{{ step.info }}</span>
+      <div v-if="$slots.info || step.info" :class="`${base}__info`">
+        <slot name="info" :step="step" :index="i">{{ step.info }}</slot>
+      </div>
       <div v-if="$slots.step" :class="`${base}__body`">
         <slot name="step" :step="step" :index="i" />
       </div>
@@ -310,6 +327,34 @@
 
       > .#{$prefix}-stepper__step--error > .#{$prefix}-stepper__label {
         color: tokens.color('error');
+      }
+    }
+
+    // A mark of the consumer's own, in the middle of where the dot is
+    &__mark {
+      display: grid;
+      place-items: center;
+      width: 1.5rem;
+      height: 1.5rem;
+
+      > [aria-hidden] {
+        display: grid;
+      }
+    }
+
+    // The content to the right of the label, when there is room
+    &--beside {
+      container: gt-stepper / inline-size;
+    }
+
+    @container gt-stepper (min-width: 40rem) {
+      &--beside > .#{$prefix}-stepper__step {
+        grid-template: auto 1fr / 1.5rem minmax(0, 1fr) minmax(0, 1.3fr);
+
+        > .#{$prefix}-stepper__body {
+          grid-area: 1 / 3 / span 2;
+          margin-top: 0;
+        }
       }
     }
 

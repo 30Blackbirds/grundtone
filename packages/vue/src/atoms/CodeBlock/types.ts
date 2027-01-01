@@ -7,6 +7,8 @@ export interface CodeBlockProps {
   label?: string;
   /** Show a copy-to-clipboard button (default true). */
   copyable?: boolean;
+  /** Long lines wrap instead of scrolling, for text that is read as prose. Default `false` */
+  wrap?: boolean;
   /** Accessible label for the copy button. Default 'Copy code' */
   copyLabel?: string;
   /** Accessible label for the copy button after copying. Default 'Copied' */

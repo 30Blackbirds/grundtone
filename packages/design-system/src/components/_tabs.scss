@@ -126,7 +126,7 @@
   > :where(.tabs__list) > .tabs__tab {
     flex: 1;
     border-radius: calc(var(--gt-tabs-radius, var(--radius-lg)) - 2px);
-    padding: var(--space-xs) var(--space-md);
+    padding: var(--gt-tabs-tab-padding, var(--space-xs) var(--space-md));
 
     &--active {
       color: var(--color-text);
@@ -170,6 +170,10 @@
   > .tabs__panel {
     padding-top: var(--space-sm);
   }
+}
+
+.tabs--segment.tabs--sm > .tabs__list > .tabs__tab {
+  padding: var(--gt-tabs-tab-padding, 0.125rem var(--space-sm));
 }
 
 .tabs--segment.tabs--fit > .tabs__list {
