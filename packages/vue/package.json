@@ -78,7 +78,7 @@
     "@vue/test-utils": "^2.6.0",
     "axe-core": "^4.14.0",
     "happy-dom": "^21.0.4",
-    "sass": "^1.108.2",
+    "sass": "^2.3.0",
     "vite-plugin-dts": "^5.1.2"
   }
 }
