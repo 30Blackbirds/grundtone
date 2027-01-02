@@ -119,9 +119,23 @@ consumes.
 ## Blocks
 
 `header`, `heading`, `text`, `button`, `divider`, `spacer`, `infobox` (status-themed),
-`invoiceTable` (line-items with a `{{#each}}` loop), `footer`. All read their colours, fonts,
-spacing and radii from the resolved `EmailTheme` — nothing is hand-picked, and the build step
-inlines the resulting CSS.
+`fallbackLink` (for when the button does not work), `invoiceTable` (line-items with a `{{#each}}`
+loop), `footer`. All read their colours, fonts, spacing and radii from the resolved `EmailTheme` —
+nothing is hand-picked, and the build step inlines the resulting CSS.
+
+## Window and dark mode
+
+```ts
+await compileTemplate(template, 'en', {
+  theme: resolveEmailTheme(light, { buttonBorder: true }),
+  darkTheme: resolveEmailTheme(dark, { buttonBorder: true }),
+  window: { title: 'Sign in to {{product}}', shadow: true },
+});
+```
+
+`window` draws the card as a window with a striped title bar, without pictures. `darkTheme` gives
+the colours for clients in dark mode. Both are off by default. See
+[the docs](https://docs.grundtone.dev/email/) for the options, and for what each mail client shows.
 
 ## Notes
 

@@ -32,7 +32,8 @@ b.header({ logoUrl: 'https://cdn.example.com/logo.png', logoAlt: 'Grundtone', lo
 
 ## heading
 
-A themed heading using the `h1`/`h2` named type styles.
+A themed heading using the `h1`/`h2` named type styles. It is a real `<h1>` or `<h2>`, so a screen
+reader can jump to it: do not put your own in `text`.
 
 ```ts
 b.heading({ text: 'Welcome {{name}}', level: 1 });
@@ -87,6 +88,24 @@ b.infobox({ tone: 'warning', title: 'Heads up', text: 'The link expires in {{hou
 | `tone` | `'info' \| 'success' \| 'warning' \| 'error'` | Picks the matching status palette. |
 | `text` | `string` | Body content. |
 | `title` | `string?` | Optional bold title line. |
+| `outline` | `boolean?` | An outline all the way round in the strong border colour, in place of the coloured edge on the left. |
+
+## fallbackLink
+
+A small line for someone whose button does not work, with the address in full. A long address breaks
+anywhere, so it fits on a phone.
+
+```ts
+b.fallbackLink({ text: 'Does the button not work? Open this link:', href: '{{url}}' });
+```
+
+| Option | Type | Notes |
+| --- | --- | --- |
+| `text` | `string` | The words before the link. |
+| `href` | `string` | Destination URL, typically the placeholder of the button. |
+| `label` | `string?` | What the link shows. Defaults to `href`. |
+| `placement` | `'card' \| 'footer'?` | `footer` is for below the card, next to the footer: centred, in the colour of the text there. Defaults to `card`. |
+| `align` | `'left' \| 'center' \| 'right'?` | |
 
 ## invoiceTable
 
@@ -122,7 +141,7 @@ b.spacer({ size: 'xl' }); // size is a spacing token; defaults to md
 Small, muted, centered footer below the card, with an optional unsubscribe link.
 
 ```ts
-b.footer({ text: 'Grundtone ApS · Copenhagen', unsubscribeUrl: '{{unsubUrl}}', unsubscribeLabel: 'Unsubscribe' });
+b.footer({ text: 'Example Company · Copenhagen', unsubscribeUrl: '{{unsubUrl}}', unsubscribeLabel: 'Unsubscribe' });
 ```
 
 | Option | Type | Notes |

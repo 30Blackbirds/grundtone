@@ -34,6 +34,10 @@ export interface EmailTheme {
     surface: string;
     surfaceRaised: string;
     border: string;
+    /** Outlines: the window frame, the button border, the outlined infobox. */
+    borderStrong: string;
+    /** Stripes in the title bar of a window. */
+    titlebarStripe: string;
     success: string;
     successLight: string;
     successDark: string;
@@ -89,9 +93,21 @@ export interface EmailTheme {
     bodyBackground: string;
     /** The email card / content background. */
     contentBackground: string;
+    /**
+     * Text on the body background, below the card. Set it when the body
+     * background is a strong colour. Without it the footer is `textTertiary`,
+     * and a link below the card is `text`.
+     */
+    bodyText?: string;
     /** Max content width — the classic email-safe ~600px container. */
     containerWidth: string;
   };
+  borderWidth: {
+    thin: string;
+    medium: string;
+  };
+  /** Border of the primary button, such as `2px solid #1b1a2e`. None by default. */
+  buttonBorder?: string;
   webFonts: EmailWebFont[];
 }
 
@@ -103,6 +119,11 @@ export interface ResolveEmailThemeOptions {
    * from Google Fonts. Pass `[]` to disable web fonts and rely on the stack.
    */
   webFonts?: EmailWebFont[];
+  /**
+   * Give the primary button a border: the medium border width in the strong
+   * border colour. Default: no border.
+   */
+  buttonBorder?: boolean;
 }
 
 /**
@@ -132,6 +153,10 @@ export function resolveEmailTheme(
   const c = theme.colors;
   const t = theme.typography;
   const px = remToPx;
+  const borderWidth = {
+    thin: theme.borderWidth?.thin ?? '1px',
+    medium: theme.borderWidth?.medium ?? '2px',
+  };
 
   return {
     mode: theme.mode === 'dark' ? 'dark' : 'light',
@@ -148,6 +173,8 @@ export function resolveEmailTheme(
       surface: c.surface,
       surfaceRaised: c.surfaceRaised,
       border: c.borderMedium,
+      borderStrong: c.borderStrong,
+      titlebarStripe: c.titlebarStripe ?? c.borderStrong,
       success: c.success,
       successLight: c.successLight,
       successDark: c.successDark,
@@ -203,6 +230,10 @@ export function resolveEmailTheme(
       contentBackground: c.surfaceRaised,
       containerWidth: options.containerWidth ?? '600px',
     },
+    borderWidth,
+    ...(options.buttonBorder && {
+      buttonBorder: `${borderWidth.medium} solid ${c.borderStrong}`,
+    }),
     webFonts: options.webFonts ?? [IBM_PLEX_SANS],
   };
 }

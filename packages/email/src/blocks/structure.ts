@@ -16,5 +16,5 @@ export function spacer(theme: EmailTheme, opts: SpacerOpts = {}): string {
 
 /** A themed horizontal rule. */
 export function divider(_theme: EmailTheme): string {
-  return section('<mj-divider />');
+  return section('<mj-divider css-class="gt-divider" />');
 }

@@ -8,8 +8,9 @@ export {
 } from './theme';
 
 // Head + layout.
-export { renderHead } from './head';
+export { renderHead, type HeadOptions } from './head';
 export { baseLayout, type LayoutOptions } from './layout';
+export type { WindowOptions } from './window';
 
 // Blocks (includes createBlocks + all block helpers and their option types).
 export * from './blocks';

@@ -1,5 +1,14 @@
 import type { EmailTheme } from './theme';
 import { compact } from './internal';
+import { darkStyles } from './dark';
+import { shadowOf, type WindowOptions } from './window';
+
+export interface HeadOptions {
+  /** Colours for clients in dark mode. */
+  darkTheme?: EmailTheme;
+  /** The window the card is, when it is one. */
+  window?: WindowOptions;
+}
 
 /**
  * Render the MJML `<mj-head>` for a theme.
@@ -14,7 +23,10 @@ import { compact } from './internal';
  * Blocks therefore never hand-write colours or fonts — they reference these
  * defaults/classes, and the build step turns them into inline styles.
  */
-export function renderHead(theme: EmailTheme): string {
+export function renderHead(
+  theme: EmailTheme,
+  { darkTheme, window }: HeadOptions = {},
+): string {
   const { colors, fonts, fontSize, fontWeight, lineHeight, spacing, radius } =
     theme;
 
@@ -95,6 +107,8 @@ export function renderHead(theme: EmailTheme): string {
     .gt-text-right { text-align: right; }
     .gt-strong { font-weight: ${fontWeight.semibold}; }
     .gt-divider-cell { border-top: 1px solid ${colors.border}; }
+    ${window ? `.gt-body > div { padding: ${spacing.lg} ${spacing.md}; }` : ''}
+    ${window?.shadow ? `.gt-window-bar, .gt-window { box-shadow: ${shadowOf(theme, window)}; }` : ''}
   </mj-style>
   <mj-style>
     a { color: ${colors.primary}; }
@@ -103,5 +117,6 @@ export function renderHead(theme: EmailTheme): string {
       .gt-hide-mobile { display: none !important; }
     }
   </mj-style>
+  ${darkTheme ? darkStyles(darkTheme, window) : ''}
 </mj-head>`);
 }

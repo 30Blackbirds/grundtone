@@ -7,6 +7,7 @@ import {
   type CompileError,
   type CompileOptions,
 } from './compile';
+import type { WindowOptions } from './window';
 import { resolveEmailTheme, type EmailTheme } from './theme';
 
 /** What a template's `build` produces: the card content and optional footer. */
@@ -21,6 +22,8 @@ export interface LocaleContent {
   subject: string;
   /** Hidden inbox preview text. May contain `{{placeholders}}`. */
   preheader?: string;
+  /** Draw the card as a window. Wins over `window` of the compile options. */
+  window?: WindowOptions;
   /** Compose the body from the theme-bound blocks. */
   build: (blocks: BoundBlocks, theme: EmailTheme) => TemplateBody;
   /**
@@ -49,6 +52,10 @@ export function defineTemplate<L extends string>(
 export interface CompileTemplateOptions {
   /** Theme to compile against. Defaults to grundtone's light preset. */
   theme?: EmailTheme;
+  /** Colours for clients in dark mode. Without it the email has one look. */
+  darkTheme?: EmailTheme;
+  /** Draw the card as a window, in every template without its own. */
+  window?: WindowOptions;
   /** `<html lang>`. Defaults to the locale. */
   lang?: string;
   /**
@@ -104,6 +111,8 @@ export async function compileTemplate<L extends string>(
     footer: body.footer,
     preheader: content.preheader,
     lang: options.lang ?? locale,
+    window: content.window ?? options.window,
+    darkTheme: options.darkTheme,
   });
 
   const { html, errors } = await compileMjml(mjml, options.mjml);

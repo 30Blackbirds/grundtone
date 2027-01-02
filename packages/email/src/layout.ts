@@ -1,6 +1,7 @@
 import type { EmailTheme } from './theme';
 import { renderHead } from './head';
 import { compact } from './internal';
+import { titleBar, windowFrame, type WindowOptions } from './window';
 
 export interface LayoutOptions {
   theme: EmailTheme;
@@ -18,6 +19,17 @@ export interface LayoutOptions {
   footer?: string;
   /** `<html lang>` value. Defaults to "en". */
   lang?: string;
+  /**
+   * Draw the card as a window: an outline, and a title bar with stripes. A
+   * client that drops gradients shows a plain bar.
+   */
+  window?: WindowOptions;
+  /**
+   * Colours for clients in dark mode. Only its colours are used (and
+   * `layout.bodyBackground`, `contentBackground`, `bodyText` and
+   * `buttonBorder`): sizes and fonts are those of `theme`.
+   */
+  darkTheme?: EmailTheme;
 }
 
 /**
@@ -36,19 +48,28 @@ function preheaderBlock(text: string): string {
  * footer. Returns a complete MJML string ready for {@link compileMjml}.
  */
 export function baseLayout(opts: LayoutOptions): string {
-  const { theme, content, preheader, footer, lang = 'en' } = opts;
+  const {
+    theme,
+    content,
+    preheader,
+    footer,
+    lang = 'en',
+    window,
+    darkTheme,
+  } = opts;
   const { spacing, radius, layout } = theme;
 
   return compact(`
 <mjml lang="${lang}" owa="desktop">
-  ${renderHead(theme)}
-  <mj-body background-color="${layout.bodyBackground}" width="${layout.containerWidth}">
+  ${renderHead(theme, { darkTheme, window })}
+  <mj-body background-color="${layout.bodyBackground}" width="${layout.containerWidth}" css-class="gt-body">
     ${preheader ? preheaderBlock(preheader) : ''}
+    ${window ? titleBar(theme, window) : ''}
     <mj-wrapper
       background-color="${layout.contentBackground}"
-      border-radius="${radius.lg}"
+      ${window ? windowFrame(theme).content : `border-radius="${radius.lg}"`}
       padding="${spacing.xl} ${spacing.xl}"
-      css-class="gt-card"
+      css-class="gt-card${window ? ' gt-window' : ''}"
     >
 ${content}
     </mj-wrapper>

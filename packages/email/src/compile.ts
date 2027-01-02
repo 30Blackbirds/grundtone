@@ -75,7 +75,15 @@ export function toPlainText(
     wordwrap: options.wordwrap ?? 78,
     selectors: [
       { selector: '.gt-preheader', format: 'skip' },
+      // The title bar repeats what the subject and the heading say.
+      { selector: '.gt-window-bar', format: 'skip' },
       { selector: 'img', format: 'skip' },
+      // In capitals, `{{name}}` in a heading would be another placeholder.
+      ...['h1', 'h2'].map(selector => ({
+        selector,
+        format: 'block',
+        options: { leadingLineBreaks: 1, trailingLineBreaks: 1 },
+      })),
       { selector: 'a', options: { hideLinkHrefIfSameAsText: true } },
     ],
   }).trim();

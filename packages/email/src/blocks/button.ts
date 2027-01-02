@@ -21,8 +21,9 @@ export function button(theme: EmailTheme, opts: ButtonOpts): string {
           'background-color': colors.surface,
           color: colors.primary,
           border: `1px solid ${colors.border}`,
+          'css-class': 'gt-button-secondary',
         }
-      : {};
+      : { border: theme.buttonBorder, 'css-class': 'gt-button' };
   const btn = attrs({
     href: opts.href,
     align: opts.align,

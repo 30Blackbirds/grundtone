@@ -2,6 +2,9 @@ import type { Align } from './types';
 import type { EmailTheme } from '../theme';
 import { attrs, section } from '../internal';
 
+const INHERIT =
+  'margin:0;font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;';
+
 export interface HeadingOpts {
   /** Heading content. May contain `{{placeholders}}` and inline markup. */
   text: string;
@@ -10,11 +13,15 @@ export interface HeadingOpts {
   align?: Align;
 }
 
-/** A themed heading using the `h1`/`h2` named type styles from the head. */
+/**
+ * A themed heading using the `h1`/`h2` named type styles from the head. It is a
+ * real `<h1>` or `<h2>`, so a screen reader can jump to it. The element takes
+ * its look from the text around it, and has no margin of its own.
+ */
 export function heading(_theme: EmailTheme, opts: HeadingOpts): string {
-  const mjClass = opts.level === 2 ? 'h2' : 'h1';
+  const tag = opts.level === 2 ? 'h2' : 'h1';
   return section(
-    `<mj-text ${attrs({ 'mj-class': mjClass, align: opts.align })}>${opts.text}</mj-text>`,
+    `<mj-text ${attrs({ 'mj-class': tag, align: opts.align, 'css-class': 'gt-heading' })}><${tag} style="${INHERIT}">${opts.text}</${tag}></mj-text>`,
   );
 }
 
@@ -33,7 +40,9 @@ export function text(theme: EmailTheme, opts: TextOpts): string {
   const mjClass =
     opts.size === 'lead' ? 'lead' : opts.size === 'small' ? 'small' : undefined;
   const color = opts.muted ? theme.colors.textSecondary : undefined;
+  // `lead` and `small` have the secondary colour too.
+  const cssClass = opts.muted || mjClass ? 'gt-muted' : 'gt-text';
   return section(
-    `<mj-text ${attrs({ 'mj-class': mjClass, align: opts.align, color })}>${opts.text}</mj-text>`,
+    `<mj-text ${attrs({ 'mj-class': mjClass, align: opts.align, color, 'css-class': cssClass })}>${opts.text}</mj-text>`,
   );
 }
