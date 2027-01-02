@@ -98,8 +98,8 @@ describe.each([
   ['chromium', chromium],
   ['webkit', webkit],
 ] as const)('the looks of an email (%s)', (name, engine) => {
-  // CI installs Chromium only.
-  if (name !== 'chromium' && !existsSync(engine.executablePath())) {
+  // The test job has Chromium only, and the Sonar job has no browser.
+  if (!existsSync(engine.executablePath())) {
     it.skip(`needs ${name}`, () => {});
     return;
   }
