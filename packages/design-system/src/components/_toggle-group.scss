@@ -1,0 +1,127 @@
+// Component: Toggle Group (segmented control)
+// Joined options: one chosen (radio) or any number (checkbox).
+//
+// <fieldset class="toggle-group" role="radiogroup" aria-label="View">
+//   <label class="toggle-group__option">
+//     <input class="toggle-group__input" type="radio" name="view" checked />
+//     <span>List</span>
+//   </label>
+// </fieldset>
+
+.toggle-group {
+  --gt-toggle-group-space: var(--space-sm);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+
+  // Only holds focus after a click in Safari, not a stop for Tab.
+  &:focus {
+    outline: none;
+  }
+
+  &--block {
+    display: flex;
+    width: auto;
+  }
+
+  // Each option is as high as a button, less the edge of the group.
+  &__option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    box-sizing: border-box;
+    // Also with an icon alone, which is lower than a line of text.
+    min-height: calc(1lh + 2 * var(--gt-toggle-group-space) - 4px);
+    padding: calc(var(--gt-toggle-group-space) - 2px) var(--space-md);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      background: var(--color-surface-alt);
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: -1px;
+    }
+
+    &:has(:disabled) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:has(:checked) {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+
+      // The browser paints over the background here.
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+      }
+    }
+
+    // A line between the fill and the ring, which can have the same colour.
+    &:has(:checked:focus-visible) {
+      box-shadow: inset 0 0 0 2px var(--color-surface);
+    }
+  }
+
+  &--sm {
+    --gt-toggle-group-space: var(--space-xs);
+  }
+
+  &--sm &__option {
+    padding-inline: var(--space-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  &--lg {
+    --gt-toggle-group-space: var(--space-md);
+  }
+
+  &--lg &__option {
+    padding-inline: var(--space-xl);
+    font-size: var(--font-size-lg);
+  }
+
+  // An option, or the tooltip around it.
+  &--block > * {
+    flex: 1;
+  }
+
+  &--block &__option {
+    flex: 1;
+  }
+
+  // Invisible, but over the whole option: it is what a click hits.
+  &__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+}

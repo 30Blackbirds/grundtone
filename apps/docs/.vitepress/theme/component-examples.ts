@@ -29,6 +29,21 @@ export const componentExamples: Record<string, string> = {
   </div>
   <div class="tabs__panel" role="tabpanel"><p>Viser alle komponenter.</p></div>
 </div>`,
+  'c-toggle-group': `<fieldset class="toggle-group" role="radiogroup" aria-label="View">
+  <label class="toggle-group__option">
+    <input class="toggle-group__input" type="radio" name="view" value="list" checked />
+    <span>List</span>
+  </label>
+  <label class="toggle-group__option">
+    <input class="toggle-group__input" type="radio" name="view" value="files" />
+    <span>Files</span>
+  </label>
+  <label class="toggle-group__option">
+    <input class="toggle-group__input" type="radio" name="view" value="history" />
+    <span>History</span>
+  </label>
+</fieldset>`,
+
   'c-external-link': `<div class="flex flex-col gap-2">
   <a href="#" class="external-link">Read more on borger.dk</a>
   <a href="#" class="external-link">Self-service guide (pdf)</a>

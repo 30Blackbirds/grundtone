@@ -46,6 +46,9 @@ import CheckboxGroupDemo from '../../../../packages/vue/src/molecules/CheckboxGr
 import ModalDemo from '../../../../packages/vue/src/molecules/Modal/demo.vue';
 import OverflowMenuDemo from '../../../../packages/vue/src/molecules/OverflowMenu/demo.vue';
 import SplitButtonDemo from '../../../../packages/vue/src/molecules/SplitButton/demo.vue';
+import PopoverDemo from '../../../../packages/vue/src/molecules/Popover/demo.vue';
+import ContextMenuDemo from '../../../../packages/vue/src/molecules/ContextMenu/demo.vue';
+import ToggleGroupDemo from '../../../../packages/vue/src/molecules/ToggleGroup/demo.vue';
 import RadioGroupDemo from '../../../../packages/vue/src/molecules/RadioGroup/demo.vue';
 import SearchFieldDemo from '../../../../packages/vue/src/molecules/SearchField/demo.vue';
 import StepperDemo from '../../../../packages/vue/src/molecules/Stepper/demo.vue';
@@ -152,6 +155,9 @@ export default {
     app.component('ModalDemo', ModalDemo);
     app.component('OverflowMenuDemo', OverflowMenuDemo);
     app.component('SplitButtonDemo', SplitButtonDemo);
+    app.component('PopoverDemo', PopoverDemo);
+    app.component('ContextMenuDemo', ContextMenuDemo);
+    app.component('ToggleGroupDemo', ToggleGroupDemo);
     app.component('RadioGroupDemo', RadioGroupDemo);
     app.component('SummaryListDemo', SummaryListDemo);
     app.component('TableDemo', TableDemo);

@@ -367,6 +367,19 @@ export type {
   SortableReorderDetail,
   SortableSlotProps,
 } from './molecules/SortableList';
+export { GTPopover } from './molecules/Popover';
+export type {
+  PopoverProps,
+  PopoverSlotProps,
+  PopoverTriggerSlotProps,
+} from './molecules/Popover';
+export { GTContextMenu } from './molecules/ContextMenu';
+export type { ContextMenuProps } from './molecules/ContextMenu';
+export { GTToggleGroup } from './molecules/ToggleGroup';
+export type {
+  ToggleGroupOption,
+  ToggleGroupProps,
+} from './molecules/ToggleGroup';
 export { GTSplitButton } from './molecules/SplitButton';
 export type { SplitButtonProps } from './molecules/SplitButton';
 export { GTOverflowMenu } from './molecules/OverflowMenu';

@@ -22,6 +22,9 @@ Use for extra functionality where space is limited. 3-10 items. Place to the rig
 
 Do not use for primary navigation or essential functions users must not miss.
 
+For a panel with controls or text, use [Popover](/vue/popover). For the same actions on a right click, add a
+[Context Menu](/vue/context-menu).
+
 ## Usage
 
 ### Actions menu

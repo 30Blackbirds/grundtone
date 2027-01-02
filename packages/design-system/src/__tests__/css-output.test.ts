@@ -550,6 +550,21 @@ describe('menu bar and status lamp', () => {
   });
 });
 
+describe('toggle group', () => {
+  it.each(['', '--sm', '--lg', '--block', '__option', '__input'])(
+    'emits .toggle-group%s',
+    part => {
+      expect(css).toMatch(new RegExp(`\\.toggle-group${part}[ ,{:]`));
+    },
+  );
+
+  it('fills what is chosen', () => {
+    expect(css).toMatch(
+      /\.toggle-group__option:has\(:checked\)\s*\{\s*background: var\(--color-primary\)/,
+    );
+  });
+});
+
 describe('tree view and split pane', () => {
   it.each([
     '.tree-view',
