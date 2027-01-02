@@ -9,6 +9,11 @@ export interface InfoboxOpts {
   text: string;
   /** Optional bold title line above the body. */
   title?: string;
+  /**
+   * An outline all the way round in the strong border colour, in place of the
+   * coloured edge on the left.
+   */
+  outline?: boolean;
 }
 
 interface TonePalette {
@@ -41,7 +46,12 @@ export function infobox(theme: EmailTheme, opts: InfoboxOpts): string {
   const { spacing, radius } = theme;
   const column = attrs({
     'background-color': p.bg,
-    'border-left': `4px solid ${p.border}`,
+    ...(opts.outline
+      ? {
+          border: `${theme.borderWidth.medium} solid ${theme.colors.borderStrong}`,
+        }
+      : { 'border-left': `4px solid ${p.border}` }),
+    'css-class': `gt-infobox-${opts.tone}${opts.outline ? ' gt-infobox-outline' : ''}`,
     'border-radius': radius.md,
     padding: spacing.md,
   });

@@ -25,6 +25,9 @@ Framework-agnostic, token-themed email building blocks. MJML in → bulletproof 
 - `head.ts` — `renderHead(theme)`: the token-coupling `<mj-head>` (fonts, attribute defaults,
   `mj-class` type styles, inlinable utility classes).
 - `layout.ts` — `baseLayout(...)`: full MJML document (head + preheader + content card + footer).
+- `window.ts` — the title bar and the frame of `window`; `dark.ts` — the styles of `darkTheme`. A
+  new block needs a class and a rule in `dark.ts`, or it keeps its light colours in dark mode;
+  `looks.test.ts` measures the contrast of every text in both.
 - `blocks/` — section-level MJML helpers. `createBlocks(theme)` binds them to a theme.
 - `compile.ts` — `compileMjml` (MJML → inlined HTML) and `toPlainText`.
 - `template.ts` — `defineTemplate`, `compileTemplate` (→ publishable artifact), `renderTemplate` /

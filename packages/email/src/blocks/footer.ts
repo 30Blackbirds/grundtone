@@ -19,12 +19,14 @@ export interface FooterOpts {
  */
 export function footer(theme: EmailTheme, opts: FooterOpts): string {
   const { colors, spacing, fontSize, lineHeight } = theme;
+  const color = theme.layout.bodyText ?? colors.textTertiary;
   const unsub = opts.unsubscribeUrl
-    ? `<br /><a href="${opts.unsubscribeUrl}" style="color:${colors.textTertiary};">${opts.unsubscribeLabel ?? 'Unsubscribe'}</a>`
+    ? `<br /><a href="${opts.unsubscribeUrl}" style="color:${color};">${opts.unsubscribeLabel ?? 'Unsubscribe'}</a>`
     : '';
   const textAttrs = attrs({
     align: 'center',
-    color: colors.textTertiary,
+    color,
+    'css-class': 'gt-footer',
     'font-size': fontSize.sm,
     'line-height': lineHeight.normal,
   });

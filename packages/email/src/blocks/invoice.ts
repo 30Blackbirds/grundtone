@@ -36,17 +36,17 @@ export function invoiceTable(
   const cellPad = `${spacing.sm} ${spacing.sm}`;
 
   const headCell = (col: InvoiceColumn): string =>
-    `<th style="text-align:${col.align ?? 'left'};padding:${cellPad};border-bottom:2px solid ${colors.border};color:${colors.textSecondary};font-weight:${fontWeight.semibold};font-size:${fontSize.sm};text-transform:uppercase;letter-spacing:0.04em;">${col.header}</th>`;
+    `<th class="gt-cell-muted" style="text-align:${col.align ?? 'left'};padding:${cellPad};border-bottom:2px solid ${colors.border};color:${colors.textSecondary};font-weight:${fontWeight.semibold};font-size:${fontSize.sm};text-transform:uppercase;letter-spacing:0.04em;">${col.header}</th>`;
 
   const bodyCell = (col: InvoiceColumn): string =>
-    `<td style="text-align:${col.align ?? 'left'};padding:${cellPad};border-bottom:1px solid ${colors.border};color:${colors.text};">${col.cell}</td>`;
+    `<td class="gt-cell" style="text-align:${col.align ?? 'left'};padding:${cellPad};border-bottom:1px solid ${colors.border};color:${colors.text};">${col.cell}</td>`;
 
   const headRow = `<tr>${opts.columns.map(headCell).join('')}</tr>`;
   const bodyRows = `{{#each ${each}}}<tr>${opts.columns.map(bodyCell).join('')}</tr>{{/each}}`;
 
   const labelColspan = Math.max(1, opts.columns.length - 1);
   const totalRow = opts.total
-    ? `<tr><td colspan="${labelColspan}" style="text-align:right;padding:${cellPad};border-top:2px solid ${colors.border};color:${colors.textSecondary};font-weight:${fontWeight.semibold};">${opts.total.label}</td><td style="text-align:right;padding:${cellPad};border-top:2px solid ${colors.border};color:${colors.text};font-weight:${fontWeight.bold};">${opts.total.value}</td></tr>`
+    ? `<tr><td colspan="${labelColspan}" class="gt-cell-muted" style="text-align:right;padding:${cellPad};border-top:2px solid ${colors.border};color:${colors.textSecondary};font-weight:${fontWeight.semibold};">${opts.total.label}</td><td class="gt-cell" style="text-align:right;padding:${cellPad};border-top:2px solid ${colors.border};color:${colors.text};font-weight:${fontWeight.bold};">${opts.total.value}</td></tr>`
     : '';
 
   return section(`<mj-table cellpadding="0" cellspacing="0" width="100%">
