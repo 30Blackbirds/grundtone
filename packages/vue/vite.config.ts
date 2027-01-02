@@ -41,18 +41,33 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
-      name: 'GrundtoneUI',
-      fileName: 'index',
+      cssFileName: 'index',
     },
     rollupOptions: {
       external: ['vue', '@grundtone/core', '@grundtone/utils'],
-      output: {
-        globals: {
-          vue: 'Vue',
-          '@grundtone/core': 'GrundtoneCore',
-          '@grundtone/utils': 'GrundtoneUtils',
+      output: [
+        // One file per source file, so a bundler takes only the components a
+        // page uses. As one file, every page got the rich text editor.
+        {
+          format: 'es',
+          preserveModules: true,
+          preserveModulesRoot: resolve(__dirname, 'src'),
+          // npm leaves a folder named node_modules out of the package.
+          entryFileNames: ({ name }) =>
+            `${name.replace(/^.*node_modules\//, 'vendor/')}.js`,
         },
-      },
+        // The single file, for `require()` and a page without a bundler.
+        {
+          format: 'umd',
+          name: 'GrundtoneUI',
+          entryFileNames: 'index.umd.cjs',
+          globals: {
+            vue: 'Vue',
+            '@grundtone/core': 'GrundtoneCore',
+            '@grundtone/utils': 'GrundtoneUtils',
+          },
+        },
+      ],
     },
   },
 });

@@ -59,6 +59,10 @@ import { GTButton } from '@grundtone/vue';
 </template>
 ```
 
+Your bundler takes only the components a page imports. A page with one button gets about 3 KB of
+script from the library, gzipped. The rich text editor is about 120 KB, and only comes along where
+you use `GTRichText`. The styles are one file for all components.
+
 ## Use tokens in your own SCSS
 
 With the Vite configuration above, design-system tokens are available in any component:
