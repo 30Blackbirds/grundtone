@@ -1,5 +1,21 @@
 # @grundtone/design-system
 
+## 3.45.0 - 2027-01-02
+
+### Minor Changes
+
+- [#610](https://github.com/30Blackbirds/grundtone/pull/610)
+  [`6ebd773`](https://github.com/30Blackbirds/grundtone/commit/6ebd773f01b1b07d538e363d09902f1d3a269e9e)
+  Thanks [@allanasp](https://github.com/allanasp)! - Three new components
+
+  - `GTPopover`: a button that opens a panel with anything in it, such as a short form or filters.
+    It stays in the window, and is not cut off by a table or panel that scrolls
+  - `GTContextMenu`: a menu on right click, on a long press and on the menu key. It has the items
+    and groups of `GTOverflowMenu`, and one menu can serve a whole list or table
+  - `GTToggleGroup`: a segmented control with one option chosen, or any number with `multiple`. Made
+    of radio buttons or checkboxes, and as high as a button. The design system has it too:
+    `.toggle-group`
+
 ## 3.44.0 - 2027-01-01
 
 ### Minor Changes
