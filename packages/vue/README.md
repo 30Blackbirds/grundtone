@@ -56,6 +56,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTCluster`                          | Wrapping row with a token gap, align and justify                      |
 | `GTCodeBlock`                        | Code with an optional header and copy button                          |
 | `GTCommandPalette`                   | Search-and-run dialog: combobox with grouped listbox                  |
+| `GTContextMenu`                      | Menu on right click, long press or the menu key                       |
 | `GTCookieMessage`                    | GDPR cookie consent                                                   |
 | `GTCopyBox`                          | A value to copy and pass on: a new key, an invitation's link          |
 | `GTCopyButton`                       | Button that copies a text and says how it went                        |
@@ -87,6 +88,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTOverflowMenu`                     | Action menu; groups, icons, hints, checks, slots, v-model:open        |
 | `GTPageHeader`                       | Page title and actions that wrap on narrow screens                    |
 | `GTPagination`                       | Range text, previous / next and optional page numbers                 |
+| `GTPopover`                          | Button that opens a panel with free content                           |
 | `GTPasswordInput`                    | Password field that can show its text                                 |
 | `GTRadioGroup`                       | Choose one of several options                                         |
 | `GTRichText`                         | Rich-text editor with a limited set of formats                        |
@@ -109,6 +111,7 @@ sizes and sorting. See the "Texts and languages" guide in the documentation.
 | `GTTextarea`                         | Multi-line text with an optional counter and suggestions              |
 | `GTToastContainer` / `GTToast`       | Short messages, shown with `useToast`                                 |
 | `GTToggle`                           | On/off switch                                                         |
+| `GTToggleGroup`                      | Segmented control: one option, or any number                          |
 | `GTTooltip`                          | Short text on hover and focus                                         |
 | `GTTreeView`                         | File / outline tree (tree pattern), markers, row actions              |
 | `GTWeekCalendar`                     | Day, week and month calendar with time zones and slot picking         |

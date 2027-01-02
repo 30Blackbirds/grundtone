@@ -35,6 +35,7 @@ export const componentGroups: ComponentGroup[] = [
       ['tag-input', 'Tag Input'],
       ['textarea', 'Textarea'],
       ['toggle', 'Toggle'],
+      ['toggle-group', 'Toggle Group'],
     ],
   },
   {
@@ -73,6 +74,7 @@ export const componentGroups: ComponentGroup[] = [
       ['breadcrumb', 'Breadcrumb'],
       ['button', 'Button'],
       ['command-palette', 'Command Palette'],
+      ['context-menu', 'Context Menu'],
       ['copy-button', 'Copy Button'],
       ['icon-button', 'Icon Button'],
       ['menu-bar', 'Menu Bar'],
@@ -95,6 +97,7 @@ export const componentGroups: ComponentGroup[] = [
       ['empty-state', 'Empty State'],
       ['error-page', 'Error Page'],
       ['modal', 'Modal'],
+      ['popover', 'Popover'],
       ['spinner', 'Spinner'],
       ['toast', 'Toast'],
       ['tooltip', 'Tooltip'],

@@ -356,6 +356,7 @@ export default defineConfig({
             { text: 'Code Block', link: '/vue/code-block' },
             { text: 'Cluster', link: '/vue/cluster' },
             { text: 'Command Palette', link: '/vue/command-palette' },
+            { text: 'Context Menu', link: '/vue/context-menu' },
             { text: 'Confirm Dialog', link: '/vue/confirm-dialog' },
             { text: 'Cookie Message', link: '/vue/cookie-message' },
             { text: 'Copy Box', link: '/vue/copy-box' },
@@ -380,6 +381,7 @@ export default defineConfig({
             { text: 'Overflow Menu', link: '/vue/overflow-menu' },
             { text: 'Page Header', link: '/vue/page-header' },
             { text: 'Pagination', link: '/vue/pagination' },
+            { text: 'Popover', link: '/vue/popover' },
             { text: 'Skeleton', link: '/vue/skeleton' },
             { text: 'Skip Link', link: '/vue/skip-link' },
             { text: 'Sortable List', link: '/vue/sortable-list' },
@@ -423,6 +425,7 @@ export default defineConfig({
             { text: 'Tag Input', link: '/vue/tag-input' },
             { text: 'Textarea', link: '/vue/textarea' },
             { text: 'Toggle', link: '/vue/toggle' },
+            { text: 'Toggle Group', link: '/vue/toggle-group' },
           ],
         },
         {
@@ -591,6 +594,7 @@ export default defineConfig({
             { text: 'Select', link: '/web/c-select' },
             { text: 'Slider', link: '/web/c-slider' },
             { text: 'Textarea', link: '/web/c-textarea' },
+            { text: 'Toggle Group', link: '/web/c-toggle-group' },
           ],
         },
         {
