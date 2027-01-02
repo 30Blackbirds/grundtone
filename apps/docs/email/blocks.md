@@ -74,6 +74,7 @@ b.button({ label: 'Open', href: '{{url}}', variant: 'primary' });
 | `href` | `string` | Destination URL, typically a placeholder. |
 | `variant` | `'primary' \| 'secondary'?` | `secondary` is outlined. Defaults to `primary`. |
 | `align` | `'left' \| 'center' \| 'right'?` | |
+| `fullWidth` | `boolean?` | As wide as the card, and all of it is the link. |
 
 ## infobox
 

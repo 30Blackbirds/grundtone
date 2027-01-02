@@ -107,6 +107,7 @@ export function renderHead(
     .gt-text-right { text-align: right; }
     .gt-strong { font-weight: ${fontWeight.semibold}; }
     .gt-divider-cell { border-top: 1px solid ${colors.border}; }
+    .gt-button-full a { display: block !important; }
     ${window ? `.gt-body > div { padding: ${spacing.lg} ${spacing.md}; }` : ''}
     ${window?.shadow ? `.gt-window-bar, .gt-window { box-shadow: ${shadowOf(theme, window)}; }` : ''}
   </mj-style>

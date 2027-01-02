@@ -10,6 +10,8 @@ export interface ButtonOpts {
   align?: Align;
   /** `primary` (filled, default) or `secondary` (outlined). */
   variant?: 'primary' | 'secondary';
+  /** As wide as the card. All of it is the link. */
+  fullWidth?: boolean;
 }
 
 /** A themed, bulletproof call-to-action button. */
@@ -24,10 +26,13 @@ export function button(theme: EmailTheme, opts: ButtonOpts): string {
           'css-class': 'gt-button-secondary',
         }
       : { border: theme.buttonBorder, 'css-class': 'gt-button' };
+  const width = opts.fullWidth ? '100%' : undefined;
   const btn = attrs({
     href: opts.href,
     align: opts.align,
+    width,
     ...variantAttrs,
+    'css-class': `${variantAttrs['css-class']}${width ? ' gt-button-full' : ''}`,
   });
   return section(`<mj-button ${btn}>${opts.label}</mj-button>`);
 }

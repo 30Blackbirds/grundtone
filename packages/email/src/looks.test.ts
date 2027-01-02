@@ -25,6 +25,7 @@ const template = defineTemplate({
           b.text({ text: 'Lead', size: 'lead' }),
           b.button({ label: 'Open', href: '#' }),
           b.button({ label: 'Other', href: '#', variant: 'secondary' }),
+          b.button({ label: 'Wide', href: '#wide', fullWidth: true }),
           b.divider(),
           b.infobox({ tone: 'success', title: 'Done', text: 'Saved' }),
           b.infobox({ tone: 'error', text: 'Failed', outline: true }),
@@ -172,6 +173,31 @@ describe.each([
     expect(title.x + title.width / 2).toBeCloseTo(bar.x + bar.width / 2, 0);
     await page.close();
   });
+});
+
+describe('a button in full width', () => {
+  it.skipIf(!existsSync(chromium.executablePath()))(
+    'is a link from edge to edge',
+    async () => {
+      const { html } = await compileTemplate(template, 'en', { theme });
+      const browser = await chromium.launch();
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 375, height: 800 },
+        });
+        await page.setContent(html);
+        const width = async (selector: string) =>
+          (await page.locator(selector).boundingBox())!.width;
+        const border = 2 * parseFloat(theme.borderWidth.medium);
+        expect(await width('a[href="#wide"]')).toBeCloseTo(
+          (await width('.gt-divider p')) - border,
+          0,
+        );
+      } finally {
+        await browser.close();
+      }
+    },
+  );
 });
 
 describe('an email without the new options', () => {
