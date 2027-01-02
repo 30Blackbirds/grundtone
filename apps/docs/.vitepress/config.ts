@@ -319,6 +319,7 @@ export default defineConfig({
               text: 'Component Prefix',
               link: '/guide/prefix',
             },
+            { text: 'With a CMS', link: '/guide/cms' },
             {
               text: 'Desktop (Tauri)',
               link: '/guide/desktop-tauri',

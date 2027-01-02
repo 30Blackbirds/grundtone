@@ -39,6 +39,7 @@ A self-hosted design system for Vue 3, Nuxt and React Native.
 - [Texts and languages](#texts-and-languages)
 - [Configuration and theming](#configuration-and-theming)
 - [Packages](#packages)
+- [Works well with](#works-well-with)
 - [Architecture](#architecture)
 - [Development](#development)
 - [Contributing](#contributing)
@@ -239,6 +240,13 @@ design tokens for native code. It is not published to crates.io.
 | [`apps/playground/nuxt`](./apps/playground/nuxt)           | Nuxt playground                           |
 | [`apps/playground/html-test`](./apps/playground/html-test) | Plain HTML playground (no framework)      |
 | [`apps/playground/expo`](./apps/playground/expo)           | React Native / Expo playground            |
+
+## Works well with
+
+[Resotone](https://github.com/30Blackbirds/resotone), an open source, self-hosted headless CMS from
+the same makers, currently in beta. It holds the content; Grundtone decides how it looks. Neither
+needs the other, and Grundtone works with any CMS: see
+[Grundtone with a CMS](https://docs.grundtone.dev/guide/cms.html).
 
 ## Architecture
 

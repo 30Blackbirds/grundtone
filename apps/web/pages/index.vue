@@ -363,7 +363,8 @@ applyThemeToDOM(theme.{{ active }});
       </p>
       <div class="logostrip">
         <span>Studio</span><span>Etude</span><span>Backstage</span>
-        <span>Resotone</span><span>mdHaus</span>
+        <a href="https://github.com/30Blackbirds/resotone">Resotone</a
+        ><span>mdHaus</span>
       </div>
     </section>
   </div>

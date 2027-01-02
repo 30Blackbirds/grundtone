@@ -388,6 +388,14 @@
   color: var(--color-text-secondary);
 }
 
+.logostrip a {
+  color: inherit;
+}
+
+.logostrip a:hover {
+  color: var(--color-text);
+}
+
 /* ── Studio demo placeholder ────────────────────────────── */
 .demo-placeholder {
   display: grid;
