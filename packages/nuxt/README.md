@@ -1,7 +1,7 @@
 # @grundtone/nuxt
 
-Nuxt 3 module for the [Grundtone](https://docs.grundtone.dev) design system. Auto-imports components
-from `@grundtone/vue`, including components and composables.
+Nuxt module (3 and 4) for the [Grundtone](https://docs.grundtone.dev) design system. Auto-imports
+components from `@grundtone/vue`, including components and composables.
 
 ## Installation
 

@@ -117,7 +117,9 @@ the same makers. It is in beta. Neither needs the other: Grundtone works with an
 with any design system.
 
 Its pages have a list of components, each with a type and its fields, which fits the pattern above.
-See [its guide to Nuxt](https://github.com/30Blackbirds/resotone/blob/main/docs/nuxt.md).
+See [its guide to Nuxt](https://github.com/30Blackbirds/resotone/blob/main/docs/nuxt.md), or start from
+[its example site](https://github.com/30Blackbirds/resotone/tree/main/examples/nuxt-grundtone), which is
+built with Grundtone.
 
 ## See also
 
